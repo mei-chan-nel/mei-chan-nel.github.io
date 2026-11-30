@@ -30,6 +30,14 @@ async function setup(seed={},viewport={width:1280,height:900}) {
   page.on('pageerror',error=>errors.push(error.message));
   return {context,page,errors};
 }
+async function alignArticleAtTop(page) {
+  await page.locator('.term-reading-status').waitFor({state:'attached'});
+  await page.evaluate(()=>{
+    const top=document.querySelector('[data-term-article]').getBoundingClientRect().top;
+    scrollTo({top:Math.ceil(scrollY+top),behavior:'instant'});
+    dispatchEvent(new Event('scroll'));
+  });
+}
 const visibleTags=page=>page.locator('#term-results > li:visible > a').allTextContents();
 async function checkAxe(page) {
   await page.evaluate(axe);
@@ -162,10 +170,10 @@ test('favorite keyboard toggle, independent read state, cross-tab sync, mobile l
   const article=await context.newPage();
   await article.goto(`${base}/terms/bit/`);
   await article.getByRole('button',{name:'ビットをお気に入りから解除',exact:true}).waitFor();
-  assert.equal(await article.locator('[data-term-read-status]').textContent(),'未読');
+  assert.equal(await article.locator('[data-term-read-status]').first().textContent(),'未読');
   await article.getByRole('button',{name:'ビットをお気に入りから解除',exact:true}).click();
   await page.getByRole('button',{name:'ビットをお気に入りに登録',exact:true}).waitFor();
-  assert.equal(await article.locator('[data-term-read-status]').textContent(),'未読');
+  assert.equal(await article.locator('[data-term-read-status]').first().textContent(),'未読');
   await page.reload();
   assert.equal(await page.locator('li').filter({has:page.locator('a[href="./bit/"]')}).locator('.term-read-status').textContent(),'未読');
   await checkAxe(page);
@@ -175,36 +183,40 @@ test('favorite keyboard toggle, independent read state, cross-tab sync, mobile l
   await context.close();
 });
 
-test('ten foreground seconds OR 70% reach marks read, background time is excluded',async()=>{
+test('ten foreground seconds at the top edge OR 70% reach marks read; background time is excluded',async()=>{
   const {context,page,errors}=await setup();
   await page.clock.install();
   await page.goto(`${base}/terms/bit/`);
   await page.bringToFront();
+  await page.clock.runFor(12000);
+  assert.equal(await page.locator('[data-term-read-status]').first().textContent(),'未読');
+  await alignArticleAtTop(page);
   await page.clock.runFor(5000);
-  assert.equal(await page.locator('[data-term-read-status]').textContent(),'未読');
   await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});document.dispatchEvent(new Event('visibilitychange'))});
   await page.clock.runFor(30000);
-  assert.equal(await page.locator('[data-term-read-status]').textContent(),'未読');
+  assert.equal(await page.locator('[data-term-read-status]').first().textContent(),'未読');
   await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});document.dispatchEvent(new Event('visibilitychange'))});
-  await page.clock.runFor(6000);
-  assert.equal(await page.locator('[data-term-read-status]').textContent(),'既読');
+  await page.clock.runFor(6500);
+  assert.equal(await page.locator('[data-term-read-status]').first().textContent(),'既読');
   await page.goto(`${base}/terms/bps/`);
+  await page.locator('.term-reading-status').waitFor({state:'attached'});
   await page.evaluate(()=>{
     const rect=document.querySelector('#term-explanation').getBoundingClientRect();
     scrollTo({top:scrollY+rect.top+rect.height*.72-innerHeight,behavior:'instant'});
     dispatchEvent(new Event('scroll'));
   });
-  assert.equal(await page.locator('[data-term-read-status]').textContent(),'未読');
+  assert.equal(await page.locator('[data-term-read-status]').first().textContent(),'未読');
   for (const fraction of Array.from({length:25},(_,index)=>index*.04)) {
     await page.evaluate(fraction=>{
       const rect=document.querySelector('#term-explanation').getBoundingClientRect();
       scrollTo({top:scrollY+rect.top+rect.height*fraction,behavior:'instant'});
       dispatchEvent(new Event('scroll'));
     },fraction);
+    await page.clock.runFor(40);
   }
-  assert.equal(await page.locator('[data-term-read-status]').textContent(),'既読');
+  assert.equal(await page.locator('[data-term-read-status]').first().textContent(),'既読');
   await page.reload();
-  assert.equal(await page.locator('[data-term-read-status]').textContent(),'既読');
+  assert.equal(await page.locator('[data-term-read-status]').first().textContent(),'既読');
   assert.deepEqual(errors,[]);
   await context.close();
 });
@@ -235,8 +247,9 @@ test('short article without scrolling, blocked storage, and no-JavaScript fallba
   await page.clock.install();
   await page.goto(`${base}/terms/bps/`);
   await page.bringToFront();
-  await page.clock.runFor(21000);
-  assert.equal(await page.locator('[data-term-read-status]').textContent(),'既読');
+  await page.locator('.term-reading-status').waitFor({state:'attached'});
+  await page.clock.runFor(1100);
+  assert.equal(await page.locator('[data-term-read-status]').first().textContent(),'既読');
   await context.close();
   const blocked=await setup();
   await blocked.context.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('disabled')}}));
@@ -265,11 +278,12 @@ test('read buttons toggle both ways, sync across tabs and keep manual unread dur
   await article.goto(`${base}/terms/bit/`);
   await article.getByRole('button',{name:'ビットを未読に戻す',exact:true}).click();
   await article.clock.runFor(20000);
-  assert.equal(await article.locator('[data-term-read-status]').textContent(),'未読');
+  assert.equal(await article.locator('[data-term-read-status]').first().textContent(),'未読');
   await page.getByRole('button',{name:'ビットを既読にする',exact:true}).waitFor();
   await article.reload();
-  await article.clock.runFor(11000);
-  assert.equal(await article.locator('[data-term-read-status]').textContent(),'既読');
+  await alignArticleAtTop(article);
+  await article.clock.runFor(11500);
+  assert.equal(await article.locator('[data-term-read-status]').first().textContent(),'既読');
   await page.getByRole('button',{name:'ビットを未読に戻す',exact:true}).waitFor();
   await page.getByRole('radio',{name:'既読',exact:true}).check();
   await page.getByRole('button',{name:'ビットを未読に戻す',exact:true}).click();
@@ -336,15 +350,16 @@ test('jumping to a lower match stays unread until 70% has actually appeared',asy
   await page.bringToFront();
   await page.locator('mark.term-search-hit').first().waitFor();
   await page.clock.runFor(1500);
-  assert.equal(await page.locator('[data-term-read-status]').textContent(),'未読');
+  assert.equal(await page.locator('[data-term-read-status]').first().textContent(),'未読');
   for(const fraction of [0,.12,.24,.36,.48,.6]) {
     await page.evaluate(fraction=>{
       const rect=document.querySelector('#term-explanation').getBoundingClientRect();
       scrollTo({top:scrollY+rect.top+rect.height*fraction,behavior:'instant'});
       dispatchEvent(new Event('scroll'));
     },fraction);
+    await page.clock.runFor(40);
   }
-  assert.equal(await page.locator('[data-term-read-status]').textContent(),'既読');
+  assert.equal(await page.locator('[data-term-read-status]').first().textContent(),'既読');
   await context.close();
 });
 
