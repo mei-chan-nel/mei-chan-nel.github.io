@@ -19,6 +19,7 @@ TAG_META = "study-atlas-term-tag"
 FEATURE_VERSION = "2026110706"
 TERM_PAGE_STYLE_VERSION = "2026113002"
 QUIZ_VIEW_VERSION = "2026113002"
+TERM_QUIZ_VERSION = "2026113003"
 TERM_SEARCH_VERSION = "20261123-search"
 TERM_CONTROLS_VERSION = "2026112301"
 
@@ -85,7 +86,7 @@ def enhance_term_page(text: str) -> str:
         text = re.sub(r'\n\s*<script src="../../assets/term-quiz\.js[^\"]*"[^>]*></script>', '', text)
         assets.extend([
             f'    <link rel="stylesheet" href="../../info1-quiz-app/app/question-view.css?v={QUIZ_VIEW_VERSION}" />',
-            f'    <script src="../../assets/term-quiz.js?v={QUIZ_VIEW_VERSION}" type="module"></script>',
+            f'    <script src="../../assets/term-quiz.js?v={TERM_QUIZ_VERSION}" type="module"></script>',
         ])
     text = re.sub(r'\n\s*<script src="../../assets/term-(?:state|reader)\.js[^\"]*" defer></script>', '', text)
     assets.extend(f'    <script src="../../assets/term-{name}.js?v={FEATURE_VERSION}" defer></script>' for name in ("state", "reader"))

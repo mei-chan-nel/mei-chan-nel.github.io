@@ -1,6 +1,7 @@
 import { createQuestionView, createQuizProgress } from "/info1-quiz-app/app/question-view.js?v=2026113002";
 
 const QUESTION_DATA_URL = "/info1-quiz-app/data/questions/completed_questions.json";
+const MAX_QUESTIONS = 5;
 
 function normalizeStem(stem) {
   return stem.replace(/\s+/g, "").replaceAll("，", "、");
@@ -31,10 +32,11 @@ function selectRelatedQuestions(questions, tag, firstStem) {
     const swapIndex = Math.floor(Math.random() * (index + 1));
     [related[index], related[swapIndex]] = [related[swapIndex], related[index]];
   }
-  return related;
+  return related.slice(0, MAX_QUESTIONS - 1);
 }
 
 function mountQuiz(card, tag) {
+  const quizHeading = card.closest(".term-practice-section")?.querySelector("h2");
   const heading = card.querySelector("h3");
   const originalExplanation = card.querySelector(".answer-content .explanation p");
   const originalChoices = [...card.querySelectorAll(".choice-list > li")];
@@ -172,7 +174,7 @@ function mountQuiz(card, tag) {
     renderQuestion();
     view.stem.focus({ preventScroll: true });
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    statusBar.scrollIntoView({ block: "start", behavior: reduceMotion ? "instant" : "smooth" });
+    (quizHeading ?? statusBar).scrollIntoView({ block: "start", behavior: reduceMotion ? "instant" : "smooth" });
   });
 
   renderQuestion();
