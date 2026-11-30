@@ -514,10 +514,10 @@ def render_page(article: dict, body, question: dict) -> str:
     <link rel="canonical" href="{canonical}" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../../assets/site.css?v=2026110906" />
-    <link rel="stylesheet" href="../../assets/term-page.css?v=2026090602" />
+    <link rel="stylesheet" href="../../assets/term-page.css?v=2026113001" />
     <script async src="{ADSENSE_LOADER}" crossorigin="anonymous"></script>
     <script src="../../assets/manual-ads.js?v=2026080901" defer></script>
-    <script src="../../assets/term-challenge.js?v=2026090602" defer></script>
+    <script src="../../assets/term-quiz.js?v=2026113001" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -558,12 +558,10 @@ def render_page(article: dict, body, question: dict) -> str:
 
       <section class="term-practice-section" aria-labelledby="term-example-heading">
         <div class="term-section-heading">
-          <p class="eyebrow">EXAMPLE</p>
-          <h2 id="term-example-heading">例題</h2>
+          <h2 id="term-example-heading">確認テスト</h2>
         </div>
 
-        <article class="question-card term-example-card">
-          <div class="question-meta"><span>{tag} · EXAMPLE</span><span>{escape(question["source"])}</span></div>
+        <article class="question-card term-quiz-card" data-term-quiz data-answer-index="{question['answer_index']}">
           <h3>{escape(question["stem"])}</h3>
           <ol class="choice-list">
             {render_choices(question["choices"])}
@@ -582,23 +580,6 @@ def render_page(article: dict, body, question: dict) -> str:
         </article>
       </section>
 
-      <section class="term-challenge-section" data-term-challenge aria-labelledby="term-challenge-heading">
-        <div>
-          <p class="eyebrow">PRACTICE</p>
-          <h2 id="term-challenge-heading">{term}の問題に挑戦</h2>
-          <p class="term-challenge-message" data-term-challenge-message aria-live="polite"></p>
-        </div>
-        <button
-          class="button button-primary term-challenge-button"
-          type="button"
-          data-term-challenge-button
-          data-tag="{tag}"
-          data-limit="5"
-          data-exclude-stem="{escape(question["stem"])}"
-        >アプリで解く</button>
-      </section>
-
-      <p class="term-back-link"><a href="../../info1-quiz-app/questions/#tag={escape(article['tag'])}">{term}の問題を見る</a></p>
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
 
       <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{term}とは","description":"{escape(article["description"])}","url":"{canonical}","inLanguage":"ja","isPartOf":{{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"{SITE_ORIGIN}/"}},"sameAs":"{note_url}"}}</script>

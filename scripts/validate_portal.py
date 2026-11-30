@@ -387,16 +387,19 @@ def main() -> int:
         if tag in term_page_meta:
             errors.append(f"{relative}: duplicate term tag metadata: {tag}")
         term_page_meta[tag] = path.parent.name
-        if ">例題</h2>" not in term_text:
-            errors.append(f"{relative}: the note confirmation question must be shown as 例題")
-        if "の問題に挑戦</h2>" not in term_text:
-            errors.append(f"{relative}: the common challenge heading is missing")
-        if ">アプリで解く</button>" not in term_text:
-            errors.append(f"{relative}: the common app challenge button is missing")
-        if term_text.count("data-term-challenge-button") != 1 or 'data-limit="5"' not in term_text or 'data-exclude-stem="' not in term_text:
-            errors.append(f"{relative}: the common five-question challenge configuration is missing")
-        if "アプリで類題を解く" in term_text or "challenge=" in term_text:
-            errors.append(f"{relative}: note-specific challenge links or labels remain")
+        if term_text.count(">確認テスト</h2>") != 1 or 'src="../../assets/term-quiz.js?' not in term_text:
+            errors.append(f"{relative}: the shared confirmation test heading or script is missing")
+        quiz_cards = re.findall(r'<article class="question-card term-quiz-card" data-term-quiz data-answer-index="(\d+)">(.*?)</article>', term_text, re.DOTALL)
+        if len(quiz_cards) != 1:
+            errors.append(f"{relative}: exactly one fixed first question is required")
+        else:
+            answer_index, card = quiz_cards[0]
+            choice_labels = re.findall(r'<li><span>(\d+)</span><p>', card)
+            answer = re.search(r'<p class="correct-answer"><span>正解</span><strong>(\d+)．', card)
+            if choice_labels != [str(index) for index in range(len(choice_labels))] or answer_index not in choice_labels or not answer or answer[1] != answer_index:
+                errors.append(f"{relative}: the first question must identify the same correct choice in the quiz and the static answer")
+        if any(marker in term_text for marker in (">例題</h2>", "アプリで解く", "アプリで類題を解く", "term-challenge", "challenge=")):
+            errors.append(f"{relative}: obsolete example heading or app challenge remains")
         if '"@type":"Article"' not in term_text:
             errors.append(f"{relative}: Article JSON-LD is missing")
 

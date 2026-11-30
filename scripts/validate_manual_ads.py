@@ -135,16 +135,16 @@ def main() -> int:
         if ad_count != 1:
             errors.append(f"{path.relative_to(ROOT).as_posix()}: expected exactly one article wrapper")
         try:
-            back_link_position = text.index('class="term-back-link"')
+            quiz_end = text.index("</section>", text.index('class="term-practice-section"'))
             ad_position = text.index('data-manual-ad="article"')
             footer_position = text.index("<footer")
-            if not back_link_position < ad_position < footer_position:
+            if not quiz_end < ad_position < footer_position:
                 errors.append(
-                    f"{path.relative_to(ROOT).as_posix()}: article wrapper must be after the term link and before the footer"
+                    f"{path.relative_to(ROOT).as_posix()}: article wrapper must be after the term quiz and before the footer"
                 )
         except ValueError:
             errors.append(
-                f"{path.relative_to(ROOT).as_posix()}: required term link/ad/footer placement markers are missing"
+                f"{path.relative_to(ROOT).as_posix()}: required term quiz/ad/footer placement markers are missing"
             )
         page_table.append({
             "path": path.relative_to(ROOT).as_posix(),
@@ -182,15 +182,15 @@ def main() -> int:
     try:
         controls_position = questions_text.index("data-tag-challenge-controls")
         ad_position = questions_text.index('data-ad-placement="after-tag-challenge-controls"')
-        result_noscript_position = questions_text.index(
-            '<noscript><p class="filter-message"',
+        result_message_position = questions_text.index(
+            'class="filter-message"',
             ad_position,
         )
         question_list_position = questions_text.index('class="filter-result-list"')
         if not (
             controls_position
             < ad_position
-            < result_noscript_position
+            < result_message_position
             < question_list_position
         ):
             errors.append("questions/index.html: display wrapper must be after random controls and before the question list")

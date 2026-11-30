@@ -33,7 +33,7 @@ class TermGenerationTest(unittest.TestCase):
         self.assertEqual(first.count('assets/term-state.js'), 1)
         self.assertEqual(first.count('assets/term-reader.js'), 1)
         self.assertIn('data-term-favorite', first)
-        self.assertIn(f'term-page.css?v={generator.FEATURE_VERSION}', first)
+        self.assertIn(f'term-page.css?v={generator.TERM_PAGE_STYLE_VERSION}', first)
         with self.assertRaises(ValueError):
             generator.enhance_term_page('<html>missing body/heading</html>')
 
