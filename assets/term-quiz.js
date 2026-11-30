@@ -1,7 +1,6 @@
-import { createQuestionView, createQuizProgress } from "/info1-quiz-app/app/question-view.js?v=2026113002";
+import { createQuestionView } from "/info1-quiz-app/app/question-view.js?v=2026113002";
 
 const QUESTION_DATA_URL = "/info1-quiz-app/data/questions/completed_questions.json";
-const MAX_QUESTIONS = 5;
 
 function normalizeStem(stem) {
   return stem.replace(/\s+/g, "").replaceAll("，", "、");
@@ -32,7 +31,7 @@ function selectRelatedQuestions(questions, tag, firstStem) {
     const swapIndex = Math.floor(Math.random() * (index + 1));
     [related[index], related[swapIndex]] = [related[swapIndex], related[index]];
   }
-  return related.slice(0, MAX_QUESTIONS - 1);
+  return related;
 }
 
 function mountQuiz(card, tag) {
@@ -66,15 +65,13 @@ function mountQuiz(card, tag) {
   let loading = false;
   let relatedLoaded = false;
 
-  const statusBar = document.createElement("section");
-  statusBar.setAttribute("aria-label", "学習状況");
-  const progress = createQuizProgress(statusBar);
-  progress.text.id = "term-quiz-progress";
-  card.before(statusBar);
+  const progress = document.createElement("p");
+  progress.className = "term-quiz-progress";
+  progress.id = "term-quiz-progress";
 
   const view = createQuestionView(grade);
   view.stem.tabIndex = -1;
-  view.stem.setAttribute("aria-describedby", progress.text.id);
+  view.stem.setAttribute("aria-describedby", progress.id);
 
   const message = document.createElement("p");
   message.className = "term-quiz-message";
@@ -89,12 +86,11 @@ function mountQuiz(card, tag) {
 
   card.classList.replace("question-card", "quiz-question");
   card.setAttribute("aria-live", "polite");
-  card.replaceChildren(view.content, message, actions);
+  card.replaceChildren(progress, view.content, message, actions);
 
   function updateProgress() {
-    progress.text.textContent = relatedLoaded ? `${index + 1}/${questions.length}` : String(index + 1);
-    progress.status.textContent = relatedLoaded && answered && index === questions.length - 1 ? "完了" : "挑戦中";
-    progress.fill.style.width = relatedLoaded ? `${Math.round((index + Number(answered)) / questions.length * 100)}%` : "0%";
+    const total = relatedLoaded ? ` / 全${questions.length}問` : "";
+    progress.textContent = `第${index + 1}問${total}`;
   }
 
   function updateNextAction() {
@@ -147,7 +143,6 @@ function mountQuiz(card, tag) {
     });
 
     if (relatedLoaded) {
-      updateProgress();
       updateNextAction();
     } else {
       void loadRelatedQuestions();
@@ -174,7 +169,7 @@ function mountQuiz(card, tag) {
     renderQuestion();
     view.stem.focus({ preventScroll: true });
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    (quizHeading ?? statusBar).scrollIntoView({ block: "start", behavior: reduceMotion ? "instant" : "smooth" });
+    (quizHeading ?? card).scrollIntoView({ block: "start", behavior: reduceMotion ? "instant" : "smooth" });
   });
 
   renderQuestion();

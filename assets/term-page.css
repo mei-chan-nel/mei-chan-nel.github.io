@@ -169,6 +169,17 @@
   box-shadow: var(--atlas-shadow);
 }
 
+.term-quiz-progress {
+  width: fit-content;
+  margin: 0 0 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: var(--paper);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
 .term-quiz-message {
   margin: 0;
 }
