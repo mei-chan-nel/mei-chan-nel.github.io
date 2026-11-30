@@ -517,7 +517,6 @@ def render_page(article: dict, body, question: dict) -> str:
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026113001" />
     <script async src="{ADSENSE_LOADER}" crossorigin="anonymous"></script>
     <script src="../../assets/manual-ads.js?v=2026080901" defer></script>
-    <script src="../../assets/term-quiz.js?v=2026113001" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">本文へ移動</a>

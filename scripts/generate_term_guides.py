@@ -17,7 +17,8 @@ DEFAULT_TAG_LIST_PATH = ROOT / "data" / "term-tag-list.json"
 SITE_ORIGIN = "https://mei-chan-nel.com"
 TAG_META = "study-atlas-term-tag"
 FEATURE_VERSION = "2026110706"
-TERM_PAGE_STYLE_VERSION = "2026113001"
+TERM_PAGE_STYLE_VERSION = "2026113002"
+QUIZ_VIEW_VERSION = "2026113002"
 TERM_SEARCH_VERSION = "20261123-search"
 TERM_CONTROLS_VERSION = "2026112301"
 
@@ -78,9 +79,17 @@ def enhance_term_page(text: str) -> str:
     if count != 1 or 'id="term-explanation"' not in text:
         raise ValueError("Term page requires term-heading and term-explanation IDs")
     text = re.sub(r'assets/term-page\.css\?v=\d+', f'assets/term-page.css?v={TERM_PAGE_STYLE_VERSION}', text)
+    assets = []
+    if 'data-term-quiz' in text:
+        text = re.sub(r'\n\s*<link rel="stylesheet" href="../../info1-quiz-app/app/question-view\.css[^\"]*" />', '', text)
+        text = re.sub(r'\n\s*<script src="../../assets/term-quiz\.js[^\"]*"[^>]*></script>', '', text)
+        assets.extend([
+            f'    <link rel="stylesheet" href="../../info1-quiz-app/app/question-view.css?v={QUIZ_VIEW_VERSION}" />',
+            f'    <script src="../../assets/term-quiz.js?v={QUIZ_VIEW_VERSION}" type="module"></script>',
+        ])
     text = re.sub(r'\n\s*<script src="../../assets/term-(?:state|reader)\.js[^\"]*" defer></script>', '', text)
-    scripts = '\n'.join(f'    <script src="../../assets/term-{name}.js?v={FEATURE_VERSION}" defer></script>' for name in ("state", "reader"))
-    return re.sub(r'\s*</head>', lambda _: '\n' + scripts + '\n  </head>', text, count=1)
+    assets.extend(f'    <script src="../../assets/term-{name}.js?v={FEATURE_VERSION}" defer></script>' for name in ("state", "reader"))
+    return re.sub(r'\s*</head>', lambda _: '\n' + '\n'.join(assets) + '\n  </head>', text, count=1)
 
 
 def build_search_data(pages):

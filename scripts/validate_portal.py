@@ -387,8 +387,10 @@ def main() -> int:
         if tag in term_page_meta:
             errors.append(f"{relative}: duplicate term tag metadata: {tag}")
         term_page_meta[tag] = path.parent.name
-        if term_text.count(">確認テスト</h2>") != 1 or 'src="../../assets/term-quiz.js?' not in term_text:
-            errors.append(f"{relative}: the shared confirmation test heading or script is missing")
+        if term_text.count(">確認テスト</h2>") != 1 or not all(asset in term_text for asset in (
+            'src="../../assets/term-quiz.js?', 'href="../../info1-quiz-app/app/question-view.css?',
+        )):
+            errors.append(f"{relative}: the confirmation test heading or shared quiz assets are missing")
         quiz_cards = re.findall(r'<article class="question-card term-quiz-card" data-term-quiz data-answer-index="(\d+)">(.*?)</article>', term_text, re.DOTALL)
         if len(quiz_cards) != 1:
             errors.append(f"{relative}: exactly one fixed first question is required")
