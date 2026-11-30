@@ -20,6 +20,15 @@
   padding-top: 0;
 }
 
+.term-copy > section:last-child {
+  padding-bottom: 0;
+}
+
+.term-copy > :last-child,
+.term-copy > section:last-child > :last-child {
+  margin-bottom: 0;
+}
+
 .term-copy .term-formula {
   margin: 22px 0;
   padding: 18px 22px;
@@ -149,7 +158,15 @@
 
 .term-practice-section {
   max-width: 900px;
-  margin: 48px auto 0;
+  margin: clamp(24px, 4vw, 36px) auto 0;
+}
+
+.term-page > .manual-ad-slot--article {
+  min-height: clamp(90px, 12vw, 120px);
+}
+
+.term-page > .term-following-article {
+  margin-top: clamp(80px, 8vw, 96px);
 }
 
 .term-section-heading {
@@ -217,10 +234,6 @@
 
   .term-copy {
     margin-top: 42px;
-  }
-
-  .term-practice-section {
-    margin-top: 58px;
   }
 
   .term-list-section {
