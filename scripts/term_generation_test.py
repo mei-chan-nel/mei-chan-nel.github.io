@@ -12,10 +12,12 @@ class TermGenerationTest(unittest.TestCase):
     def page(self, title="Alpha", body="<h2>Heading</h2><p>Explanation <strong>body</strong>.</p>"):
         return f'''<html><head><meta name="study-atlas-term-tag" content="Alpha" />
         <link href="../../assets/term-page.css?v=1" /></head><body>
-        <nav>navigation-secret</nav><h1 id="term-heading">{title}</h1>
+        <nav>navigation-secret</nav>
+      <section class="page-hero compact-hero term-hero"><h1 id="term-heading">{title}</h1></section>
         <div id="term-explanation">{body}</div>
         <ol class="choice-list"><li>choice-secret</li></ol>
-        <div data-manual-ad>advert-secret</div></body></html>'''
+      <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad>advert-secret</div>
+        </body></html>'''
 
     def test_explanation_scope(self):
         parser = generator.ExplanationParser()
@@ -30,6 +32,7 @@ class TermGenerationTest(unittest.TestCase):
         first = generator.enhance_term_page(self.page())
         self.assertEqual(first, generator.enhance_term_page(first))
         self.assertEqual(first.count('data-term-page-state'), 1)
+        self.assertEqual(first.count('<div data-term-article>'), 1)
         self.assertEqual(first.count('assets/term-state.js'), 1)
         self.assertEqual(first.count('assets/term-reader.js'), 1)
         self.assertIn('data-term-favorite', first)

@@ -16,10 +16,10 @@ INDEX_PATH = TERMS_ROOT / "index.html"
 DEFAULT_TAG_LIST_PATH = ROOT / "data" / "term-tag-list.json"
 SITE_ORIGIN = "https://mei-chan-nel.com"
 TAG_META = "study-atlas-term-tag"
-FEATURE_VERSION = "2026110706"
+FEATURE_VERSION = "2026120102"
 TERM_PAGE_STYLE_VERSION = "2026120101"
 QUIZ_VIEW_VERSION = "2026113002"
-TERM_QUIZ_VERSION = "2026120101"
+TERM_QUIZ_VERSION = "2026120102"
 TERM_SEARCH_VERSION = "20261123-search"
 TERM_CONTROLS_VERSION = "2026112301"
 
@@ -79,6 +79,12 @@ def enhance_term_page(text: str) -> str:
     text, count = re.subn(r'(<h1\b[^>]*id="term-heading"[^>]*>.*?</h1>)', lambda match: match[1] + controls, text, count=1, flags=re.S)
     if count != 1 or 'id="term-explanation"' not in text:
         raise ValueError("Term page requires term-heading and term-explanation IDs")
+    if '<div data-term-article>' not in text:
+        text, opened = re.subn(r'(      <section class="page-hero compact-hero term-hero")', r'      <div data-term-article>\n\1', text, count=1)
+        text, closed = re.subn(r'(      <div class="manual-ad-slot manual-ad-slot--article")', r'      </div>\n\1', text, count=1)
+        if opened != 1 or closed != 1:
+            raise ValueError("Term page requires an article heading and ad slot")
+    text = text.replace("rgb-mixer.js?v=2026101501", "rgb-mixer.js?v=2026120102")
     text = re.sub(r'assets/term-page\.css\?v=\d+', f'assets/term-page.css?v={TERM_PAGE_STYLE_VERSION}', text)
     assets = []
     if 'data-term-quiz' in text:

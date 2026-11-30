@@ -34,7 +34,7 @@ function selectRelatedQuestions(questions, tag, firstStem) {
   return related;
 }
 
-function mountQuiz(card, tag) {
+export function mountTermQuiz(card, tag, namespace = "") {
   const quizHeading = card.closest(".term-practice-section")?.querySelector("h2");
   const heading = card.querySelector("h3");
   const originalExplanation = card.querySelector(".answer-content .explanation p");
@@ -67,9 +67,12 @@ function mountQuiz(card, tag) {
 
   const progress = document.createElement("p");
   progress.className = "term-quiz-progress";
-  progress.id = "term-quiz-progress";
+  progress.id = namespace + "term-quiz-progress";
 
   const view = createQuestionView(grade);
+  if (namespace) {
+    for (const node of view.content.querySelectorAll("[id]")) node.id = namespace + node.id;
+  }
   view.stem.tabIndex = -1;
   view.stem.setAttribute("aria-describedby", progress.id);
 
@@ -177,4 +180,4 @@ function mountQuiz(card, tag) {
 
 const card = document.querySelector("[data-term-quiz]");
 const tag = document.querySelector('meta[name="study-atlas-term-tag"]')?.content.trim();
-if (card && tag) mountQuiz(card, tag);
+if (card && tag) mountTermQuiz(card, tag);

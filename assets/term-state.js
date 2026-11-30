@@ -233,6 +233,7 @@
     };
   };
 
-  window.StudyAtlasTerms = Object.freeze({ CONFIG, normalize, keywords, questionState, loadLearning, hasWrongHistory,
+  const scope = typeof window === "undefined" ? globalThis : window;
+  scope.StudyAtlasTerms = Object.freeze({ CONFIG, normalize, keywords, questionState, loadLearning, hasWrongHistory,
     recommendationScores, initialConditions, searchRank, matchRanges, excerpt, selectTerms, createStore, lazyData, createReadingClock, mergeCoverage, coverageRatio, visibleRange });
 })();
