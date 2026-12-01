@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="./lecture-note.css?v=39">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
   <script src="../assets/manual-ads.js?v=2026080901" defer></script>
-  <link rel="preload" href="./lecture.js?v=34" as="script">
+  <link rel="preload" href="./lecture.js?v=35" as="script">
 </head>
 <body data-field="digital">
   <a class="skip-link" href="#lecture-content">本文へ移動</a>
@@ -95,7 +95,7 @@
             <h2 id="digital-bases-bits-title">基数・ビット・バイト</h2>
           </header>
           <div class="section-body">
-            <figure class="html-figure"><div class="radix-grid"><article><span>10進法</span><strong>0〜9</strong><p>…10³・10²・10¹・10⁰</p></article><article><span>2進法</span><strong>0・1</strong><p>…2³・2²・2¹・2⁰</p></article><article><span>16進法</span><strong>0〜9・A〜F</strong><p>…16³・16²・16¹・16⁰</p></article></div><div class="state-count"><b data-term-tags="ビット">n<span id="keyword-digital-bit">ビット</span></b><span aria-hidden="true">→</span><strong>2ⁿ通り</strong><span>符号なし整数なら 0〜2ⁿ−1</span></div><figcaption>基数は使う記号の個数。右端を0桁目として、各桁へ基数の累乗を割り当てる。</figcaption></figure>
+            <figure class="html-figure"><div class="radix-grid"><article><span>10進法</span><strong>0〜9</strong><p>…10³・10²・10¹・10⁰</p></article><article><span>2進法</span><strong>0・1</strong><p>…2³・2²・2¹・2⁰</p></article><article><span>16進法</span><strong>0〜9・A〜F</strong><p>…16³・16²・16¹・16⁰</p></article></div><div class="state-count"><b>n<span id="keyword-digital-bit">ビット</span></b><span aria-hidden="true">→</span><strong>2ⁿ通り</strong><span>符号なし整数なら 0〜2ⁿ−1</span></div><figcaption>基数は使う記号の個数。右端を0桁目として、各桁へ基数の累乗を割り当てる。</figcaption></figure>
             <div class="formula">2025₁₀ = 2×10³ + 0×10² + 2×10¹ + 5×10⁰</div>
             <div class="formula">1011₂ = 1×2³ + 0×2² + 1×2¹ + 1×2⁰ = 11₁₀</div>
             <p>例えば1011₂では、左から2³、2²、2¹、2⁰の重みをもちます。1が立っている桁だけを足すので、8＋2＋1＝11です。16進法のBは10進数の11を表すため、1011₂＝B₁₆＝11₁₀です。<span id="keyword-digital-binary">2進数</span>を<span id="keyword-digital-hexadecimal">16進数</span>へ直すときは、右から<span class="lecture-emphasis" data-term-tags="16進数">4ビット</span>ずつ区切ると変換しやすくなります。</p>
@@ -138,15 +138,15 @@
             <p>IEEE 754 binary32は、<span class="lecture-emphasis">符号部1ビット</span>・<span class="lecture-emphasis">指数部8ビット</span>・<span class="lecture-emphasis">仮数部23ビット</span>で構成されます。有限のビット数で実数を近似するため、丸め誤差が生じます。</p>
             <details class="deep-dive"><summary><span class="deep-dive-label">さらに詳しく：</span>数値と浮動小数点表現を往復する</summary><div class="deep-dive-body"><h4>1. 10進数を浮動小数点の形にする</h4><p>まず、10進数を符号・仮数・指数に分けます。例えば、−132.5は−1.325×10²と表せます。符号は−、仮数は1.325、指数は2です。小数点の位置を動かしても、表している数値は変わりません。</p><h4>2. 10進数を2進数に直す</h4><p>binary32の例として−46.625を考えます。整数部46は101110₂、小数部0.625は0.101₂なので、−46.625＝−101110.101₂です。</p><h4>3. 1.xxxxx×2ⁿの形に正規化する</h4><p>小数点を左へ5桁動かすと、−101110.101₂＝−1.01110101₂×2⁵となります。この形にすると、符号、指数、仮数へ分けて記録できます。</p><h4>4. IEEE 754 binary32の各部に入れる</h4><p>binary32は、符号部1ビット・指数部8ビット・仮数部23ビットです。負の数なので符号部は1、指数部は5に127を加えた132＝10000100₂、仮数部は先頭の1を除いた01110101000000000000000です。</p><p>したがって、各部を順に並べると、1 10000100 01110101000000000000000₂（16進数ではC2 3A 80 00）になります。</p><h4>5. 浮動小数点表現から数値へ戻す</h4><p>逆に、16ビット表現「0 10001 1100100000」を読む場合を考えます。符号部0は正、指数部10001₂は17です。指数部が5ビットなので偏り15（2⁴−1）を引き、指数は17−15＝2になります。</p><p>仮数部は先頭に1を補って1.1100100000₂とし、1.1100100000₂×2²＝111.00100000₂＝7.125と計算します。数値から読むときは、各部を確認してから指数に応じて小数点を動かすと、手順を追いやすくなります。</p></div></details>
             <h3><span id="keyword-digital-character-code">文字コード</span></h3>
-            <p>文字とビット列の対応表が文字コードです。ASCIIではKが01001011₂です。日本語を含む文字集合や<span id="keyword-digital-encoding-scheme">符号化方式</span>にはJIS、Shift_JIS、UTF-8などがあります。現在のWebでは<span class="lecture-emphasis" data-term-tags="文字コード|符号化">UTF-8</span>が広く使われます。</p>
+            <p>文字とビット列の対応表が<strong>文字コード</strong>です。ASCIIではKが01001011₂です。日本語を含む文字集合や<span id="keyword-digital-encoding-scheme">符号化方式</span>にはJIS、Shift_JIS、UTF-8などがあります。現在のWebでは<span class="lecture-emphasis" data-term-tags="文字コード">UTF-8</span>が広く使われます。</p>
     <h3>文字集合と符号化方式を区別する</h3>
-    <p><span id="keyword-digital-unicode">Unicode</span>は世界の多くの文字へ<span class="lecture-emphasis" data-term-tags="文字コード|符号化">符号位置</span>を割り当て、UTF-8やUTF-16などの<span class="lecture-emphasis" data-term-tags="文字コード|符号化">符号化方式</span>が符号位置をバイト列へ変換します。同じバイト列でも符号化方式を誤ると文字化けします。</p>
+    <p><span id="keyword-digital-unicode">Unicode</span>は世界の多くの文字へ<span class="lecture-emphasis" data-term-tags="文字コード">符号位置</span>を割り当て、UTF-8やUTF-16などの<span class="lecture-emphasis" data-term-tags="文字コード|符号化">符号化方式</span>が符号位置をバイト列へ変換します。同じバイト列でも符号化方式を誤ると文字化けします。</p>
     <div class="table-wrap"><table class="lecture-table"><thead><tr><th>対象</th><th>表現の要点</th><th>注意</th></tr></thead><tbody><tr><td>負の整数</td><td>多くの計算機は2の補数</td><td>最上位ビットを含む固定ビット幅で解釈する</td></tr><tr><td>小数</td><td><span id="keyword-digital-fixed-point">固定小数点</span>または浮動小数点</td><td>0.1のように2進数で有限桁にならない値がある</td></tr><tr><td>文字</td><td>符号位置をバイト列へ符号化</td><td>文字集合・符号化方式・改行規則をそろえる</td></tr></tbody></table></div>
 
 
     <details class="deep-dive">
       <summary><span class="deep-dive-label">さらに詳しく：</span>コードポイントとUTF-8のバイト列を区別する</summary>
-      <div class="deep-dive-body"><p>Unicodeは文字ごとにU+3042のような<span class="lecture-emphasis" data-term-tags="文字コード|符号化">コードポイント</span>を割り当てます。UTF-8はそのコードポイントを1〜4 byteの並びへ変換する方式です。「1文字は必ず1 byte」でも「日本語は必ず2 byte」でもありません。</p><p>見た目が一文字でも、基底文字と結合文字の組合せや絵文字の連結によって複数のコードポイントからなる場合があります。文字数、表示幅、byte数は別々に考えます。</p>
+      <div class="deep-dive-body"><p>Unicodeは文字ごとにU+3042のような<span class="lecture-emphasis" data-term-tags="文字コード">コードポイント</span>を割り当てます。UTF-8はそのコードポイントを1〜4 byteの並びへ変換する方式です。「1文字は必ず1 byte」でも「日本語は必ず2 byte」でもありません。</p><p>見た目が一文字でも、基底文字と結合文字の組合せや絵文字の連結によって複数のコードポイントからなる場合があります。文字数、表示幅、byte数は別々に考えます。</p>
     <a class="official-link" href="https://www.unicode.org/standard/WhatIsUnicode.html" target="_blank" rel="noopener noreferrer">
       <span class="official-link-kicker">公式・公的資料</span>
       <strong>Unicode Consortium: What is Unicode?</strong>
@@ -167,7 +167,7 @@
             <h2 id="digital-logic-title">論理演算</h2>
           </header>
           <div class="section-body">
-            <p>論理回路では、0と1を偽・真に対応させ、回路記号が行う演算を真理値表で確かめます。<span class="lecture-emphasis" data-term-tags="論理演算"><span id="keyword-digital-and">AND</span></span>は両方が1のときだけ1、<span class="lecture-emphasis" data-term-tags="論理演算"><span id="keyword-digital-or">OR</span></span>は少なくとも一方が1なら1、<span class="lecture-emphasis" data-term-tags="論理演算"><span id="keyword-digital-not">NOT</span></span>は0と1を反転します。NOT記号の小さな丸は否定を表します。</p>
+            <p>論理回路では、0と1を偽・真に対応させ、回路記号が行う<strong>論理演算</strong>を真理値表で確かめます。<span class="lecture-emphasis"><span id="keyword-digital-and">AND</span></span>は両方が1のときだけ1、<span class="lecture-emphasis"><span id="keyword-digital-or">OR</span></span>は少なくとも一方が1なら1、<span class="lecture-emphasis"><span id="keyword-digital-not">NOT</span></span>は0と1を反転します。NOT記号の小さな丸は否定を表します。</p>
             <div class="logic-gate-grid">
               <figure class="raster-figure"><picture><source srcset="../assets/lecture-v2/digital/logic/logic-gate-and.webp" type="image/webp"><img src="../assets/lecture-v2/digital/logic/logic-gate-and.png" alt="AND回路の記号と、入力A・Bの全組合せに対する出力Xの真理値表" width="730" height="950" loading="lazy" decoding="async"></picture><figcaption>AND（論理積）：AとBがともに1の行だけXが1になる。</figcaption></figure>
               <figure class="raster-figure"><picture><source srcset="../assets/lecture-v2/digital/logic/logic-gate-or.webp" type="image/webp"><img src="../assets/lecture-v2/digital/logic/logic-gate-or.png" alt="OR回路の記号と、入力A・Bの全組合せに対する出力Xの真理値表" width="740" height="950" loading="lazy" decoding="async"></picture><figcaption>OR（論理和）：AまたはBの少なくとも一方が1ならXが1になる。</figcaption></figure>
@@ -336,6 +336,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"デジタル","item":"https://mei-chan-nel.com/LectureNote/digital.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script src="./lecture.js?v=34"></script>
+  <script src="./lecture.js?v=35"></script>
 </body>
 </html>

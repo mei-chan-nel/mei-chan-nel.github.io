@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="./lecture-note.css?v=39">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
   <script src="../assets/manual-ads.js?v=2026080901" defer></script>
-  <link rel="preload" href="./lecture.js?v=34" as="script">
+  <link rel="preload" href="./lecture.js?v=35" as="script">
 </head>
 <body data-field="network">
   <a class="skip-link" href="#lecture-content">本文へ移動</a>
@@ -170,7 +170,7 @@
             <p>ルータへ届くと、その区間で使ったフレームの役目は終わります。ルータは中のIPパケットを確認し、次の区間に合う新しいフレームへ入れて送り出します。Ethernetや無線LANの区間では、このフレームの届け先を示すために<span id="keyword-network-mac-address">MACアドレス</span>を使います。したがって、MACアドレスはインターネット全体を通じた住所ではなく、<span class="lecture-emphasis">そのLAN区間でフレームを届けるための情報</span>です。</p>
             <div class="table-wrap"><table class="lecture-table"><thead><tr><th>情報</th><th>入っている場所</th><th>高校情報Ⅰで押さえる役割</th></tr></thead><tbody><tr><td>IPアドレス</td><td>IPパケット</td><td>最終的な通信相手を示し、ルータが経路を選ぶ基準になる</td></tr><tr><td>MACアドレス</td><td>Ethernet・無線LANなどのフレーム</td><td>同じLAN区間で、端末やルータのインターフェースへ届ける</td></tr></tbody></table></div>
             <div class="key-point"><strong>遠くのサーバへ送るとき</strong><p>端末が最初のフレームで指定する相手は、遠くのWebサーバそのものではなく、通常は同じLANにいるルータです。ルータを越えるたびに、その区間の通信方式に合わせてフレームを作り直します。宛先IPアドレスは原則として最終サーバを示したままですが、NATを通る場合などは書き換えられます。</p></div>
-            <p>IPv4は<span class="lecture-emphasis" data-term-tags="IPv4">32ビット</span>、IPv6は<span class="lecture-emphasis" data-term-tags="IPv6|IPv4">128ビット</span>です。IPv4アドレス不足を緩和するため、LAN内では外部で直接使わないプライベートIPアドレスを利用し、境界のルータが<span class="lecture-emphasis">NAT</span>でグローバルIPアドレスへ対応づけます。NATはアドレス変換であり、それだけで完全なセキュリティ対策になるわけではありません。</p>
+            <p><strong>IPv4</strong>は<span class="lecture-emphasis">32ビット</span>、<strong>IPv6</strong>は<span class="lecture-emphasis">128ビット</span>です。IPv4アドレス不足を緩和するため、LAN内では外部で直接使わないプライベートIPアドレスを利用し、境界のルータが<span class="lecture-emphasis">NAT</span>でグローバルIPアドレスへ対応づけます。NATはアドレス変換であり、それだけで完全なセキュリティ対策になるわけではありません。</p>
             <p><span class="lecture-emphasis">DHCP</span>はIPアドレス、サブネットマスク、デフォルトゲートウェイ、DNSサーバなどの設定を端末へ自動配布します。端末が接続直後から通信できるのは、これらを手入力せず受け取れるためです。</p>
 
     <details class="deep-dive">
@@ -448,6 +448,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"ネットワーク","item":"https://mei-chan-nel.com/LectureNote/network.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script src="./lecture.js?v=34"></script>
+  <script src="./lecture.js?v=35"></script>
 </body>
 </html>

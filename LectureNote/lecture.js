@@ -18,27 +18,41 @@
     const excluded = "a, button, summary, pre, code, kbd, samp, script, style, [hidden]";
     const candidates = `${emphasis}, [data-term-tags]`;
 
-    for (const term of content.querySelectorAll(`.section-body :is(${candidates})`)) {
-      if (!term.closest(emphasis) || term.closest(excluded) || term.querySelector(`${excluded}, ${candidates}`)) continue;
-      const text = term.textContent.trim().replace(/\s+/g, " ");
-      const relatedTags = term.dataset.termTags?.split("|") ?? [];
-      const tag = [text, ...relatedTags].find((candidate) => Object.hasOwn(registry, candidate));
-      if (!tag) continue;
+    for (const section of sections) {
+      const guides = new Map();
+      for (const term of section.querySelectorAll(`.section-body :is(${candidates})`)) {
+        if (!term.closest(emphasis) || term.closest(excluded) || term.querySelector(`${excluded}, ${candidates}`)) continue;
+        const text = term.textContent.trim().replace(/\s+/g, " ");
+        const relatedTags = term.dataset.termTags?.split("|") ?? [];
+        const tag = [text, ...relatedTags].find((candidate) => Object.hasOwn(registry, candidate));
+        if (!tag) continue;
 
-      const link = document.createElement("a");
-      link.className = "lecture-term-link";
-      link.href = registry[tag].url;
-      link.target = "_blank";
-      link.rel = "noopener";
-      const description = text === tag ? "用語解説" : `関連する用語解説「${tag}」`;
-      link.setAttribute("aria-label", `${text}（${description}、新しいタブ）`);
+        const url = registry[tag].url;
+        const exactMatch = text === tag;
+        const visible = !term.closest("details:not([open])");
+        // Prefer the guide's own term, then a place visible without opening details.
+        const priority = Number(exactMatch) * 2 + Number(visible);
+        if (!guides.has(url) || priority > guides.get(url).priority) {
+          guides.set(url, { term, text, tag, priority });
+        }
+      }
 
-      const marker = document.createElement("span");
-      marker.className = "lecture-term-link__marker";
-      marker.setAttribute("aria-hidden", "true");
-      marker.textContent = "➚";
-      link.append(...term.childNodes, marker);
-      term.append(link);
+      for (const [url, { term, text, tag }] of guides) {
+        const link = document.createElement("a");
+        link.className = "lecture-term-link";
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        const description = text === tag ? "用語解説" : `関連する用語解説「${tag}」`;
+        link.setAttribute("aria-label", `${text}（${description}、新しいタブ）`);
+
+        const marker = document.createElement("span");
+        marker.className = "lecture-term-link__marker";
+        marker.setAttribute("aria-hidden", "true");
+        marker.textContent = "➚";
+        link.append(...term.childNodes, marker);
+        term.append(link);
+      }
     }
   };
   addTermLinks();
