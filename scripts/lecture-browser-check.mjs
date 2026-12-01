@@ -8,6 +8,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const base = process.env.LECTURE_TEST_URL || "http://127.0.0.1:8773";
 const fields = JSON.parse(readFileSync(new URL("../LectureNote/sections.json", import.meta.url)));
+const orderedSections = Object.values(fields).flatMap(field => field.sections);
 const lesson = (id) => `/LectureNote/${id}.html`;
 const unit = (id) => `[data-lecture-unit="${id}"]`;
 let browser;
@@ -42,7 +43,7 @@ test("all 57 static lessons and 5 tables of contents work with JavaScript disabl
       assert.equal(await page.locator(".section-body").count(), 0);
       assert.deepEqual(await page.locator(".lecture-toc a").evaluateAll(nodes => nodes.map(a => new URL(a.href).pathname)),
         field.sections.map(({ id }) => lesson(id)));
-      for (const [index, { id, title }] of field.sections.entries()) {
+      for (const { id, title } of field.sections) {
         const response = await page.goto(base + lesson(id), { waitUntil: "domcontentloaded" });
         assert.ok(response.ok(), id);
         assert.equal(await page.locator(".section-body").count(), 1, id);
@@ -50,10 +51,13 @@ test("all 57 static lessons and 5 tables of contents work with JavaScript disabl
         assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://mei-chan-nel.com" + lesson(id));
         assert.equal(await page.locator("video").evaluateAll(videos => videos.every(video =>
           video.hasAttribute("poster") && video.querySelector("source[src]"))), true, id);
-        const neighbor = field.sections[index + 1];
-        const next = page.locator('[data-lecture-edge="next"]');
-        assert.equal(await next.isVisible(), Boolean(neighbor));
-        if (neighbor) assert.equal(await next.locator("a").getAttribute("href"), `./${neighbor.id}.html`);
+        const position = orderedSections.findIndex(section => section.id === id);
+        for (const [direction, offset] of [["previous", -1], ["next", 1]]) {
+          const neighbor = orderedSections[position + offset];
+          const edge = page.locator(`[data-lecture-edge="${direction}"]`);
+          assert.equal(await edge.isVisible(), Boolean(neighbor));
+          if (neighbor) assert.equal(await edge.locator("a").getAttribute("href"), `./${neighbor.id}.html`);
+        }
       }
     }
   } finally {
@@ -165,21 +169,64 @@ test("phone layout hides the lecture chrome and keeps the standalone contents us
   }
 });
 
-test("scrolling stops at the first and last sections of the current field", async () => {
+test("scrolling stops at the first and last sections of the whole course", async () => {
   const context = await createContext();
   try {
     const page = await context.newPage();
-    const ids = fields.programming.sections.map(({ id }) => id);
-    await page.goto(base + lesson(ids[0]));
+    await page.goto(base + lesson(orderedSections[0].id));
     assert.equal(await page.locator('[data-lecture-edge="previous"]').isVisible(), false);
-    for (const id of ids.slice(1)) {
-      await scrollToElement(page, '[data-lecture-edge="next"]', 740);
-      await page.locator(unit(id)).waitFor({ state: "attached" });
-    }
-    await scrollToElement(page, unit(ids.at(-1)));
-    await page.waitForURL(base + lesson(ids.at(-1)));
+    await page.goto(base + lesson(orderedSections.at(-1).id));
     assert.equal(await page.locator('[data-lecture-edge="next"]').isVisible(), false);
-    assert.deepEqual(await page.locator("[data-lecture-unit]").evaluateAll(nodes => nodes.map(el => el.dataset.lectureUnit)), ids);
+  } finally {
+    await context.close();
+  }
+});
+
+test("all field boundaries connect in order and update the field and chapter navigation", async () => {
+  const context = await createContext({ viewport: { width: 1280, height: 850 } });
+  try {
+    const page = await context.newPage();
+    const fieldEntries = Object.entries(fields);
+    for (let i = 1; i < fieldEntries.length; i++) {
+      const [beforeField, before] = fieldEntries[i - 1];
+      const [afterField, after] = fieldEntries[i];
+      const last = before.sections.at(-1).id;
+      const first = after.sections[0].id;
+      await page.goto(base + lesson(last));
+      await scrollToElement(page, '[data-lecture-edge="next"]', 740);
+      await page.locator(unit(first)).waitFor({ state: "attached" });
+      await scrollToElement(page, unit(first));
+      await page.waitForURL(base + lesson(first));
+      assert.equal(await page.locator("#hero-title").textContent(), after.label);
+      assert.equal(await page.locator(".course-field-group.is-current").getAttribute("data-lecture-field"), afterField);
+      assert.equal(await page.locator("#section-nav [aria-current]").getAttribute("data-section-id"), first);
+      await scrollToElement(page, unit(last));
+      await page.waitForURL(base + lesson(last));
+      assert.equal(await page.locator(".course-field-group.is-current").getAttribute("data-lecture-field"), beforeField);
+      assert.equal(await page.locator("#section-nav [aria-current]").getAttribute("data-section-id"), last);
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+test("phone reading can prepend the previous field from a direct entry", async () => {
+  const context = await createContext({ viewport: { width: 390, height: 850 } });
+  try {
+    const page = await context.newPage();
+    await page.goto(base + lesson("digital-analog"));
+    const position = () => page.locator(unit("digital-analog")).evaluate(el => el.getBoundingClientRect().top);
+    const original = await position();
+    await page.mouse.move(200, 200);
+    await page.mouse.wheel(0, -240);
+    await page.locator(unit("society-judgement")).waitFor({ state: "attached" });
+    assert.ok(Math.abs(await position() - original) <= 2);
+    await scrollToElement(page, unit("society-judgement"));
+    await page.waitForURL(base + lesson("society-judgement"));
+    assert.equal(await page.locator(".course-hero").isVisible(), false);
+    assert.equal(await page.locator(".section-sidebar").isVisible(), false);
+    assert.equal(await page.locator(".lecture-back-to-top").isVisible(), false);
+    assert.equal(await page.locator(".mobile-lecture-position").count(), 0);
   } finally {
     await context.close();
   }

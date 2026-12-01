@@ -4,6 +4,9 @@ import { fileURLToPath } from "node:url";
 const lecture = new URL("../LectureNote/", import.meta.url);
 const read = (url) => fs.readFileSync(url, "utf8").replace(/\r\n/g, "\n");
 const fields = JSON.parse(read(new URL("sections.json", lecture)));
+const orderedSections = Object.entries(fields).flatMap(([fieldId, field]) =>
+  field.sections.map(section => ({ ...section, fieldId })));
+const sectionOrder = new Map(orderedSections.map((section, index) => [section.id, index]));
 const termTags = new Set(JSON.parse(read(new URL("../data/term-tag-list.json", import.meta.url))));
 const template = read(new URL("./templates/lecture-page.html.in", import.meta.url));
 const site = "https://mei-chan-nel.com";
@@ -17,6 +20,7 @@ const number = (index) => String(index + 1).padStart(2, "0");
 const inlineJson = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const expectedPages = new Set();
+const bodyAnchors = new Set();
 
 function region(source, name, required = true) {
   const start = `<!-- lecture-${name}:start -->\n`;
@@ -62,11 +66,13 @@ function render(fieldId, field, pageId, options) {
     "@type": "BreadcrumbList",
     itemListElement: crumbs.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
   };
-  const toc = section ? `<div class="section-nav" id="section-nav">${field.sections.map((entry, index) =>
-    `<a href="${href(entry.id)}" data-section-id="${entry.id}"${entry === section ? ' class="is-active" aria-current="page"' : ""}><span>${number(index)}</span> ${escape(entry.title)}</a>`).join("")}</div>` : "";
   const nav = Object.entries(fields).map(([id, item]) => {
-    const link = `<a class="course-field-link" href="${href(id)}"${id === fieldId ? ` aria-current="${section ? "true" : "page"}"` : ""}>${escape(item.label)}</a>`;
-    return id === fieldId && section ? `<div class="course-field-group is-current">${link}${toc}</div>` : link;
+    const current = id === fieldId;
+    const link = `<a class="course-field-link" href="${href(id)}"${current ? ` aria-current="${section ? "true" : "page"}"` : ""}>${escape(item.label)}</a>`;
+    if (!section) return link;
+    const toc = `<div class="section-nav"${current ? ' id="section-nav"' : ""}>${item.sections.map((entry, index) =>
+      `<a href="${href(entry.id)}" data-section-id="${entry.id}"${entry === section ? ' class="is-active" aria-current="page"' : ""}><span>${number(index)}</span> ${escape(entry.title)}</a>`).join("")}</div>`;
+    return `<div class="course-field-group${current ? " is-current" : ""}" data-lecture-field="${id}">${link}<div class="lecture-field-toc"${current ? "" : " hidden"}>${toc}</div></div>`;
   }).join("");
   const tokens = {
     field: fieldId, label: escape(field.label), canonical, title: escape(title),
@@ -89,10 +95,11 @@ function save(id, content) {
   else if (read(file) !== content) throw new Error(`${id}: lecture page is stale. Run node scripts/build_lecture_pages.mjs`);
 }
 
-function edge(direction, neighbor) {
+function edge(direction, neighbor, fieldId) {
   const label = direction === "previous" ? "前の節" : "次の節";
+  const fieldLabel = neighbor && neighbor.fieldId !== fieldId ? `${escape(fields[neighbor.fieldId].label)}／` : "";
   return `          <div class="lecture-reader-edge" data-lecture-edge="${direction}"${neighbor ? "" : " hidden"}>
-            <a${neighbor ? ` href="${href(neighbor.id)}"` : ""}>${label}${neighbor ? `　${escape(neighbor.title)}` : ""}</a>
+            <a${neighbor ? ` href="${href(neighbor.id)}"` : ""}>${label}${neighbor ? `　${fieldLabel}${escape(neighbor.title)}` : ""}</a>
             <span role="status"></span><button type="button" hidden>再試行</button>
           </div>`;
 }
@@ -108,11 +115,13 @@ for (const [fieldId, field] of Object.entries(fields)) {
     const supplement = region(source, "supplement", false);
     validateBody(id, body + supplement);
     for (const anchor of [id, id + "-title", ...idList(body + supplement)]) {
-      if (anchors.has(anchor)) throw new Error(`${fieldId}: duplicate legacy anchor ${anchor}`);
+      if (bodyAnchors.has(anchor)) throw new Error(`${fieldId}: duplicate lecture anchor ${anchor}`);
+      bodyAnchors.add(anchor);
       anchors.set(anchor, id);
     }
+    const position = sectionOrder.get(id);
     const content = `<article class="lecture-content" id="lecture-content">
-${edge("previous", field.sections[index - 1])}
+${edge("previous", orderedSections[position - 1], fieldId)}
           <div data-lecture-unit="${id}">
             <section class="lecture-section" id="${id}" aria-labelledby="${id}-title">
               <header class="section-heading">
@@ -123,10 +132,10 @@ ${body}
               <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
             </section>
 ${supplement ? supplement + "\n" : ""}          </div>
-${edge("next", field.sections[index + 1])}
+${edge("next", orderedSections[position + 1], fieldId)}
         </article>`;
     save(id, render(fieldId, field, id, { section, content,
-      scripts: '  <script src="../assets/term-guides.js"></script>\n  <script type="module" src="./lecture.js?v=37"></script>',
+      scripts: '  <script src="../assets/term-guides.js"></script>\n  <script type="module" src="./lecture.js?v=38"></script>',
     }));
   }
   const toc = field.sections.map(({ id, title }, index) =>

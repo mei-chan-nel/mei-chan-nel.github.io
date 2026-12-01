@@ -88,6 +88,8 @@ button { font: inherit; }
 }
 .lecture-course-nav { display: grid; gap: 4px; }
 .course-field-group { display: grid; gap: 4px; }
+.lecture-field-toc { display: contents; }
+.lecture-field-toc[hidden] { display: none; }
 .course-field-group.is-current {
   margin: 2px 0;
   padding: 5px;
@@ -896,7 +898,7 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
   .section-sidebar { position: static; max-height: none; padding: 14px; overflow: visible; }
   .section-sidebar > p { margin-bottom: 8px; }
   .lecture-course-nav { display: flex; flex-wrap: wrap; gap: 6px; }
-  .course-field-group.is-current { display: contents; }
+  .course-field-group { display: contents; }
   .course-field-link { flex: 0 0 auto; border: 1px solid var(--line); background: #fff; }
   .course-field-link[aria-current] { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: none; }
   .section-nav { order: 10; flex: 1 0 100%; display: flex; min-width: 0; max-width: 100%; margin: 2px 0 0; padding: 0; overflow-x: auto; border-left: 0; }

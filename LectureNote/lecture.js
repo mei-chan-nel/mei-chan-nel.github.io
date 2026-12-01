@@ -1,13 +1,42 @@
 import { extractArticle, startContentReader } from "../assets/content-reader.js?v=20261201";
 
 const content = document.querySelector("#lecture-content");
-const sectionNav = document.querySelector("#section-nav");
-const toc = Array.from(sectionNav.querySelectorAll("a[data-section-id]"), (link, index) => ({
+const courseNav = document.querySelector(".lecture-course-nav");
+const fieldGroups = new Map(Array.from(courseNav.querySelectorAll("[data-lecture-field]"), (group) => {
+  const link = group.querySelector(".course-field-link");
+  return [group.dataset.lectureField, {
+    group, link, label: link.textContent.trim(),
+    pane: group.querySelector(".lecture-field-toc"),
+    nav: group.querySelector(".section-nav"),
+  }];
+}));
+const toc = Array.from(courseNav.querySelectorAll("a[data-section-id]"), (link, index) => ({
   key: link.dataset.sectionId, url: link.href, link, index,
+  field: link.closest("[data-lecture-field]").dataset.lectureField,
   title: link.lastChild.textContent.trim(),
 }));
 const tocById = new Map(toc.map((item) => [item.key, item]));
-const sectionScrollCue = window.StudyAtlasScrollHints?.init(sectionNav, { variant: "section", currentSelector: ".is-active" });
+const heroTitle = document.querySelector("#hero-title");
+let activeField;
+
+function showField(field) {
+  if (activeField === field) return;
+  const previous = fieldGroups.get(activeField);
+  if (previous) previous.nav.removeAttribute("id");
+  activeField = field;
+  for (const [id, { group, link, pane }] of fieldGroups) {
+    const current = id === field;
+    group.classList.toggle("is-current", current);
+    pane.hidden = !current;
+    if (current) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  }
+  const current = fieldGroups.get(field);
+  current.nav.id = "section-nav";
+  heroTitle.textContent = current.label;
+  document.body.dataset.field = field;
+  current.scrollCue ??= window.StudyAtlasScrollHints?.init(current.nav, { variant: "section", currentSelector: ".is-active" });
+}
 
 function addTermLinks(section) {
   const registry = window.StudyAtlasTermGuides;
@@ -409,11 +438,12 @@ const edges = Object.fromEntries(["previous", "next"].map((direction) => {
   }];
 }));
 
-function updateEdge(edge, item) {
+function updateEdge(edge, item, boundary) {
   edge.element.hidden = !item;
   if (item) {
     edge.link.href = item.url;
-    edge.link.textContent = `${edge.label}　${item.title}`;
+    const fieldLabel = item.field === boundary.field ? "" : `${fieldGroups.get(item.field).label}／`;
+    edge.link.textContent = `${edge.label}　${fieldLabel}${item.title}`;
   }
 }
 
@@ -428,7 +458,7 @@ function followContents(event) {
     history.replaceState(history.state, "", article.url);
   }
 }
-sectionNav.addEventListener("click", followContents);
+courseNav.addEventListener("click", followContents);
 
 const backToTop = document.createElement("button");
 backToTop.type = "button";
@@ -464,7 +494,7 @@ const reader = startContentReader({
   selectPrevious: ({ first }) => neighbor(first, -1),
   selectNext: ({ last }) => neighbor(last, 1),
   prepare(html, candidate, url) {
-    // IDs are shared with legacy fragment URLs and checked for uniqueness per field at build time.
+    // IDs are shared with legacy fragment URLs and checked across all fields at build time.
     const { element, title } = extractArticle(html, { selector: "[data-lecture-unit]", url, namespace: "" });
     if (element.dataset.lectureUnit !== candidate.key) throw new Error("Section markup does not match");
     return { key: candidate.key, title, url: url.href, element };
@@ -482,8 +512,8 @@ const reader = startContentReader({
 
     const first = tocById.get(content.querySelector("[data-lecture-unit]").dataset.lectureUnit);
     const last = tocById.get(edges.next.element.previousElementSibling.dataset.lectureUnit);
-    updateEdge(edges.previous, neighbor(first, -1));
-    updateEdge(edges.next, neighbor(last, 1));
+    updateEdge(edges.previous, neighbor(first, -1), first);
+    updateEdge(edges.next, neighbor(last, 1), last);
   },
   onActive({ key }) {
     for (const item of toc) {
@@ -493,7 +523,8 @@ const reader = startContentReader({
       else item.link.removeAttribute("aria-current");
     }
     const item = tocById.get(key);
-    sectionScrollCue?.reveal(item.link);
+    showField(item.field);
+    fieldGroups.get(item.field).scrollCue?.reveal(item.link);
   },
   onViewportChange() {
     backToTop.classList.toggle("is-visible", window.scrollY > 720);
