@@ -421,6 +421,8 @@ test('a term quiz ends after five distinct questions, shows the rate, and restar
   const stem = quiz.locator('.stem');
   await stem.waitFor();
   const firstStem = await stem.textContent();
+  assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '（1/5）');
+  assert.equal(requests, 0);
 
   await quiz.locator('[data-choice-id="2"]').click();
   const asked = new Set([firstStem]);
@@ -430,19 +432,26 @@ test('a term quiz ends after five distinct questions, shows the rate, and restar
     await quiz.locator(`[data-choice-id="${answer}"]`).click();
   }
   assert.equal(asked.size, 5);
-  assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '第5問 / 全5問');
+  assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '（5/5）');
   assert.equal(await quiz.locator('.term-quiz-message').textContent(), '正答率 60%（5問中3問正解）');
   assert.equal(await quiz.locator('.stem').count(), 1);
   assert.equal(await quiz.locator('.result-panel').isVisible(), true);
 
   await quiz.getByRole('button', { name: 'もう一度挑戦する', exact: true }).click();
   assert.equal(await stem.textContent(), firstStem);
-  assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '第1問 / 全5問');
+  assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '（1/5）');
   assert.equal(await quiz.locator('.term-quiz-message').textContent(), '');
   assert.equal(await quiz.locator('.result-panel').isVisible(), false);
   assert.equal(await quiz.locator('[data-choice-id="2"]').isEnabled(), true);
   assert.equal(requests, 1);
   assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('info1LearningRecord:v1'))), stored);
+  for (const [slug, total] of [['server', 3], ['memory', 4]]) {
+    await page.goto(`${base}/terms/${slug}/`);
+    const initial = page.locator('.term-quiz-progress').first();
+    await initial.waitFor({ state: 'attached' });
+    assert.equal(await initial.textContent(), `（1/${total}）`);
+  }
+  assert.equal(requests, 1);
   assert.deepEqual(errors, []);
   await context.close();
 });
@@ -462,7 +471,7 @@ test('an appended term with no extra questions can complete and retry independen
   await quiz.locator('[data-choice-id="0"]').click();
   const retry = quiz.getByRole('button', { name: 'もう一度挑戦する', exact: true });
   await retry.waitFor();
-  assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '第1問 / 全1問');
+  assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '（1/1）');
   assert.equal(await quiz.locator('.term-quiz-message').textContent(), '正答率 0%（1問中0問正解）');
   await retry.click();
   await quiz.locator('[data-choice-id="2"]').click();

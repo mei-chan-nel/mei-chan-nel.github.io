@@ -48,6 +48,9 @@ export function mountTermQuiz(card, tag, namespace = "") {
   const originalChoices = [...card.querySelectorAll(".choice-list > li")];
   const answerIndex = Number(card.dataset.answerIndex);
   if (!heading || !originalExplanation || !Number.isInteger(answerIndex) || !originalChoices[answerIndex]) return;
+  const quizCount = Number(card.dataset.quizCount);
+  const initialTotal = Number.isInteger(quizCount) && quizCount >= 1 && quizCount <= MAX_QUESTIONS
+    ? quizCount : MAX_QUESTIONS;
 
   const firstQuestion = {
     stem: heading.textContent,
@@ -99,8 +102,8 @@ export function mountTermQuiz(card, tag, namespace = "") {
   card.replaceChildren(progress, view.content, message, actions);
 
   function updateProgress() {
-    const total = related ? ` / 全${questions.length}問` : "";
-    progress.textContent = `第${index + 1}問${total}`;
+    const total = related ? questions.length : initialTotal;
+    progress.textContent = `（${index + 1}/${total}）`;
   }
 
   function updateNextAction() {
