@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../assets/site-analytics.js?v=2026101201" defer></script>
+    <title>選択・射影・結合とは｜用語解説｜情報Ⅰ Study Atlas</title>
+    <meta name="description" content="関係データベース（リレーショナルデータベース）では、データを行と列からなる表（テーブル）として管理する。" />
+    <meta name="study-atlas-term-tag" content="選択・射影・結合" />
+    <meta name="theme-color" content="#102f35" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
+    <meta property="og:title" content="選択・射影・結合とは｜用語解説｜情報Ⅰ Study Atlas" />
+    <meta property="og:description" content="関係データベース（リレーショナルデータベース）では、データを行と列からなる表（テーブル）として管理する。" />
+    <meta property="og:url" content="https://mei-chan-nel.com/terms/selection-projection-join/" />
+    <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://mei-chan-nel.com/terms/selection-projection-join/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../assets/site.css?v=2026110906" />
+    <link rel="stylesheet" href="../../assets/term-page.css?v=2026120202" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+    <script src="../../assets/manual-ads.js?v=2026080901" defer></script>
+    <link rel="stylesheet" href="../../info1-quiz-app/app/question-view.css?v=2026113002" />
+    <script src="../../assets/term-quiz.js?v=2026120202" type="module"></script>
+    <script src="../../assets/term-state.js?v=2026120202" defer></script>
+    <script src="../../assets/term-reader.js?v=2026120202" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../../" aria-label="情報Ⅰ Study Atlas トップ">
+          <span class="brand-mark" aria-hidden="true">I</span>
+          <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+        </a>
+        <nav class="global-nav" aria-label="メインナビゲーション">
+          <a href="../../">トップページ</a>
+          <a href="../../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../../mock-exams/">実戦演習</a>
+          <a href="../../lab/">ラボ</a>
+          <a href="../../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../" aria-current="page">用語一覧</a>
+          <a href="../../program-trace/">プログラムトレース</a>
+          <a href="../../archive/">解説動画</a>
+          <a href="../../LectureNote/">講義ノート</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="subpage term-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../">学習トップ</a><span aria-hidden="true">/</span><a href="../../terms/">用語一覧</a><span aria-hidden="true">/</span><span aria-current="page">選択・射影・結合</span>
+      </nav>
+
+      <div data-term-article>
+      <section class="page-hero compact-hero term-hero" aria-labelledby="term-heading">
+        <p class="eyebrow">TERM GUIDE · DATA</p>
+        <h1 id="term-heading">選択・射影・結合</h1>
+        <!-- term-learning:start -->
+        <div class="term-page-state" data-term-page-state hidden>
+          <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
+          <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
+        </div>
+        <p class="term-storage-message" data-term-storage-message role="status"></p>
+        <!-- term-learning:end -->
+      </section>
+
+      <div class="prose-content term-copy" id="term-explanation">
+        <section>
+          <h2>「選択・射影・結合」とは</h2>
+          <p>関係データベース（リレーショナルデータベース）では、データを行と列からなる表（テーブル）として管理する。表の各行をレコード（タプル）、各列をフィールド（属性）という。</p>
+          <p>表に対して、必要なデータだけを取り出したり、複数の表に分かれているデータを組み合わせたりすることで、目的に応じた情報を得ることができる。</p>
+          <p>このような表に対する操作のうち、代表的なものが<strong>選択（selection）・射影（projection）・結合（join）</strong>である。</p>
+          <ul>
+            <li><strong>選択</strong>：条件を満たす行を取り出す。</li>
+            <li><strong>射影</strong>：必要な列を取り出す。</li>
+            <li><strong>結合</strong>：複数の表の対応する行を組み合わせる。</li>
+          </ul>
+          <p>これらの操作は、単独で行うことも、複数を組み合わせて行うこともできる。</p>
+        </section>
+
+        <section>
+          <h2>選択</h2>
+          <p>選択とは、表から指定した条件を満たす行（レコード）だけを取り出す操作である。</p>
+          <p>例えば、次のような学生表があるとする。</p>
+          <table>
+            <thead>
+              <tr><th scope="col">学生ID</th><th scope="col">氏名</th><th scope="col">学年</th><th scope="col">得点</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>S01</td><td>田中</td><td>1</td><td>85</td></tr>
+              <tr><td>S02</td><td>佐藤</td><td>2</td><td>72</td></tr>
+              <tr><td>S03</td><td>鈴木</td><td>1</td><td>90</td></tr>
+              <tr><td>S04</td><td>高橋</td><td>3</td><td>65</td></tr>
+              <tr><td>S05</td><td>伊藤</td><td>2</td><td>88</td></tr>
+            </tbody>
+          </table>
+          <p>この表から、学年が2であるという条件で選択を行うと、次の表が得られる。</p>
+          <figure class="term-note-figure"><img src="../../assets/terms/selection-projection-join/01_selection.svg" alt="選択：学年が2である" width="660" height="468" loading="lazy" decoding="async"></figure>
+
+          <h3>複数の条件による選択</h3>
+          <p>選択では、AND（論理積）、OR（論理和）、NOT（否定）などを用いて、複数の条件を組み合わせることができる。</p>
+          <ul>
+            <li>AND：すべての条件を満たす行を取り出す。</li>
+            <li>OR：少なくとも一つの条件を満たす行を取り出す。</li>
+            <li>NOT：指定した条件を満たさない行を取り出す。</li>
+          </ul>
+          <p>先ほどの学生表に対して、条件を組み合わせて選択を行うと、次のようになる。</p>
+          <table>
+            <thead>
+              <tr><th scope="col">条件</th><th scope="col">取り出される学生</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>学年が2</td><td>佐藤、伊藤</td></tr>
+              <tr><td>得点が80以上</td><td>田中、鈴木、伊藤</td></tr>
+              <tr><td>学年が2 AND 得点が80以上</td><td>伊藤</td></tr>
+              <tr><td>学年が2 OR 得点が80以上</td><td>田中、佐藤、鈴木、伊藤</td></tr>
+              <tr><td>NOT（学年が2）</td><td>田中、鈴木、高橋</td></tr>
+            </tbody>
+          </table>
+          <p>例えば、図書データベースから「出版年が2025年以降であり、かつ貸出状態が『貸出中』でない本」を取り出すには、二つの条件をANDで結び、両方を満たす行を選択する。</p>
+        </section>
+
+        <section>
+          <h2>射影</h2>
+          <p>射影とは、表から指定した列（フィールド）だけを取り出す操作である。</p>
+          <p>例えば、先ほどの学生表から氏名と学年の列だけを射影すると、次の表が得られる。</p>
+          <figure class="term-note-figure"><img src="../../assets/terms/selection-projection-join/03_projection.svg" alt="射影：氏名、学年" width="660" height="606" loading="lazy" decoding="async"></figure>
+          <p>指定した氏名と学年の列だけが取り出され、学生IDや得点の列は結果に含まれない。</p>
+          <p>このように、射影では必要な項目を指定することで、目的に応じた表を得ることができる。</p>
+          <p>選択が条件によって行を取り出す操作であるのに対し、射影は必要な列を指定して取り出す操作である。</p>
+        </section>
+
+        <section>
+          <h2>結合</h2>
+          <p>関係データベースでは、データの重複を減らし、管理しやすくするために、情報を複数の表に分けて保存することがある。</p>
+          <p>結合とは、二つ以上の表を、関連する列の値などを手掛かりとして組み合わせる操作である。</p>
+
+          <h3>結合の仕組み</h3>
+          <p>例えば、商品の情報を管理する商品表と、商品の仕入れを記録する仕入表があるとする。</p>
+          <h3>商品表</h3>
+          <table>
+            <thead>
+              <tr><th scope="col">商品ID</th><th scope="col">商品名</th><th scope="col">単価</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>P1</td><td>ノート</td><td>120円</td></tr>
+              <tr><td>P2</td><td>ペン</td><td>80円</td></tr>
+            </tbody>
+          </table>
+          <h3>仕入表</h3>
+          <table>
+            <thead>
+              <tr><th scope="col">仕入ID</th><th scope="col">商品ID</th><th scope="col">数量</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>T01</td><td>P1</td><td>100</td></tr>
+              <tr><td>T02</td><td>P2</td><td>50</td></tr>
+              <tr><td>T03</td><td>P1</td><td>30</td></tr>
+            </tbody>
+          </table>
+          <p>商品表と仕入表には、共通する項目として商品IDが存在する。商品IDの値が一致する行どうしを組み合わせることで、仕入表の各行に商品名や単価を対応付けることができる。</p>
+          <figure class="term-note-figure"><img src="../../assets/terms/selection-projection-join/05_join.svg" alt="商品IDによる結合" width="840" height="478" loading="lazy" decoding="async"></figure>
+
+          <h3>主キーと外部キーを利用した結合</h3>
+          <p>関係データベースでは、主キーと外部キーを利用して表を結合することが多い。</p>
+          <ul>
+            <li><strong>主キー</strong>：表の各行を一意に識別するための列または列の組合せ。</li>
+            <li><strong>外部キー</strong>：他の表の主キーなどを参照するための列または列の組合せ。</li>
+          </ul>
+          <p>例えば、顧客表と注文表が次のように構成されているとする。</p>
+          <table>
+            <thead>
+              <tr><th scope="col">表</th><th scope="col">項目</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>顧客表</td><td>顧客ID（主キー）、氏名</td></tr>
+              <tr><td>注文表</td><td>注文ID（主キー）、顧客ID（外部キー）、注文額</td></tr>
+            </tbody>
+          </table>
+          <figure class="term-note-figure"><img src="../../assets/terms/selection-projection-join/07_primary_foreign_key.svg" alt="主キーと外部キーによる関連付け" width="720" height="260" loading="lazy" decoding="async"></figure>
+          <p>顧客IDの値が一致する行どうしを結合することで、各注文に対応する顧客の氏名を取得できる。</p>
+          <figure class="term-note-figure"><img src="../../assets/terms/selection-projection-join/08_order_join_result.svg" alt="顧客表と注文表の結合結果" width="648" height="250" loading="lazy" decoding="async"></figure>
+          <p>このような構造にすることで、顧客の氏名を注文のたびに保存する必要がなくなる。氏名が変更された場合にも、顧客表の情報を変更することで対応できる。</p>
+        </section>
+
+        <section>
+          <h2>選択・射影・結合の組合せ</h2>
+          <p>選択・射影・結合は、組み合わせて利用することができる。</p>
+          <p>例えば、先ほどの商品表と仕入表から「ノートの仕入IDと仕入数量だけを取り出す」という場合を考える。</p>
+          <p>この場合、次のような操作を行えばよい。</p>
+          <ol>
+            <li><strong>結合</strong>：商品IDの値を用いて商品表と仕入表を結合する。</li>
+            <li><strong>選択</strong>：商品名がノートである行を取り出す。</li>
+            <li><strong>射影</strong>：仕入IDと数量の列だけを取り出す。</li>
+          </ol>
+          <figure class="term-note-figure"><img src="../../assets/terms/selection-projection-join/09_combined_operations.svg" alt="選択・射影・結合の組合せ" width="720" height="652" loading="lazy" decoding="async"></figure>
+          <p>最終的に、次の表が得られる。</p>
+          <table>
+            <thead>
+              <tr><th scope="col">仕入ID</th><th scope="col">数量</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>T01</td><td>100</td></tr>
+              <tr><td>T03</td><td>30</td></tr>
+            </tbody>
+          </table>
+          <p>このように、結合によって複数の表に分かれている情報を対応付け、選択によって条件を満たす行を取り出し、射影によって必要な項目だけを取り出すことができる。</p>
+          <p>なお、操作の順序は常に結合、選択、射影となるわけではない。例えば、商品表からノートの行を選択してから仕入表と結合しても、同じ結果を得ることができる。</p>
+        </section>
+      </div>
+      <section class="term-practice-section" aria-labelledby="term-example-heading">
+        <div class="term-section-heading">
+          <h2 id="term-example-heading">確認テスト</h2>
+        </div>
+
+        <article class="question-card term-quiz-card" data-term-quiz data-answer-index="0" data-quiz-count="5">
+          <h3>関係データベースの操作で、表から特定のフィールドだけを取り出す操作、条件に合うレコードだけを取り出す操作、複数の表を関連付けて一つの表のように扱う操作の組合せとして、最も適当なものはどれか。</h3>
+          <ol class="choice-list">
+            <li><span>0</span><p>射影、選択、結合</p></li>
+            <li><span>1</span><p>選択、結合、射影</p></li>
+            <li><span>2</span><p>結合、射影、選択</p></li>
+            <li><span>3</span><p>正規化、バックアップ、リカバリ</p></li>
+          </ol>
+          <details class="answer-panel">
+            <summary><span>解答・解説を確認</span><span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="answer-content">
+              <p class="correct-answer"><span>正解</span><strong>0．射影、選択、結合</strong></p>
+              <div class="explanation">
+                <h3>解説</h3>
+                <p>関係データベースでは、特定のフィールドだけを取り出す操作を射影、条件に合うレコードだけを取り出す操作を選択、複数の表を関連付ける操作を結合という。</p>
+              </div>
+              <dl class="term-question-source"><dt>出典</dt><dd>ITパスポートH30春期 問65（改題）</dd></dl>
+              <p class="term-related-keywords">関連キーワード：選択・射影・結合</p>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      </div>
+      <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
+
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"選択・射影・結合とは","description":"関係データベース（リレーショナルデータベース）では、データを行と列からなる表（テーブル）として管理する。","url":"https://mei-chan-nel.com/terms/selection-projection-join/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"選択・射影・結合","item":"https://mei-chan-nel.com/terms/selection-projection-join/"}]}</script>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <a class="brand footer-brand" href="../../" aria-label="情報Ⅰ Study Atlas トップ"><span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span></a>
+        <nav aria-label="フッターナビゲーション">
+          <a href="../../">トップページ</a>
+          <a href="../../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../../mock-exams/">実戦演習</a>
+          <a href="../../lab/">ラボ</a>
+          <a href="../../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../../terms/">用語一覧</a>
+          <a href="../../program-trace/">プログラムトレース</a>
+          <a href="../../archive/">解説動画</a>
+          <a href="../../LectureNote/">講義ノート</a>
+          <a href="../../about.html">このサイトについて</a>
+          <a href="../../study-guide.html">使い方</a>
+          <a href="../../books/">書籍案内</a>
+          <a href="../../privacy.html">プライバシーポリシー</a>
+          <a href="../../sitemap.html">サイトマップ</a>
+        </nav>
+      </div>
+      <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+    </footer>
+    <script src="../../assets/site-header.js?v=20261101-nav-order"></script>
+  </body>
+</html>

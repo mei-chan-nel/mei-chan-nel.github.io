@@ -246,6 +246,9 @@ window.StudyAtlasTermGuides = Object.freeze({
   "論理演算": {
     "url": "/terms/logic-operation/"
   },
+  "選択・射影・結合": {
+    "url": "/terms/selection-projection-join/"
+  },
   "量子化": {
     "url": "/terms/quantization/"
   },
