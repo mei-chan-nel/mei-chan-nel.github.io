@@ -163,8 +163,6 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
   place-items: center;
   color: var(--accent);
   background: color-mix(in srgb, var(--accent-soft) 65%, white);
-  border: 0;
-  border-bottom: 2px solid var(--accent);
   border-radius: 6px 6px 2px 2px;
   font-weight: 800;
   line-height: 1.35;
