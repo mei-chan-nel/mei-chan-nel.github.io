@@ -4,7 +4,7 @@ import argparse
 import json
 import re
 from dataclasses import dataclass
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -16,12 +16,16 @@ INDEX_PATH = TERMS_ROOT / "index.html"
 DEFAULT_TAG_LIST_PATH = ROOT / "data" / "term-tag-list.json"
 SITE_ORIGIN = "https://mei-chan-nel.com"
 TAG_META = "study-atlas-term-tag"
-FEATURE_VERSION = "2026120102"
-TERM_PAGE_STYLE_VERSION = "2026120102"
+FEATURE_VERSION = "2026120201"
+TERM_PAGE_STYLE_VERSION = "2026120103"
 QUIZ_VIEW_VERSION = "2026113002"
-TERM_QUIZ_VERSION = "2026120102"
+TERM_QUIZ_VERSION = "2026120201"
 TERM_SEARCH_VERSION = "20261123-search"
 TERM_CONTROLS_VERSION = "2026112301"
+MAX_TERM_QUIZ_QUESTIONS = 5
+TERM_QUIZ_STEM = re.compile(
+    r'(<article\b[^>]*\bdata-term-quiz\b[^>]*>)(\s*<h3\b[^>]*>(.*?)</h3>)', re.S,
+)
 
 
 class ExplanationParser(HTMLParser):
@@ -65,7 +69,7 @@ class ExplanationParser(HTMLParser):
             self.body.append(data)
 
 
-def enhance_term_page(text: str) -> str:
+def enhance_term_page(text: str, related_stems: set[str] | None = None) -> str:
     """Idempotent shared feature installation for existing and newly imported pages."""
     text = re.sub(r'\n\s*<!-- term-learning:start -->.*?<!-- term-learning:end -->', '', text, flags=re.S)
     controls = '''
@@ -88,6 +92,17 @@ def enhance_term_page(text: str) -> str:
     text = re.sub(r'assets/term-page\.css\?v=\d+', f'assets/term-page.css?v={TERM_PAGE_STYLE_VERSION}', text)
     assets = []
     if 'data-term-quiz' in text:
+        if related_stems is not None:
+            def add_quiz_count(match):
+                opening, heading, stem = match.groups()
+                first_stem = normalize_question_stem(unescape(re.sub(r"<[^>]+>", "", stem)))
+                total = min(MAX_TERM_QUIZ_QUESTIONS, 1 + len(related_stems - {first_stem}))
+                opening = re.sub(r' data-quiz-count="\d+"', '', opening)
+                return f'{opening[:-1]} data-quiz-count="{total}">{heading}'
+
+            text, quiz_count = TERM_QUIZ_STEM.subn(add_quiz_count, text, count=1)
+            if quiz_count != 1:
+                raise ValueError("Term quiz requires a first question heading")
         text = re.sub(r'\n\s*<link rel="stylesheet" href="../../info1-quiz-app/app/question-view\.css[^\"]*" />', '', text)
         text = re.sub(r'\n\s*<script src="../../assets/term-quiz\.js[^\"]*"[^>]*></script>', '', text)
         assets.extend([
@@ -112,11 +127,28 @@ def build_search_data(pages):
     return result
 
 
-def build_question_tags(app_root: Path, pages):
-    questions = json.loads((app_root / "data/questions/completed_questions.json").read_text(encoding="utf-8"))
+def build_question_tags(questions, pages):
     tags = {page.tag for page in pages}
     return {question["id"]: list(dict.fromkeys(tag for tag in question["tags"] if tag in tags))
             for question in questions if any(tag in tags for tag in question["tags"])}
+
+
+def normalize_question_stem(stem: str) -> str:
+    return re.sub(r"[\s\ufeff]+", "", stem).replace("，", "、")
+
+
+def build_question_stems(questions, question_tags):
+    by_tag: dict[str, set[str]] = {}
+    for question in questions:
+        tags = question_tags.get(question["id"])
+        if not tags:
+            continue
+        stem = normalize_question_stem(question["stem"])
+        if not stem or not any(choice["choice_id"] == question["answer_choice_id"] for choice in question["choices"]):
+            continue
+        for tag in tags:
+            by_tag.setdefault(tag, set()).add(stem)
+    return by_tag
 
 
 class TermMetaParser(HTMLParser):
@@ -400,10 +432,16 @@ def main() -> None:
             raise SystemExit("--update-tag-list requires --tag-list with the authoritative Excel workbook.")
         DEFAULT_TAG_LIST_PATH.write_text(json.dumps(tags, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    questions = json.loads((args.app_root / "data/questions/completed_questions.json").read_text(encoding="utf-8"))
+    question_tags = build_question_tags(questions, pages)
+    question_stems = build_question_stems(questions, question_tags)
     outputs = {OUTPUT_PATH: render(registry), INDEX_PATH: render_term_list(tags, pages)}
-    for name, data in (("term-search.json", build_search_data(pages)), ("term-question-tags.json", build_question_tags(args.app_root, pages))):
+    for name, data in (("term-search.json", build_search_data(pages)), ("term-question-tags.json", question_tags)):
         outputs[ROOT / "data" / name] = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
-    outputs.update({page.path: enhance_term_page(page.path.read_text(encoding="utf-8")) for page in pages})
+    outputs.update({
+        page.path: enhance_term_page(page.path.read_text(encoding="utf-8"), question_stems.get(page.tag, set()))
+        for page in pages
+    })
     stale = []
     for path, content in outputs.items():
         if args.check:

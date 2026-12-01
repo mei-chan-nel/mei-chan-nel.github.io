@@ -1,6 +1,7 @@
 import { createQuestionView } from "/info1-quiz-app/app/question-view.js?v=2026113002";
 
 const QUESTION_DATA_URL = "/info1-quiz-app/data/questions/completed_questions.json";
+const MAX_QUESTIONS = 5;
 
 function normalizeStem(stem) {
   return stem.replace(/\s+/g, "").replaceAll("，", "、");
@@ -27,11 +28,17 @@ function selectRelatedQuestions(questions, tag, firstStem) {
     });
   }
 
-  for (let index = related.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(Math.random() * (index + 1));
-    [related[index], related[swapIndex]] = [related[swapIndex], related[index]];
-  }
   return related;
+}
+
+function buildQuestionSet(firstQuestion, related) {
+  const candidates = [...related];
+  const count = Math.min(MAX_QUESTIONS - 1, candidates.length);
+  for (let index = 0; index < count; index += 1) {
+    const swapIndex = index + Math.floor(Math.random() * (candidates.length - index));
+    [candidates[index], candidates[swapIndex]] = [candidates[swapIndex], candidates[index]];
+  }
+  return [firstQuestion, ...candidates.slice(0, count)];
 }
 
 export function mountTermQuiz(card, tag, namespace = "") {
@@ -41,6 +48,9 @@ export function mountTermQuiz(card, tag, namespace = "") {
   const originalChoices = [...card.querySelectorAll(".choice-list > li")];
   const answerIndex = Number(card.dataset.answerIndex);
   if (!heading || !originalExplanation || !Number.isInteger(answerIndex) || !originalChoices[answerIndex]) return;
+  const quizCount = Number(card.dataset.quizCount);
+  const initialTotal = Number.isInteger(quizCount) && quizCount >= 1 && quizCount <= MAX_QUESTIONS
+    ? quizCount : MAX_QUESTIONS;
 
   const firstQuestion = {
     stem: heading.textContent,
@@ -58,12 +68,12 @@ export function mountTermQuiz(card, tag, namespace = "") {
   };
   const firstStem = [...heading.childNodes];
   const firstExplanation = [...originalExplanation.childNodes];
-  const questions = [firstQuestion];
+  let questions = [firstQuestion];
+  let related = null;
   let index = 0;
   let score = 0;
   let answered = false;
   let loading = false;
-  let relatedLoaded = false;
 
   const progress = document.createElement("p");
   progress.className = "term-quiz-progress";
@@ -92,19 +102,22 @@ export function mountTermQuiz(card, tag, namespace = "") {
   card.replaceChildren(progress, view.content, message, actions);
 
   function updateProgress() {
-    const total = relatedLoaded ? ` / 全${questions.length}問` : "";
-    progress.textContent = `第${index + 1}問${total}`;
+    const total = related ? questions.length : initialTotal;
+    progress.textContent = `（${index + 1}/${total}）`;
   }
 
   function updateNextAction() {
     const complete = index === questions.length - 1;
-    message.textContent = complete ? `確認テスト完了。${questions.length}問中${score}問正解です。` : "";
-    if (complete && document.activeElement === next) {
-      message.tabIndex = -1;
-      message.focus({ preventScroll: true });
+    actions.hidden = false;
+    if (complete) {
+      const rate = Math.round(score / questions.length * 100);
+      message.textContent = `正答率 ${rate}%（${questions.length}問中${score}問正解）`;
+      next.textContent = "もう一度挑戦する";
+      next.classList.add("term-quiz-retry");
+    } else {
+      message.textContent = "";
+      next.textContent = "次の問題";
     }
-    actions.hidden = complete;
-    next.textContent = "次の問題";
   }
 
   async function loadRelatedQuestions() {
@@ -119,8 +132,8 @@ export function mountTermQuiz(card, tag, namespace = "") {
       const data = await response.json();
       if (!Array.isArray(data)) throw new TypeError("問題データの形式が正しくありません。");
 
-      questions.push(...selectRelatedQuestions(data, tag, firstQuestion.stem));
-      relatedLoaded = true;
+      related = selectRelatedQuestions(data, tag, firstQuestion.stem);
+      questions = buildQuestionSet(firstQuestion, related);
       updateProgress();
       updateNextAction();
     } catch (error) {
@@ -145,7 +158,7 @@ export function mountTermQuiz(card, tag, namespace = "") {
       explanationContent: index === 0 ? firstExplanation : undefined,
     });
 
-    if (relatedLoaded) {
+    if (related) {
       updateNextAction();
     } else {
       void loadRelatedQuestions();
@@ -159,16 +172,23 @@ export function mountTermQuiz(card, tag, namespace = "") {
     updateProgress();
     message.textContent = "";
     actions.hidden = true;
+    next.textContent = "次の問題";
+    next.classList.remove("term-quiz-retry");
   }
 
   next.addEventListener("click", () => {
     if (!answered || loading) return;
-    if (!relatedLoaded) {
+    if (!related) {
       void loadRelatedQuestions();
       return;
     }
-    if (index + 1 >= questions.length) return;
-    index += 1;
+    if (index === questions.length - 1) {
+      questions = buildQuestionSet(firstQuestion, related);
+      index = 0;
+      score = 0;
+    } else {
+      index += 1;
+    }
     renderQuestion();
     view.stem.focus({ preventScroll: true });
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

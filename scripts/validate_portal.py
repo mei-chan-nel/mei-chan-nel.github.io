@@ -392,7 +392,7 @@ def main() -> int:
             'src="../../assets/term-quiz.js?', 'href="../../info1-quiz-app/app/question-view.css?',
         )):
             errors.append(f"{relative}: the confirmation test heading or shared quiz assets are missing")
-        quiz_cards = re.findall(r'<article class="question-card term-quiz-card" data-term-quiz data-answer-index="(\d+)">(.*?)</article>', term_text, re.DOTALL)
+        quiz_cards = re.findall(r'<article class="question-card term-quiz-card" data-term-quiz data-answer-index="(\d+)" data-quiz-count="[1-5]">(.*?)</article>', term_text, re.DOTALL)
         if len(quiz_cards) != 1:
             errors.append(f"{relative}: exactly one fixed first question is required")
         else:

@@ -1,5 +1,4 @@
 """Term data generation uses only public article content and current question tags."""
-import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -55,13 +54,25 @@ class TermGenerationTest(unittest.TestCase):
             self.assertNotIn('choice-secret', data['Alpha']['body'])
             pages[0].path.write_text(self.page(body='<p>Updated explanation</p>'), encoding='utf-8')
             self.assertEqual(generator.build_search_data(pages)['Alpha']['body'], 'Updated explanation')
-            questions = root / 'data/questions/completed_questions.json'
-            questions.parent.mkdir(parents=True)
-            questions.write_text(json.dumps([{'id':'q1', 'tags':['Alpha', 'Beta', 'Alpha', 'unpublished']}, {'id':'q2', 'tags':['unpublished']}]), encoding='utf-8')
-            self.assertEqual(generator.build_question_tags(root, pages), {'q1':['Alpha', 'Beta']})
+            questions = [{'id':'q1', 'tags':['Alpha', 'Beta', 'Alpha', 'unpublished']}, {'id':'q2', 'tags':['unpublished']}]
+            self.assertEqual(generator.build_question_tags(questions, pages), {'q1':['Alpha', 'Beta']})
             index = generator.render_term_list(['Beta', 'unpublished', 'Alpha'], pages)
             self.assertLess(index.index('href="./beta/"'), index.index('href="./alpha/"'))
             self.assertNotIn('href="./unpublished/"', index)
+
+    def test_quiz_count_excludes_the_fixed_question_and_duplicate_or_invalid_candidates(self):
+        questions = [
+            {"id": str(index), "stem": stem, "answer_choice_id": answer, "choices": [{"choice_id": "a"}]}
+            for index, (stem, answer) in enumerate([
+                ("First ， question", "a"), ("Second", "a"), (" Se cond ", "a"), ("Third", "a"), ("Invalid", "b"),
+            ])
+        ]
+        stems = generator.build_question_stems(questions, {question["id"]: ["Alpha"] for question in questions})
+        quiz = '<article data-term-quiz data-answer-index="0"><h3>First、question</h3></article>'
+        page = self.page().replace('<ol class="choice-list">', quiz + '<ol class="choice-list">')
+        updated = generator.enhance_term_page(page, stems["Alpha"])
+        self.assertIn('data-quiz-count="3"', updated)
+        self.assertEqual(updated, generator.enhance_term_page(updated, stems["Alpha"]))
 
 
 if __name__ == '__main__':
