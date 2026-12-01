@@ -168,7 +168,6 @@ python scripts/generate_video_pages.py
 ## 講義ノートとサイトマップ
 
 ```powershell
-node scripts/build_lecture_data.mjs
 node scripts/build_lecture_pages.mjs
 python scripts/update_sitemap.py --app-root <info1-quiz-appのリポジトリルート>
 ```
@@ -185,7 +184,7 @@ python scripts/generate_term_guides.py
 python scripts/update_sitemap.py --app-root ..\info1-quiz-app
 ```
 
-用語一覧はExcelのNo.順を正本にし、用語ページのタグメタデータを走査して、公開ページがある用語だけをリンク付きで生成します。記事未作成のタグは表示されず、ページ追加後にこの生成処理を実行すると自動的に一覧へ加わります。URLのslugを推測して手動登録する必要はありません。
+用語一覧はExcelのNo.順を正本にし、用語ページのタグメタデータを走査して、公開ページがある用語を掲載します。講義ノートは同じ処理で生成した用語レジストリを読み込み、各節の本文にある該当用語に解説へのリンクを付けます。用語ページを追加するときは、生成したレジストリも一緒に公開してください。
 同じ処理で検索用データと問題タグ対応表を生成し、全用語ページに既読・お気に入りの共通機能を適用します。用語本文の更新や問題タグの変更後にも再生成してください。隣接アプリが別名・別配置の場合は `--app-root <アプリのルート>` を指定します。`--check` で生成物の同期を確認でき、統合検証とCIもこの検査を行います。
 一覧では学習履歴に基づくおすすめ、既読・未読・お気に入りの絞り込み、タイトルと解説本文のAND検索を利用できます。学習履歴や既読・お気に入りは外部送信しません。保存形式・推薦式・検索順位・ブラウザ確認手順は [docs/TERM_LEARNING.md](docs/TERM_LEARNING.md) を参照してください。
 通常の生成・検証では `data/term-tag-list.json` を読み込み、PC固有のファイルや追加ライブラリに依存しません。

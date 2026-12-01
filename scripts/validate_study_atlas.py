@@ -121,11 +121,6 @@ def main() -> int:
             [sys.executable, "scripts/build_program_trace_pages.py", "--check"],
         )
         run_step(
-            "lecture data consistency",
-            portal_root,
-            ["node", "scripts/build_lecture_data.mjs", "--check"],
-        )
-        run_step(
             "lecture page consistency",
             portal_root,
             ["node", "scripts/build_lecture_pages.mjs", "--check"],

@@ -1,12 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
-import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptDir, "..");
 const lectureDir = path.join(root, "LectureNote");
-const fields = ["society", "digital", "network", "statistics", "programming"];
+const fields = {
+  society: "情報社会",
+  digital: "デジタル",
+  network: "ネットワーク",
+  statistics: "統計",
+  programming: "プログラミング"
+};
 const checkOnly = process.argv.includes("--check");
 const contentStartMarker = "<!-- lecture-content:generated:start -->";
 const contentEndMarker = "<!-- lecture-content:generated:end -->";
@@ -77,54 +82,29 @@ const validateManualAds = (field, html, sectionCount) => {
   }
 };
 
-const readPageData = (field) => {
-  const context = vm.createContext({ window: {} });
-  const dataPath = path.join(lectureDir, `lecture-data-${field}.js`);
-  vm.runInContext(fs.readFileSync(dataPath, "utf8"), context, { filename: dataPath });
-  const page = context.window.LECTURE_CONTENT?.[field];
-  if (!page || !Array.isArray(page.sections) || !Array.isArray(page.keywordGroups)) {
-    throw new Error(`${field}: lecture metadata is missing`);
+const validatePage = (field, label, html) => {
+  if (!html.includes(`<h1 id="hero-title">${label}</h1>`)) {
+    throw new Error(`${field}: the page heading must be the field name`);
   }
-  return page;
-};
-
-const validatePage = (field, page, html) => {
-  for (const forbidden of ["html", "kicker", "lead"]) {
-    if (page.sections.some((section) => Object.hasOwn(section, forbidden))) {
-      throw new Error(`${field}: lecture body data remains in metadata: ${forbidden}`);
-    }
-  }
-  const sectionMatches = [...html.matchAll(
-    /<section class="lecture-section" id="([^"]+)"[\s\S]*?<h2 id="[^"]+">([\s\S]*?)<\/h2>/g
-  )];
-  const actualSections = sectionMatches.map((match) => ({ id: match[1], title: plainText(match[2]) }));
-  const expectedSections = page.sections.map(({ id, title }) => ({ id, title }));
-  if (JSON.stringify(actualSections) !== JSON.stringify(expectedSections)) {
-    throw new Error(`${field}: static section order or titles disagree with metadata`);
-  }
+  const sections = [...html.matchAll(
+    /<section class="lecture-section" id="([^"]+)"[^>]*>\s*<header class="section-heading">\s*<span class="section-number">(\d+)<\/span>\s*<h2 id="[^"]+">([\s\S]*?)<\/h2>\s*<\/header>/g
+  )].map((match) => ({ id: match[1], number: match[2], title: plainText(match[3]) }));
   const navMatch = html.match(/<div class="section-nav" id="section-nav">([\s\S]*?)<\/div>/);
   const navItems = navMatch
-    ? [...navMatch[1].matchAll(/<a href="#([^"]+)"><span>\d+<\/span>\s*([\s\S]*?)<\/a>/g)]
-      .map((match) => ({ id: match[1], short: plainText(match[2]) }))
+    ? [...navMatch[1].matchAll(/<a href="#([^"]+)"><span>(\d+)<\/span>\s*([\s\S]*?)<\/a>/g)]
+      .map((match) => ({ id: match[1], number: match[2], title: plainText(match[3]) }))
     : [];
-  const expectedNav = page.sections.map(({ id, short }) => ({ id, short }));
-  if (JSON.stringify(navItems) !== JSON.stringify(expectedNav)) {
-    throw new Error(`${field}: static section navigation disagrees with metadata`);
+  if (
+    !sections.length
+    || sections.length !== occurrences(html, '<section class="lecture-section"')
+    || JSON.stringify(navItems) !== JSON.stringify(sections)
+  ) {
+    throw new Error(`${field}: section headings and table of contents must match`);
   }
-  const keywordLinks = [...html.matchAll(/<a href="#([^"]+)" data-keyword-id="([^"]+)">([\s\S]*?)<\/a>/g)]
-    .map((match) => ({ targetId: match[1], id: match[2], label: plainText(match[3]) }));
-  const expectedKeywords = page.keywordGroups.flatMap((group) => group.keywords)
-    .map(({ targetId, id, label }) => ({ targetId, id, label }));
-  if (JSON.stringify(keywordLinks) !== JSON.stringify(expectedKeywords)) {
-    throw new Error(`${field}: static keyword index disagrees with metadata`);
-  }
-  for (const keyword of page.keywordGroups.flatMap((group) => group.keywords)) {
-    if ((html.match(new RegExp(`id="${keyword.targetId}"`, "g")) || []).length !== 1) {
-      throw new Error(`${field}: keyword target must exist exactly once: ${keyword.targetId}`);
-    }
-  }
-  if (!html.includes("lecture-content:generated:start") || !html.includes("lecture-content:generated:end")) {
-    throw new Error(`${field}: static lecture boundary markers are missing`);
+  const registryIndex = html.indexOf('<script src="../assets/term-guides.js"></script>');
+  const scriptIndex = html.indexOf('<script src="./lecture.js');
+  if (registryIndex < 0 || scriptIndex < registryIndex) {
+    throw new Error(`${field}: the term registry must load before the lecture script`);
   }
   if (/\{\{[^{}]+\}\}/.test(html)) throw new Error(`${field}: unresolved cloze marker remains`);
   // Video dimensions alone do not reserve a ratio before lazy metadata loads.
@@ -139,10 +119,10 @@ const validatePage = (field, page, html) => {
   const ids = [...html.matchAll(/<[a-z][^>]*\sid="([^"]+)"[^>]*>/gi)].map((match) => match[1]);
   const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
   if (duplicateIds.length) throw new Error(`${field}: duplicate IDs: ${duplicateIds.join(", ")}`);
+  return sections.length;
 };
 
-for (const field of fields) {
-  const page = readPageData(field);
+for (const [field, label] of Object.entries(fields)) {
   const htmlPath = path.join(lectureDir, `${field}.html`);
   const currentHtml = fs.readFileSync(htmlPath, "utf8");
   const html = normalizeManualAds(field, currentHtml);
@@ -152,8 +132,8 @@ for (const field of fields) {
   if (!checkOnly && html !== currentHtml) {
     fs.writeFileSync(htmlPath, html, "utf8");
   }
-  validatePage(field, page, html);
-  validateManualAds(field, html, page.sections.length);
+  const sectionCount = validatePage(field, label, html);
+  validateManualAds(field, html, sectionCount);
 }
 
-console.log(`${checkOnly ? "Verified" : "Normalized and verified"} ${fields.length} authoritative static lecture pages against generated metadata and manual ad rules.`);
+console.log(`${checkOnly ? "Verified" : "Normalized and verified"} ${Object.keys(fields).length} lecture pages against their tables of contents, term registry, and manual ad rules.`);

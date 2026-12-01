@@ -1,162 +1,81 @@
-(async function () {
+(function () {
   "use strict";
 
-  const field = document.body.dataset.field || "society";
-  const page = window.LECTURE_CONTENT && window.LECTURE_CONTENT[field];
-  if (!page) return;
-  const bookmarkStore = window.StudyAtlasLectureBookmarks;
-  const fieldLabels = {
-    society: "情報社会",
-    digital: "デジタル",
-    network: "ネットワーク",
-    statistics: "統計",
-    programming: "プログラミング"
-  };
+  const content = document.querySelector("#lecture-content");
+  const sections = Array.from(content.querySelectorAll(":scope > section.lecture-section"));
+  const sectionNav = document.querySelector("#section-nav");
+  const sectionScrollCue = window.StudyAtlasScrollHints?.init(sectionNav, { variant: "section", currentSelector: ".is-active" });
 
   const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;"
   }[char]));
 
-  document.title = `${fieldLabels[field] || field}｜講義ノート｜情報Ⅰ Study Atlas`;
+  const addTermLinks = () => {
+    const registry = window.StudyAtlasTermGuides || {};
+    const tags = Object.keys(registry);
+    if (!tags.length) return;
 
-  const storedBookmark = bookmarkStore?.get(field) || null;
-  const savedBookmark = storedBookmark && page.sections.some((section) => section.id === storedBookmark.sectionId)
-    ? storedBookmark
-    : null;
-  let bookmarkId = savedBookmark?.sectionId || page.sections[0]?.id || "";
-  const keywordGroups = Array.isArray(page.keywordGroups) ? page.keywordGroups : [];
-  const keywords = keywordGroups.flatMap((group) => group.keywords || []);
-  const keywordByTargetId = new Map(keywords.map((keyword) => [keyword.targetId, keyword]));
-
-  const bookmarkSection = page.sections.find((section) => section.id === bookmarkId) || page.sections[0];
-  let learningGuide = document.querySelector(".lecture-learning-guide");
-  if (!learningGuide) {
-    learningGuide = document.createElement("section");
-    learningGuide.className = "lecture-learning-guide";
-    learningGuide.setAttribute("aria-labelledby", "lecture-learning-guide-title");
-    learningGuide.innerHTML = `
-      <div class="lecture-learning-guide__heading">
-        <p>READING GUIDE</p>
-        <h2 id="lecture-learning-guide-title">学び方を選ぶ</h2>
-      </div>
-      <div class="lecture-learning-guide__choices">
-        <a class="lecture-learning-choice" data-reading-bookmark href="#${escapeHtml(bookmarkId)}"><strong>しおりから読む</strong><span>${escapeHtml(fieldLabels[field])}「${escapeHtml(bookmarkSection?.short || bookmarkSection?.title || "")}」</span></a>
-      </div>
-      <details class="lecture-keyword-index" id="lecture-keyword-index">
-        <summary><span><strong>重要キーワード</strong><small>用語や仕組みを選んで、必要な部分だけ確認します</small></span></summary>
-        <div class="lecture-keyword-index__groups">
-          ${keywordGroups.map((group) => `<section><h3>${escapeHtml(group.title)}</h3><div>${group.keywords.map((keyword) => `<a href="#${escapeHtml(keyword.targetId)}" data-keyword-id="${escapeHtml(keyword.id)}">${escapeHtml(keyword.label)}</a>`).join("")}</div></section>`).join("")}
-        </div>
-      </details>
-      <p class="lecture-reading-state" aria-live="polite">順番に読んでいます</p>`;
-    document.querySelector(".course-hero").after(learningGuide);
-  }
-  const keywordIndex = learningGuide.querySelector(".lecture-keyword-index");
-
-  const content = document.querySelector("#lecture-content");
-  const courseNav = document.querySelector("#lecture-course-nav");
-  const fieldPages = [
-    { id: "society", label: "情報社会", href: "./society.html" },
-    { id: "digital", label: "デジタル", href: "./digital.html" },
-    { id: "network", label: "ネットワーク", href: "./network.html" },
-    { id: "statistics", label: "統計", href: "./statistics.html" },
-    { id: "programming", label: "プログラミング", href: "./programming.html" }
-  ];
-
-  let sectionNav = courseNav.querySelector("#section-nav");
-  if (courseNav.querySelectorAll(".course-field-link").length !== fieldPages.length || !sectionNav) {
-    courseNav.innerHTML = fieldPages.map((item) => {
-      const link = `<a class="course-field-link" href="${item.href}"${item.id === field ? ' aria-current="page"' : ""}>${item.label}</a>`;
-      return item.id === field
-        ? `<div class="course-field-group is-current">${link}<div class="section-nav" id="section-nav"></div></div>`
-        : link;
-    }).join("");
-    sectionNav = courseNav.querySelector("#section-nav");
-  }
-
-  const staticSections = Array.from(content.children).filter((element) => element.classList.contains("lecture-section"));
-  const staticContentIsCurrent = staticSections.length === page.sections.length
-    && staticSections.every((element, index) => (
-      element.id === page.sections[index].id
-      && element.querySelector(".section-heading h2")?.textContent === page.sections[index].title
-    ));
-  if (!staticContentIsCurrent) {
-    console.error("静的な講義本文と講義メタデータが一致しません。");
-    return;
-  }
-
-  const keywordTargets = new Map();
-  keywords.forEach((keyword) => {
-    const target = document.getElementById(keyword.targetId);
-    const targetIsCurrent = target?.closest(".lecture-section")?.id === keyword.sectionId;
-    if (targetIsCurrent) keywordTargets.set(keyword.targetId, target);
-    else console.warn(`重要キーワードの移動先が見つかりませんでした: ${keyword.id}`);
-  });
-
-  let highlightedTarget = null;
-  let highlightTimer = 0;
-
-  const clearKeywordHighlight = () => {
-    window.clearTimeout(highlightTimer);
-    highlightedTarget?.classList.remove("is-keyword-highlighted");
-    highlightedTarget = null;
-  };
-
-  const showKeyword = (keyword, focusTarget = true) => {
-    const target = keywordTargets.get(keyword.targetId);
-    if (!target) return false;
-    let parentDetails = target.closest("details");
-    while (parentDetails) {
-      parentDetails.open = true;
-      parentDetails = parentDetails.parentElement?.closest("details") || null;
+    const tagsByText = new Map(tags.map((tag) => [tag, tag]));
+    // Some tags omit the final long vowel used in the lecture text.
+    for (const tag of tags) {
+      const spelling = `${tag}ー`;
+      if (/[ァ-ヺ]$/u.test(tag) && !tagsByText.has(spelling)) tagsByText.set(spelling, tag);
     }
-    clearKeywordHighlight();
-    highlightedTarget = target;
-    target.classList.add("is-keyword-highlighted");
-    target.scrollIntoView({ block: "center", behavior: "auto" });
-    if (focusTarget) target.focus({ preventScroll: true });
-    highlightTimer = window.setTimeout(() => {
-      target.classList.remove("is-keyword-highlighted");
-      if (highlightedTarget === target) highlightedTarget = null;
-    }, 3600);
-    return true;
-  };
 
-  const staticSectionLinks = Array.from(sectionNav.querySelectorAll("a"));
-  const staticSectionNavIsCurrent = staticSectionLinks.length === page.sections.length
-    && staticSectionLinks.every((link, index) => link.getAttribute("href") === `#${page.sections[index].id}`);
-  if (!staticSectionNavIsCurrent) {
-    sectionNav.innerHTML = page.sections.map((section, index) => `
-      <a href="#${escapeHtml(section.id)}"><span>${String(index + 1).padStart(2, "0")}</span> ${escapeHtml(section.short || section.title)}</a>
-    `).join("");
-  }
+    const latinWordCharacter = /[A-Za-z0-9_Ａ-Ｚａ-ｚ０-９＿]/u;
+    const alternatives = Array.from(tagsByText.keys())
+      .sort((left, right) => right.length - left.length)
+      .map((text) => {
+        const literal = text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const start = latinWordCharacter.test(text[0]) ? `(?<!${latinWordCharacter.source})` : "";
+        const end = latinWordCharacter.test(text.at(-1)) ? `(?!${latinWordCharacter.source})` : "";
+        return `${start}${literal}${end}`;
+      });
+    const termPattern = new RegExp(alternatives.join("|"), "gu");
+    const excluded = "a, button, summary, pre, code, kbd, samp, figure, script, style, [hidden]";
 
-  const sectionScrollCue = window.StudyAtlasScrollHints?.init(sectionNav, { variant: "section", currentSelector: ".is-active" });
-  const bookmarkLink = learningGuide.querySelector("[data-reading-bookmark]");
-  const bookmarkButtons = Array.from(content.querySelectorAll("[data-section-bookmark]"));
-  const syncBookmarkUi = () => {
-    const section = page.sections.find((item) => item.id === bookmarkId) || page.sections[0];
-    bookmarkButtons.forEach((button) => {
-      const isBookmarked = button.dataset.sectionBookmark === bookmarkId;
-      button.classList.toggle("is-bookmarked", isBookmarked);
-      button.setAttribute("aria-pressed", String(isBookmarked));
-      button.textContent = isBookmarked ? "しおりの位置" : "しおりを挟む";
-    });
-    if (bookmarkLink && section) {
-      bookmarkLink.href = `#${encodeURIComponent(section.id)}`;
-      bookmarkLink.querySelector("span").textContent = `${fieldLabels[field]}「${section.short || section.title}」`;
+    for (const body of content.querySelectorAll(".section-body")) {
+      const visible = [];
+      const collapsed = [];
+      const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const parent = node.parentElement;
+        if (!node.data.trim() || parent.closest(excluded)) continue;
+        (parent.closest("details:not([open])") ? collapsed : visible).push(node);
+      }
+
+      const linkedTags = new Set();
+      for (const node of [...visible, ...collapsed]) {
+        const fragment = document.createDocumentFragment();
+        let offset = 0;
+        for (const { 0: text, index } of node.data.matchAll(termPattern)) {
+          const tag = tagsByText.get(text);
+          if (linkedTags.has(tag)) continue;
+          linkedTags.add(tag);
+
+          const link = document.createElement("a");
+          link.className = "lecture-term-link";
+          link.href = registry[tag].url;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.setAttribute("aria-label", `${text}の用語解説（新しいタブ）`);
+          const marker = document.createElement("span");
+          marker.className = "lecture-term-link__marker";
+          marker.setAttribute("aria-hidden", "true");
+          marker.textContent = "➚";
+          link.append(text, marker);
+          fragment.append(node.data.slice(offset, index), link);
+          offset = index + text.length;
+        }
+        if (offset) {
+          fragment.append(node.data.slice(offset));
+          node.replaceWith(fragment);
+        }
+      }
     }
   };
-  bookmarkButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const sectionIndex = page.sections.findIndex((section) => section.id === button.dataset.sectionBookmark);
-      if (sectionIndex < 0 || bookmarkId === page.sections[sectionIndex].id) return;
-      bookmarkId = page.sections[sectionIndex].id;
-      bookmarkStore?.write(field, page.sections[sectionIndex], sectionIndex);
-      syncBookmarkUi();
-    });
-  });
-  syncBookmarkUi();
+  addTermLinks();
 
   const animations = Array.from(content.querySelectorAll("video.lecture-animation"));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -515,55 +434,27 @@
     });
   }
 
-  const toggle = document.querySelector("#cloze-toggle");
-  const allCloze = () => Array.from(document.querySelectorAll(".cloze"));
-  const syncToggle = () => {
-    const hasHidden = allCloze().some((button) => button.classList.contains("is-hidden"));
-    toggle.textContent = hasHidden ? "全部表示" : "穴抜きを隠す";
-    toggle.setAttribute("aria-label", hasHidden ? "すべての穴抜きの答えを表示する" : "すべての穴抜きの答えを隠す");
-  };
-
-  const setCloze = (button, hidden) => {
-    button.classList.toggle("is-hidden", hidden);
-    button.setAttribute("aria-expanded", String(!hidden));
-    button.setAttribute("aria-label", hidden ? "穴抜きの答えを表示する" : "穴抜きの答えを隠す");
-  };
-
-  content.addEventListener("click", (event) => {
-    const button = event.target.closest(".cloze");
-    if (!button) return;
-    setCloze(button, !button.classList.contains("is-hidden"));
-    syncToggle();
-  });
-
-  toggle.addEventListener("click", () => {
-    const buttons = allCloze();
-    const shouldShow = buttons.some((button) => button.classList.contains("is-hidden"));
-    buttons.forEach((button) => setCloze(button, !shouldShow));
-    syncToggle();
-  });
-  syncToggle();
-
   const links = Array.from(sectionNav.querySelectorAll("a"));
   sectionNav.addEventListener("click", (event) => {
     const link = event.target.closest("a");
     if (!link) return;
     event.preventDefault();
-    keywordIndex.open = false;
     navigateToHash(link.getAttribute("href").slice(1));
   });
   const linkById = new Map(links.map((link) => [link.getAttribute("href").slice(1), link]));
+  const fieldLabel = document.querySelector("#hero-title").textContent.trim();
+  const sectionTitles = sections.map((section) => section.querySelector(".section-heading h2").textContent.trim());
   const mobilePosition = document.createElement("div");
   mobilePosition.className = "mobile-lecture-position";
   mobilePosition.innerHTML = `
     <button class="mobile-lecture-position__toggle" type="button" aria-expanded="false" aria-controls="mobile-lecture-sections">
-      <span class="mobile-lecture-position__field">${escapeHtml(fieldLabels[field])}</span>
+      <span class="mobile-lecture-position__field">${escapeHtml(fieldLabel)}</span>
       <span class="mobile-lecture-position__count"></span>
       <strong class="mobile-lecture-position__title"></strong>
       <span aria-hidden="true">⌄</span>
     </button>
     <nav class="mobile-lecture-position__panel" id="mobile-lecture-sections" aria-label="このページの節" hidden>
-      ${page.sections.map((section, index) => `<a href="#${escapeHtml(section.id)}"><span>${index + 1} / ${page.sections.length}</span>${escapeHtml(section.short || section.title)}</a>`).join("")}
+      ${sections.map((section, index) => `<a href="#${escapeHtml(section.id)}"><span>${index + 1} / ${sections.length}</span>${escapeHtml(sectionTitles[index])}</a>`).join("")}
     </nav>`;
   document.body.appendChild(mobilePosition);
   const mobileToggle = mobilePosition.querySelector(".mobile-lecture-position__toggle");
@@ -582,7 +473,6 @@
   });
   mobileLinks.forEach((link) => link.addEventListener("click", (event) => {
     event.preventDefault();
-    keywordIndex.open = false;
     closeMobilePanel();
     navigateToHash(link.getAttribute("href").slice(1));
   }));
@@ -604,7 +494,7 @@
   const setActiveSection = (section) => {
     if (!section || activeId === section.id) return;
     activeId = section.id;
-    const index = page.sections.findIndex((item) => item.id === section.id);
+    const index = sections.indexOf(section);
     links.forEach((link) => link.classList.toggle("is-active", link === linkById.get(section.id)));
     mobileLinks.forEach((link) => {
       const current = link.getAttribute("href") === `#${section.id}`;
@@ -612,8 +502,8 @@
       if (current) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
-    mobilePosition.querySelector(".mobile-lecture-position__count").textContent = `${index + 1} / ${page.sections.length}`;
-    mobilePosition.querySelector(".mobile-lecture-position__title").textContent = page.sections[index].short || page.sections[index].title;
+    mobilePosition.querySelector(".mobile-lecture-position__count").textContent = `${index + 1} / ${sections.length}`;
+    mobilePosition.querySelector(".mobile-lecture-position__title").textContent = sectionTitles[index];
     if (window.matchMedia("(max-width: 680px)").matches) sectionScrollCue?.reveal(linkById.get(section.id));
   };
 
@@ -631,10 +521,9 @@
       if (!visible) return;
       setActiveSection(visible.target);
     }, { rootMargin: "-24% 0px -62%", threshold: [0.05, 0.25, 0.5] });
-    document.querySelectorAll(".lecture-section").forEach((section) => observer.observe(section));
+    sections.forEach((section) => observer.observe(section));
   }
-  const firstSection = document.querySelector(".lecture-section");
-  if (firstSection) setActiveSection(firstSection);
+  setActiveSection(sections[0]);
 
   let scrollTicking = false;
   window.addEventListener("scroll", () => {
@@ -642,11 +531,10 @@
     scrollTicking = true;
     window.requestAnimationFrame(() => {
       const readingLine = Math.min(window.innerHeight * 0.34, 300);
-      const sections = Array.from(document.querySelectorAll(".lecture-section"));
       const currentSection = sections.find((section) => {
         const rect = section.getBoundingClientRect();
         return rect.top <= readingLine && rect.bottom >= readingLine;
-      }) || sections.sort((left, right) => (
+      }) || [...sections].sort((left, right) => (
         Math.abs(left.getBoundingClientRect().top - readingLine) - Math.abs(right.getBoundingClientRect().top - readingLine)
       ))[0];
       setActiveSection(currentSection);
@@ -663,63 +551,21 @@
     }
   };
 
-  const replaceHistoryState = (url = window.location.href) => {
-    window.history.replaceState(window.history.state || {}, "", url);
-  };
-
-  const navigateToHash = (id, replace = false) => {
-    const method = replace ? "replaceState" : "pushState";
-    window.history[method](window.history.state || {}, "", `#${encodeURIComponent(id)}`);
+  const navigateToHash = (id) => {
+    window.history.pushState(window.history.state || {}, "", `#${encodeURIComponent(id)}`);
     revealLocationHash();
   };
 
-  const beginSequentialReading = (sectionId, replace = false) => {
-    const section = document.getElementById(sectionId);
-    const sectionIndex = page.sections.findIndex((item) => item.id === sectionId);
-    if (!section || sectionIndex < 0) return;
-    keywordIndex.open = false;
-    clearKeywordHighlight();
-    setActiveSection(section);
-    navigateToHash(sectionId, replace);
-  };
-  bookmarkLink?.addEventListener("click", (event) => {
-    event.preventDefault();
-    beginSequentialReading(bookmarkId);
-  });
-
   const revealLocationHash = () => {
-    const hashId = decodedHash();
-    if (!hashId) return;
-    if (hashId.startsWith("keyword-")) {
-      const keyword = keywordByTargetId.get(hashId);
-      if (!keyword || !showKeyword(keyword)) window.scrollTo({ top: 0, behavior: "auto" });
-      return;
-    }
-    if (hashId === "lecture-keyword-index") {
-      keywordIndex.open = true;
-      keywordIndex.scrollIntoView({ block: "start", behavior: "auto" });
-      keywordIndex.querySelector("summary")?.focus({ preventScroll: true });
-      return;
-    }
-    const section = document.getElementById(hashId);
+    const section = document.getElementById(decodedHash());
     if (!section?.classList.contains("lecture-section")) return;
-    clearKeywordHighlight();
     setActiveSection(section);
     section.scrollIntoView({ block: "start", behavior: "auto" });
   };
 
-  learningGuide.querySelectorAll("[data-keyword-id]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      navigateToHash(link.getAttribute("href").slice(1));
-    });
-  });
-
-  const initialHash = decodedHash();
-  replaceHistoryState();
   window.addEventListener("hashchange", revealLocationHash);
   window.addEventListener("popstate", revealLocationHash);
-  if (initialHash) {
+  if (decodedHash()) {
     window.requestAnimationFrame(revealLocationHash);
     window.setTimeout(() => window.requestAnimationFrame(revealLocationHash), 180);
   }
