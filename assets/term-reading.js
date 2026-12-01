@@ -55,7 +55,7 @@ function openRanking(terms, model, storage) {
 function mountArticleTools({ element, key, namespace }) {
   const quiz = element.querySelector("[data-term-quiz]");
   if (quiz) {
-    import("./term-quiz.js?v=2026120201")
+    import("./term-quiz.js?v=2026120202")
       .then(({ mountTermQuiz }) => mountTermQuiz(quiz, key, namespace))
       .catch((error) => console.warn("確認テストを開始できませんでした。", error));
   }

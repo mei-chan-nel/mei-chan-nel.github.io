@@ -212,6 +212,20 @@
   --atlas-control-hover: var(--atlas-action-hover);
 }
 
+.term-quiz-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 24px;
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.term-quiz-rate {
+  color: var(--atlas-accent);
+  font-size: clamp(2.25rem, 6vw, 3rem);
+}
+
 .term-question-source {
   margin: 20px 0 0;
   display: grid;
