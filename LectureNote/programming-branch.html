@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「条件分岐」を学ぶ高校情報Ⅰの講義ノート。共通テスト用プログラム表記を中心に、変数、配列、分岐、反復、関数、フローチャート、探索・整列を学ぶ高校情報Ⅰの講義ノート。">
+  <meta name="theme-color" content="#11394b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="情報Ⅰ Study Atlas">
+  <meta property="og:title" content="条件分岐：プログラミング｜講義ノート｜情報Ⅰ Study Atlas">
+  <meta property="og:description" content="「条件分岐」を学ぶ高校情報Ⅰの講義ノート。共通テスト用プログラム表記を中心に、変数、配列、分岐、反復、関数、フローチャート、探索・整列を学ぶ高校情報Ⅰの講義ノート。">
+  <meta property="og:url" content="https://mei-chan-nel.com/LectureNote/programming-branch.html">
+  <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <title>条件分岐：プログラミング｜講義ノート｜情報Ⅰ Study Atlas</title>
+  <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/programming-branch.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+</head>
+<body data-field="programming">
+  <a class="skip-link" href="#lecture-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="course-hero">
+      <h1 id="hero-title">プログラミング</h1>
+    </header>
+
+    <div class="page-layout">
+      <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
+        <p>講義ノート</p>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><a class="course-field-link" href="./digital.html">デジタル</a><a class="course-field-link" href="./network.html">ネットワーク</a><a class="course-field-link" href="./statistics.html">統計</a><div class="course-field-group is-current"><a class="course-field-link" href="./programming.html" aria-current="true">プログラミング</a><div class="section-nav" id="section-nav"><a href="./programming-common-test.html" data-section-id="programming-common-test"><span>01</span> 共通テスト用プログラム表記</a><a href="./programming-algorithm.html" data-section-id="programming-algorithm"><span>02</span> アルゴリズムと基本構造</a><a href="./programming-values.html" data-section-id="programming-values"><span>03</span> 値・変数・演算</a><a href="./programming-branch.html" data-section-id="programming-branch" class="is-active" aria-current="page"><span>04</span> 条件分岐</a><a href="./programming-for.html" data-section-id="programming-for"><span>05</span> 回数を決めた反復</a><a href="./programming-while.html" data-section-id="programming-while"><span>06</span> 条件が真である間の反復</a><a href="./programming-data-structures.html" data-section-id="programming-data-structures"><span>07</span> 配列</a><a href="./programming-functions.html" data-section-id="programming-functions"><span>08</span> 関数</a><a href="./programming-sort-search.html" data-section-id="programming-sort-search"><span>09</span> 整列と探索</a><a href="./programming-test.html" data-section-id="programming-test"><span>10</span> テストと練習</a></div></div></nav>
+      </aside>
+      <article class="lecture-content" id="lecture-content">
+          <div class="lecture-reader-edge" data-lecture-edge="previous">
+            <a href="./programming-values.html">前の節　値・変数・演算</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+          <div data-lecture-unit="programming-branch">
+            <section class="lecture-section" id="programming-branch" aria-labelledby="programming-branch-title">
+              <header class="section-heading">
+                <span class="section-number">04</span>
+                <h2 id="programming-branch-title">条件分岐</h2>
+              </header>
+<!-- lecture-body:start -->
+          <div class="section-body">
+            <pre class="code-block common-test-code">（1）score = 【外部からの入力】
+（2）もし score &gt;= 80 ならば：
+（3）｜ grade = "A"
+（4）そうでなくもし score &gt;= 60 ならば：
+（5）｜ grade = "B"
+（6）そうでなければ：
+（7）⎿ grade = "C"
+（8）表示する(grade)</pre>
+            <p><span class="keyword"><span id="keyword-programming-if">もし</span></span>の条件が真なら、その下のまとまりを実行します。<span class="keyword"><span id="keyword-programming-elif">そうでなくもし</span></span>は別の条件を調べ、<span class="keyword"><span id="keyword-programming-else">そうでなければ</span></span>はどの条件も真でなかった場合を受け持ちます。</p>
+            <p>条件は上から順に評価し、最初に真になったまとまりだけを実行します。85点はA、75点はB、40点はCです。範囲が重なる条件は、高いしきい値から先に判定します。</p>
+            <details class="deep-dive">
+              <summary><span class="deep-dive-label">さらに詳しく：</span>点数を入力したときの分岐を追う</summary>
+              <div class="deep-dive-body">
+                <p>（1）で点数を受け取ったら、（2）から条件を上から順に調べます。条件が真になったまとまりだけを実行し、その分岐の後ろにある（8）へ進みます。</p>
+                <div class="table-wrap"><table class="lecture-table"><thead><tr><th>score</th><th>条件の判定</th><th>実行する行</th><th>表示</th></tr></thead><tbody><tr><td>85</td><td>（2）85 &gt;= 80 は真</td><td>（3）を実行し、（4）〜（7）を飛ばして（8）へ</td><td>A</td></tr><tr><td>70</td><td>（2）は偽、（4）70 &gt;= 60 は真</td><td>（3）を飛ばし、（5）を実行して（8）へ</td><td>B</td></tr><tr><td>40</td><td>（2）も（4）も偽</td><td>（3）（5）を飛ばし、（7）を実行して（8）へ</td><td>C</td></tr></tbody></table></div>
+                <p>85を入力すると、（2）の<code>score &gt;= 80</code>が真になります。（3）で<code>grade = "A"</code>を実行した後は、同じ分岐の残りの条件（4）〜（7）を調べず、（8）へ進んでAと表示します。</p>
+                <p>70を入力すると、（2）は偽なので（3）は実行せず、（4）へ進みます。（4）の<code>score &gt;= 60</code>が真になるため（5）を実行し、（6）（7）は飛ばして（8）でBと表示します。40なら（2）と（4）がともに偽なので、（6）の「そうでなければ」に進み、（7）でCを代入します。</p>
+              </div>
+            </details>
+            <div class="warning"><strong>境界値を試す</strong><p>59、60、79、80のように条件が切り替わる直前・直後を試します。</p></div>
+            <div class="notation-example"><strong>例：料金区分</strong><pre class="code-block common-test-code">（1）age = 【外部からの入力】
+（2）もし age &lt; 18 ならば：
+（3）｜ fee = "子ども"
+（4）そうでなくもし age &lt; 65 ならば：
+（5）｜ fee = "一般"
+（6）そうでなければ：
+（7）⎿ fee = "シニア"</pre><p>0〜17、18〜64、65以上の範囲を重複なく分けられます。</p></div>
+            <details class="deep-dive">
+              <summary><span class="deep-dive-label">さらに詳しく：</span>年齢を入力したときの判定を追う</summary>
+              <div class="deep-dive-body">
+                <p>（1）で年齢を受け取り、（2）の条件から順に判定します。最初の条件が真なら（3）だけを実行し、（4）以降は調べません。最初の条件が偽のときだけ、（4）の条件を調べます。</p>
+                <div class="table-wrap"><table class="lecture-table"><thead><tr><th>age</th><th>判定の順序</th><th>実行する行</th><th>fee</th></tr></thead><tbody><tr><td>17</td><td>（2）17 &lt; 18 は真</td><td>（3）を実行し、（4）〜（7）を飛ばす</td><td>子ども</td></tr><tr><td>18</td><td>（2）は偽、（4）18 &lt; 65 は真</td><td>（3）を飛ばし、（5）を実行する</td><td>一般</td></tr><tr><td>65</td><td>（2）も（4）も偽</td><td>（3）（5）を飛ばし、（7）を実行する</td><td>シニア</td></tr></tbody></table></div>
+                <p>18は最初の条件に含まれませんが、二つ目の条件には含まれるため「一般」になります。65は<code>age &lt; 65</code>も偽なので、最後の「そうでなければ」に進みます。このように、<code>&lt;</code>の境界を確認すると範囲の分け方を間違えません。</p>
+              </div>
+            </details>
+            <h3>複数の条件を、正確な意味で読む</h3><p><code>A and B</code>は「AとBがどちらも成り立つとき」、<code>A or B</code>は「AとBの少なくとも一方が成り立つとき」と読みます。</p>
+            <pre class="code-block common-test-code">（1）x = 8
+（2）y = 3
+（3）もし x &gt; 0 and y &gt; 0 ならば：
+（4）｜ 表示する("xもyも正")
+（5）そうでなくもし x == 0 or y == 0 ならば：
+（6）｜ 表示する("xまたはyが0")
+（7）そうでなければ：
+（8）⎿ 表示する("xもyも0ではない")</pre>
+            <p><code>x = 8</code>、<code>y = 3</code>では、（3）の<code>and</code>の左右がともに真なので（4）を実行します。例えば<code>x = 0</code>、<code>y = 3</code>なら（3）は偽になり、（5）の<code>or</code>で少なくとも一方が真なので（6）を実行します。</p>
+            <details class="deep-dive"><summary><span class="deep-dive-label">さらに詳しく：</span>条件の重なりと抜けを数直線で確かめる</summary><div class="deep-dive-body"><p><code>score &gt; 60</code>では60が含まれず、<code>score &gt;= 60</code>では60を含みます。境界の両側へ具体的な値を代入して確かめます。</p></div></details>
+          </div>
+<!-- lecture-body:end -->
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+          </div>
+          <div class="lecture-reader-edge" data-lecture-edge="next">
+            <a href="./programming-for.html">次の節　回数を決めた反復</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/LectureNote/programming.html"},{"@type":"ListItem","position":4,"name":"条件分岐","item":"https://mei-chan-nel.com/LectureNote/programming-branch.html"}]}</script>
+  <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  <script src="../assets/term-guides.js"></script>
+  <script type="module" src="./lecture.js?v=36"></script>
+</body>
+</html>

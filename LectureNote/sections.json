@@ -1,0 +1,260 @@
+{
+  "society": {
+    "label": "情報社会",
+    "description": "情報社会の情報リテラシー、問題解決、個人情報、知的財産権を図解と具体例で学ぶ高校情報Ⅰの講義ノート。",
+    "sections": [
+      {
+        "id": "society-data",
+        "title": "データから知恵へ"
+      },
+      {
+        "id": "society-media",
+        "title": "情報の性質とメディア"
+      },
+      {
+        "id": "society-problem-solving",
+        "title": "問題発見と問題解決"
+      },
+      {
+        "id": "society-law-safety",
+        "title": "法規と安全対策"
+      },
+      {
+        "id": "society-personal-data",
+        "title": "個人情報"
+      },
+      {
+        "id": "society-privacy",
+        "title": "プライバシーと公開"
+      },
+      {
+        "id": "society-industrial-property",
+        "title": "産業財産権"
+      },
+      {
+        "id": "society-copyright",
+        "title": "著作権"
+      },
+      {
+        "id": "society-neighbouring-rights",
+        "title": "著作隣接権"
+      },
+      {
+        "id": "society-copyright-exceptions",
+        "title": "著作権の制限"
+      },
+      {
+        "id": "society-judgement",
+        "title": "情報社会の判断"
+      }
+    ]
+  },
+  "digital": {
+    "label": "デジタル",
+    "description": "2進数、情報量、文字・音・画像のデジタル化、論理回路、コンピュータの構成を図解で学ぶ高校情報Ⅰの講義ノート。",
+    "sections": [
+      {
+        "id": "digital-analog",
+        "title": "アナログとデジタル"
+      },
+      {
+        "id": "digital-bases-bits",
+        "title": "基数・ビット・バイト"
+      },
+      {
+        "id": "digital-conversion",
+        "title": "基数変換"
+      },
+      {
+        "id": "digital-signed-float-text",
+        "title": "負数・小数・文字"
+      },
+      {
+        "id": "digital-logic",
+        "title": "論理演算"
+      },
+      {
+        "id": "digital-adders",
+        "title": "加算回路"
+      },
+      {
+        "id": "digital-sound",
+        "title": "音のデジタル化"
+      },
+      {
+        "id": "digital-image",
+        "title": "画像のデジタル化"
+      },
+      {
+        "id": "digital-computer",
+        "title": "コンピュータの構成"
+      },
+      {
+        "id": "digital-performance",
+        "title": "有限桁と誤差"
+      }
+    ]
+  },
+  "network": {
+    "label": "ネットワーク",
+    "description": "LAN、TCP/IP、IPアドレス、DNS、情報システム、データベース、暗号をデータの流れで学ぶ高校情報Ⅰの講義ノート。",
+    "sections": [
+      {
+        "id": "network-scope",
+        "title": "LAN・WAN・インターネット"
+      },
+      {
+        "id": "network-processing",
+        "title": "処理モデル"
+      },
+      {
+        "id": "network-protocols",
+        "title": "プロトコルと階層"
+      },
+      {
+        "id": "network-encapsulation",
+        "title": "カプセル化"
+      },
+      {
+        "id": "network-addressing",
+        "title": "IP・MAC・NAT"
+      },
+      {
+        "id": "network-routing",
+        "title": "経路制御とパケット交換"
+      },
+      {
+        "id": "network-dns",
+        "title": "DNSとURL"
+      },
+      {
+        "id": "network-web-mail",
+        "title": "Webと電子メール"
+      },
+      {
+        "id": "network-information-systems",
+        "title": "情報システム"
+      },
+      {
+        "id": "network-database",
+        "title": "データベース"
+      },
+      {
+        "id": "network-security",
+        "title": "情報セキュリティ"
+      },
+      {
+        "id": "network-cryptography",
+        "title": "暗号と鍵交換"
+      },
+      {
+        "id": "network-signature",
+        "title": "ハッシュとデジタル署名"
+      },
+      {
+        "id": "network-integrity",
+        "title": "保全技術と安全対策"
+      }
+    ]
+  },
+  "statistics": {
+    "label": "統計",
+    "description": "尺度、代表値、分布、相関、回帰、公的統計、時系列データを具体例と図解で学ぶ高校情報Ⅰの講義ノート。",
+    "sections": [
+      {
+        "id": "statistics-scales",
+        "title": "データと尺度"
+      },
+      {
+        "id": "statistics-data-collection",
+        "title": "データの収集と整形"
+      },
+      {
+        "id": "statistics-investigation",
+        "title": "統計的探究"
+      },
+      {
+        "id": "statistics-spreadsheet",
+        "title": "表計算での処理"
+      },
+      {
+        "id": "statistics-summary",
+        "title": "代表値と散らばり"
+      },
+      {
+        "id": "statistics-graphs",
+        "title": "分布のグラフ"
+      },
+      {
+        "id": "statistics-correlation",
+        "title": "散布図と相関"
+      },
+      {
+        "id": "statistics-regression",
+        "title": "回帰と残差"
+      },
+      {
+        "id": "statistics-normal",
+        "title": "正規分布と標準化"
+      },
+      {
+        "id": "statistics-public-data",
+        "title": "公的データの分析手順"
+      },
+      {
+        "id": "statistics-time-series",
+        "title": "時系列と季節調整"
+      },
+      {
+        "id": "statistics-modeling",
+        "title": "モデル化とシミュレーション"
+      }
+    ]
+  },
+  "programming": {
+    "label": "プログラミング",
+    "description": "共通テスト用プログラム表記を中心に、変数、配列、分岐、反復、関数、フローチャート、探索・整列を学ぶ高校情報Ⅰの講義ノート。",
+    "sections": [
+      {
+        "id": "programming-common-test",
+        "title": "共通テスト用プログラム表記"
+      },
+      {
+        "id": "programming-algorithm",
+        "title": "アルゴリズムと基本構造"
+      },
+      {
+        "id": "programming-values",
+        "title": "値・変数・演算"
+      },
+      {
+        "id": "programming-branch",
+        "title": "条件分岐"
+      },
+      {
+        "id": "programming-for",
+        "title": "回数を決めた反復"
+      },
+      {
+        "id": "programming-while",
+        "title": "条件が真である間の反復"
+      },
+      {
+        "id": "programming-data-structures",
+        "title": "配列"
+      },
+      {
+        "id": "programming-functions",
+        "title": "関数"
+      },
+      {
+        "id": "programming-sort-search",
+        "title": "整列と探索"
+      },
+      {
+        "id": "programming-test",
+        "title": "テストと練習"
+      }
+    ]
+  }
+}

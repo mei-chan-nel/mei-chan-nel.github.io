@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「データベース」を学ぶ高校情報Ⅰの講義ノート。LAN、TCP/IP、IPアドレス、DNS、情報システム、データベース、暗号をデータの流れで学ぶ高校情報Ⅰの講義ノート。">
+  <meta name="theme-color" content="#11394b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="情報Ⅰ Study Atlas">
+  <meta property="og:title" content="データベース：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas">
+  <meta property="og:description" content="「データベース」を学ぶ高校情報Ⅰの講義ノート。LAN、TCP/IP、IPアドレス、DNS、情報システム、データベース、暗号をデータの流れで学ぶ高校情報Ⅰの講義ノート。">
+  <meta property="og:url" content="https://mei-chan-nel.com/LectureNote/network-database.html">
+  <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <title>データベース：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas</title>
+  <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/network-database.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+</head>
+<body data-field="network">
+  <a class="skip-link" href="#lecture-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="course-hero">
+      <h1 id="hero-title">ネットワーク</h1>
+    </header>
+
+    <div class="page-layout">
+      <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
+        <p>講義ノート</p>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><a class="course-field-link" href="./digital.html">デジタル</a><div class="course-field-group is-current"><a class="course-field-link" href="./network.html" aria-current="true">ネットワーク</a><div class="section-nav" id="section-nav"><a href="./network-scope.html" data-section-id="network-scope"><span>01</span> LAN・WAN・インターネット</a><a href="./network-processing.html" data-section-id="network-processing"><span>02</span> 処理モデル</a><a href="./network-protocols.html" data-section-id="network-protocols"><span>03</span> プロトコルと階層</a><a href="./network-encapsulation.html" data-section-id="network-encapsulation"><span>04</span> カプセル化</a><a href="./network-addressing.html" data-section-id="network-addressing"><span>05</span> IP・MAC・NAT</a><a href="./network-routing.html" data-section-id="network-routing"><span>06</span> 経路制御とパケット交換</a><a href="./network-dns.html" data-section-id="network-dns"><span>07</span> DNSとURL</a><a href="./network-web-mail.html" data-section-id="network-web-mail"><span>08</span> Webと電子メール</a><a href="./network-information-systems.html" data-section-id="network-information-systems"><span>09</span> 情報システム</a><a href="./network-database.html" data-section-id="network-database" class="is-active" aria-current="page"><span>10</span> データベース</a><a href="./network-security.html" data-section-id="network-security"><span>11</span> 情報セキュリティ</a><a href="./network-cryptography.html" data-section-id="network-cryptography"><span>12</span> 暗号と鍵交換</a><a href="./network-signature.html" data-section-id="network-signature"><span>13</span> ハッシュとデジタル署名</a><a href="./network-integrity.html" data-section-id="network-integrity"><span>14</span> 保全技術と安全対策</a></div></div><a class="course-field-link" href="./statistics.html">統計</a><a class="course-field-link" href="./programming.html">プログラミング</a></nav>
+      </aside>
+      <article class="lecture-content" id="lecture-content">
+          <div class="lecture-reader-edge" data-lecture-edge="previous">
+            <a href="./network-information-systems.html">前の節　情報システム</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+          <div data-lecture-unit="network-database">
+            <section class="lecture-section" id="network-database" aria-labelledby="network-database-title">
+              <header class="section-heading">
+                <span class="section-number">10</span>
+                <h2 id="network-database-title">データベース</h2>
+              </header>
+<!-- lecture-body:start -->
+          <div class="section-body">
+            <figure class="html-figure relational-workflow"><div class="database-stage"><span class="database-stage-label">保存</span><section><h3>正規化して三つの表へ分ける</h3><div class="database-table-cluster"><div><b>学生表</b><div class="mini-data-table two-col"><span>学生ID <em>主キー</em></span><span>氏名</span><strong class="database-blue-cell">S01</strong><span>青木</span><strong>S02</strong><span>伊藤</span><strong>S03</strong><span>加藤</span></div></div><div><b>所属表</b><div class="mini-data-table two-col"><span>学生ID <em>外部キー</em></span><span>部活ID <em>外部キー</em></span><strong class="database-blue-cell">S01</strong><strong class="database-highlight-cell">C02</strong><strong>S02</strong><strong>C01</strong><strong>S02</strong><strong>C02</strong><strong>S03</strong><strong>C01</strong></div></div><div><b>部活表</b><div class="mini-data-table three-col"><span>部活ID <em>主キー</em></span><span>部活名</span><span>顧問</span><strong>C01</strong><span>将棋部</span><span>高橋</span><strong class="database-highlight-cell">C02</strong><span class="database-highlight-cell">科学部</span><span class="database-highlight-cell">後藤</span></div></div></div><p>氏名、部活名、顧問をそれぞれ一度だけ保存し、所属だけをIDの組で記録する。</p></section></div><div class="database-join-arrow" aria-hidden="true"><b>必要なときに結合</b><span>共通するIDを対応づける ↓</span></div><div class="database-stage database-output"><span class="database-stage-label">利用</span><section><h3>結合して、読みたい一つの表に戻す</h3><div class="mini-data-table three-col"><span>氏名</span><span>部活名</span><span>顧問</span><span>青木</span><span class="database-highlight-cell">科学部</span><span class="database-highlight-cell">後藤</span><span>伊藤</span><span>将棋部</span><span>高橋</span><span>伊藤</span><span>科学部</span><span>後藤</span><span>加藤</span><span>将棋部</span><span>高橋</span></div><p>画面や帳票では、分割した表を結合して人が読みやすい結果を作る。</p></section></div><figcaption>正規化は「分けて終わり」ではない。重複を減らして安全に保存し、利用時には主キーと外部キーを使って必要な形へ結合する。</figcaption></figure>
+            <div class="table-wrap"><table class="lecture-table"><thead><tr><th>操作</th><th>意味</th><th>上の部活動データでの例</th></tr></thead><tbody><tr><td><span class="lecture-emphasis" data-term-tags="選択・射影・結合">選択</span></td><td>条件に合う行を取り出す</td><td>科学部に所属する行だけを取り出す</td></tr><tr><td><span class="lecture-emphasis" data-term-tags="選択・射影・結合">射影</span></td><td>必要な列を取り出す</td><td>氏名と部活名の列だけを表示する</td></tr><tr><td><span class="lecture-emphasis" data-term-tags="選択・射影・結合">結合</span></td><td>共通項目を使って表をつなぐ</td><td>学生ID・部活IDを対応づけ、氏名・部活名・顧問を一つの表にする</td></tr></tbody></table></div>
+            <p>行を一意に識別する列を<span class="lecture-emphasis">主キー</span>、別の表の主キーを参照する列を<span class="lecture-emphasis" data-term-tags="正規化">外部キー</span>といいます。正規化は、データの重複を減らし、追加・更新・削除時の矛盾を防ぐために表を分割する考え方です。</p>
+            <div class="warning"><strong>整合性</strong><p>型・範囲・一意性・参照関係などの制約を設け、矛盾したデータが入らないようにします。バックアップとは役割が異なります。</p></div>
+    <h3>DBMSは、データを安全に同時利用するための機能をまとめる</h3>
+    <div class="table-wrap"><table class="lecture-table"><thead><tr><th>性質</th><th>意味</th></tr></thead><tbody><tr><td>独立性</td><td>保存方法の細部をアプリケーションから切り離し、変更の影響を抑える</td></tr><tr><td>一貫性</td><td>複数の利用者が更新しても、制約を守り矛盾した状態を残さない</td></tr><tr><td>可用性</td><td>障害時のバックアップ、複製、復旧によって利用を継続しやすくする</td></tr><tr><td>機密性</td><td>認証と権限により、利用者ごとに読める・変更できる範囲を制限する</td></tr></tbody></table></div>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>トランザクションとデータベースの性質をまとめて確認する</summary>
+      <div class="deep-dive-body"><h4>複数の更新を一まとまりにするトランザクション</h4><p>複数の更新を一まとまりとして扱い、全部成功したときだけ確定する仕組みを<span class="lecture-emphasis">トランザクション</span>といいます。銀行振込で出金だけ成功し、入金が失敗した状態を残さないための考え方です。</p><h4>データベースに求められる性質</h4><div class="table-wrap"><table class="lecture-table"><thead><tr><th>性質</th><th>確かめること</th></tr></thead><tbody><tr><td>一貫性</td><td>同じ事実が矛盾した値にならない</td></tr><tr><td>独立性</td><td>保存方法を変えても利用側への影響を抑えられる</td></tr><tr><td>完全性</td><td>制約に反する不正な値を登録しない</td></tr><tr><td>機密性</td><td>権限のある利用者だけが必要な範囲へアクセスする</td></tr><tr><td>可用性・回復性</td><td>障害時に復旧し、必要な時に使える</td></tr></tbody></table></div><p>バックアップ、操作ログ、冗長化、アクセス権、トランザクションを組み合わせて実現します。どの性質をどの程度優先するかは、扱うデータと業務の停止影響で変わります。</p><h4>ACIDで、トランザクションが守る性質を分ける</h4><p><span class="lecture-emphasis">原子性</span>は一連の処理を全部実行するか全部取り消すこと、<span class="lecture-emphasis">一貫性</span>は制約を満たす状態から正しい状態へ移ること、<span class="lecture-emphasis">独立性</span>は同時処理が互いに不正な途中状態を見せないこと、<span class="lecture-emphasis">永続性</span>は確定した結果が障害後も失われないことです。頭文字からACIDと呼ばれます。</p><p>銀行振込では、出金と入金を一つのトランザクションとして扱います。処理速度や分散性との兼ね合いで実現方法は異なるため、「データベースを使えば自動的に完全」とせず、どの性質をどの範囲で保証するかを確認します。</p></div>
+    </details>
+  </div>
+<!-- lecture-body:end -->
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+          </div>
+          <div class="lecture-reader-edge" data-lecture-edge="next">
+            <a href="./network-security.html">次の節　情報セキュリティ</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"ネットワーク","item":"https://mei-chan-nel.com/LectureNote/network.html"},{"@type":"ListItem","position":4,"name":"データベース","item":"https://mei-chan-nel.com/LectureNote/network-database.html"}]}</script>
+  <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  <script src="../assets/term-guides.js"></script>
+  <script type="module" src="./lecture.js?v=36"></script>
+</body>
+</html>

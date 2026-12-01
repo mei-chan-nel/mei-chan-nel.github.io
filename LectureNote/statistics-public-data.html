@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「公的データの分析手順」を学ぶ高校情報Ⅰの講義ノート。尺度、代表値、分布、相関、回帰、公的統計、時系列データを具体例と図解で学ぶ高校情報Ⅰの講義ノート。">
+  <meta name="theme-color" content="#11394b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="情報Ⅰ Study Atlas">
+  <meta property="og:title" content="公的データの分析手順：統計｜講義ノート｜情報Ⅰ Study Atlas">
+  <meta property="og:description" content="「公的データの分析手順」を学ぶ高校情報Ⅰの講義ノート。尺度、代表値、分布、相関、回帰、公的統計、時系列データを具体例と図解で学ぶ高校情報Ⅰの講義ノート。">
+  <meta property="og:url" content="https://mei-chan-nel.com/LectureNote/statistics-public-data.html">
+  <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <title>公的データの分析手順：統計｜講義ノート｜情報Ⅰ Study Atlas</title>
+  <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/statistics-public-data.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+</head>
+<body data-field="statistics">
+  <a class="skip-link" href="#lecture-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="course-hero">
+      <h1 id="hero-title">統計</h1>
+    </header>
+
+    <div class="page-layout">
+      <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
+        <p>講義ノート</p>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><a class="course-field-link" href="./digital.html">デジタル</a><a class="course-field-link" href="./network.html">ネットワーク</a><div class="course-field-group is-current"><a class="course-field-link" href="./statistics.html" aria-current="true">統計</a><div class="section-nav" id="section-nav"><a href="./statistics-scales.html" data-section-id="statistics-scales"><span>01</span> データと尺度</a><a href="./statistics-data-collection.html" data-section-id="statistics-data-collection"><span>02</span> データの収集と整形</a><a href="./statistics-investigation.html" data-section-id="statistics-investigation"><span>03</span> 統計的探究</a><a href="./statistics-spreadsheet.html" data-section-id="statistics-spreadsheet"><span>04</span> 表計算での処理</a><a href="./statistics-summary.html" data-section-id="statistics-summary"><span>05</span> 代表値と散らばり</a><a href="./statistics-graphs.html" data-section-id="statistics-graphs"><span>06</span> 分布のグラフ</a><a href="./statistics-correlation.html" data-section-id="statistics-correlation"><span>07</span> 散布図と相関</a><a href="./statistics-regression.html" data-section-id="statistics-regression"><span>08</span> 回帰と残差</a><a href="./statistics-normal.html" data-section-id="statistics-normal"><span>09</span> 正規分布と標準化</a><a href="./statistics-public-data.html" data-section-id="statistics-public-data" class="is-active" aria-current="page"><span>10</span> 公的データの分析手順</a><a href="./statistics-time-series.html" data-section-id="statistics-time-series"><span>11</span> 時系列と季節調整</a><a href="./statistics-modeling.html" data-section-id="statistics-modeling"><span>12</span> モデル化とシミュレーション</a></div></div><a class="course-field-link" href="./programming.html">プログラミング</a></nav>
+      </aside>
+      <article class="lecture-content" id="lecture-content">
+          <div class="lecture-reader-edge" data-lecture-edge="previous">
+            <a href="./statistics-normal.html">前の節　正規分布と標準化</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+          <div data-lecture-unit="statistics-public-data">
+            <section class="lecture-section" id="statistics-public-data" aria-labelledby="statistics-public-data-title">
+              <header class="section-heading">
+                <span class="section-number">10</span>
+                <h2 id="statistics-public-data-title">公的データの分析手順</h2>
+              </header>
+<!-- lecture-body:start -->
+          <div class="section-body">
+            <figure class="html-figure"><ol class="process-list public-data-process"><li><b>問いを決める</b><span>対象・地域・時点・比較軸を明確にする</span></li><li><b>統計を探す</b><span>e-Statで調査名や作成機関を確認する</span></li><li><b>表と条件を選ぶ</b><span>項目・地域・年次・単位を絞る</span></li><li><b>定義を読む</b><span>速報／確報、暦年／年度、注記を確認する</span></li><li><b>取得・整形する</b><span>欠測、合計行、地域コード、型を整える</span></li><li><b>分析する</b><span>比較可能な指標を計算し、可視化する</span></li><li><b>解釈を残す</b><span>出典・抽出条件・加工式・限界を記録する</span></li></ol><figcaption>結果だけでなく、同じ分析を再現できるように検索・抽出・加工・解釈の道筋を残す。</figcaption></figure>
+            <p><span class="lecture-emphasis">e-Stat</span>は政府統計を分野・組織・キーワードなどから探せる総合窓口です。最初に「何を、どの地域間で、いつの時点について比べるか」を問いとして定めます。次に調査名と統計表を選び、項目・地域・年次を絞ります。似た表題でも速報・確報、暦年・年度、現在人口・常住人口など定義が違うことがあるため、表の注記とメタデータを読みます。</p>
+            <h3>例：人口10万人当たり図書館数を都道府県で比べる</h3>
+            <ol><li>社会教育調査などから都道府県別の図書館数を取得します。</li><li>同じ基準年に対応する都道府県別人口を取得します。図書館数が年度、人口が年次なら、どの時点を対応させるかを記録します。</li><li>都道府県名や地域コードで二つの表を結合します。合計行、全国行、欠測記号を通常の都道府県データへ混ぜないようにします。</li><li>各地域について次の式で指標を計算します。</li></ol>
+            <p>人口10万人当たり図書館数は、図書館数を人口で割り、100,000を掛けて求めます。単純な図書館数では人口の多い地域が大きくなりやすいため、人口を分母にして比較可能な指標へ直します。ただし、面積、交通、開館時間、蔵書数、学校図書館の扱いなどは含まれません。「利用環境」を一つの指標だけで断定せず、指標の限界を結論へ添えます。</p>
+            <div class="table-wrap"><table class="lecture-table"><thead><tr><th>残す情報</th><th>記録例</th></tr></thead><tbody><tr><td>出典</td><td>作成機関、調査名、統計表名・表番号、URL</td></tr><tr><td>抽出条件</td><td>項目、地域、年次、単位、速報・確報</td></tr><tr><td>加工</td><td>除外した行、欠測の扱い、結合キー、計算式</td></tr><tr><td>時点</td><td>データの対象時点とファイル取得日</td></tr><tr><td>解釈</td><td>結果が答える範囲、答えられない範囲、別の説明可能性</td></tr></tbody></table></div>
+            <div class="warning"><strong>割合の分母をそろえる</strong><p>高齢化率なら「65歳以上人口÷総人口」、人口当たり施設数なら「施設数÷人口」です。分子と分母の地域・年次・定義が一致していなければ、計算できても意味のある比較になりません。</p></div>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>公的統計を再現可能な形で引用する</summary>
+      <div class="deep-dive-body"><p>統計名だけでなく、表番号、系列名、地域、期間、単位、季節調整の有無、取得日、抽出条件、加工式を記録します。公表後に値が改訂される場合があるため、取得時点も重要です。</p><p>同じ名称でも定義変更や基準改定があるため、長期比較では注記と調査方法を確認します。グラフ画像だけを保存せず、元データと加工手順を一緒に残します。</p>
+    <a class="official-link" href="https://www.e-stat.go.jp/" target="_blank" rel="noopener noreferrer">
+      <span class="official-link-kicker">公式・公的資料</span>
+      <strong>政府統計の総合窓口 e-Stat</strong>
+      <small>府省の統計表を、分野・地域・時系列などから検索して取得できます。</small>
+      <b aria-hidden="true">↗</b>
+    </a>
+    <a class="official-link" href="https://www.stat.go.jp/naruhodo/index.html" target="_blank" rel="noopener noreferrer">
+      <span class="official-link-kicker">公式・公的資料</span>
+      <strong>総務省統計局 なるほど統計学園</strong>
+      <small>データの探し方、グラフ、標本調査、分析の基礎を段階的に学べます。</small>
+      <b aria-hidden="true">↗</b>
+    </a></div>
+    </details>
+
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>整然データと、縦持ち・横持ちの使い分け</summary>
+      <div class="deep-dive-body"><p><span class="lecture-emphasis">整然データ</span>では、一つの変数を一列、一つの観測を一行、一種類の観測単位を一つの表に置きます。年、地域、人口を列にした縦持ちは、年や地域を増やしても同じ構造で集計・作図しやすい形です。</p><p>年ごとに列を増やす横持ちは、人が一覧する帳票には便利ですが、列名に値が入り、処理のたびに形を変える必要が生じます。元データの意味を保った整然な表を保存し、発表用のクロス表は必要な時に作ります。</p></div>
+    </details>
+  </div>
+<!-- lecture-body:end -->
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+          </div>
+          <div class="lecture-reader-edge" data-lecture-edge="next">
+            <a href="./statistics-time-series.html">次の節　時系列と季節調整</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"統計","item":"https://mei-chan-nel.com/LectureNote/statistics.html"},{"@type":"ListItem","position":4,"name":"公的データの分析手順","item":"https://mei-chan-nel.com/LectureNote/statistics-public-data.html"}]}</script>
+  <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  <script src="../assets/term-guides.js"></script>
+  <script type="module" src="./lecture.js?v=36"></script>
+</body>
+</html>

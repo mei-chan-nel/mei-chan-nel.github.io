@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「経路制御とパケット交換」を学ぶ高校情報Ⅰの講義ノート。LAN、TCP/IP、IPアドレス、DNS、情報システム、データベース、暗号をデータの流れで学ぶ高校情報Ⅰの講義ノート。">
+  <meta name="theme-color" content="#11394b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="情報Ⅰ Study Atlas">
+  <meta property="og:title" content="経路制御とパケット交換：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas">
+  <meta property="og:description" content="「経路制御とパケット交換」を学ぶ高校情報Ⅰの講義ノート。LAN、TCP/IP、IPアドレス、DNS、情報システム、データベース、暗号をデータの流れで学ぶ高校情報Ⅰの講義ノート。">
+  <meta property="og:url" content="https://mei-chan-nel.com/LectureNote/network-routing.html">
+  <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <title>経路制御とパケット交換：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas</title>
+  <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/network-routing.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+</head>
+<body data-field="network">
+  <a class="skip-link" href="#lecture-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="course-hero">
+      <h1 id="hero-title">ネットワーク</h1>
+    </header>
+
+    <div class="page-layout">
+      <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
+        <p>講義ノート</p>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><a class="course-field-link" href="./digital.html">デジタル</a><div class="course-field-group is-current"><a class="course-field-link" href="./network.html" aria-current="true">ネットワーク</a><div class="section-nav" id="section-nav"><a href="./network-scope.html" data-section-id="network-scope"><span>01</span> LAN・WAN・インターネット</a><a href="./network-processing.html" data-section-id="network-processing"><span>02</span> 処理モデル</a><a href="./network-protocols.html" data-section-id="network-protocols"><span>03</span> プロトコルと階層</a><a href="./network-encapsulation.html" data-section-id="network-encapsulation"><span>04</span> カプセル化</a><a href="./network-addressing.html" data-section-id="network-addressing"><span>05</span> IP・MAC・NAT</a><a href="./network-routing.html" data-section-id="network-routing" class="is-active" aria-current="page"><span>06</span> 経路制御とパケット交換</a><a href="./network-dns.html" data-section-id="network-dns"><span>07</span> DNSとURL</a><a href="./network-web-mail.html" data-section-id="network-web-mail"><span>08</span> Webと電子メール</a><a href="./network-information-systems.html" data-section-id="network-information-systems"><span>09</span> 情報システム</a><a href="./network-database.html" data-section-id="network-database"><span>10</span> データベース</a><a href="./network-security.html" data-section-id="network-security"><span>11</span> 情報セキュリティ</a><a href="./network-cryptography.html" data-section-id="network-cryptography"><span>12</span> 暗号と鍵交換</a><a href="./network-signature.html" data-section-id="network-signature"><span>13</span> ハッシュとデジタル署名</a><a href="./network-integrity.html" data-section-id="network-integrity"><span>14</span> 保全技術と安全対策</a></div></div><a class="course-field-link" href="./statistics.html">統計</a><a class="course-field-link" href="./programming.html">プログラミング</a></nav>
+      </aside>
+      <article class="lecture-content" id="lecture-content">
+          <div class="lecture-reader-edge" data-lecture-edge="previous">
+            <a href="./network-addressing.html">前の節　IP・MAC・NAT</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+          <div data-lecture-unit="network-routing">
+            <section class="lecture-section" id="network-routing" aria-labelledby="network-routing-title">
+              <header class="section-heading">
+                <span class="section-number">06</span>
+                <h2 id="network-routing-title">経路制御とパケット交換</h2>
+              </header>
+<!-- lecture-body:start -->
+          <div class="section-body">
+            <figure class="raster-figure"><video class="lecture-animation" width="1600" height="900" style="--media-aspect: 1600 / 900" preload="none" controls loop muted playsinline poster="../assets/lecture-v2/network/packet-routing.poster.png" aria-label="網状に接続された複数のルータが、経路表を参照しながらパケットを一台ずつ中継するアニメーション"><source src="../assets/lecture-v2/network/packet-routing.webm" type="video/webm"><source src="../assets/lecture-v2/network/packet-routing.mp4" type="video/mp4"><img src="../assets/lecture-v2/network/packet-routing.gif" alt="網状に接続された複数のルータが、経路表を参照しながらパケットを一台ずつ中継するアニメーション" width="1600" height="900" loading="lazy" decoding="async"></video><figcaption>灰色のリンクは代替経路。青くなったリンクが今回通った経路で、橙のパケットが<span id="keyword-network-router">ルータ</span>ごとに受け渡される。</figcaption></figure>
+            <p>インターネットの中継網では、ルータ同士が一本の直線ではなく<span class="lecture-emphasis">網状</span>に接続されています。あるリンクやルータが使えない場合でも別経路を選べるようにし、通信量や管理方針に応じて経路を変えられるためです。すべてのルータがすべての端末を直接知っているのではなく、宛先IPアドレスの範囲と「次に渡すルータ」を対応づけた<span class="lecture-emphasis" data-term-tags="ルータ">経路表</span>を使います。</p>
+            <div class="step-flow" style="--steps:4"><article class="step-item"><b>1 分割</b><p>送るデータを扱いやすい大きさのパケットに分ける。</p></article><article class="step-item"><b>2 判定</b><p>ルータが宛先IPと経路表を照合する。</p></article><article class="step-item"><b>3 中継</b><p>選んだ次のルータへパケットを渡す。</p></article><article class="step-item"><b>4 再構成</b><p>受信側が届いたデータを正しい順序へ戻す。</p></article></div>
+            <p>通信前に送信者と受信者の間の一本の回線を占有するのではなく、複数の通信が回線を共有し、パケット単位で転送する方式を<span class="lecture-emphasis" data-term-tags="パケット交換方式|パケット">パケット交換</span>といいます。各パケットは同じ経路を通るとは限らず、混雑や障害で別経路になる場合があります。TCPを使う通信では、欠落や順序の入替えを検出し、必要に応じて再送・並べ替えを行います。</p>
+            <div class="mini-quiz"><b>確認：</b>ルータが決めるのは「最終サーバへ至る全ルータ列」ではなく、経路表に基づく<span class="lecture-emphasis">次の中継先</span>です。</div>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>経路表と動的経路制御</summary>
+      <div class="deep-dive-body"><p>ルータは宛先ネットワークと次に渡す相手を記録した<span class="lecture-emphasis" data-term-tags="ルータ">経路表</span>を参照します。小さなネットワークでは手作業で設定できますが、インターネットではルータ同士が到達可能な経路情報を交換し、変化へ対応します。</p><p>経路は物理的な最短距離だけでなく、回線の速度、混雑、管理方針、障害などによって選ばれます。同じ通信のパケットが常に完全に同じ道を通るとは限りません。</p></div>
+    </details>
+
+
+  </div>
+<!-- lecture-body:end -->
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+          </div>
+          <div class="lecture-reader-edge" data-lecture-edge="next">
+            <a href="./network-dns.html">次の節　DNSとURL</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"ネットワーク","item":"https://mei-chan-nel.com/LectureNote/network.html"},{"@type":"ListItem","position":4,"name":"経路制御とパケット交換","item":"https://mei-chan-nel.com/LectureNote/network-routing.html"}]}</script>
+  <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  <script src="../assets/term-guides.js"></script>
+  <script type="module" src="./lecture.js?v=36"></script>
+</body>
+</html>

@@ -167,6 +167,8 @@ python scripts/generate_video_pages.py
 
 ## 講義ノートとサイトマップ
 
+分野名・節名・順番は `LectureNote/sections.json` で管理します。節のIDは公開URLのファイル名に使います。並べ替えや改題のときもIDを維持してください。各節の教材は対応するHTMLの `lecture-body` マーカー内に一度だけ置きます。生成スクリプトはそこから本文を保持しつつ、ページの共通部分・目次・旧アンカーの対応表・前後のリンクを更新します。
+
 ```powershell
 node scripts/build_lecture_pages.mjs
 python scripts/update_sitemap.py --app-root <info1-quiz-appのリポジトリルート>
@@ -174,6 +176,8 @@ python scripts/update_sitemap.py --app-root <info1-quiz-appのリポジトリル
 
 `--check` を付けると生成物を変更せず整合性を検査できます。サイトマップはポータルとアプリのビルドレポートから、現行の公開URLだけを組み立てます。
 サイトマップを更新すると、両リポジトリのHTMLページ名と共通アイコンも正規化します。各生成処理からサイトマップを更新する運用を続けてください。
+
+ローカルプレビューを起動し、Playwrightを利用できる環境で `node --test scripts/lecture-browser-check.mjs` を実行すると、旧URL・JavaScript無効時・双方向スクロール・広告・用語解説の連結を確認できます。
 
 ## 用語解説
 

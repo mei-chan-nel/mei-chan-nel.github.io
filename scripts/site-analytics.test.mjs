@@ -128,6 +128,14 @@ test("portal and mock app load analytics once; local statistics and embedded exa
     if (!/<head\b/u.test(html)) continue;
     const tags = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/gu)];
     const analytics = tags.filter((match) => new URL(match[1], file).pathname === analyticsFile.pathname);
+    if (html.includes('id="lecture-legacy-anchors"')) {
+      // The contents page records a visit only if it keeps the visitor here.
+      assert.equal(analytics.length, 0, file.pathname);
+      const indexScript = tags.find((match) => match[1] === "./lecture-index.js");
+      assert.ok(indexScript, file.pathname);
+      assert.match(readFileSync(new URL(indexScript[1], file), "utf8"), /import\("\.\.\/assets\/site-analytics\.js\?v=/u);
+      continue;
+    }
     if (["lab/statistics/", "mock-exams/"].some(path => file.pathname.startsWith(new URL(path, root).pathname)) && file.pathname !== new URL("mock-exams/index.html", root).pathname) {
       assert.equal(analytics.length, 0, file.pathname);
       assert.doesNotMatch(html, /googletagmanager|gtag\(/u, file.pathname);

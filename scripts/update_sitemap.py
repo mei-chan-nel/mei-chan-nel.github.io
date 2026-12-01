@@ -28,6 +28,14 @@ def app_public_url(relative: str) -> str:
     return f"{SITE_ORIGIN}info1-quiz-app/{relative}"
 
 
+def lecture_page_paths(*, sections_only: bool = False) -> list[str]:
+    fields = json.loads((ROOT / "LectureNote" / "sections.json").read_text(encoding="utf-8"))
+    section_paths = [f"LectureNote/{section['id']}.html" for field in fields.values() for section in field["sections"]]
+    if sections_only:
+        return section_paths
+    return ["LectureNote/index.html", *(f"LectureNote/{field}.html" for field in fields), *section_paths]
+
+
 def read_portal_urls() -> list[str]:
     paths = [
         "index.html",
@@ -37,12 +45,7 @@ def read_portal_urls() -> list[str]:
         "sitemap.html",
         "terms/index.html",
         "books/index.html",
-        "LectureNote/index.html",
-        "LectureNote/society.html",
-        "LectureNote/digital.html",
-        "LectureNote/network.html",
-        "LectureNote/statistics.html",
-        "LectureNote/programming.html",
+        *lecture_page_paths(),
         "program-trace/index.html",
         "mock-exams/index.html",
         "program-trace/studio/index.html",

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「統計的探究」を学ぶ高校情報Ⅰの講義ノート。尺度、代表値、分布、相関、回帰、公的統計、時系列データを具体例と図解で学ぶ高校情報Ⅰの講義ノート。">
+  <meta name="theme-color" content="#11394b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="情報Ⅰ Study Atlas">
+  <meta property="og:title" content="統計的探究：統計｜講義ノート｜情報Ⅰ Study Atlas">
+  <meta property="og:description" content="「統計的探究」を学ぶ高校情報Ⅰの講義ノート。尺度、代表値、分布、相関、回帰、公的統計、時系列データを具体例と図解で学ぶ高校情報Ⅰの講義ノート。">
+  <meta property="og:url" content="https://mei-chan-nel.com/LectureNote/statistics-investigation.html">
+  <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <title>統計的探究：統計｜講義ノート｜情報Ⅰ Study Atlas</title>
+  <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/statistics-investigation.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+</head>
+<body data-field="statistics">
+  <a class="skip-link" href="#lecture-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="course-hero">
+      <h1 id="hero-title">統計</h1>
+    </header>
+
+    <div class="page-layout">
+      <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
+        <p>講義ノート</p>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><a class="course-field-link" href="./digital.html">デジタル</a><a class="course-field-link" href="./network.html">ネットワーク</a><div class="course-field-group is-current"><a class="course-field-link" href="./statistics.html" aria-current="true">統計</a><div class="section-nav" id="section-nav"><a href="./statistics-scales.html" data-section-id="statistics-scales"><span>01</span> データと尺度</a><a href="./statistics-data-collection.html" data-section-id="statistics-data-collection"><span>02</span> データの収集と整形</a><a href="./statistics-investigation.html" data-section-id="statistics-investigation" class="is-active" aria-current="page"><span>03</span> 統計的探究</a><a href="./statistics-spreadsheet.html" data-section-id="statistics-spreadsheet"><span>04</span> 表計算での処理</a><a href="./statistics-summary.html" data-section-id="statistics-summary"><span>05</span> 代表値と散らばり</a><a href="./statistics-graphs.html" data-section-id="statistics-graphs"><span>06</span> 分布のグラフ</a><a href="./statistics-correlation.html" data-section-id="statistics-correlation"><span>07</span> 散布図と相関</a><a href="./statistics-regression.html" data-section-id="statistics-regression"><span>08</span> 回帰と残差</a><a href="./statistics-normal.html" data-section-id="statistics-normal"><span>09</span> 正規分布と標準化</a><a href="./statistics-public-data.html" data-section-id="statistics-public-data"><span>10</span> 公的データの分析手順</a><a href="./statistics-time-series.html" data-section-id="statistics-time-series"><span>11</span> 時系列と季節調整</a><a href="./statistics-modeling.html" data-section-id="statistics-modeling"><span>12</span> モデル化とシミュレーション</a></div></div><a class="course-field-link" href="./programming.html">プログラミング</a></nav>
+      </aside>
+      <article class="lecture-content" id="lecture-content">
+          <div class="lecture-reader-edge" data-lecture-edge="previous">
+            <a href="./statistics-data-collection.html">前の節　データの収集と整形</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+          <div data-lecture-unit="statistics-investigation">
+            <section class="lecture-section" id="statistics-investigation" aria-labelledby="statistics-investigation-title">
+              <header class="section-heading">
+                <span class="section-number">03</span>
+                <h2 id="statistics-investigation-title">統計的探究</h2>
+              </header>
+<!-- lecture-body:start -->
+          <div class="section-body">
+            <div class="step-flow" style="--steps:4"><article class="step-item"><b>1 問い</b><p>対象・比較・期間を具体化する。</p></article><article class="step-item"><b>2 計画</b><p>必要な変数、母集団、標本、方法を決める。</p></article><article class="step-item"><b>3 分析</b><p>分布・関係・時間変化を可視化する。</p></article><article class="step-item"><b>4 結論</b><p>根拠と限界を添えて伝える。</p></article></div>
+            <p>調べたい対象全体を<span class="lecture-emphasis">母集団</span>、実際に観測する一部を<span class="lecture-emphasis" data-term-tags="標本調査">標本</span>といいます。母集団を偏りなく推測するには、標本の抽出方法が重要です。</p>
+            <div class="warning"><strong><span id="keyword-statistics-bias">バイアス</span>を減らす</strong><p>回答しやすい人だけを集める、質問文が結論を誘導する、欠測した回答を都合よく除くなどは結果を歪めます。収集方法と除外基準を記録します。</p></div>
+    <h3>問題解決の各段階で、前の判断へ戻る</h3>
+    <p>統計的探究は一方向ではありません。グラフを作って<span id="keyword-statistics-outlier">外れ値</span>に気付けば収集条件へ戻り、結論が問いへ答えていなければ問いを修正します。結果だけでなく、途中で何を変更したかを記録します。</p>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>相関を調べる観察研究と因果を確かめる実験</summary>
+      <div class="deep-dive-body"><p>観察データで二つの変数が一緒に変化しても、第三の変数が両方へ影響している可能性があります。因果効果を確かめるには、比較する群以外の条件をそろえ、対象を無作為に割り付ける実験が有効です。</p><p>人を対象とする実験では、危険や不利益を説明し、同意を得て、途中でやめられるようにします。学校で実施できない場合は、観察研究の限界を明示して結論を狭くします。</p></div>
+    </details>
+
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span><span id="keyword-statistics-random-sampling">無作為抽出</span>にも、目的に応じた設計がある</summary>
+      <div class="deep-dive-body"><div class="table-wrap"><table class="lecture-table"><thead><tr><th>方法</th><th>選び方</th><th>向く場面</th></tr></thead><tbody><tr><td>単純無作為抽出</td><td>母集団から等しい確率で選ぶ</td><td>完全な名簿があり、母集団が比較的均質</td></tr><tr><td>系統抽出</td><td>無作為な開始点から一定間隔で選ぶ</td><td>並んだ名簿から効率よく抽出</td></tr><tr><td>層化抽出</td><td>学年や地域などの層ごとに選ぶ</td><td>重要な小集団を確実に含めたい</td></tr><tr><td>集落抽出</td><td>学校や地区などの集団を選び、その中を調べる</td><td>対象が広く分散し、移動費を抑えたい</td></tr></tbody></table></div><p>抽出方法に合わせた推定が必要です。集めやすい人へ声をかけただけの便宜抽出は、件数が多くても母集団を代表するとは限りません。</p></div>
+    </details>
+  </div>
+<!-- lecture-body:end -->
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+          </div>
+          <div class="lecture-reader-edge" data-lecture-edge="next">
+            <a href="./statistics-spreadsheet.html">次の節　表計算での処理</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"統計","item":"https://mei-chan-nel.com/LectureNote/statistics.html"},{"@type":"ListItem","position":4,"name":"統計的探究","item":"https://mei-chan-nel.com/LectureNote/statistics-investigation.html"}]}</script>
+  <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  <script src="../assets/term-guides.js"></script>
+  <script type="module" src="./lecture.js?v=36"></script>
+</body>
+</html>

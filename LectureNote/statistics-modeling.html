@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「モデル化とシミュレーション」を学ぶ高校情報Ⅰの講義ノート。尺度、代表値、分布、相関、回帰、公的統計、時系列データを具体例と図解で学ぶ高校情報Ⅰの講義ノート。">
+  <meta name="theme-color" content="#11394b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="情報Ⅰ Study Atlas">
+  <meta property="og:title" content="モデル化とシミュレーション：統計｜講義ノート｜情報Ⅰ Study Atlas">
+  <meta property="og:description" content="「モデル化とシミュレーション」を学ぶ高校情報Ⅰの講義ノート。尺度、代表値、分布、相関、回帰、公的統計、時系列データを具体例と図解で学ぶ高校情報Ⅰの講義ノート。">
+  <meta property="og:url" content="https://mei-chan-nel.com/LectureNote/statistics-modeling.html">
+  <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <title>モデル化とシミュレーション：統計｜講義ノート｜情報Ⅰ Study Atlas</title>
+  <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/statistics-modeling.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+</head>
+<body data-field="statistics">
+  <a class="skip-link" href="#lecture-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="course-hero">
+      <h1 id="hero-title">統計</h1>
+    </header>
+
+    <div class="page-layout">
+      <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
+        <p>講義ノート</p>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><a class="course-field-link" href="./digital.html">デジタル</a><a class="course-field-link" href="./network.html">ネットワーク</a><div class="course-field-group is-current"><a class="course-field-link" href="./statistics.html" aria-current="true">統計</a><div class="section-nav" id="section-nav"><a href="./statistics-scales.html" data-section-id="statistics-scales"><span>01</span> データと尺度</a><a href="./statistics-data-collection.html" data-section-id="statistics-data-collection"><span>02</span> データの収集と整形</a><a href="./statistics-investigation.html" data-section-id="statistics-investigation"><span>03</span> 統計的探究</a><a href="./statistics-spreadsheet.html" data-section-id="statistics-spreadsheet"><span>04</span> 表計算での処理</a><a href="./statistics-summary.html" data-section-id="statistics-summary"><span>05</span> 代表値と散らばり</a><a href="./statistics-graphs.html" data-section-id="statistics-graphs"><span>06</span> 分布のグラフ</a><a href="./statistics-correlation.html" data-section-id="statistics-correlation"><span>07</span> 散布図と相関</a><a href="./statistics-regression.html" data-section-id="statistics-regression"><span>08</span> 回帰と残差</a><a href="./statistics-normal.html" data-section-id="statistics-normal"><span>09</span> 正規分布と標準化</a><a href="./statistics-public-data.html" data-section-id="statistics-public-data"><span>10</span> 公的データの分析手順</a><a href="./statistics-time-series.html" data-section-id="statistics-time-series"><span>11</span> 時系列と季節調整</a><a href="./statistics-modeling.html" data-section-id="statistics-modeling" class="is-active" aria-current="page"><span>12</span> モデル化とシミュレーション</a></div></div><a class="course-field-link" href="./programming.html">プログラミング</a></nav>
+      </aside>
+      <article class="lecture-content" id="lecture-content">
+          <div class="lecture-reader-edge" data-lecture-edge="previous">
+            <a href="./statistics-time-series.html">前の節　時系列と季節調整</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+          <div data-lecture-unit="statistics-modeling">
+            <section class="lecture-section" id="statistics-modeling" aria-labelledby="statistics-modeling-title">
+              <header class="section-heading">
+                <span class="section-number">12</span>
+                <h2 id="statistics-modeling-title">モデル化とシミュレーション</h2>
+              </header>
+<!-- lecture-body:start -->
+          <div class="section-body">
+      <p><span class="lecture-emphasis">モデル化</span>は、現実の対象から目的に関係する要素と関係を取り出し、図、表、数式、プログラムなどで表すことです。モデルを使って時間変化や多数回の試行を再現し、結果を調べることを<span class="lecture-emphasis">シミュレーション</span>といいます。</p>
+      <div class="table-wrap"><table class="lecture-table"><thead><tr><th>分類</th><th>意味</th><th>例</th></tr></thead><tbody><tr><td>静的／動的</td><td>時間変化を扱わない／扱う</td><td>組織図／人口変化</td></tr><tr><td>確定的／確率的</td><td>同じ入力なら同じ結果／乱数などで結果が変わる</td><td>複利計算／待ち行列</td></tr><tr><td>連続／離散</td><td>状態が連続的／決まった時点・個数で変化</td><td>物体運動／レジ待ち人数</td></tr><tr><td>数理／図的</td><td>式で関係を表す／構造や流れを図で表す</td><td>回帰式／状態遷移図</td></tr></tbody></table></div>
+      <ol><li>目的と評価指標を決めます。</li><li>変数、初期値、変化の規則、仮定を定めます。</li><li>実データや既知の条件でモデルが妥当か確かめます。</li><li>一つずつ条件を変え、結果の感度やばらつきを調べます。</li><li>現実へ戻して解釈し、モデルに含めなかった要因を示します。</li></ol>
+      <div class="practice"><strong>例：待ち行列</strong><p>到着間隔と処理時間を乱数で変え、窓口数ごとの平均待ち時間を比べます。窓口を増やす費用とのトレードオフまで含めて判断します。</p></div>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>モンテカルロ法と乱数</summary>
+      <div class="deep-dive-body"><p><span class="lecture-emphasis" data-term-tags="シミュレーション">モンテカルロ法</span>は、確率に従う試行を多数回繰り返して、面積、確率、期待値などを近似する方法です。乱数で正方形内へ点を打ち、円内に入った割合から円周率を近似する例があります。</p><p>コンピュータの疑似乱数は決定的な計算で作られます。同じシードなら同じ列を再現でき、検証に便利です。試行回数を増やすと偶然のばらつきは小さくなりますが、モデルの仮定が誤っていれば正しい現実予測にはなりません。</p></div>
+    </details>
+
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>モデルの妥当性を、別のデータと感度分析で確かめる</summary>
+      <div class="deep-dive-body"><p>モデルを作ったデータへよく合うだけでは、未知の状況を説明できるとは限りません。一部のデータを検証用として残し、予測と実測のずれを比べます。</p><p>初期値や係数を少し変えて結果がどの程度変わるか調べる<span class="lecture-emphasis">感度分析</span>も重要です。小さな変更で結論が大きく変わるなら、その仮定を正確に決める必要があります。モデルが合わない時は、係数だけでなく、含めなかった要因や関係の形を見直します。</p></div>
+    </details>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>待ち行列では平均だけでなく、混雑の偏りを見る</summary>
+      <div class="deep-dive-body"><p>到着間隔と処理時間が同じ平均でも、ばらつきが大きいと長い待ち時間が発生しやすくなります。平均待ち時間だけでなく、最大値、一定時間以上待つ割合、窓口の稼働率も記録します。</p><p>窓口を増やせば待ち時間は減りますが、費用や人員が増えます。複数条件を同じ乱数系列で比較し、偶然の差を抑えながらトレードオフを調べます。</p></div>
+    </details>
+  </div>
+<!-- lecture-body:end -->
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+<!-- lecture-supplement:start -->
+<aside class="lecture-section"><h2>操作して確かめる：統計・データ分析ラボ</h2><p>点を動かす、集団を分ける、抽出を繰り返す。<a href="../lab/statistics/">9つの統計ラボ</a>で試し、<a href="../lab/statistics/projects/">学習時間と得点の分析課題</a>で複数の見方を組み合わせましょう。</p></aside>
+<!-- lecture-supplement:end -->
+          </div>
+          <div class="lecture-reader-edge" data-lecture-edge="next" hidden>
+            <a>次の節</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"統計","item":"https://mei-chan-nel.com/LectureNote/statistics.html"},{"@type":"ListItem","position":4,"name":"モデル化とシミュレーション","item":"https://mei-chan-nel.com/LectureNote/statistics-modeling.html"}]}</script>
+  <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  <script src="../assets/term-guides.js"></script>
+  <script type="module" src="./lecture.js?v=36"></script>
+</body>
+</html>

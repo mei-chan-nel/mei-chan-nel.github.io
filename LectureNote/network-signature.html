@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「ハッシュとデジタル署名」を学ぶ高校情報Ⅰの講義ノート。LAN、TCP/IP、IPアドレス、DNS、情報システム、データベース、暗号をデータの流れで学ぶ高校情報Ⅰの講義ノート。">
+  <meta name="theme-color" content="#11394b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="情報Ⅰ Study Atlas">
+  <meta property="og:title" content="ハッシュとデジタル署名：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas">
+  <meta property="og:description" content="「ハッシュとデジタル署名」を学ぶ高校情報Ⅰの講義ノート。LAN、TCP/IP、IPアドレス、DNS、情報システム、データベース、暗号をデータの流れで学ぶ高校情報Ⅰの講義ノート。">
+  <meta property="og:url" content="https://mei-chan-nel.com/LectureNote/network-signature.html">
+  <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <title>ハッシュとデジタル署名：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas</title>
+  <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/network-signature.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+</head>
+<body data-field="network">
+  <a class="skip-link" href="#lecture-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="course-hero">
+      <h1 id="hero-title">ネットワーク</h1>
+    </header>
+
+    <div class="page-layout">
+      <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
+        <p>講義ノート</p>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><a class="course-field-link" href="./digital.html">デジタル</a><div class="course-field-group is-current"><a class="course-field-link" href="./network.html" aria-current="true">ネットワーク</a><div class="section-nav" id="section-nav"><a href="./network-scope.html" data-section-id="network-scope"><span>01</span> LAN・WAN・インターネット</a><a href="./network-processing.html" data-section-id="network-processing"><span>02</span> 処理モデル</a><a href="./network-protocols.html" data-section-id="network-protocols"><span>03</span> プロトコルと階層</a><a href="./network-encapsulation.html" data-section-id="network-encapsulation"><span>04</span> カプセル化</a><a href="./network-addressing.html" data-section-id="network-addressing"><span>05</span> IP・MAC・NAT</a><a href="./network-routing.html" data-section-id="network-routing"><span>06</span> 経路制御とパケット交換</a><a href="./network-dns.html" data-section-id="network-dns"><span>07</span> DNSとURL</a><a href="./network-web-mail.html" data-section-id="network-web-mail"><span>08</span> Webと電子メール</a><a href="./network-information-systems.html" data-section-id="network-information-systems"><span>09</span> 情報システム</a><a href="./network-database.html" data-section-id="network-database"><span>10</span> データベース</a><a href="./network-security.html" data-section-id="network-security"><span>11</span> 情報セキュリティ</a><a href="./network-cryptography.html" data-section-id="network-cryptography"><span>12</span> 暗号と鍵交換</a><a href="./network-signature.html" data-section-id="network-signature" class="is-active" aria-current="page"><span>13</span> ハッシュとデジタル署名</a><a href="./network-integrity.html" data-section-id="network-integrity"><span>14</span> 保全技術と安全対策</a></div></div><a class="course-field-link" href="./statistics.html">統計</a><a class="course-field-link" href="./programming.html">プログラミング</a></nav>
+      </aside>
+      <article class="lecture-content" id="lecture-content">
+          <div class="lecture-reader-edge" data-lecture-edge="previous">
+            <a href="./network-cryptography.html">前の節　暗号と鍵交換</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+          <div data-lecture-unit="network-signature">
+            <section class="lecture-section" id="network-signature" aria-labelledby="network-signature-title">
+              <header class="section-heading">
+                <span class="section-number">13</span>
+                <h2 id="network-signature-title">ハッシュとデジタル署名</h2>
+              </header>
+<!-- lecture-body:start -->
+          <div class="section-body">
+            <p><span class="lecture-emphasis"><span id="keyword-network-digital-signature">デジタル署名</span></span>は一つの固定された計算方法の名前ではなく、署名者だけが使える秘密鍵で署名を生成し、対応する公開鍵で検証する仕組みの総称です。RSA署名、ECDSA、EdDSAなど複数の方式があり、内部の計算手順は同じではありません。</p>
+            <p><span class="lecture-emphasis" data-term-tags="ハッシュ値">ハッシュ関数</span>は、長さの異なる入力から一定長の<span class="lecture-emphasis">ハッシュ値</span>を計算します。ハッシュ値から元の本文を復元することが難しく、入力が少し変わると出力が大きく変わる性質を利用します。多くの署名方式では本文のハッシュ値を使って効率よく署名しますが、「ハッシュ値を秘密鍵で暗号化して、公開鍵で元へ戻す」とだけ説明できるのはRSAに寄ったモデルであり、デジタル署名全体の定義ではありません。</p>
+            <figure class="raster-figure"><picture><source srcset="../assets/lecture-v2/network/digital-signature.webp" type="image/webp"><img src="../assets/lecture-v2/network/digital-signature.png?v=3" alt="署名者側を1から4まで左から右へ進み、受信者側では5から6と7へ分かれ、6の要約値Bと7で確認した署名側の要約値Aを8で比較して9の結果を得る流れ" width="1800" height="1400" loading="lazy" decoding="async"></picture><figcaption>受信側は、5→6と、届いた署名→7を別々に処理する。6で計算した要約値Bと7で確認した署名側の要約値Aを8で比較し、9で結果を示す。</figcaption></figure>
+            <ol><li><strong>本文：</strong>署名の対象となる本文を用意します。</li><li><strong>ハッシュ関数：</strong>本文から要約値Aを計算します。</li><li><strong>署名生成：</strong>要約値Aと署名者の秘密鍵を署名生成アルゴリズムへ入力し、デジタル署名を作ります。</li><li><strong>送信：</strong>本文とデジタル署名を受信者へ送ります。</li><li><strong>受信した本文：</strong>受信者が、送られてきた本文を受け取ります。</li><li><strong>要約値Bを計算：</strong>受信した本文から同じハッシュ関数で要約値Bを計算します。</li><li><strong>署名側の要約値Aを確認：</strong>届いたデジタル署名を署名者の公開鍵で検証し、学習用のモデルでは署名側の要約値Aを取り出して確認します。</li><li><strong>AとBを比較：</strong>6で計算した要約値Bと、7で確認した要約値Aが一致するかを比較します。</li><li><strong>結果：</strong>一致すれば、署名後に本文が変わっておらず、対応する秘密鍵で署名されたと判断できます。一致しなければ無効です。公開鍵が本当に署名者のものかは、証明書など別の方法で確かめます。</li></ol>
+            <p>検証に成功すれば、対応する秘密鍵によって署名が作られたことと、署名後に本文が変わっていないことを確認できます。ただし、秘密鍵が盗まれていないことや、公開鍵が本当に本人のものかは、署名の計算だけでは分かりません。公開鍵証明書、組織内の信頼できる配布、フィンガープリントの照合などが必要です。</p>
+            <div class="table-wrap"><table class="lecture-table"><thead><tr><th>確認できること</th><th>確認できないこと</th></tr></thead><tbody><tr><td>署名後に本文が改ざんされていないこと（完全性）</td><td>本文を第三者に読まれないこと（機密性）</td></tr><tr><td>署名に使った秘密鍵の保有者に由来すること（真正性）</td><td>公開鍵が本当に本人のものか。これは証明書などで別に確認する</td></tr></tbody></table></div>
+            <div class="warning"><strong>「秘密鍵で暗号化する」の単純な逆操作ではない</strong><p>学習上は鍵の向きを対比することがありますが、実際のデジタル署名は署名専用の方式・ハッシュ・書式を組み合わせます。暗号化と署名は目的も安全性の条件も別です。</p></div>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>署名方式によって、ハッシュの扱いも異なる</summary>
+      <div class="deep-dive-body"><p>多くのデジタル署名は、本文の要約値を作ってから署名する「ハッシュして署名する」考え方で説明できます。ただし、標準化された署名方式にはRSA署名、ECDSA、EdDSAなどがあり、鍵や乱数、ハッシュ関数の使い方、署名データの作り方は同じではありません。</p><p>したがって、一般説明では「署名生成アルゴリズムが本文と秘密鍵を使って署名を作り、検証アルゴリズムが本文・署名・公開鍵を使って有効性を判定する」と捉えます。「秘密鍵で暗号化したハッシュ値を公開鍵で復号する」は、RSAに寄せた学習モデルとして範囲を限定します。</p>
+    <a class="official-link" href="https://csrc.nist.gov/pubs/fips/186-5/final" target="_blank" rel="noopener noreferrer">
+      <span class="official-link-kicker">公式・公的資料</span>
+      <strong>NIST FIPS 186-5 Digital Signature Standard</strong>
+      <small>RSA・ECDSA・EdDSAなど、署名生成・検証に使われる方式を標準文書で確認できます。</small>
+      <b aria-hidden="true">↗</b>
+    </a></div>
+    </details>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>公開鍵の本人確認と、署名を長く検証する仕組み</summary>
+      <div class="deep-dive-body"><p>証明書、組織内の鍵配布、対面確認などで公開鍵と本人を結び付けます。秘密鍵を失効させた時刻や、署名時刻を第三者が証明するタイムスタンプも、長期的な検証に関係します。</p></div>
+    </details>
+  </div>
+<!-- lecture-body:end -->
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+          </div>
+          <div class="lecture-reader-edge" data-lecture-edge="next">
+            <a href="./network-integrity.html">次の節　保全技術と安全対策</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"ネットワーク","item":"https://mei-chan-nel.com/LectureNote/network.html"},{"@type":"ListItem","position":4,"name":"ハッシュとデジタル署名","item":"https://mei-chan-nel.com/LectureNote/network-signature.html"}]}</script>
+  <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  <script src="../assets/term-guides.js"></script>
+  <script type="module" src="./lecture.js?v=36"></script>
+</body>
+</html>

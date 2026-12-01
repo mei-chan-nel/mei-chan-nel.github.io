@@ -3,17 +3,22 @@ const LOAD_AHEAD_PX = 450;
 const ACTIVE_MARGIN_PX = 20;
 const MAX_CACHED_PAGES = 4;
 
-export function startContentReader({ first, end, selectNext, prepare, onMount, onActive, onViewportChange, onStatus, onDispose }) {
+export function startContentReader({
+  first, start, end, selectPrevious, selectNext, prepare, onMount, onActive, onViewportChange, onStatus, onDispose,
+}) {
   const articles = [first];
+  const next = { name: "next", edge: end, select: selectNext };
+  const previous = start && selectPrevious ? { name: "previous", edge: start, select: selectPrevious } : null;
+  const directions = previous ? [previous, next] : [next];
   const cache = new Map();
   let activeIndex = 0;
-  let pending = null;
-  let ready = null;
-  let stopReason = null;
   let frame = 0;
   let sequence = 0;
   let disposed = false;
-  let loadingTimer = 0;
+  let previousRequested = false;
+  let lastScrollY = window.scrollY;
+  let prependedAtScrollY;
+  let touchStartY = null;
 
   function schedule() {
     if (!frame && !disposed && !document.hidden) frame = requestAnimationFrame(update);
@@ -24,12 +29,13 @@ export function startContentReader({ first, end, selectNext, prepare, onMount, o
     if (document.hidden) return;
     const readingLine = window.innerHeight * 0.35;
     const active = articles[activeIndex];
-    const next = articles[activeIndex + 1];
+    const nextArticle = articles[activeIndex + 1];
     const searchLine = active.element.getBoundingClientRect().top > readingLine + ACTIVE_MARGIN_PX
       ? readingLine + ACTIVE_MARGIN_PX
       : readingLine - ACTIVE_MARGIN_PX;
 
-    if (searchLine > readingLine || next?.element.getBoundingClientRect().top <= searchLine) {
+    if (window.scrollY !== prependedAtScrollY
+      && (searchLine > readingLine || nextArticle?.element.getBoundingClientRect().top <= searchLine)) {
       let low = 0;
       let high = articles.length - 1;
       while (low < high) {
@@ -42,37 +48,69 @@ export function startContentReader({ first, end, selectNext, prepare, onMount, o
 
     onViewportChange?.();
 
-    const nearEnd = end.getBoundingClientRect().top <= window.innerHeight + LOAD_AHEAD_PX;
-    if (nearEnd && ready) {
-      if (ready.key === articles[activeIndex].key) {
-        reconsider();
+    for (const direction of directions) updateEdge(direction);
+  }
+
+  function updateEdge(direction) {
+    const isPrevious = direction === previous;
+    const edgeTop = direction.edge.getBoundingClientRect().top;
+    const near = isPrevious
+      ? previousRequested && edgeTop >= -LOAD_AHEAD_PX && edgeTop <= window.innerHeight
+      : edgeTop <= window.innerHeight + LOAD_AHEAD_PX;
+
+    if (near && direction.ready) {
+      const added = direction.ready;
+      if (added.key === articles[activeIndex].key) {
+        reset(direction);
         return;
       }
-      const added = ready;
-      ready = null;
-      onMount?.(added);
-      end.before(added.element);
-      articles.push(added);
+      direction.ready = null;
+      if (isPrevious) {
+        prepend(added, direction.edge);
+        previousRequested = false;
+      } else {
+        direction.edge.before(added.element);
+        articles.push(added);
+        onMount?.(added);
+      }
       schedule();
     }
 
-    if (!ready && !pending && !stopReason) void prefetch();
-    if (nearEnd && pending && !loadingTimer) {
-      loadingTimer = setTimeout(() => {
-        if (pending && !document.hidden) onStatus?.("loading");
+    if (!direction.ready && !direction.pending && !direction.stopReason) void prefetch(direction);
+    if (near && direction.pending && !direction.loadingTimer) {
+      direction.loadingTimer = setTimeout(() => {
+        if (direction.pending && !document.hidden) onStatus?.("loading", direction.name);
       }, 250);
     }
-    if (!nearEnd) clearLoading();
+    if (!near) clearLoading(direction);
+  }
+
+  function prepend(added, edge) {
+    const firstElement = articles[0].element;
+    const top = firstElement.getBoundingClientRect().top;
+    const rootStyle = document.documentElement.style;
+    const anchoring = rootStyle.overflowAnchor;
+    rootStyle.overflowAnchor = "none";
+    edge.after(added.element);
+    articles.unshift(added);
+    activeIndex++;
+    onMount?.(added);
+    const delta = firstElement.getBoundingClientRect().top - top;
+    window.scrollBy({ top: delta, behavior: "instant" });
+    rootStyle.overflowAnchor = anchoring;
+    lastScrollY = window.scrollY;
+    // Preserve the reading position even when the course header initially sits above it.
+    prependedAtScrollY = lastScrollY;
   }
 
   function activate(index) {
     if (index === activeIndex) return;
     activeIndex = index;
     const article = articles[index];
-    if (location.href !== article.url) history.replaceState(history.state, "", article.url);
     document.title = article.title;
+    if (location.href !== article.url) history.replaceState(history.state, "", article.url);
     onActive?.(article);
-    if (stopReason === "end") reconsider();
+    if (!previous && next.stopReason === "end") reset(next);
   }
 
   function visibleArticles() {
@@ -89,23 +127,24 @@ export function startContentReader({ first, end, selectNext, prepare, onMount, o
     return visible;
   }
 
-  function clearLoading() {
-    clearTimeout(loadingTimer);
-    loadingTimer = 0;
-    onStatus?.(stopReason);
+  function clearLoading(direction) {
+    clearTimeout(direction.loadingTimer);
+    direction.loadingTimer = 0;
+    onStatus?.(direction.stopReason ?? null, direction.name);
   }
 
-  async function prefetch() {
+  async function prefetch(direction) {
     const controller = new AbortController();
-    pending = controller;
+    direction.pending = controller;
     try {
-      const candidate = await selectNext({
+      const candidate = await direction.select({
         current: articles[activeIndex],
+        first: articles[0],
         last: articles.at(-1),
       });
-      if (pending !== controller) return;
+      if (direction.pending !== controller) return;
       if (!candidate) {
-        stopReason = "end";
+        direction.stopReason = "end";
         return;
       }
 
@@ -126,12 +165,12 @@ export function startContentReader({ first, end, selectNext, prepare, onMount, o
           clearTimeout(timer);
         }
       }
-      if (pending !== controller) return;
+      if (direction.pending !== controller) return;
 
       const namespace = `reader-${++sequence}-`;
       const article = await new Promise((resolve, reject) => {
         const parse = () => {
-          if (pending !== controller) {
+          if (direction.pending !== controller) {
             resolve(null);
             return;
           }
@@ -144,39 +183,74 @@ export function startContentReader({ first, end, selectNext, prepare, onMount, o
         if (typeof requestIdleCallback === "function") requestIdleCallback(parse, { timeout: 500 });
         else setTimeout(parse, 0);
       });
-      if (pending !== controller || !article) return;
+      if (direction.pending !== controller || !article) return;
 
       cache.delete(url.href);
       cache.set(url.href, html);
       if (cache.size > MAX_CACHED_PAGES) cache.delete(cache.keys().next().value);
-      ready = article;
+      direction.ready = article;
     } catch {
-      if (pending === controller) stopReason = "error";
+      if (direction.pending === controller) direction.stopReason = "error";
     } finally {
-      if (pending === controller) {
-        pending = null;
-        clearLoading();
+      if (direction.pending === controller) {
+        direction.pending = null;
+        clearLoading(direction);
         schedule();
       }
     }
   }
 
-  function reconsider() {
-    const previous = pending;
-    pending = null;
-    previous?.abort();
-    ready = null;
-    stopReason = null;
-    clearLoading();
+  function reset(direction) {
+    const controller = direction.pending;
+    direction.pending = null;
+    controller?.abort();
+    direction.ready = null;
+    direction.stopReason = null;
+    clearLoading(direction);
     schedule();
   }
 
-  function onVisibilityChange() {
-    if (document.hidden) {
-      clearLoading();
-    } else {
-      schedule();
+  function reconsider(directionName) {
+    for (const direction of directions) {
+      if (typeof directionName !== "string" || direction.name === directionName) reset(direction);
     }
+  }
+
+  function requestPrevious() {
+    previousRequested = true;
+    schedule();
+  }
+
+  function onScroll() {
+    if (previous && window.scrollY !== lastScrollY) {
+      previousRequested = window.scrollY < lastScrollY;
+      prependedAtScrollY = undefined;
+    }
+    lastScrollY = window.scrollY;
+    schedule();
+  }
+
+  // At the top of a direct entry, an upward gesture may produce no scroll event.
+  function onWheel(event) {
+    if (event.deltaY < 0 && !event.ctrlKey && !event.defaultPrevented) requestPrevious();
+  }
+
+  function onTouchStart(event) {
+    touchStartY = event.touches.length === 1 ? event.touches[0].clientY : null;
+  }
+
+  function onTouchMove(event) {
+    if (touchStartY !== null && event.touches.length === 1 && event.touches[0].clientY - touchStartY > 12) requestPrevious();
+  }
+
+  function onKeyDown(event) {
+    if (["ArrowUp", "PageUp", "Home"].includes(event.key) && !event.defaultPrevented
+      && !event.target.closest?.("input, textarea, select, [contenteditable], dialog[open]")) requestPrevious();
+  }
+
+  function onVisibilityChange() {
+    if (document.hidden) directions.forEach(clearLoading);
+    else schedule();
   }
 
   const resize = typeof ResizeObserver === "function" ? new ResizeObserver(schedule) : null;
@@ -185,6 +259,13 @@ export function startContentReader({ first, end, selectNext, prepare, onMount, o
     ? new IntersectionObserver(schedule, { rootMargin: `0px 0px ${LOAD_AHEAD_PX}px 0px` })
     : null;
   intersection?.observe(end);
+  if (previous) {
+    intersection?.observe(start);
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("keydown", onKeyDown);
+  }
 
   function dispose(event) {
     if (event.persisted) return;
@@ -194,7 +275,11 @@ export function startContentReader({ first, end, selectNext, prepare, onMount, o
     cancelAnimationFrame(frame);
     intersection?.disconnect();
     resize?.disconnect();
-    window.removeEventListener("scroll", schedule);
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("wheel", onWheel);
+    window.removeEventListener("touchstart", onTouchStart);
+    window.removeEventListener("touchmove", onTouchMove);
+    window.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("resize", schedule);
     window.removeEventListener("pageshow", schedule);
     window.removeEventListener("popstate", schedule);
@@ -203,7 +288,7 @@ export function startContentReader({ first, end, selectNext, prepare, onMount, o
     onDispose?.();
   }
 
-  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", schedule);
   window.addEventListener("pageshow", schedule);
   window.addEventListener("popstate", schedule);

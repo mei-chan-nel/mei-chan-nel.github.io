@@ -1,146 +1,152 @@
 import fs from "node:fs";
-import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const scriptDir = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(scriptDir, "..");
-const lectureDir = path.join(root, "LectureNote");
-const fields = {
-  society: "情報社会",
-  digital: "デジタル",
-  network: "ネットワーク",
-  statistics: "統計",
-  programming: "プログラミング"
-};
+const lecture = new URL("../LectureNote/", import.meta.url);
+const read = (url) => fs.readFileSync(url, "utf8").replace(/\r\n/g, "\n");
+const fields = JSON.parse(read(new URL("sections.json", lecture)));
+const termTags = new Set(JSON.parse(read(new URL("../data/term-tag-list.json", import.meta.url))));
+const template = read(new URL("./templates/lecture-page.html.in", import.meta.url));
+const site = "https://mei-chan-nel.com";
+const base = site + "/LectureNote/";
 const checkOnly = process.argv.includes("--check");
-const termTags = new Set(JSON.parse(fs.readFileSync(path.join(root, "data", "term-tag-list.json"), "utf8")));
-const contentStartMarker = "<!-- lecture-content:generated:start -->";
-const contentEndMarker = "<!-- lecture-content:generated:end -->";
-const adsenseLoader = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446";
-const manualAdsLoader = "../assets/manual-ads.js?v=2026080901";
-const manualAdPattern = /^[ \t]*<div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-after-section="\d+" hidden><\/div>\r?\n?/gm;
+const analytics = '<script src="../assets/site-analytics.js?v=2026101201" defer></script>';
+const ads = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>\n  <script src="../assets/manual-ads.js?v=2026120101" defer></script>';
+const escape = (text) => text.replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
+const href = (id) => `./${id}.html`;
+const number = (index) => String(index + 1).padStart(2, "0");
+const inlineJson = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
+const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const expectedPages = new Set();
 
-const decodeHtml = (value) => value
-  .replace(/&#(\d+);/g, (_match, code) => String.fromCodePoint(Number(code)))
-  .replace(/&#x([0-9a-f]+);/gi, (_match, code) => String.fromCodePoint(Number.parseInt(code, 16)))
-  .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (match, name) => ({
-    amp: "&",
-    lt: "<",
-    gt: ">",
-    quot: '"',
-    "#39": "'",
-    nbsp: "\u00a0"
-  }[name] ?? match));
-const plainText = (value) => decodeHtml(value.replace(/<[^>]+>/g, "")).trim();
+function region(source, name, required = true) {
+  const start = `<!-- lecture-${name}:start -->\n`;
+  const end = `<!-- lecture-${name}:end -->`;
+  const left = source.indexOf(start);
+  const right = source.indexOf(end, left + start.length);
+  if (left < 0 && !required && right < 0) return "";
+  if (left < 0 || right < 0 || source.indexOf(start, left + 1) >= 0 || source.indexOf(end) !== right) {
+    throw new Error(`Invalid lecture ${name} markers`);
+  }
+  return source.slice(left, right + end.length);
+}
 
-const occurrences = (text, needle) => text.split(needle).length - 1;
+function idList(html) {
+  return Array.from(html.matchAll(/<[a-z][^<>]*\sid="([^"]+)"[^<>]*>/gi), ([, id]) => id);
+}
 
-const normalizeManualAds = (field, html) => {
-  const startMarkerIndex = html.indexOf(contentStartMarker);
-  const endMarkerIndex = html.indexOf(contentEndMarker);
-  if (startMarkerIndex < 0 || endMarkerIndex < 0 || endMarkerIndex <= startMarkerIndex) {
-    throw new Error(`${field}: static lecture boundary markers are missing or out of order`);
-  }
-
-  const regionStart = startMarkerIndex + contentStartMarker.length;
-  let region = html.slice(regionStart, endMarkerIndex).replace(manualAdPattern, "");
-  const sectionStarts = [...region.matchAll(/^[ \t]*<section class="lecture-section"/gm)];
-  const positions = [];
-  for (let afterSection = 3; afterSection < sectionStarts.length; afterSection += 3) {
-    positions.push(afterSection);
-  }
-
-  for (const afterSection of [...positions].reverse()) {
-    const insertAt = sectionStarts[afterSection].index;
-    const slot = `        <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-after-section="${afterSection}" hidden></div>\n`;
-    region = `${region.slice(0, insertAt)}${slot}${region.slice(insertAt)}`;
-  }
-
-  return `${html.slice(0, regionStart)}${region}${html.slice(endMarkerIndex)}`;
-};
-
-const validateManualAds = (field, html, sectionCount) => {
-  if (occurrences(html, adsenseLoader) !== 1) {
-    throw new Error(`${field}: AdSense common loader must appear exactly once`);
-  }
-  if (occurrences(html, manualAdsLoader) !== 1) {
-    throw new Error(`${field}: manual ad initializer must appear exactly once`);
-  }
-  if (html.includes('<ins class="adsbygoogle"')) {
-    throw new Error(`${field}: generated HTML must leave ad-unit creation to manual-ads.js`);
-  }
-
-  const startMarkerIndex = html.indexOf(contentStartMarker) + contentStartMarker.length;
-  const endMarkerIndex = html.indexOf(contentEndMarker);
-  const region = html.slice(startMarkerIndex, endMarkerIndex);
-  const actualPositions = [...region.matchAll(/data-ad-after-section="(\d+)"/g)].map((match) => Number(match[1]));
-  const expectedPositions = [];
-  for (let afterSection = 3; afterSection < sectionCount; afterSection += 3) {
-    expectedPositions.push(afterSection);
-  }
-  if (JSON.stringify(actualPositions) !== JSON.stringify(expectedPositions)) {
-    throw new Error(`${field}: expected lecture ad positions ${expectedPositions.join(", ")}, found ${actualPositions.join(", ")}`);
-  }
-};
-
-const validatePage = (field, label, html) => {
-  if (!html.includes(`<h1 id="hero-title">${label}</h1>`)) {
-    throw new Error(`${field}: the page heading must be the field name`);
-  }
-  const sections = [...html.matchAll(
-    /<section class="lecture-section" id="([^"]+)"[^>]*>\s*<header class="section-heading">\s*<span class="section-number">(\d+)<\/span>\s*<h2 id="[^"]+">([\s\S]*?)<\/h2>\s*<\/header>/g
-  )].map((match) => ({ id: match[1], number: match[2], title: plainText(match[3]) }));
-  const navMatch = html.match(/<div class="section-nav" id="section-nav">([\s\S]*?)<\/div>/);
-  const navItems = navMatch
-    ? [...navMatch[1].matchAll(/<a href="#([^"]+)"><span>(\d+)<\/span>\s*([\s\S]*?)<\/a>/g)]
-      .map((match) => ({ id: match[1], number: match[2], title: plainText(match[3]) }))
-    : [];
-  if (
-    !sections.length
-    || sections.length !== occurrences(html, '<section class="lecture-section"')
-    || JSON.stringify(navItems) !== JSON.stringify(sections)
-  ) {
-    throw new Error(`${field}: section headings and table of contents must match`);
-  }
-  const registryIndex = html.indexOf('<script src="../assets/term-guides.js"></script>');
-  const scriptIndex = html.indexOf('<script src="./lecture.js');
-  if (registryIndex < 0 || scriptIndex < registryIndex) {
-    throw new Error(`${field}: the term registry must load before the lecture script`);
-  }
+function validateBody(id, html) {
   for (const [, value] of html.matchAll(/\bdata-term-tags="([^"]*)"/g)) {
-    const tags = decodeHtml(value).split("|");
-    for (const tag of tags) {
-      if (!termTags.has(tag)) throw new Error(`${field}: unknown term tag ${JSON.stringify(tag)}`);
+    for (const tag of value.replaceAll("&amp;", "&").split("|")) {
+      if (!termTags.has(tag)) throw new Error(`${id}: unknown term tag ${tag}`);
     }
   }
-  if (/\{\{[^{}]+\}\}/.test(html)) throw new Error(`${field}: unresolved cloze marker remains`);
-  // Video dimensions alone do not reserve a ratio before lazy metadata loads.
+  if (/\{\{[^{}]+\}\}|data-manual-ad=/.test(html)) throw new Error(`${id}: legacy markup in the section body`);
   for (const [tag] of html.matchAll(/<video\b[^>]*>/g)) {
     const width = Number(tag.match(/\bwidth="(\d+)"/)?.[1]);
     const height = Number(tag.match(/\bheight="(\d+)"/)?.[1]);
     const ratio = tag.match(/--media-aspect:\s*(\d+)\s*\/\s*(\d+)/);
     if (!width || !height || !ratio || Number(ratio[1]) * height !== Number(ratio[2]) * width) {
-      throw new Error(`${field}: video must reserve --media-aspect matching its width and height`);
+      throw new Error(`${id}: video must reserve --media-aspect matching its width and height`);
     }
   }
-  const ids = [...html.matchAll(/<[a-z][^>]*\sid="([^"]+)"[^>]*>/gi)].map((match) => match[1]);
-  const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
-  if (duplicateIds.length) throw new Error(`${field}: duplicate IDs: ${duplicateIds.join(", ")}`);
-  return sections.length;
-};
-
-for (const [field, label] of Object.entries(fields)) {
-  const htmlPath = path.join(lectureDir, `${field}.html`);
-  const currentHtml = fs.readFileSync(htmlPath, "utf8");
-  const html = normalizeManualAds(field, currentHtml);
-  if (checkOnly && html !== currentHtml) {
-    throw new Error(`${field}: manual ad positions are stale; run node scripts/build_lecture_pages.mjs`);
-  }
-  if (!checkOnly && html !== currentHtml) {
-    fs.writeFileSync(htmlPath, html, "utf8");
-  }
-  const sectionCount = validatePage(field, label, html);
-  validateManualAds(field, html, sectionCount);
 }
 
-console.log(`${checkOnly ? "Verified" : "Normalized and verified"} ${Object.keys(fields).length} lecture pages against their tables of contents, term registry, and manual ad rules.`);
+function render(fieldId, field, pageId, options) {
+  const canonical = base + pageId + ".html";
+  const { section, content, scripts } = options;
+  const title = (section ? `${section.title}：` : "") + `${field.label}｜講義ノート｜情報Ⅰ Study Atlas`;
+  const crumbs = [["トップページ", site + "/"], ["講義ノート", base], [field.label, base + fieldId + ".html"]];
+  if (section) crumbs.push([section.title, canonical]);
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
+  };
+  const toc = section ? `<div class="section-nav" id="section-nav">${field.sections.map((entry, index) =>
+    `<a href="${href(entry.id)}" data-section-id="${entry.id}"${entry === section ? ' class="is-active" aria-current="page"' : ""}><span>${number(index)}</span> ${escape(entry.title)}</a>`).join("")}</div>` : "";
+  const nav = Object.entries(fields).map(([id, item]) => {
+    const link = `<a class="course-field-link" href="${href(id)}"${id === fieldId ? ` aria-current="${section ? "true" : "page"}"` : ""}>${escape(item.label)}</a>`;
+    return id === fieldId && section ? `<div class="course-field-group is-current">${link}${toc}</div>` : link;
+  }).join("");
+  const tokens = {
+    field: fieldId, label: escape(field.label), canonical, title: escape(title),
+    description: escape(section ? `「${section.title}」を学ぶ高校情報Ⅰの講義ノート。${field.description}` : field.description),
+    type: section ? "article" : "website",
+    head: section ? `  ${analytics}\n  ${ads}` : "",
+    nav, content, scripts, breadcrumb: inlineJson(breadcrumb),
+  };
+  const rendered = template.replace(/\{\{(\w+)\}\}/g, (_, token) => tokens[token]);
+  const ids = idList(rendered);
+  if (new Set(ids).size !== ids.length) throw new Error(`${pageId}: duplicate document IDs`);
+  return rendered;
+}
+
+function save(id, content) {
+  if (!idPattern.test(id) || expectedPages.has(id)) throw new Error(`Invalid or repeated lecture ID: ${id}`);
+  expectedPages.add(id);
+  const file = new URL(id + ".html", lecture);
+  if (!checkOnly) fs.writeFileSync(file, content);
+  else if (read(file) !== content) throw new Error(`${id}: lecture page is stale. Run node scripts/build_lecture_pages.mjs`);
+}
+
+function edge(direction, neighbor) {
+  const label = direction === "previous" ? "前の節" : "次の節";
+  return `          <div class="lecture-reader-edge" data-lecture-edge="${direction}"${neighbor ? "" : " hidden"}>
+            <a${neighbor ? ` href="${href(neighbor.id)}"` : ""}>${label}${neighbor ? `　${escape(neighbor.title)}` : ""}</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>`;
+}
+
+for (const [fieldId, field] of Object.entries(fields)) {
+  if (!idPattern.test(fieldId) || !field.sections.length) throw new Error(`Invalid field: ${fieldId}`);
+  const anchors = new Map();
+  for (const [index, section] of field.sections.entries()) {
+    const { id, title } = section;
+    if (!idPattern.test(id) || !id.startsWith(fieldId + "-") || !title.trim()) throw new Error(`Invalid section: ${id}`);
+    const source = read(new URL(id + ".html", lecture));
+    const body = region(source, "body");
+    const supplement = region(source, "supplement", false);
+    validateBody(id, body + supplement);
+    for (const anchor of [id, id + "-title", ...idList(body + supplement)]) {
+      if (anchors.has(anchor)) throw new Error(`${fieldId}: duplicate legacy anchor ${anchor}`);
+      anchors.set(anchor, id);
+    }
+    const content = `<article class="lecture-content" id="lecture-content">
+${edge("previous", field.sections[index - 1])}
+          <div data-lecture-unit="${id}">
+            <section class="lecture-section" id="${id}" aria-labelledby="${id}-title">
+              <header class="section-heading">
+                <span class="section-number">${number(index)}</span>
+                <h2 id="${id}-title">${escape(title)}</h2>
+              </header>
+${body}
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+${supplement ? supplement + "\n" : ""}          </div>
+${edge("next", field.sections[index + 1])}
+        </article>`;
+    save(id, render(fieldId, field, id, { section, content,
+      scripts: '  <script src="../assets/term-guides.js"></script>\n  <script type="module" src="./lecture.js?v=36"></script>',
+    }));
+  }
+  const toc = field.sections.map(({ id, title }, index) =>
+    `            <li id="${id}"><a href="${href(id)}"><span>${number(index)}</span> ${escape(title)}</a></li>`).join("\n");
+  const content = `<article class="lecture-content lecture-contents" id="lecture-content">
+          <section class="lecture-section" aria-labelledby="lecture-contents-title">
+            <h2 id="lecture-contents-title">目次</h2>
+            <ol class="lecture-toc">
+${toc}
+            </ol>
+          </section>
+        </article>`;
+  save(fieldId, render(fieldId, field, fieldId, { content,
+    scripts: `  <script type="application/json" id="lecture-legacy-anchors">${inlineJson(Object.fromEntries(anchors))}</script>\n  <script type="module" src="./lecture-index.js"></script>`,
+  }));
+}
+
+for (const name of fs.readdirSync(lecture)) {
+  if (name.endsWith(".html") && name !== "index.html" && !expectedPages.has(name.slice(0, -5))) {
+    throw new Error(`Unlisted lecture page: ${fileURLToPath(new URL(name, lecture))}`);
+  }
+}
+console.log(`${checkOnly ? "Verified" : "Built"} ${expectedPages.size} lecture section and contents pages.`);

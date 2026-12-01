@@ -77,6 +77,8 @@
     document.querySelectorAll("[data-manual-ad]").forEach(initializeSlot);
   };
 
+  window.StudyAtlasInitializeAdSlot = initializeSlot;
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initializeManualAds, { once: true });
   } else {

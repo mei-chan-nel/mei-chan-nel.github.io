@@ -105,7 +105,7 @@ button { font: inherit; }
   text-decoration: none;
 }
 .course-field-link:hover { color: var(--ink); background: #fff; }
-.course-field-link[aria-current="page"] { color: var(--ink); background: #fff; box-shadow: 0 5px 16px rgba(20, 48, 63, .07); }
+.course-field-link[aria-current] { color: var(--ink); background: #fff; box-shadow: 0 5px 16px rgba(20, 48, 63, .07); }
 .section-nav { display: grid; gap: 3px; margin-left: 12px; padding: 2px 0 4px 9px; border-left: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line)); }
 .section-nav a {
   padding: 7px 9px;
@@ -899,7 +899,7 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
   .lecture-course-nav { display: flex; flex-wrap: wrap; gap: 6px; }
   .course-field-group.is-current { display: contents; }
   .course-field-link { flex: 0 0 auto; border: 1px solid var(--line); background: #fff; }
-  .course-field-link[aria-current="page"] { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: none; }
+  .course-field-link[aria-current] { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: none; }
   .section-nav { order: 10; flex: 1 0 100%; display: flex; min-width: 0; max-width: 100%; margin: 2px 0 0; padding: 0; overflow-x: auto; border-left: 0; }
   .section-nav a { min-width: 190px; border: 1px solid var(--line); background: #fff; }
   .horizontal-scroll-cue--section { order: 10; flex: 1 0 100%; width: 100%; }
@@ -1046,4 +1046,37 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
 @media (max-width: 767px) {
   html:has(.site-header.has-compact-nav) { scroll-padding-top: 56px; }
   .has-compact-nav ~ main .lecture-section { scroll-margin-top: 0; }
+}
+
+.lecture-contents { min-height: 0; }
+.lecture-contents h2 { margin-top: 0; }
+.lecture-contents .lecture-toc { list-style: none; padding: 0; }
+.lecture-toc a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.lecture-toc a:hover, .lecture-toc li:target a { background: var(--accent-soft); }
+.lecture-toc a span { margin-inline-end: 0.65em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.lecture-reader-edge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-block: 10px 16px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.lecture-reader-edge[hidden] { display: none; }
+.lecture-reader-edge a { color: var(--accent); text-underline-offset: 0.15em; }
+.lecture-reader-edge button {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+}
+@media print {
+  .lecture-reader-edge { display: none; }
 }

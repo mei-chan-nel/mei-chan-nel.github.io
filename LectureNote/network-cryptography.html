@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「暗号と鍵交換」を学ぶ高校情報Ⅰの講義ノート。LAN、TCP/IP、IPアドレス、DNS、情報システム、データベース、暗号をデータの流れで学ぶ高校情報Ⅰの講義ノート。">
+  <meta name="theme-color" content="#11394b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="情報Ⅰ Study Atlas">
+  <meta property="og:title" content="暗号と鍵交換：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas">
+  <meta property="og:description" content="「暗号と鍵交換」を学ぶ高校情報Ⅰの講義ノート。LAN、TCP/IP、IPアドレス、DNS、情報システム、データベース、暗号をデータの流れで学ぶ高校情報Ⅰの講義ノート。">
+  <meta property="og:url" content="https://mei-chan-nel.com/LectureNote/network-cryptography.html">
+  <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <title>暗号と鍵交換：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas</title>
+  <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/network-cryptography.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+</head>
+<body data-field="network">
+  <a class="skip-link" href="#lecture-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="course-hero">
+      <h1 id="hero-title">ネットワーク</h1>
+    </header>
+
+    <div class="page-layout">
+      <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
+        <p>講義ノート</p>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><a class="course-field-link" href="./digital.html">デジタル</a><div class="course-field-group is-current"><a class="course-field-link" href="./network.html" aria-current="true">ネットワーク</a><div class="section-nav" id="section-nav"><a href="./network-scope.html" data-section-id="network-scope"><span>01</span> LAN・WAN・インターネット</a><a href="./network-processing.html" data-section-id="network-processing"><span>02</span> 処理モデル</a><a href="./network-protocols.html" data-section-id="network-protocols"><span>03</span> プロトコルと階層</a><a href="./network-encapsulation.html" data-section-id="network-encapsulation"><span>04</span> カプセル化</a><a href="./network-addressing.html" data-section-id="network-addressing"><span>05</span> IP・MAC・NAT</a><a href="./network-routing.html" data-section-id="network-routing"><span>06</span> 経路制御とパケット交換</a><a href="./network-dns.html" data-section-id="network-dns"><span>07</span> DNSとURL</a><a href="./network-web-mail.html" data-section-id="network-web-mail"><span>08</span> Webと電子メール</a><a href="./network-information-systems.html" data-section-id="network-information-systems"><span>09</span> 情報システム</a><a href="./network-database.html" data-section-id="network-database"><span>10</span> データベース</a><a href="./network-security.html" data-section-id="network-security"><span>11</span> 情報セキュリティ</a><a href="./network-cryptography.html" data-section-id="network-cryptography" class="is-active" aria-current="page"><span>12</span> 暗号と鍵交換</a><a href="./network-signature.html" data-section-id="network-signature"><span>13</span> ハッシュとデジタル署名</a><a href="./network-integrity.html" data-section-id="network-integrity"><span>14</span> 保全技術と安全対策</a></div></div><a class="course-field-link" href="./statistics.html">統計</a><a class="course-field-link" href="./programming.html">プログラミング</a></nav>
+      </aside>
+      <article class="lecture-content" id="lecture-content">
+          <div class="lecture-reader-edge" data-lecture-edge="previous">
+            <a href="./network-security.html">前の節　情報セキュリティ</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+          <div data-lecture-unit="network-cryptography">
+            <section class="lecture-section" id="network-cryptography" aria-labelledby="network-cryptography-title">
+              <header class="section-heading">
+                <span class="section-number">12</span>
+                <h2 id="network-cryptography-title">暗号と鍵交換</h2>
+              </header>
+<!-- lecture-body:start -->
+          <div class="section-body">
+            <p><span class="lecture-emphasis">暗号化</span>は、平文を鍵とアルゴリズムで変換し、鍵をもたない人には内容を読みにくくする処理です。<span class="lecture-emphasis" data-term-tags="暗号化">復号</span>は暗号文から平文を取り戻す処理です。暗号方式を読むときは、①鍵をだれが作るか、②どの鍵をだれへ渡すか、③暗号化にどの鍵を使うか、④復号にどの鍵を使うか、の四点を順に確かめます。</p>
+            <h3><span id="keyword-network-shared-key">共通鍵暗号方式</span>：同じ共通鍵Kを、暗号化と復号に使う</h3>
+            <p>共通鍵暗号では、送信者と受信者が同じ<span class="lecture-emphasis" data-term-tags="共通鍵暗号方式">共通鍵K</span>を持ちます。処理は高速ですが、通信を始める前に共通鍵Kを安全に渡す方法が必要です。</p>
+            <ol><li><strong>共通鍵Kを共有する：</strong>どちらか一方または鍵を管理する仕組みが共通鍵Kを用意し、送信者と受信者だけが同じ共通鍵Kを持つ状態にします。</li><li><strong>共通鍵Kで暗号化する：</strong>送信者は、平文と共通鍵Kを暗号化アルゴリズムへ入力して暗号文を作ります。</li><li><strong>暗号文を送る：</strong>通信経路を流れるのは暗号文です。共通鍵Kは暗号文と一緒に平文のまま送ってはいけません。</li><li><strong>共通鍵Kで復号する：</strong>受信者は、届いた暗号文と同じ共通鍵Kを復号アルゴリズムへ入力し、元の平文へ戻します。</li></ol>
+            <figure class="raster-figure"><video class="lecture-animation" width="1700" height="950" style="--media-aspect: 1700 / 950" preload="none" controls loop muted playsinline poster="../assets/lecture-v2/network/shared-key-encryption.poster.png" aria-label="送信者から暗号化、暗号文、復号、受信者へ進み、暗号化と復号に事前共有した同じ共通鍵Kを使う共通鍵暗号方式のアニメーション"><source src="../assets/lecture-v2/network/shared-key-encryption.webm" type="video/webm"><source src="../assets/lecture-v2/network/shared-key-encryption.mp4" type="video/mp4"><img src="../assets/lecture-v2/network/shared-key-encryption.gif?v=3" alt="送信者から暗号化、暗号文、復号、受信者へ進み、暗号化と復号に事前共有した同じ共通鍵Kを使う共通鍵暗号方式のアニメーション" width="1700" height="950" loading="lazy" decoding="async"></video><figcaption>文章の四段階を図で追う。青は平文・暗号文の流れ、橙は共通鍵Kと、それを暗号化・復号へ入力する向きを表す。</figcaption></figure>
+            <h3><span id="keyword-network-public-key">公開鍵暗号方式</span>：受信者が公開鍵Pと秘密鍵Sを作り、秘密鍵Sを配らない</h3>
+            <p>受信者へ秘密の情報を送りたい場合、受信者が組になった<span class="lecture-emphasis" data-term-tags="公開鍵暗号方式">公開鍵P</span>と<span class="lecture-emphasis" data-term-tags="公開鍵暗号方式">秘密鍵S</span>を作ります。公開鍵Pは公開してよい一方、秘密鍵Sは受信者だけが保管します。</p>
+            <ol><li><strong>受信者が鍵ペアを作る：</strong>公開鍵Pと秘密鍵Sは数学的に対応しますが、公開鍵Pから秘密鍵Sを現実的な時間で求めることが難しいように設計されています。</li><li><strong>公開鍵Pだけを公開する：</strong>受信者は公開鍵Pを公開し、秘密鍵Sを外へ出しません。送信者は、それが受信者本人の公開鍵Pであることを確認して取得します。</li><li><strong>公開鍵Pで暗号化する：</strong>送信者は、平文と受信者の公開鍵Pから暗号文を作ります。公開鍵Pを知る人でも、この暗号文を公開鍵Pで復号することはできません。</li><li><strong>暗号文を送る：</strong>送信者から受信者へ暗号文を送ります。</li><li><strong>秘密鍵Sで復号する：</strong>受信者は、自分だけが持つ秘密鍵Sで暗号文を平文へ戻します。</li></ol>
+            <figure class="raster-figure"><video class="lecture-animation" width="1700" height="1050" style="--media-aspect: 1700 / 1050" preload="none" controls loop muted playsinline poster="../assets/lecture-v2/network/public-key-encryption.poster.png" aria-label="受信者の下で公開鍵Pと秘密鍵Sを生成し、公開鍵Pだけを公開して送信者が取得した後、公開鍵Pで暗号化し秘密鍵Sで復号する公開鍵暗号方式のアニメーション"><source src="../assets/lecture-v2/network/public-key-encryption.webm" type="video/webm"><source src="../assets/lecture-v2/network/public-key-encryption.mp4" type="video/mp4"><img src="../assets/lecture-v2/network/public-key-encryption.gif?v=3" alt="受信者の下で公開鍵Pと秘密鍵Sを生成し、公開鍵Pだけを公開して送信者が取得した後、公開鍵Pで暗号化し秘密鍵Sで復号する公開鍵暗号方式のアニメーション" width="1700" height="1050" loading="lazy" decoding="async"></video><figcaption>公開鍵Pと秘密鍵Sが受信者の下に現れ、公開鍵Pだけが中央へ公開され、そのコピーを送信者が取得する。鍵から処理へ向かう矢印は、暗号化・復号で使う鍵を示す。</figcaption></figure>
+            <div class="table-wrap"><table class="lecture-table"><thead><tr><th>方式</th><th>鍵の準備</th><th>本文の処理</th><th>主な長所と課題</th></tr></thead><tbody><tr><td>共通鍵暗号</td><td>同じ共通鍵Kを送信者と受信者で共有</td><td>共通鍵Kで暗号化し、同じ共通鍵Kで復号</td><td>高速／共通鍵Kを安全に共有する方法が必要</td></tr><tr><td>公開鍵暗号</td><td>受信者が公開鍵Pと秘密鍵Sを生成</td><td>受信者の公開鍵Pで暗号化し、受信者の秘密鍵Sで復号</td><td>秘密鍵Sを配らない／処理量が大きい</td></tr></tbody></table></div>
+            <p>共通鍵暗号は大きな本文を高速に処理できますが、安全な通信路がない段階で共通鍵Kをどう共有するかという<span class="lecture-emphasis" data-term-tags="共通鍵暗号方式">鍵配送問題</span>があります。公開鍵暗号では秘密鍵Sを配りませんが、公開鍵Pを偽物へ差し替えられると安全ではありません。実際のWeb通信では、公開鍵Pが目的のサーバのものかを<span class="lecture-emphasis" data-term-tags="電子証明書">デジタル証明書</span>と認証局の署名で確認します。</p>
+            <h3>ハイブリッド暗号：鍵の配送と本文を分担する</h3>
+            <p>次の図は、送信者が作った<span class="lecture-emphasis">共通鍵K</span>（通信ごとに使うセッション鍵）を受信者の公開鍵Pで暗号化して送り、本文は共通鍵Kで暗号化する<span class="lecture-emphasis"><span data-term-tags="暗号化">ハイブリッド暗号</span>の一例</span>です。鍵の共有には公開鍵暗号、本文の処理には高速な共通鍵暗号を使い、二つの方式の長所を組み合わせます。</p>
+            <ol><li><strong>通信ごとの共通鍵Kを作る：</strong>送信者が、本文を共通鍵暗号で処理するための一時的な共通鍵Kを用意します。</li><li><strong>共通鍵Kを公開鍵暗号で守る：</strong>送信者は受信者の公開鍵Pで共通鍵Kを暗号化し、受信者は自分の秘密鍵Sで共通鍵Kを取り出します。</li><li><strong>本文を共通鍵Kで暗号化する：</strong>送信者は、大きな本文を高速な共通鍵暗号で暗号化して送ります。</li><li><strong>本文を共通鍵Kで復号する：</strong>受信者は、取り出した同じ共通鍵Kで本文を元へ戻します。</li></ol>
+            <figure class="raster-figure"><picture><source srcset="../assets/lecture-v2/network/hybrid-encryption.webp" type="image/webp"><img src="../assets/lecture-v2/network/hybrid-encryption.png?v=3" alt="段階1で共通鍵Kを受信者の公開鍵Pで暗号化して送り、段階2で共有できた共通鍵Kを使って本文を暗号化するハイブリッド暗号の一例" width="1700" height="1040" loading="lazy" decoding="async"></picture><figcaption>文章の四段階を二つのまとまりで示す。段階1では共通鍵Kを公開鍵Pと秘密鍵Sで安全に共有し、段階2では同じ共通鍵Kで本文を効率よく暗号化・復号する。</figcaption></figure>
+            <div class="practice"><strong><span data-term-tags="HTTPS">HTTPS</span>との対応</strong><p>現在のTLS、とくにTLS 1.3では、上の基本モデルのようにセッション鍵そのものを公開鍵暗号で直接渡すのではなく、一時的な鍵交換によって両者が同じ秘密を導出する方式が一般的です。証明書とデジタル署名で接続先を確認し、合意した一時鍵から共通鍵を作って通信本文を保護する、という役割分担を押さえます。</p></div>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>デジタル証明書とTLS</summary>
+      <div class="deep-dive-body"><p>公開鍵を受け取っただけでは、それが本当に目的の相手の鍵か分かりません。<span class="lecture-emphasis" data-term-tags="電子証明書">デジタル証明書</span>は、対象の名前、公開鍵、有効期間、発行者などをまとめ、認証局が署名したデータです。</p><ol><li>ブラウザは証明書の署名を、信頼する認証局の公開鍵へつながる経路で検証します。</li><li>アクセス中のホスト名と証明書の対象、有効期間を照合し、必要に応じて失効に関する情報も確認します。</li><li>鍵交換から導出した共通鍵を使い、以後の本文を高速な共通鍵暗号で保護します。</li></ol><p>TLSは機密性・完全性・相手確認を支えますが、接続先のサービス自体が信用できるか、入力した情報が目的外利用されないかまで保証するものではありません。</p></div>
+    </details>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>公開鍵暗号の具体例：RSA暗号</summary>
+      <div class="deep-dive-body"><p><span class="lecture-emphasis" data-term-tags="暗号化">RSA</span>は公開鍵暗号とデジタル署名に利用できるアルゴリズムの一つです。二つの大きな素数から公開鍵と秘密鍵を作り、大きな合成数の素因数分解が現実的に難しいことを安全性の基礎にします。</p><p>計算の仕組みを確かめる小さな例として、公開鍵を(N, E)＝(55, 3)、秘密鍵を(N, D)＝(55, 7)とします。平文を数m＝12とすると、公開鍵による暗号化はc＝12³ mod 55＝23、秘密鍵による復号は23⁷ mod 55＝12です。この小ささには安全性がなく、計算の対応だけを見る教材用の例です。</p><div class="formula">暗号化 c = mᴱ mod N　　復号 m = cᴰ mod N</div><p>実用では巨大な素数、安全な乱数、標準化されたパディングを使います。長い本文をRSAで直接暗号化するのではなく、共通鍵を保護する基本モデルやRSA署名方式などで利用します。RSA署名は、暗号化を単純に逆向きへ実行するだけの処理ではありません。</p></div>
+    </details>
+  </div>
+<!-- lecture-body:end -->
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+          </div>
+          <div class="lecture-reader-edge" data-lecture-edge="next">
+            <a href="./network-signature.html">次の節　ハッシュとデジタル署名</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"ネットワーク","item":"https://mei-chan-nel.com/LectureNote/network.html"},{"@type":"ListItem","position":4,"name":"暗号と鍵交換","item":"https://mei-chan-nel.com/LectureNote/network-cryptography.html"}]}</script>
+  <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  <script src="../assets/term-guides.js"></script>
+  <script type="module" src="./lecture.js?v=36"></script>
+</body>
+</html>

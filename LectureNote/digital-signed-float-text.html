@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「負数・小数・文字」を学ぶ高校情報Ⅰの講義ノート。2進数、情報量、文字・音・画像のデジタル化、論理回路、コンピュータの構成を図解で学ぶ高校情報Ⅰの講義ノート。">
+  <meta name="theme-color" content="#11394b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="情報Ⅰ Study Atlas">
+  <meta property="og:title" content="負数・小数・文字：デジタル｜講義ノート｜情報Ⅰ Study Atlas">
+  <meta property="og:description" content="「負数・小数・文字」を学ぶ高校情報Ⅰの講義ノート。2進数、情報量、文字・音・画像のデジタル化、論理回路、コンピュータの構成を図解で学ぶ高校情報Ⅰの講義ノート。">
+  <meta property="og:url" content="https://mei-chan-nel.com/LectureNote/digital-signed-float-text.html">
+  <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <title>負数・小数・文字：デジタル｜講義ノート｜情報Ⅰ Study Atlas</title>
+  <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/digital-signed-float-text.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+</head>
+<body data-field="digital">
+  <a class="skip-link" href="#lecture-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="course-hero">
+      <h1 id="hero-title">デジタル</h1>
+    </header>
+
+    <div class="page-layout">
+      <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
+        <p>講義ノート</p>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><div class="course-field-group is-current"><a class="course-field-link" href="./digital.html" aria-current="true">デジタル</a><div class="section-nav" id="section-nav"><a href="./digital-analog.html" data-section-id="digital-analog"><span>01</span> アナログとデジタル</a><a href="./digital-bases-bits.html" data-section-id="digital-bases-bits"><span>02</span> 基数・ビット・バイト</a><a href="./digital-conversion.html" data-section-id="digital-conversion"><span>03</span> 基数変換</a><a href="./digital-signed-float-text.html" data-section-id="digital-signed-float-text" class="is-active" aria-current="page"><span>04</span> 負数・小数・文字</a><a href="./digital-logic.html" data-section-id="digital-logic"><span>05</span> 論理演算</a><a href="./digital-adders.html" data-section-id="digital-adders"><span>06</span> 加算回路</a><a href="./digital-sound.html" data-section-id="digital-sound"><span>07</span> 音のデジタル化</a><a href="./digital-image.html" data-section-id="digital-image"><span>08</span> 画像のデジタル化</a><a href="./digital-computer.html" data-section-id="digital-computer"><span>09</span> コンピュータの構成</a><a href="./digital-performance.html" data-section-id="digital-performance"><span>10</span> 有限桁と誤差</a></div></div><a class="course-field-link" href="./network.html">ネットワーク</a><a class="course-field-link" href="./statistics.html">統計</a><a class="course-field-link" href="./programming.html">プログラミング</a></nav>
+      </aside>
+      <article class="lecture-content" id="lecture-content">
+          <div class="lecture-reader-edge" data-lecture-edge="previous">
+            <a href="./digital-conversion.html">前の節　基数変換</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+          <div data-lecture-unit="digital-signed-float-text">
+            <section class="lecture-section" id="digital-signed-float-text" aria-labelledby="digital-signed-float-text-title">
+              <header class="section-heading">
+                <span class="section-number">04</span>
+                <h2 id="digital-signed-float-text-title">負数・小数・文字</h2>
+              </header>
+<!-- lecture-body:start -->
+          <div class="section-body">
+            <h3><span id="keyword-digital-twos-complement">2の補数</span></h3>
+            <p>負数は、正の値の全ビットを反転し1を加える<span class="lecture-emphasis" data-term-tags="補数">2の補数</span>で表すことが一般的です。4ビットで+5は0101₂、反転して1010₂、1を加えて1011₂となり、これが-5を表します。</p>
+            <details class="deep-dive"><summary><span class="deep-dive-label">さらに詳しく：</span>2の補数で引き算を足し算に変える</summary><div class="deep-dive-body"><p>4ビットで5−3を確かめます。引く数3は0011₂です。全ビットを反転して1100₂、1を加えた1101₂が−3を表す2の補数です。</p><div class="formula">0101₂（5）＋1101₂（−3）＝1 0010₂</div><p>4ビットを超えた左端の1を捨てると0010₂、つまり2になります。したがって、5−3を「5＋（−3）」として同じ加算回路で計算できます。4ビットの2の補数で表せる範囲は−8〜+7なので、範囲外の結果は正しく表せません。</p></div></details>
+            <h3><span id="keyword-digital-floating-point">浮動小数点数</span></h3>
+            <p>IEEE 754 binary32は、<span class="lecture-emphasis">符号部1ビット</span>・<span class="lecture-emphasis">指数部8ビット</span>・<span class="lecture-emphasis">仮数部23ビット</span>で構成されます。有限のビット数で実数を近似するため、丸め誤差が生じます。</p>
+            <details class="deep-dive"><summary><span class="deep-dive-label">さらに詳しく：</span>数値と浮動小数点表現を往復する</summary><div class="deep-dive-body"><h4>1. 10進数を浮動小数点の形にする</h4><p>まず、10進数を符号・仮数・指数に分けます。例えば、−132.5は−1.325×10²と表せます。符号は−、仮数は1.325、指数は2です。小数点の位置を動かしても、表している数値は変わりません。</p><h4>2. 10進数を2進数に直す</h4><p>binary32の例として−46.625を考えます。整数部46は101110₂、小数部0.625は0.101₂なので、−46.625＝−101110.101₂です。</p><h4>3. 1.xxxxx×2ⁿの形に正規化する</h4><p>小数点を左へ5桁動かすと、−101110.101₂＝−1.01110101₂×2⁵となります。この形にすると、符号、指数、仮数へ分けて記録できます。</p><h4>4. IEEE 754 binary32の各部に入れる</h4><p>binary32は、符号部1ビット・指数部8ビット・仮数部23ビットです。負の数なので符号部は1、指数部は5に127を加えた132＝10000100₂、仮数部は先頭の1を除いた01110101000000000000000です。</p><p>したがって、各部を順に並べると、1 10000100 01110101000000000000000₂（16進数ではC2 3A 80 00）になります。</p><h4>5. 浮動小数点表現から数値へ戻す</h4><p>逆に、16ビット表現「0 10001 1100100000」を読む場合を考えます。符号部0は正、指数部10001₂は17です。指数部が5ビットなので偏り15（2⁴−1）を引き、指数は17−15＝2になります。</p><p>仮数部は先頭に1を補って1.1100100000₂とし、1.1100100000₂×2²＝111.00100000₂＝7.125と計算します。数値から読むときは、各部を確認してから指数に応じて小数点を動かすと、手順を追いやすくなります。</p></div></details>
+            <h3><span id="keyword-digital-character-code">文字コード</span></h3>
+            <p>文字とビット列の対応表が<strong>文字コード</strong>です。ASCIIではKが01001011₂です。日本語を含む文字集合や<span id="keyword-digital-encoding-scheme">符号化方式</span>にはJIS、Shift_JIS、UTF-8などがあります。現在のWebでは<span class="lecture-emphasis" data-term-tags="文字コード">UTF-8</span>が広く使われます。</p>
+    <h3>文字集合と符号化方式を区別する</h3>
+    <p><span id="keyword-digital-unicode">Unicode</span>は世界の多くの文字へ<span class="lecture-emphasis" data-term-tags="文字コード">符号位置</span>を割り当て、UTF-8やUTF-16などの<span class="lecture-emphasis" data-term-tags="文字コード|符号化">符号化方式</span>が符号位置をバイト列へ変換します。同じバイト列でも符号化方式を誤ると文字化けします。</p>
+    <div class="table-wrap"><table class="lecture-table"><thead><tr><th>対象</th><th>表現の要点</th><th>注意</th></tr></thead><tbody><tr><td>負の整数</td><td>多くの計算機は2の補数</td><td>最上位ビットを含む固定ビット幅で解釈する</td></tr><tr><td>小数</td><td><span id="keyword-digital-fixed-point">固定小数点</span>または浮動小数点</td><td>0.1のように2進数で有限桁にならない値がある</td></tr><tr><td>文字</td><td>符号位置をバイト列へ符号化</td><td>文字集合・符号化方式・改行規則をそろえる</td></tr></tbody></table></div>
+
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>コードポイントとUTF-8のバイト列を区別する</summary>
+      <div class="deep-dive-body"><p>Unicodeは文字ごとにU+3042のような<span class="lecture-emphasis" data-term-tags="文字コード">コードポイント</span>を割り当てます。UTF-8はそのコードポイントを1〜4 byteの並びへ変換する方式です。「1文字は必ず1 byte」でも「日本語は必ず2 byte」でもありません。</p><p>見た目が一文字でも、基底文字と結合文字の組合せや絵文字の連結によって複数のコードポイントからなる場合があります。文字数、表示幅、byte数は別々に考えます。</p>
+    <a class="official-link" href="https://www.unicode.org/standard/WhatIsUnicode.html" target="_blank" rel="noopener noreferrer">
+      <span class="official-link-kicker">公式・公的資料</span>
+      <strong>Unicode Consortium: What is Unicode?</strong>
+      <small>文字集合、コードポイント、世界の文字を共通に扱う理由を標準化団体の説明で確認できます。</small>
+      <b aria-hidden="true">↗</b>
+    </a></div>
+    </details>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>改行やタブもデータとして保存される</summary>
+      <div class="deep-dive-body"><p>文字コードには表示される文字だけでなく、改行、タブなど動作を指示する<span class="lecture-emphasis">制御文字</span>があります。改行は環境によってLF、CRLFなどの表し方が異なり、テキストを別の環境へ移すと行がつながったり余分な改行に見えたりすることがあります。</p><p>CSVを読み書きするときに文字コードと改行規則を指定するのは、この違いを正しく扱うためです。画面に見えない文字も検索・比較・データ交換へ影響します。</p></div>
+    </details>
+  </div>
+<!-- lecture-body:end -->
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+          </div>
+          <div class="lecture-reader-edge" data-lecture-edge="next">
+            <a href="./digital-logic.html">次の節　論理演算</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"デジタル","item":"https://mei-chan-nel.com/LectureNote/digital.html"},{"@type":"ListItem","position":4,"name":"負数・小数・文字","item":"https://mei-chan-nel.com/LectureNote/digital-signed-float-text.html"}]}</script>
+  <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  <script src="../assets/term-guides.js"></script>
+  <script type="module" src="./lecture.js?v=36"></script>
+</body>
+</html>

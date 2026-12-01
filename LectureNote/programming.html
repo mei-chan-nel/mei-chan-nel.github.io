@@ -3,10 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
   <meta name="description" content="共通テスト用プログラム表記を中心に、変数、配列、分岐、反復、関数、フローチャート、探索・整列を学ぶ高校情報Ⅰの講義ノート。">
   <meta name="theme-color" content="#11394b">
-  <meta property="og:type" content="article">
+  <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="情報Ⅰ Study Atlas">
   <meta property="og:title" content="プログラミング｜講義ノート｜情報Ⅰ Study Atlas">
@@ -24,17 +23,28 @@
   <title>プログラミング｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/programming.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=39">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-  <script src="../assets/manual-ads.js?v=2026080901" defer></script>
-  <link rel="preload" href="./lecture.js?v=35" as="script">
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+
 </head>
 <body data-field="programming">
   <a class="skip-link" href="#lecture-content">本文へ移動</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">I</span><span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span></a>
-      <nav class="global-nav" aria-label="メインナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./" aria-current="page">講義ノート</a></nav>
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
     </div>
   </header>
 
@@ -46,341 +56,39 @@
     <div class="page-layout">
       <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
         <p>講義ノート</p>
-        <nav class="lecture-course-nav" id="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><a class="course-field-link" href="./digital.html">デジタル</a><a class="course-field-link" href="./network.html">ネットワーク</a><a class="course-field-link" href="./statistics.html">統計</a><div class="course-field-group is-current"><a class="course-field-link" href="./programming.html" aria-current="page">プログラミング</a><div class="section-nav" id="section-nav"><a href="#programming-common-test"><span>01</span> 共通テスト用プログラム表記</a><a href="#programming-algorithm"><span>02</span> アルゴリズムと基本構造</a><a href="#programming-values"><span>03</span> 値・変数・演算</a><a href="#programming-branch"><span>04</span> 条件分岐</a><a href="#programming-for"><span>05</span> 回数を決めた反復</a><a href="#programming-while"><span>06</span> 条件が真である間の反復</a><a href="#programming-data-structures"><span>07</span> 配列</a><a href="#programming-functions"><span>08</span> 関数</a><a href="#programming-sort-search"><span>09</span> 整列と探索</a><a href="#programming-test"><span>10</span> テストと練習</a></div></div></nav>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><a class="course-field-link" href="./digital.html">デジタル</a><a class="course-field-link" href="./network.html">ネットワーク</a><a class="course-field-link" href="./statistics.html">統計</a><a class="course-field-link" href="./programming.html" aria-current="page">プログラミング</a></nav>
       </aside>
-      <article class="lecture-content" id="lecture-content">
-        <!-- lecture-content:generated:start -->
-
-        <section class="lecture-section" id="programming-common-test" aria-labelledby="programming-common-test-title">
-          <header class="section-heading">
-            <span class="section-number">01</span>
-            <h2 id="programming-common-test-title">共通テスト用プログラム表記</h2>
-          </header>
-          <div class="section-body">
-            <p>大学入学共通テスト「情報Ⅰ」では、学校ごとに学ぶプログラミング言語が異なることを踏まえ、問題中で<span class="lecture-emphasis"><span id="keyword-programming-common-test-notation">共通テスト用プログラム表記</span></span>を使います。特定の実装言語に依存せず処理の考え方を示す<span class="lecture-emphasis">擬似言語（擬似コード）</span>であり、問題文の説明と照らしながら処理を読むための共通表記です。</p>
-            <div class="table-wrap"><table class="lecture-table common-notation-table"><thead><tr><th>項目</th><th>表記と例</th><th>読むときの要点</th></tr></thead><tbody><tr><td>変数</td><td><code>kosu</code>、<code>kingaku_goukei</code></td><td>英字で始まる英数字と「_」の並び</td></tr><tr><td>配列変数</td><td><code>Tokuten[3]</code>、<code>Data[2,4]</code></td><td>配列名の先頭は大文字。特に説明がなければ添字は0から始まる</td></tr><tr><td>文字列</td><td><code>moji = "情報Ⅰ"</code><br><code>message = "情報" + "Ⅰ"</code></td><td>ダブルクォーテーションで囲み、<code>+</code>で連結</td></tr><tr><td>代入</td><td><code>kosu = 3</code><br><code>nyuryoku = 【外部からの入力】</code></td><td>右辺の値を左辺の変数に代入する。</td></tr><tr><td>算術演算</td><td><code>+　-　*　/　÷　％　**</code></td><td><code>÷</code>は整数の商、<code>％</code>は余り、<code>**</code>はべき乗</td></tr><tr><td>比較演算</td><td><code>==　!=　&gt;　&lt;　&gt;=　&lt;=</code></td><td><code>==</code>は左辺と右辺の値が等しいときに真となる。<code>!=</code>は等しくないときに真となる。<code>&gt;=</code>は≧、<code>&lt;=</code>は≦を表す。</td></tr><tr><td>論理演算</td><td><code>and　or　not</code></td><td>条件を組み合わせる／否定する</td></tr><tr><td>関数</td><td><code>kazu = 要素数(Data)</code><br><code>表示する("データの要素数は", kazu, "です")</code></td><td>「表示する」以外は、基本的に問題文中で働きが説明される</td></tr><tr><td>コメント</td><td><code>atai = 乱数() # 0以上1未満</code></td><td>1行内の<code>#</code>以降は処理の対象にならない</td></tr></tbody></table></div>
-            <div class="warning"><strong>問題文の説明を優先する</strong><p>配列の添字、関数の働き、繰返しの端などは、問題文の指定に沿って読みます。特に、添字は1から始まることがあるので注意します。</p></div>
-            <div class="key-point"><strong>縦線の記号は、処理の範囲を示す</strong><p><code>｜</code>は次の行も同じ分岐・反復の中、<code>⎿</code>はそのまとまりの最後の行であることを示します。行頭の（1）（2）などは参照用の行番号です。</p></div>
-          </div>
-        </section>
-
-        <section class="lecture-section" id="programming-algorithm" aria-labelledby="programming-algorithm-title">
-          <header class="section-heading">
-            <span class="section-number">02</span>
-            <h2 id="programming-algorithm-title">アルゴリズムと基本構造</h2>
-          </header>
-          <div class="section-body">
-            <p><span class="lecture-emphasis"><span id="keyword-programming-algorithm">アルゴリズム</span></span>は問題を解くための明確で有限な手順です。アルゴリズムを共通テスト用プログラム表記などで記述し、コンピュータが実行できる形にしたものが<span class="lecture-emphasis">プログラム</span>です。</p>
-            <pre class="code-block common-test-code">（1）width = 【外部からの入力】
-（2）height = 【外部からの入力】
-（3）area = width * height
-（4）表示する(area)</pre>
-            <div class="step-flow" style="--steps:4"><article class="step-item"><b>入力</b><p>外部から値を受け取る。</p></article><article class="step-item"><b>保存</b><p>値を変数へ代入。</p></article><article class="step-item"><b>処理</b><p>式や制御構造で計算。</p></article><article class="step-item"><b>出力</b><p>表示する(...)で結果を示す。</p></article></div>
-            <p>複雑なプログラムも、文を上から実行する<span class="lecture-emphasis" data-term-tags="アルゴリズム"><span id="keyword-programming-sequence">順次</span></span>、条件によって処理を選ぶ<span class="lecture-emphasis" data-term-tags="アルゴリズム"><span id="keyword-programming-branching">分岐</span></span>、同じ範囲を繰り返す<span class="lecture-emphasis" data-term-tags="アルゴリズム"><span id="keyword-programming-repetition">反復</span></span>を組み合わせて作ります。</p>
-            <figure class="raster-figure"><picture><source srcset="../assets/lecture-v2/programming/basic-structures.webp" type="image/webp"><img src="../assets/lecture-v2/programming/basic-structures.png" alt="開始と終了を含む順次・分岐・反復のフローチャートを、処理・入出力・判断・繰返し始端と終端の正しい記号で表した図" width="1800" height="1080" loading="lazy" decoding="async"></picture><figcaption>反復は繰返し始端と繰返し終端を対にして範囲を示し、分岐の線には条件の結果を書きます。</figcaption></figure>
-            <div class="table-wrap"><table class="lecture-table"><thead><tr><th>記号</th><th>形</th><th>役割</th></tr></thead><tbody><tr><td>端子</td><td>角丸の長方形</td><td>開始・終了</td></tr><tr><td>処理</td><td>長方形</td><td>計算、代入、手続き</td></tr><tr><td>入出力</td><td>平行四辺形</td><td>入力、表示、読込み、書出し</td></tr><tr><td>判断</td><td>ひし形</td><td>条件に応じて経路を選ぶ</td></tr><tr><td>繰返し</td><td>始端と終端を対にした記号</td><td>指定条件で範囲を繰り返す</td></tr></tbody></table></div>
-            <p>アルゴリズムは、正しい結果だけでなく、終了すること、手順が曖昧でないこと、扱う入力の範囲が明確であることも重要です。</p>
-
-          </div>
-        </section>
-
-        <section class="lecture-section" id="programming-values" aria-labelledby="programming-values-title">
-          <header class="section-heading">
-            <span class="section-number">03</span>
-            <h2 id="programming-values-title">値・変数・演算</h2>
-          </header>
-          <div class="section-body">
-            <pre class="code-block common-test-code">（1）x = 2
-（2）y = x + 3
-（3）x = y * 2</pre>
-            <p><code>x</code>、<code>y</code>などが<span class="lecture-emphasis"><span id="keyword-programming-variable">変数</span></span>です。<code>=</code>は右辺を先に計算し、その結果を左辺へ<span class="lecture-emphasis">代入</span>します。</p>
-            <div class="table-wrap"><table class="lecture-table"><thead><tr><th>種類</th><th>表記</th><th>読み方</th></tr></thead><tbody><tr><td>代入</td><td><code>kosu = 3</code></td><td>右辺の値を左辺へ入れる</td></tr><tr><td>算術演算</td><td><code>+　-　*　/　÷　％　**</code></td><td>加減乗除、商、余り、べき乗</td></tr><tr><td>比較演算</td><td><code>==　!=　&gt;　&lt;　&gt;=　&lt;=</code></td><td>条件が成り立つかを調べる</td></tr><tr><td>論理演算</td><td><code>and　or　not</code></td><td>条件を組み合わせる、否定する</td></tr></tbody></table></div>
-            <p>代入の<code>=</code>と、等しいか比較する<code>==</code>を区別します。<code>÷</code>は整数の商、<code>％</code>は余りを表します。</p>
-            <h3>式は、右辺を計算してから左辺を更新する</h3><p><code>x = x + 1</code>では、更新前の<code>x</code>へ1を加え、その結果を左辺の<code>x</code>へ入れ直します。</p>
-            <details class="deep-dive"><summary><span class="deep-dive-label">さらに詳しく：</span>トレース表で代入後の値を追う</summary><div class="deep-dive-body"><div class="table-wrap"><table class="lecture-table"><thead><tr><th>実行した文</th><th>x</th><th>y</th></tr></thead><tbody><tr><td><code>x = 2</code></td><td>2</td><td>—</td></tr><tr><td><code>y = x + 3</code></td><td>2</td><td>5</td></tr><tr><td><code>x = y * 2</code></td><td>10</td><td>5</td></tr></tbody></table></div></div></details>
-          </div>
-        </section>
-        <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-after-section="3" hidden></div>
-        <section class="lecture-section" id="programming-branch" aria-labelledby="programming-branch-title">
-          <header class="section-heading">
-            <span class="section-number">04</span>
-            <h2 id="programming-branch-title">条件分岐</h2>
-          </header>
-          <div class="section-body">
-            <pre class="code-block common-test-code">（1）score = 【外部からの入力】
-（2）もし score &gt;= 80 ならば：
-（3）｜ grade = "A"
-（4）そうでなくもし score &gt;= 60 ならば：
-（5）｜ grade = "B"
-（6）そうでなければ：
-（7）⎿ grade = "C"
-（8）表示する(grade)</pre>
-            <p><span class="keyword"><span id="keyword-programming-if">もし</span></span>の条件が真なら、その下のまとまりを実行します。<span class="keyword"><span id="keyword-programming-elif">そうでなくもし</span></span>は別の条件を調べ、<span class="keyword"><span id="keyword-programming-else">そうでなければ</span></span>はどの条件も真でなかった場合を受け持ちます。</p>
-            <p>条件は上から順に評価し、最初に真になったまとまりだけを実行します。85点はA、75点はB、40点はCです。範囲が重なる条件は、高いしきい値から先に判定します。</p>
-            <details class="deep-dive">
-              <summary><span class="deep-dive-label">さらに詳しく：</span>点数を入力したときの分岐を追う</summary>
-              <div class="deep-dive-body">
-                <p>（1）で点数を受け取ったら、（2）から条件を上から順に調べます。条件が真になったまとまりだけを実行し、その分岐の後ろにある（8）へ進みます。</p>
-                <div class="table-wrap"><table class="lecture-table"><thead><tr><th>score</th><th>条件の判定</th><th>実行する行</th><th>表示</th></tr></thead><tbody><tr><td>85</td><td>（2）85 &gt;= 80 は真</td><td>（3）を実行し、（4）〜（7）を飛ばして（8）へ</td><td>A</td></tr><tr><td>70</td><td>（2）は偽、（4）70 &gt;= 60 は真</td><td>（3）を飛ばし、（5）を実行して（8）へ</td><td>B</td></tr><tr><td>40</td><td>（2）も（4）も偽</td><td>（3）（5）を飛ばし、（7）を実行して（8）へ</td><td>C</td></tr></tbody></table></div>
-                <p>85を入力すると、（2）の<code>score &gt;= 80</code>が真になります。（3）で<code>grade = "A"</code>を実行した後は、同じ分岐の残りの条件（4）〜（7）を調べず、（8）へ進んでAと表示します。</p>
-                <p>70を入力すると、（2）は偽なので（3）は実行せず、（4）へ進みます。（4）の<code>score &gt;= 60</code>が真になるため（5）を実行し、（6）（7）は飛ばして（8）でBと表示します。40なら（2）と（4）がともに偽なので、（6）の「そうでなければ」に進み、（7）でCを代入します。</p>
-              </div>
-            </details>
-            <div class="warning"><strong>境界値を試す</strong><p>59、60、79、80のように条件が切り替わる直前・直後を試します。</p></div>
-            <div class="notation-example"><strong>例：料金区分</strong><pre class="code-block common-test-code">（1）age = 【外部からの入力】
-（2）もし age &lt; 18 ならば：
-（3）｜ fee = "子ども"
-（4）そうでなくもし age &lt; 65 ならば：
-（5）｜ fee = "一般"
-（6）そうでなければ：
-（7）⎿ fee = "シニア"</pre><p>0〜17、18〜64、65以上の範囲を重複なく分けられます。</p></div>
-            <details class="deep-dive">
-              <summary><span class="deep-dive-label">さらに詳しく：</span>年齢を入力したときの判定を追う</summary>
-              <div class="deep-dive-body">
-                <p>（1）で年齢を受け取り、（2）の条件から順に判定します。最初の条件が真なら（3）だけを実行し、（4）以降は調べません。最初の条件が偽のときだけ、（4）の条件を調べます。</p>
-                <div class="table-wrap"><table class="lecture-table"><thead><tr><th>age</th><th>判定の順序</th><th>実行する行</th><th>fee</th></tr></thead><tbody><tr><td>17</td><td>（2）17 &lt; 18 は真</td><td>（3）を実行し、（4）〜（7）を飛ばす</td><td>子ども</td></tr><tr><td>18</td><td>（2）は偽、（4）18 &lt; 65 は真</td><td>（3）を飛ばし、（5）を実行する</td><td>一般</td></tr><tr><td>65</td><td>（2）も（4）も偽</td><td>（3）（5）を飛ばし、（7）を実行する</td><td>シニア</td></tr></tbody></table></div>
-                <p>18は最初の条件に含まれませんが、二つ目の条件には含まれるため「一般」になります。65は<code>age &lt; 65</code>も偽なので、最後の「そうでなければ」に進みます。このように、<code>&lt;</code>の境界を確認すると範囲の分け方を間違えません。</p>
-              </div>
-            </details>
-            <h3>複数の条件を、正確な意味で読む</h3><p><code>A and B</code>は「AとBがどちらも成り立つとき」、<code>A or B</code>は「AとBの少なくとも一方が成り立つとき」と読みます。</p>
-            <pre class="code-block common-test-code">（1）x = 8
-（2）y = 3
-（3）もし x &gt; 0 and y &gt; 0 ならば：
-（4）｜ 表示する("xもyも正")
-（5）そうでなくもし x == 0 or y == 0 ならば：
-（6）｜ 表示する("xまたはyが0")
-（7）そうでなければ：
-（8）⎿ 表示する("xもyも0ではない")</pre>
-            <p><code>x = 8</code>、<code>y = 3</code>では、（3）の<code>and</code>の左右がともに真なので（4）を実行します。例えば<code>x = 0</code>、<code>y = 3</code>なら（3）は偽になり、（5）の<code>or</code>で少なくとも一方が真なので（6）を実行します。</p>
-            <details class="deep-dive"><summary><span class="deep-dive-label">さらに詳しく：</span>条件の重なりと抜けを数直線で確かめる</summary><div class="deep-dive-body"><p><code>score &gt; 60</code>では60が含まれず、<code>score &gt;= 60</code>では60を含みます。境界の両側へ具体的な値を代入して確かめます。</p></div></details>
-          </div>
-        </section>
-
-        <section class="lecture-section" id="programming-for" aria-labelledby="programming-for-title">
-          <header class="section-heading">
-            <span class="section-number">05</span>
-            <h2 id="programming-for-title">回数を決めた反復</h2>
-          </header>
-          <div class="section-body">
-            <pre class="code-block common-test-code">（1）goukei = 0
-（2）n を 1 から 5 まで 1 ずつ増やしながら繰り返す：
-（3）⎿ goukei = goukei + n
-（4）表示する(goukei)</pre>
-            <p><span class="keyword"><span id="keyword-programming-for">回数指定反復</span></span>では、指定された値を順番に取り出して同じまとまりを実行します。<code>n</code>は1、2、3、4、5と変わり、合計は15です。</p>
-            <p>「1から5まで」のような範囲は通常、両端を含みます。開始値・終了値・増減値を先に書き出します。</p>
-            <h3>値の変化を表で確かめる</h3>
-            <figure class="html-figure"><div class="trace-grid single-trace"><section><div class="trace-row trace-head"><span>n</span><span>開始前</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><div class="trace-row"><b>goukei</b><span>0</span><span>1</span><span>3</span><span>6</span><span>10</span><span>15</span></div></section></div><figcaption>どの文が値を変えるかを確認してから追跡します。</figcaption></figure>
-            <details class="deep-dive">
-              <summary><span class="deep-dive-label">さらに詳しく：</span>二重の反復を具体例で追う</summary>
-              <div class="deep-dive-body">
-                <p>QUESTION 015あたりの例のように、外側の<code>i</code>を行、内側の<code>j</code>を列に対応させて、二重の反復で表を作ります。この例では問題文の指定により、配列<code>Kuku</code>の添字は1から始まるものとします。まず<code>i</code>を一つの値に固定し、その間に<code>j</code>を最初から最後まで動かします。</p>
-                <pre class="code-block common-test-code">（1）i を 1 から 5 まで 1 ずつ増やしながら繰り返す：
-（2）｜ j を 1 から 3 まで 1 ずつ増やしながら繰り返す：
-（3）⎿ ⎿ Kuku[i, j] = i * j
-（4）表示する(Kuku)</pre>
-                <div class="table-wrap"><table class="lecture-table"><thead><tr><th>外側 <code>i</code></th><th>内側 <code>j</code></th><th>（3）の処理</th></tr></thead><tbody><tr><td>1</td><td>1 → 2 → 3</td><td><code>Kuku[1,1] = 1</code>、<code>Kuku[1,2] = 2</code>、<code>Kuku[1,3] = 3</code></td></tr><tr><td>2</td><td>1 → 2 → 3</td><td><code>Kuku[2,1] = 2</code>、<code>Kuku[2,2] = 4</code>、<code>Kuku[2,3] = 6</code></td></tr><tr><td>3〜4</td><td>それぞれ1 → 2 → 3</td><td>同じ順序で各行へ積を代入</td></tr><tr><td>5</td><td>1 → 2 → 3</td><td><code>Kuku[5,1] = 5</code>、<code>Kuku[5,2] = 10</code>、<code>Kuku[5,3] = 15</code></td></tr></tbody></table></div>
-                <p><code>i = 1</code>のときは、まず<code>j = 1</code>、次に2、最後に3を実行します。内側の反復が終わると<code>i</code>を2に増やし、<code>j</code>を再び1から始めます。これを<code>i = 5</code>まで続けるので、（3）の処理は5×3＝15回です。外側が行、内側が列に対応するため、最後に表示される表は次のようになります。</p>
-                <div class="table-wrap"><table class="lecture-table"><tbody><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>2</td><td>4</td><td>6</td></tr><tr><td>3</td><td>6</td><td>9</td></tr><tr><td>4</td><td>8</td><td>12</td></tr><tr><td>5</td><td>10</td><td>15</td></tr></tbody></table></div>
-              </div>
-            </details>
-          </div>
-        </section>
-
-        <section class="lecture-section" id="programming-while" aria-labelledby="programming-while-title">
-          <header class="section-heading">
-            <span class="section-number">06</span>
-            <h2 id="programming-while-title">条件が真である間の反復</h2>
-          </header>
-          <div class="section-body">
-            <pre class="code-block common-test-code">（1）n = 1
-（2）n &lt; 100 の間繰り返す：
-（3）⎿ n = n * 2
-（4）表示する(n)</pre>
-            <p><span class="keyword"><span id="keyword-programming-while">条件反復</span></span>では、反復の前に条件を調べます。<code>n</code>が100未満なら2倍し、128になった時点で条件が偽になるため終了します。</p>
-            <p>条件反復では、<span class="lecture-emphasis">初期値</span>、<span class="lecture-emphasis">継続条件</span>、<span class="lecture-emphasis">更新処理</span>を一組で探します。</p>
-            <h3>判定する時点をそろえてトレースする</h3>
-            <figure class="html-figure"><div class="trace-grid single-trace"><section><div class="trace-row trace-head"><span>判定時のn</span><span>1</span><span>2</span><span>4</span><span>8</span><span>16</span><span>32</span><span>64</span><span>128</span></div><div class="trace-row"><b>n&lt;100</b><span>真</span><span>真</span><span>真</span><span>真</span><span>真</span><span>真</span><span>真</span><span>偽</span></div></section></div></figure>
-            <div class="warning"><strong><span id="keyword-programming-infinite-loop">無限ループ</span>を防ぐ</strong><p>条件に関係する変数が、条件を偽へ近づけるよう更新されなければ終了しません。</p></div>
-            <details class="deep-dive"><summary><span class="deep-dive-label">さらに詳しく：</span>0が入力されるまで合計する</summary><div class="deep-dive-body"><pre class="code-block common-test-code">（1）goukei = 0
-（2）number = 【外部からの入力】
-（3）number != 0 の間繰り返す：
-（4）｜ goukei = goukei + number
-（5）⎿ number = 【外部からの入力】
-（6）表示する(goukei)</pre><p>入力を順に5、3、0とすると、最初の入力5で条件は真になり、<code>goukei</code>は0から5になります。次の入力3でも条件は真なので、<code>goukei</code>は5から8になります。最後に0が入力されると（3）の<code>number != 0</code>が偽になり、（4）（5）を実行せず（6）へ進んで8と表示します。0自体は合計へ加えず、反復を終了する合図にします。</p></div></details>
-          </div>
-        </section>
-        <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-after-section="6" hidden></div>
-        <section class="lecture-section" id="programming-data-structures" aria-labelledby="programming-data-structures-title">
-          <header class="section-heading">
-            <span class="section-number">07</span>
-            <h2 id="programming-data-structures-title">配列</h2>
-          </header>
-          <div class="section-body">
-            <pre class="code-block common-test-code">（1）Scores = [72, 85, 91, 68]
-（2）表示する(Scores[0])
-（3）Scores[3] = 70</pre>
-            <p><span class="lecture-emphasis" data-term-tags="配列・リスト"><span id="keyword-programming-array">配列</span></span>は複数の値を順番にまとめたものです。配列の先頭の要素の<span id="keyword-programming-index">添字</span>は、特に説明がなければ0です。4個の要素の添字は0、1、2、3です。</p>
-            <div class="table-wrap"><table class="lecture-table"><thead><tr><th>表し方</th><th>例</th><th>読み方</th></tr></thead><tbody><tr><td>一次元配列</td><td><code>Scores[2]</code></td><td>添字2、つまり3番目の要素</td></tr><tr><td>二次元配列</td><td><code>Data[1,3]</code></td><td>二つの添字で位置を指定</td></tr></tbody></table></div>
-            <div class="key-point"><strong>要素と添字を混同しない</strong><p><code>Scores[2]</code>の2は位置を表す添字で、この例では要素91です。</p></div>
-            <details class="deep-dive">
-              <summary><span class="deep-dive-label">さらに詳しく：</span>二次元配列は行と列の順番</summary>
-              <div class="deep-dive-body">
-                <p>「プログラミング・変数・配列」のQUESTION 020のように、二次元配列を表として読む問題では、添字を<code>[行, 列]</code>の順に確認します。</p>
-                <div class="table-wrap"><table class="lecture-table"><thead><tr><th>行＼列</th><th>0（名前）</th><th>1（年齢）</th><th>2（性別）</th></tr></thead><tbody><tr><th>0</th><td>田中</td><td>25</td><td>男性</td></tr><tr><th>1</th><td>山田</td><td>30</td><td>女性</td></tr><tr><th>2</th><td>鈴木</td><td>23</td><td>女性</td></tr><tr><th>3</th><td>佐藤</td><td>44</td><td>男性</td></tr></tbody></table></div>
-                <pre class="code-block common-test-code">（1）表示する(Kaiin[0, 0], "さんは", Kaiin[0, 1], "歳の", Kaiin[0, 2], "です。")
-（2）表示する(Kaiin[1, 0], "さんは", Kaiin[1, 1], "歳の", Kaiin[1, 2], "です。")
-（3）表示する(Kaiin[2, 0], "さんは", Kaiin[2, 1], "歳の", Kaiin[2, 2], "です。")</pre>
-                <p>最初の添字が行、次の添字が列です。<code>Kaiin[1, 0]</code>は2行目・名前列なので「山田」、<code>Kaiin[0, 1]</code>は1行目・年齢列なので25を表します。行と列を逆にすると別のデータを参照するため、問題文の表と添字の順番を対応させます。</p>
-              </div>
-            </details>
-          </div>
-        </section>
-
-        <section class="lecture-section" id="programming-functions" aria-labelledby="programming-functions-title">
-          <header class="section-heading">
-            <span class="section-number">08</span>
-            <h2 id="programming-functions-title">関数</h2>
-          </header>
-          <div class="section-body">
-            <pre class="code-block common-test-code">（1）面積 = 長方形の面積(4, 3)
-（2）表示する(面積)</pre>
-            <p>共通テストでは、関数の働きや定義方法が問題文中で示されます。呼出し時に渡す値と、返ってくる値を確認します。</p>
-            <h3>関数は、引数を受け取り、戻り値を返すまとまりとして読む</h3>
-            <p>定義の書き方は問題文に従います。仕組みを説明するため、ここでは次のように表します。</p>
-            <pre class="code-block common-test-code">（1）関数「長方形の面積」(たて, よこ)を定義する：
-（2）｜ 面積 = たて * よこ
-（3）⎿ 面積を返す</pre>
-            <figure class="html-figure"><div class="function-flow"><section><span>呼出し元</span><strong>長方形の面積(4, 3)</strong><small><span id="keyword-programming-argument">引数</span>を渡す</small></section><i aria-hidden="true">→</i><section><span><span id="keyword-programming-function">関数</span>の作業領域</span><strong>たて＝4　よこ＝3</strong><small>面積＝12を計算</small></section><i aria-hidden="true">→</i><section><span><span id="keyword-programming-return-value">戻り値</span></span><strong><span id="keyword-programming-return">面積を返す</span></strong><small>呼出し元の面積へ代入</small></section></div><figcaption>引数で値を受け取り、関数内で処理し、戻り値を呼出し元へ返します。</figcaption></figure>
-            <p>関数定義のたて・よこを<span class="lecture-emphasis">仮引数</span>、呼出し時の4・3を<span class="lecture-emphasis">実引数</span>といいます。</p>
-            <p>必要な値は引数で受け取り、戻り値で返すと、処理のつながりが明確になります。</p>
-            <div class="key-point"><strong>一つの関数に一つの役割</strong><p>入力、計算、表示を分けると、どの部分が誤っているかを確かめやすくなります。</p></div>
-          </div>
-        </section>
-
-        <section class="lecture-section" id="programming-sort-search" aria-labelledby="programming-sort-search-title">
-          <header class="section-heading">
-            <span class="section-number">09</span>
-            <h2 id="programming-sort-search-title">整列と探索</h2>
-          </header>
-          <div class="section-body">
-            <h3><span id="keyword-programming-bubble-sort">バブルソート</span>：隣り合う値を比べて交換する</h3>
-            <pre class="code-block common-test-code">（1）A = [3, 8, 2, 6, 5]
-（2）i を 0 から 要素数(A)-2 まで 1 ずつ増やしながら繰り返す：
-（3）｜ j を 0 から 要素数(A)-2-i まで 1 ずつ増やしながら繰り返す：
-（4）｜ ｜ もし A[j] &gt; A[j+1] ならば：
-（5）｜ ｜ ｜ temp = A[j]
-（6）｜ ｜ ｜ A[j] = A[j+1]
-（7）⎿ ⎿ ⎿ A[j+1] = temp</pre>
-            <figure class="html-figure"><div class="step-flow sort-flow" style="--steps:4"><article class="step-item"><b>開始</b><p>3　8　2　6　5</p></article><article class="step-item"><b>1巡目</b><p>3　2　6　5　8</p></article><article class="step-item"><b>2巡目</b><p>2　3　5　6　8</p></article><article class="step-item"><b>完了</b><p>2　3　5　6　8</p></article></div><figcaption>左から隣り合う二つを比べ、左が大きければ交換します。</figcaption></figure>
-            <p>一巡ごとに、まだ整列していない範囲を一つ狭くして同じ処理を繰り返します。</p>
-            <details class="deep-dive">
-              <summary><span class="deep-dive-label">さらに詳しく：</span>バブルソートの並び替えを追う</summary>
-              <div class="deep-dive-body">
-                <p><code>A = [3, 8, 2, 6, 5]</code>を左から順に比べます。外側の<code>i</code>が1回進むたびに、右端へ大きな値が一つ移動するため、次の巡回ではその値を比べる必要がありません。</p>
-                <div class="table-wrap"><table class="lecture-table"><thead><tr><th><code>i</code></th><th><code>j</code></th><th>比較</th><th>交換後のA</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>3 &gt; 8 は偽</td><td><code>[3, 8, 2, 6, 5]</code></td></tr><tr><td>0</td><td>1</td><td>8 &gt; 2 は真</td><td><code>[3, 2, 8, 6, 5]</code></td></tr><tr><td>0</td><td>2</td><td>8 &gt; 6 は真</td><td><code>[3, 2, 6, 8, 5]</code></td></tr><tr><td>0</td><td>3</td><td>8 &gt; 5 は真</td><td><code>[3, 2, 6, 5, 8]</code></td></tr><tr><td>1</td><td>0</td><td>3 &gt; 2 は真</td><td><code>[2, 3, 6, 5, 8]</code></td></tr><tr><td>1</td><td>1</td><td>3 &gt; 6 は偽</td><td><code>[2, 3, 6, 5, 8]</code></td></tr><tr><td>1</td><td>2</td><td>6 &gt; 5 は真</td><td><code>[2, 3, 5, 6, 8]</code></td></tr><tr><td>2</td><td>0</td><td>2 &gt; 3 は偽</td><td><code>[2, 3, 5, 6, 8]</code></td></tr><tr><td>2</td><td>1</td><td>3 &gt; 5 は偽</td><td><code>[2, 3, 5, 6, 8]</code></td></tr><tr><td>3</td><td>0</td><td>2 &gt; 3 は偽</td><td><code>[2, 3, 5, 6, 8]</code></td></tr></tbody></table></div>
-                <p><code>i = 0</code>では<code>j</code>が0〜3、<code>i = 1</code>では0〜2、<code>i = 2</code>では0〜1、<code>i = 3</code>では0だけ動きます。最初の巡回で最大の8が右端へ移り、次の巡回で6がその一つ左へ移ります。交換では（5）で左の値を<code>temp</code>へ退避し、（6）（7）で二つの値を入れ替えます。</p>
-              </div>
-            </details>
-            <h3><span id="keyword-programming-linear-search">線形探索</span>と<span id="keyword-programming-binary-search">二分探索</span></h3>
-            <div class="table-wrap"><table class="lecture-table"><thead><tr><th>方法</th><th>調べ方</th><th>前提</th></tr></thead><tbody><tr><td>線形探索</td><td>先頭から一つずつ調べる</td><td>並び順を問わない</td></tr><tr><td>二分探索</td><td>中央と比べ、候補を半分にする</td><td>昇順または降順に整列済み</td></tr></tbody></table></div>
-            <div class="notation-example"><strong><span data-term-tags="探索アルゴリズム">線形探索</span>の表記例</strong><pre class="code-block common-test-code">（1）Data = [18, 25, 31, 42]
-（2）atai = 【外部からの入力】
-（3）owari = 0
-（4）i を 0 から 要素数(Data)-1 まで 1 ずつ増やしながら繰り返す：
-（5）｜ もし Data[i] == atai ならば：
-（6）｜ ｜ 表示する(atai, "は", i, "番目にありました")
-（7）⎿ ⎿ owari = 1
-（8）もし owari == 0 ならば：
-（9）⎿ 表示する(atai, "は見つかりませんでした")</pre></div>
-            <p>線形探索は先頭から一つずつ、二分探索は整列済みのデータの中央から調べます。</p>
-            <details class="deep-dive">
-              <summary><span class="deep-dive-label">さらに詳しく：</span>線形探索の手順を追う</summary>
-              <div class="deep-dive-body">
-                <h4>線形探索：前から一つずつ調べる</h4>
-                <p><code>Data = [18, 25, 31, 42]</code>から、<code>atai = 31</code>を探します。添字は0から始まるものとします。まず<code>owari = 0</code>として、見つかるまでの状態を表にします。</p>
-                <div class="table-wrap"><table class="lecture-table"><thead><tr><th>調べる順番</th><th><code>i</code></th><th><code>Data[i]</code></th><th><code>Data[i] == atai</code></th><th>そのときの処理</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>18</td><td>偽</td><td><code>owari = 0</code>のまま、次へ進む</td></tr><tr><td>2</td><td>1</td><td>25</td><td>偽</td><td><code>owari = 0</code>のまま、次へ進む</td></tr><tr><td>3</td><td>2</td><td>31</td><td>真</td><td>表示し、<code>owari = 1</code>にする</td></tr><tr><td>4</td><td>3</td><td>42</td><td>偽</td><td><code>owari = 1</code>のまま、最後まで調べる</td></tr></tbody></table></div>
-                <p>この表記では、目的の値を見つけても繰り返しをすぐには抜けず、最後の要素まで調べます。繰り返しが終わったときに<code>owari == 0</code>なら一度も見つかっていないので「見つかりませんでした」と表示します。例えば<code>atai = 30</code>ならすべての比較が偽となり、<code>owari</code>は0のままです。</p>
-              </div>
-            </details>
-            <h4>二分探索の表記例</h4>
-            <p>二分探索では、整列済みの<code>Data = [3, 18, 29, 33, 48, 52, 62, 77, 89, 97]</code>から目的の値を探します。<code>hidari</code>を探索範囲の左端、<code>migi</code>を右端、<code>aida</code>を中央の添字として、中央の値と<code>atai</code>を比較します。</p>
-            <pre class="code-block common-test-code">（1）Data = [3, 18, 29, 33, 48, 52, 62, 77, 89, 97]
-（2）kazu = 要素数(Data)
-（3）atai = 【外部からの入力】
-（4）hidari = 0
-（5）migi = kazu - 1
-（6）owari = 0
-（7）hidari &lt;= migi and owari == 0 の間繰り返す：
-（8）｜ aida = (hidari + migi) ÷ 2
-（9）｜ もし Data[aida] == atai ならば：
-（10）｜ ｜ 表示する(atai, "は", aida, "番目にありました")
-（11）｜ ｜ owari = 1
-（12）｜ そうでなくもし Data[aida] &lt; atai ならば：
-（13）｜ ｜ hidari = aida + 1
-（14）｜ そうでなければ：
-（15）⎿ ⎿ migi = aida - 1</pre>
-            <p>（9）で値が等しければ見つかったとして<code>owari = 1</code>にし、（12）が真なら探索範囲の左端を<code>aida + 1</code>に、そうでなければ右端を<code>aida - 1</code>に更新します。<code>÷</code>は整数の商を返すものとし、二分探索を使うにはDataが昇順または降順に整列済みであることが必要です。</p>
-            <details class="deep-dive">
-              <summary><span class="deep-dive-label">さらに詳しく：</span>二分探索の手順を追う</summary>
-              <div class="deep-dive-body">
-                <p><code>atai = 62</code>を入力したとき、中央の値と比較するたびに候補の範囲がどう狭くなるかを表にします。</p>
-                <div class="table-wrap"><table class="lecture-table"><thead><tr><th>回</th><th>探索範囲<br><code>hidari ～ migi</code></th><th><code>aida</code></th><th><code>Data[aida]</code></th><th>比較と次の範囲</th></tr></thead><tbody><tr><td>1</td><td>0 ～ 9</td><td>4</td><td>48</td><td>48 &lt; 62なので、左端を5にする</td></tr><tr><td>2</td><td>5 ～ 9</td><td>7</td><td>77</td><td>77 &gt; 62なので、右端を6にする</td></tr><tr><td>3</td><td>5 ～ 6</td><td>5</td><td>52</td><td>52 &lt; 62なので、左端を6にする</td></tr><tr><td>4</td><td>6 ～ 6</td><td>6</td><td>62</td><td>62 == 62なので、見つかったとして終了</td></tr></tbody></table></div>
-                <p>1回目は中央の添字4を調べ、62は48より大きいので、添字0〜3を候補から外します。2回目は添字5〜9の中央の添字7を調べ、62は77より小さいので、添字7〜9を候補から外します。3回目に添字5を調べ、52より大きいので左端を6にすると、最後に添字6の62へたどり着きます。</p>
-                <p><code>atai = 50</code>なら、48より大きいので左端を5、77より小さいので右端を6、52より小さいので右端を4にします。左端5が右端4を越え、探索範囲がなくなるため、<code>owari</code>は0のままで「見つかりませんでした」と表示します。</p>
-              </div>
-            </details>
-          </div>
-        </section>
-        <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-after-section="9" hidden></div>
-        <section class="lecture-section" id="programming-test" aria-labelledby="programming-test-title">
-          <header class="section-heading">
-            <span class="section-number">10</span>
-            <h2 id="programming-test-title">テストと練習</h2>
-          </header>
-          <div class="section-body">
-            <div class="three-grid"><article class="concept-card"><h3><span id="keyword-programming-normal-value">正常値</span></h3><p>典型的な入力で期待する結果になるか。</p></article><article class="concept-card warm"><h3><span id="keyword-programming-boundary-value">境界値</span></h3><p>条件が切り替わる直前・直後。</p></article><article class="concept-card violet"><h3><span id="keyword-programming-invalid-value">異常値</span></h3><p>文字列、範囲外、欠損など。</p></article></div>
-            <p>表記の規則に合わない誤り、実行中に不正な処理が起こる誤り、実行できても答えが誤る<span class="lecture-emphasis">論理エラー</span>を区別します。問題文の定義と処理の流れに照らして、結果がずれた場所を探します。</p>
-            <div class="practice"><strong>練習1：偶数判定</strong><p>整数nを入力し、偶数なら「偶数」、奇数なら「奇数」と表示しましょう。</p><details class="practice-solution"><summary>解答例・解説</summary><div><pre class="code-block common-test-code">（1）n = 【外部からの入力】
-（2）もし n ％ 2 == 0 ならば：
-（3）｜ 表示する("偶数")
-（4）そうでなければ：
-（5）⎿ 表示する("奇数")</pre><p>2で割った余りが0なら偶数です。</p></div></details></div>
-            <div class="practice"><strong>練習2：うるう年</strong><p>400の倍数、100の倍数、4の倍数の順に条件を確認して、うるう年か平年かを表示しましょう。</p><details class="practice-solution"><summary>解答例・解説</summary><div><pre class="code-block common-test-code">（1）year = 【外部からの入力】
-（2）もし year ％ 400 == 0 ならば：
-（3）｜ 表示する("うるう年")
-（4）そうでなくもし year ％ 100 == 0 ならば：
-（5）｜ 表示する("平年")
-（6）そうでなくもし year ％ 4 == 0 ならば：
-（7）｜ 表示する("うるう年")
-（8）そうでなければ：
-（9）⎿ 表示する("平年")</pre><p>1900は平年、2000と2024はうるう年です。</p></div></details></div>
-            <div class="practice"><strong>練習3：素数判定</strong><p>2以上の整数nが素数か調べましょう。</p><details class="practice-solution"><summary>解答例・解説</summary><div><pre class="code-block common-test-code">（1）n = 【外部からの入力】
-（2）is_prime = 1
-（3）i を 2 から n-1 まで 1 ずつ増やしながら繰り返す：
-（4）｜ もし n ％ i == 0 ならば：
-（5）⎿ ⎿ is_prime = 0
-（6）もし is_prime == 1 ならば：
-（7）｜ 表示する("素数")
-（8）そうでなければ：
-（9）⎿ 表示する("素数ではない")</pre><p>どの値でも割り切れなければ素数です。</p></div></details></div>
-            <p>デバッグでは、入力・途中の変数・条件式・出力を小さく確認します。原因を推測して一度に多く直すのではなく、<span class="lecture-emphasis">再現条件</span>を固定して検証します。</p>
-            <h3>期待する答えを先に決めてから実行する</h3><p>入力と期待する出力を先に書き、実際の出力と比べます。間違ったときは、途中の変数を表にして原因の場所を絞ります。</p>
-            <details class="deep-dive"><summary><span class="deep-dive-label">さらに詳しく：</span>乱数を使うシミュレーション</summary><div class="deep-dive-body"><pre class="code-block common-test-code">（1）Counts = [0, 0, 0, 0, 0, 0]
-（2）i を 1 から 1000 まで 1 ずつ増やしながら繰り返す：
-（3）｜ 出目 = 整数(乱数() * 6) + 1
-（4）⎿ Counts[出目-1] = Counts[出目-1] + 1</pre><p>乱数で1〜6の出目を作り、出目ごとの回数を配列へ数えます。</p></div></details>
-          </div>
-        </section>
-        <!-- lecture-content:generated:end -->
-      </article>
+      <article class="lecture-content lecture-contents" id="lecture-content">
+          <section class="lecture-section" aria-labelledby="lecture-contents-title">
+            <h2 id="lecture-contents-title">目次</h2>
+            <ol class="lecture-toc">
+            <li id="programming-common-test"><a href="./programming-common-test.html"><span>01</span> 共通テスト用プログラム表記</a></li>
+            <li id="programming-algorithm"><a href="./programming-algorithm.html"><span>02</span> アルゴリズムと基本構造</a></li>
+            <li id="programming-values"><a href="./programming-values.html"><span>03</span> 値・変数・演算</a></li>
+            <li id="programming-branch"><a href="./programming-branch.html"><span>04</span> 条件分岐</a></li>
+            <li id="programming-for"><a href="./programming-for.html"><span>05</span> 回数を決めた反復</a></li>
+            <li id="programming-while"><a href="./programming-while.html"><span>06</span> 条件が真である間の反復</a></li>
+            <li id="programming-data-structures"><a href="./programming-data-structures.html"><span>07</span> 配列</a></li>
+            <li id="programming-functions"><a href="./programming-functions.html"><span>08</span> 関数</a></li>
+            <li id="programming-sort-search"><a href="./programming-sort-search.html"><span>09</span> 整列と探索</a></li>
+            <li id="programming-test"><a href="./programming-test.html"><span>10</span> テストと練習</a></li>
+            </ol>
+          </section>
+        </article>
     </div>
   </main>
 
-  <footer class="site-footer"><div class="footer-grid"><div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div><nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav></div><p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p></footer>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/LectureNote/programming.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
-  <script src="../assets/term-guides.js"></script>
-  <script src="./lecture.js?v=35"></script>
+  <script type="application/json" id="lecture-legacy-anchors">{"programming-common-test":"programming-common-test","programming-common-test-title":"programming-common-test","keyword-programming-common-test-notation":"programming-common-test","programming-algorithm":"programming-algorithm","programming-algorithm-title":"programming-algorithm","keyword-programming-algorithm":"programming-algorithm","keyword-programming-sequence":"programming-algorithm","keyword-programming-branching":"programming-algorithm","keyword-programming-repetition":"programming-algorithm","programming-values":"programming-values","programming-values-title":"programming-values","keyword-programming-variable":"programming-values","programming-branch":"programming-branch","programming-branch-title":"programming-branch","keyword-programming-if":"programming-branch","keyword-programming-elif":"programming-branch","keyword-programming-else":"programming-branch","programming-for":"programming-for","programming-for-title":"programming-for","keyword-programming-for":"programming-for","programming-while":"programming-while","programming-while-title":"programming-while","keyword-programming-while":"programming-while","keyword-programming-infinite-loop":"programming-while","programming-data-structures":"programming-data-structures","programming-data-structures-title":"programming-data-structures","keyword-programming-array":"programming-data-structures","keyword-programming-index":"programming-data-structures","programming-functions":"programming-functions","programming-functions-title":"programming-functions","keyword-programming-argument":"programming-functions","keyword-programming-function":"programming-functions","keyword-programming-return-value":"programming-functions","keyword-programming-return":"programming-functions","programming-sort-search":"programming-sort-search","programming-sort-search-title":"programming-sort-search","keyword-programming-bubble-sort":"programming-sort-search","keyword-programming-linear-search":"programming-sort-search","keyword-programming-binary-search":"programming-sort-search","programming-test":"programming-test","programming-test-title":"programming-test","keyword-programming-normal-value":"programming-test","keyword-programming-boundary-value":"programming-test","keyword-programming-invalid-value":"programming-test"}</script>
+  <script type="module" src="./lecture-index.js"></script>
 </body>
 </html>

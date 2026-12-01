@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「関数」を学ぶ高校情報Ⅰの講義ノート。共通テスト用プログラム表記を中心に、変数、配列、分岐、反復、関数、フローチャート、探索・整列を学ぶ高校情報Ⅰの講義ノート。">
+  <meta name="theme-color" content="#11394b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="情報Ⅰ Study Atlas">
+  <meta property="og:title" content="関数：プログラミング｜講義ノート｜情報Ⅰ Study Atlas">
+  <meta property="og:description" content="「関数」を学ぶ高校情報Ⅰの講義ノート。共通テスト用プログラム表記を中心に、変数、配列、分岐、反復、関数、フローチャート、探索・整列を学ぶ高校情報Ⅰの講義ノート。">
+  <meta property="og:url" content="https://mei-chan-nel.com/LectureNote/programming-functions.html">
+  <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <title>関数：プログラミング｜講義ノート｜情報Ⅰ Study Atlas</title>
+  <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/programming-functions.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+</head>
+<body data-field="programming">
+  <a class="skip-link" href="#lecture-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="course-hero">
+      <h1 id="hero-title">プログラミング</h1>
+    </header>
+
+    <div class="page-layout">
+      <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
+        <p>講義ノート</p>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><a class="course-field-link" href="./digital.html">デジタル</a><a class="course-field-link" href="./network.html">ネットワーク</a><a class="course-field-link" href="./statistics.html">統計</a><div class="course-field-group is-current"><a class="course-field-link" href="./programming.html" aria-current="true">プログラミング</a><div class="section-nav" id="section-nav"><a href="./programming-common-test.html" data-section-id="programming-common-test"><span>01</span> 共通テスト用プログラム表記</a><a href="./programming-algorithm.html" data-section-id="programming-algorithm"><span>02</span> アルゴリズムと基本構造</a><a href="./programming-values.html" data-section-id="programming-values"><span>03</span> 値・変数・演算</a><a href="./programming-branch.html" data-section-id="programming-branch"><span>04</span> 条件分岐</a><a href="./programming-for.html" data-section-id="programming-for"><span>05</span> 回数を決めた反復</a><a href="./programming-while.html" data-section-id="programming-while"><span>06</span> 条件が真である間の反復</a><a href="./programming-data-structures.html" data-section-id="programming-data-structures"><span>07</span> 配列</a><a href="./programming-functions.html" data-section-id="programming-functions" class="is-active" aria-current="page"><span>08</span> 関数</a><a href="./programming-sort-search.html" data-section-id="programming-sort-search"><span>09</span> 整列と探索</a><a href="./programming-test.html" data-section-id="programming-test"><span>10</span> テストと練習</a></div></div></nav>
+      </aside>
+      <article class="lecture-content" id="lecture-content">
+          <div class="lecture-reader-edge" data-lecture-edge="previous">
+            <a href="./programming-data-structures.html">前の節　配列</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+          <div data-lecture-unit="programming-functions">
+            <section class="lecture-section" id="programming-functions" aria-labelledby="programming-functions-title">
+              <header class="section-heading">
+                <span class="section-number">08</span>
+                <h2 id="programming-functions-title">関数</h2>
+              </header>
+<!-- lecture-body:start -->
+          <div class="section-body">
+            <pre class="code-block common-test-code">（1）面積 = 長方形の面積(4, 3)
+（2）表示する(面積)</pre>
+            <p>共通テストでは、関数の働きや定義方法が問題文中で示されます。呼出し時に渡す値と、返ってくる値を確認します。</p>
+            <h3>関数は、引数を受け取り、戻り値を返すまとまりとして読む</h3>
+            <p>定義の書き方は問題文に従います。仕組みを説明するため、ここでは次のように表します。</p>
+            <pre class="code-block common-test-code">（1）関数「長方形の面積」(たて, よこ)を定義する：
+（2）｜ 面積 = たて * よこ
+（3）⎿ 面積を返す</pre>
+            <figure class="html-figure"><div class="function-flow"><section><span>呼出し元</span><strong>長方形の面積(4, 3)</strong><small><span id="keyword-programming-argument">引数</span>を渡す</small></section><i aria-hidden="true">→</i><section><span><span id="keyword-programming-function">関数</span>の作業領域</span><strong>たて＝4　よこ＝3</strong><small>面積＝12を計算</small></section><i aria-hidden="true">→</i><section><span><span id="keyword-programming-return-value">戻り値</span></span><strong><span id="keyword-programming-return">面積を返す</span></strong><small>呼出し元の面積へ代入</small></section></div><figcaption>引数で値を受け取り、関数内で処理し、戻り値を呼出し元へ返します。</figcaption></figure>
+            <p>関数定義のたて・よこを<span class="lecture-emphasis">仮引数</span>、呼出し時の4・3を<span class="lecture-emphasis">実引数</span>といいます。</p>
+            <p>必要な値は引数で受け取り、戻り値で返すと、処理のつながりが明確になります。</p>
+            <div class="key-point"><strong>一つの関数に一つの役割</strong><p>入力、計算、表示を分けると、どの部分が誤っているかを確かめやすくなります。</p></div>
+          </div>
+<!-- lecture-body:end -->
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+          </div>
+          <div class="lecture-reader-edge" data-lecture-edge="next">
+            <a href="./programming-sort-search.html">次の節　整列と探索</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/LectureNote/programming.html"},{"@type":"ListItem","position":4,"name":"関数","item":"https://mei-chan-nel.com/LectureNote/programming-functions.html"}]}</script>
+  <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  <script src="../assets/term-guides.js"></script>
+  <script type="module" src="./lecture.js?v=36"></script>
+</body>
+</html>

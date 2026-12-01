@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「条件が真である間の反復」を学ぶ高校情報Ⅰの講義ノート。共通テスト用プログラム表記を中心に、変数、配列、分岐、反復、関数、フローチャート、探索・整列を学ぶ高校情報Ⅰの講義ノート。">
+  <meta name="theme-color" content="#11394b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="情報Ⅰ Study Atlas">
+  <meta property="og:title" content="条件が真である間の反復：プログラミング｜講義ノート｜情報Ⅰ Study Atlas">
+  <meta property="og:description" content="「条件が真である間の反復」を学ぶ高校情報Ⅰの講義ノート。共通テスト用プログラム表記を中心に、変数、配列、分岐、反復、関数、フローチャート、探索・整列を学ぶ高校情報Ⅰの講義ノート。">
+  <meta property="og:url" content="https://mei-chan-nel.com/LectureNote/programming-while.html">
+  <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <title>条件が真である間の反復：プログラミング｜講義ノート｜情報Ⅰ Study Atlas</title>
+  <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/programming-while.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+</head>
+<body data-field="programming">
+  <a class="skip-link" href="#lecture-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="course-hero">
+      <h1 id="hero-title">プログラミング</h1>
+    </header>
+
+    <div class="page-layout">
+      <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
+        <p>講義ノート</p>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><a class="course-field-link" href="./digital.html">デジタル</a><a class="course-field-link" href="./network.html">ネットワーク</a><a class="course-field-link" href="./statistics.html">統計</a><div class="course-field-group is-current"><a class="course-field-link" href="./programming.html" aria-current="true">プログラミング</a><div class="section-nav" id="section-nav"><a href="./programming-common-test.html" data-section-id="programming-common-test"><span>01</span> 共通テスト用プログラム表記</a><a href="./programming-algorithm.html" data-section-id="programming-algorithm"><span>02</span> アルゴリズムと基本構造</a><a href="./programming-values.html" data-section-id="programming-values"><span>03</span> 値・変数・演算</a><a href="./programming-branch.html" data-section-id="programming-branch"><span>04</span> 条件分岐</a><a href="./programming-for.html" data-section-id="programming-for"><span>05</span> 回数を決めた反復</a><a href="./programming-while.html" data-section-id="programming-while" class="is-active" aria-current="page"><span>06</span> 条件が真である間の反復</a><a href="./programming-data-structures.html" data-section-id="programming-data-structures"><span>07</span> 配列</a><a href="./programming-functions.html" data-section-id="programming-functions"><span>08</span> 関数</a><a href="./programming-sort-search.html" data-section-id="programming-sort-search"><span>09</span> 整列と探索</a><a href="./programming-test.html" data-section-id="programming-test"><span>10</span> テストと練習</a></div></div></nav>
+      </aside>
+      <article class="lecture-content" id="lecture-content">
+          <div class="lecture-reader-edge" data-lecture-edge="previous">
+            <a href="./programming-for.html">前の節　回数を決めた反復</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+          <div data-lecture-unit="programming-while">
+            <section class="lecture-section" id="programming-while" aria-labelledby="programming-while-title">
+              <header class="section-heading">
+                <span class="section-number">06</span>
+                <h2 id="programming-while-title">条件が真である間の反復</h2>
+              </header>
+<!-- lecture-body:start -->
+          <div class="section-body">
+            <pre class="code-block common-test-code">（1）n = 1
+（2）n &lt; 100 の間繰り返す：
+（3）⎿ n = n * 2
+（4）表示する(n)</pre>
+            <p><span class="keyword"><span id="keyword-programming-while">条件反復</span></span>では、反復の前に条件を調べます。<code>n</code>が100未満なら2倍し、128になった時点で条件が偽になるため終了します。</p>
+            <p>条件反復では、<span class="lecture-emphasis">初期値</span>、<span class="lecture-emphasis">継続条件</span>、<span class="lecture-emphasis">更新処理</span>を一組で探します。</p>
+            <h3>判定する時点をそろえてトレースする</h3>
+            <figure class="html-figure"><div class="trace-grid single-trace"><section><div class="trace-row trace-head"><span>判定時のn</span><span>1</span><span>2</span><span>4</span><span>8</span><span>16</span><span>32</span><span>64</span><span>128</span></div><div class="trace-row"><b>n&lt;100</b><span>真</span><span>真</span><span>真</span><span>真</span><span>真</span><span>真</span><span>真</span><span>偽</span></div></section></div></figure>
+            <div class="warning"><strong><span id="keyword-programming-infinite-loop">無限ループ</span>を防ぐ</strong><p>条件に関係する変数が、条件を偽へ近づけるよう更新されなければ終了しません。</p></div>
+            <details class="deep-dive"><summary><span class="deep-dive-label">さらに詳しく：</span>0が入力されるまで合計する</summary><div class="deep-dive-body"><pre class="code-block common-test-code">（1）goukei = 0
+（2）number = 【外部からの入力】
+（3）number != 0 の間繰り返す：
+（4）｜ goukei = goukei + number
+（5）⎿ number = 【外部からの入力】
+（6）表示する(goukei)</pre><p>入力を順に5、3、0とすると、最初の入力5で条件は真になり、<code>goukei</code>は0から5になります。次の入力3でも条件は真なので、<code>goukei</code>は5から8になります。最後に0が入力されると（3）の<code>number != 0</code>が偽になり、（4）（5）を実行せず（6）へ進んで8と表示します。0自体は合計へ加えず、反復を終了する合図にします。</p></div></details>
+          </div>
+<!-- lecture-body:end -->
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+          </div>
+          <div class="lecture-reader-edge" data-lecture-edge="next">
+            <a href="./programming-data-structures.html">次の節　配列</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/LectureNote/programming.html"},{"@type":"ListItem","position":4,"name":"条件が真である間の反復","item":"https://mei-chan-nel.com/LectureNote/programming-while.html"}]}</script>
+  <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  <script src="../assets/term-guides.js"></script>
+  <script type="module" src="./lecture.js?v=36"></script>
+</body>
+</html>

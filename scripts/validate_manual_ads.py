@@ -7,13 +7,14 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from update_sitemap import lecture_page_paths
+
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_ROOT = ROOT.parent / "info1-quiz-app"
 REPORT_PATH = ROOT / "docs" / "reports" / "manual-ads-validation.json"
 ADSENSE_LOADER = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446"
-MANUAL_LOADER = "manual-ads.js?v=2026080901"
-LECTURE_FIELDS = ("society", "digital", "network", "statistics", "programming")
+MANUAL_LOADER = "manual-ads.js?v="
 
 
 def video_positions(question_count: int) -> list[int]:
@@ -28,10 +29,6 @@ def video_positions(question_count: int) -> list[int]:
         math.floor(question_count / 2 + 0.5),
         math.floor(3 * question_count / 4 + 0.5),
     ]
-
-
-def lecture_positions(section_count: int) -> list[int]:
-    return list(range(3, section_count, 3))
 
 
 def count_tokens_in_order(text: str, content_pattern: str, position_attribute: str) -> tuple[int, list[int]]:
@@ -103,27 +100,25 @@ def main() -> int:
             "positions_after": actual_positions,
         })
 
-    for field in LECTURE_FIELDS:
-        path = ROOT / "LectureNote" / f"{field}.html"
+    for relative in lecture_page_paths(sections_only=True):
+        path = ROOT / relative
         text = path.read_text(encoding="utf-8")
         target_paths.add(path.resolve())
         require_target_loaders(path, text, errors)
-        count, actual_positions = count_tokens_in_order(
-            text,
-            r'<section class="lecture-section"',
-            "data-ad-after-section",
+        expected = (
+            '<!-- lecture-body:end -->',
+            'data-manual-ad="article" data-ad-placement="lecture-section-end"',
+            '</section>',
         )
-        expected_positions = lecture_positions(count)
-        if actual_positions != expected_positions:
-            errors.append(f"LectureNote/{field}.html: expected ads after {expected_positions}, found {actual_positions}")
-        if len(actual_positions) != (count - 1) // 3:
-            errors.append(f"LectureNote/{field}.html: ad count must equal floor((S-1)/3)")
+        tail = text.partition(expected[0])[2]
+        if text.count('data-manual-ad=') != 1 or expected[1] not in tail.partition(expected[2])[0]:
+            errors.append(f"{relative}: expected one article wrapper at the end of the lecture section")
         page_table.append({
-            "path": f"LectureNote/{field}.html",
+            "path": relative,
             "format": "in-article",
-            "content_count": count,
-            "ad_count": len(actual_positions),
-            "positions_after": actual_positions,
+            "content_count": 1,
+            "ad_count": text.count('data-manual-ad='),
+            "positions_after": ["lecture section"],
         })
 
     term_paths = sorted((ROOT / "terms").glob("*/index.html"))

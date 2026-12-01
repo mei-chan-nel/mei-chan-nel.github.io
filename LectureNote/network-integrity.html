@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「保全技術と安全対策」を学ぶ高校情報Ⅰの講義ノート。LAN、TCP/IP、IPアドレス、DNS、情報システム、データベース、暗号をデータの流れで学ぶ高校情報Ⅰの講義ノート。">
+  <meta name="theme-color" content="#11394b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="情報Ⅰ Study Atlas">
+  <meta property="og:title" content="保全技術と安全対策：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas">
+  <meta property="og:description" content="「保全技術と安全対策」を学ぶ高校情報Ⅰの講義ノート。LAN、TCP/IP、IPアドレス、DNS、情報システム、データベース、暗号をデータの流れで学ぶ高校情報Ⅰの講義ノート。">
+  <meta property="og:url" content="https://mei-chan-nel.com/LectureNote/network-integrity.html">
+  <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <title>保全技術と安全対策：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas</title>
+  <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/network-integrity.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+</head>
+<body data-field="network">
+  <a class="skip-link" href="#lecture-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="course-hero">
+      <h1 id="hero-title">ネットワーク</h1>
+    </header>
+
+    <div class="page-layout">
+      <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
+        <p>講義ノート</p>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><a class="course-field-link" href="./digital.html">デジタル</a><div class="course-field-group is-current"><a class="course-field-link" href="./network.html" aria-current="true">ネットワーク</a><div class="section-nav" id="section-nav"><a href="./network-scope.html" data-section-id="network-scope"><span>01</span> LAN・WAN・インターネット</a><a href="./network-processing.html" data-section-id="network-processing"><span>02</span> 処理モデル</a><a href="./network-protocols.html" data-section-id="network-protocols"><span>03</span> プロトコルと階層</a><a href="./network-encapsulation.html" data-section-id="network-encapsulation"><span>04</span> カプセル化</a><a href="./network-addressing.html" data-section-id="network-addressing"><span>05</span> IP・MAC・NAT</a><a href="./network-routing.html" data-section-id="network-routing"><span>06</span> 経路制御とパケット交換</a><a href="./network-dns.html" data-section-id="network-dns"><span>07</span> DNSとURL</a><a href="./network-web-mail.html" data-section-id="network-web-mail"><span>08</span> Webと電子メール</a><a href="./network-information-systems.html" data-section-id="network-information-systems"><span>09</span> 情報システム</a><a href="./network-database.html" data-section-id="network-database"><span>10</span> データベース</a><a href="./network-security.html" data-section-id="network-security"><span>11</span> 情報セキュリティ</a><a href="./network-cryptography.html" data-section-id="network-cryptography"><span>12</span> 暗号と鍵交換</a><a href="./network-signature.html" data-section-id="network-signature"><span>13</span> ハッシュとデジタル署名</a><a href="./network-integrity.html" data-section-id="network-integrity" class="is-active" aria-current="page"><span>14</span> 保全技術と安全対策</a></div></div><a class="course-field-link" href="./statistics.html">統計</a><a class="course-field-link" href="./programming.html">プログラミング</a></nav>
+      </aside>
+      <article class="lecture-content" id="lecture-content">
+          <div class="lecture-reader-edge" data-lecture-edge="previous">
+            <a href="./network-signature.html">前の節　ハッシュとデジタル署名</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+          <div data-lecture-unit="network-integrity">
+            <section class="lecture-section" id="network-integrity" aria-labelledby="network-integrity-title">
+              <header class="section-heading">
+                <span class="section-number">14</span>
+                <h2 id="network-integrity-title">保全技術と安全対策</h2>
+              </header>
+<!-- lecture-body:start -->
+          <div class="section-body">
+            <p>この三つは順番に処理する技術でも、互いから派生した技術でもありません。<span class="lecture-emphasis">電子透かし</span>は著作物へ権利者情報などを埋め込む、<span class="lecture-emphasis">ブロックチェーン</span>は履歴のつながりと共有状態を検証しやすくする、<span class="lecture-emphasis">誤り検出符号</span>は通信・保存中の偶発的なビット誤りを見つける、という別々の目的をもちます。</p>
+            <div class="concept-grid"><article class="concept-card"><h3>電子透かし</h3><p>画像・音声などへ権利者ID、配布先ID、真正性確認用情報などを、人が知覚しにくい形で埋め込みます。圧縮や加工後にも残る強さと、画質への影響のバランスが必要です。</p></article><article class="concept-card"><h3>ブロックチェーン</h3><p>各ブロックが前ブロックのハッシュを含むため、過去を書き換えると後続のつながりが崩れます。複数ノードで共有し、合意形成の規則に従って履歴を追加します。</p></article><article class="concept-card"><h3>誤り検出・訂正</h3><p>パリティやチェックディジットなどの検査情報を加え、通信・保存・入力中の偶発的な誤りを見つけます。検査情報を増やせば、誤った位置を特定して訂正できる方法もあります。</p></article><article class="concept-card"><h3>バックアップ</h3><p>情報を隠したり改ざんを検出したりする技術ではなく、障害・誤操作・ランサムウェアなどで失ったデータを復旧するための複製です。</p></article></div>
+            <h3>例1：1ビットの偶数パリティで、誤りを検出する</h3>
+            <p>偶数パリティでは、データとパリティビットを合わせた1の個数を偶数にします。データ0010101には1が3個あるので、パリティビット1を付けて00101011とします。もし通信中に1ビットだけ反転して00100011になれば、1の個数が3個という奇数になるため、受信側は誤りを検出できます。</p>
+            <div class="warning"><strong>1ビットの<span data-term-tags="パリティビット">パリティ</span>だけでは訂正できない</strong><p>どこかが誤ったことは分かっても、反転した位置は特定できません。また2ビットが反転すると1の個数は再び偶数になり、見逃す場合があります。</p></div>
+            <h3>例2：水平・垂直パリティで、1ビットの位置を特定する</h3>
+            <p>ビットを行列に並べ、各行と各列へ偶数パリティを付けます。受信後に2行目と3列目だけが不一致なら、その交点のビットが誤ったと推定でき、1ビットの誤りなら反転して訂正できます。</p>
+            <div class="table-wrap"><table class="lecture-table parity-table"><thead><tr><th></th><th>1列</th><th>2列</th><th>3列</th><th>行パリティ</th></tr></thead><tbody><tr><th>1行</th><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr class="parity-error-row"><th>2行</th><td>0</td><td>1</td><td class="parity-error-cell">0<br><small>本来は1</small></td><td>0<br><small>不一致</small></td></tr><tr><th>3行</th><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr class="parity-footer"><th>列パリティ</th><td>0</td><td>0</td><td>0<br><small>不一致</small></td><td>0</td></tr></tbody></table></div>
+            <details class="deep-dive"><summary><span class="deep-dive-label">さらに詳しく：</span>誤りを検出した後に再送するか、その場で訂正するか</summary><div class="deep-dive-body"><p>検査情報には、何を見つけたいかに応じて複数の方法があります。</p><div class="table-wrap"><table class="lecture-table"><thead><tr><th>方法</th><th>方法の考え方</th><th>できること・例</th></tr></thead><tbody><tr><td>パリティ</td><td>1の個数が偶数または奇数になるよう、1ビットを付け加える</td><td>少ない付加情報で一部のビット誤りを検出する</td></tr><tr><td>チェックディジット</td><td>番号の各桁へ決められた計算を行い、検査用の桁を付ける</td><td>ISBNやJANコードなどで、入力・読取り間違いを見つけやすくする</td></tr><tr><td>CRC</td><td>ビット列を決められた規則で割り、その余りを検査情報として付ける</td><td>ネットワークのフレームなどで、まとまって起こる誤りも検出しやすい</td></tr><tr><td>ハミング符号など</td><td>複数の検査ビットを配置し、不一致の組合せから誤り位置を求める</td><td>一定範囲の誤りなら、再送せず受信側で訂正できる</td></tr></tbody></table></div><p>双方向通信では、誤りだけを検出し、正しいデータをもう一度送ってもらう方法を選べます。一方、放送や遠距離通信のように再送しにくい場面では、あらかじめ多めの検査情報を付けて受信側で訂正する方法が役立ちます。訂正能力を高めるほど、送るデータ量と計算量も増えます。</p></div></details>
+            <div class="practice"><strong>安全対策の考え方</strong><p>脅威を洗い出し、発生可能性と影響を評価し、回避・低減・移転・受容から対応を選びます。技術対策だけでなく、教育・手順・連絡体制まで含めます。</p></div>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>VPNは何を安全にするか</summary>
+      <div class="deep-dive-body"><p><span class="lecture-emphasis">VPN</span>は、公衆ネットワーク上に暗号化・認証された論理的な通信路を作ります。外出先から組織内ネットワークへ接続する、離れた拠点同士を結ぶ用途があります。</p><p>VPN区間の盗聴や改ざんを防ぎやすくしますが、接続した端末のマルウェア、弱いパスワード、VPNの外側にあるWebサービスの危険まで自動的に解決するものではありません。</p></div>
+    </details>
+  </div>
+<!-- lecture-body:end -->
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+          </div>
+          <div class="lecture-reader-edge" data-lecture-edge="next" hidden>
+            <a>次の節</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"ネットワーク","item":"https://mei-chan-nel.com/LectureNote/network.html"},{"@type":"ListItem","position":4,"name":"保全技術と安全対策","item":"https://mei-chan-nel.com/LectureNote/network-integrity.html"}]}</script>
+  <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  <script src="../assets/term-guides.js"></script>
+  <script type="module" src="./lecture.js?v=36"></script>
+</body>
+</html>

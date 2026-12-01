@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「処理モデル」を学ぶ高校情報Ⅰの講義ノート。LAN、TCP/IP、IPアドレス、DNS、情報システム、データベース、暗号をデータの流れで学ぶ高校情報Ⅰの講義ノート。">
+  <meta name="theme-color" content="#11394b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="情報Ⅰ Study Atlas">
+  <meta property="og:title" content="処理モデル：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas">
+  <meta property="og:description" content="「処理モデル」を学ぶ高校情報Ⅰの講義ノート。LAN、TCP/IP、IPアドレス、DNS、情報システム、データベース、暗号をデータの流れで学ぶ高校情報Ⅰの講義ノート。">
+  <meta property="og:url" content="https://mei-chan-nel.com/LectureNote/network-processing.html">
+  <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <title>処理モデル：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas</title>
+  <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/network-processing.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+</head>
+<body data-field="network">
+  <a class="skip-link" href="#lecture-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="course-hero">
+      <h1 id="hero-title">ネットワーク</h1>
+    </header>
+
+    <div class="page-layout">
+      <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
+        <p>講義ノート</p>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><a class="course-field-link" href="./digital.html">デジタル</a><div class="course-field-group is-current"><a class="course-field-link" href="./network.html" aria-current="true">ネットワーク</a><div class="section-nav" id="section-nav"><a href="./network-scope.html" data-section-id="network-scope"><span>01</span> LAN・WAN・インターネット</a><a href="./network-processing.html" data-section-id="network-processing" class="is-active" aria-current="page"><span>02</span> 処理モデル</a><a href="./network-protocols.html" data-section-id="network-protocols"><span>03</span> プロトコルと階層</a><a href="./network-encapsulation.html" data-section-id="network-encapsulation"><span>04</span> カプセル化</a><a href="./network-addressing.html" data-section-id="network-addressing"><span>05</span> IP・MAC・NAT</a><a href="./network-routing.html" data-section-id="network-routing"><span>06</span> 経路制御とパケット交換</a><a href="./network-dns.html" data-section-id="network-dns"><span>07</span> DNSとURL</a><a href="./network-web-mail.html" data-section-id="network-web-mail"><span>08</span> Webと電子メール</a><a href="./network-information-systems.html" data-section-id="network-information-systems"><span>09</span> 情報システム</a><a href="./network-database.html" data-section-id="network-database"><span>10</span> データベース</a><a href="./network-security.html" data-section-id="network-security"><span>11</span> 情報セキュリティ</a><a href="./network-cryptography.html" data-section-id="network-cryptography"><span>12</span> 暗号と鍵交換</a><a href="./network-signature.html" data-section-id="network-signature"><span>13</span> ハッシュとデジタル署名</a><a href="./network-integrity.html" data-section-id="network-integrity"><span>14</span> 保全技術と安全対策</a></div></div><a class="course-field-link" href="./statistics.html">統計</a><a class="course-field-link" href="./programming.html">プログラミング</a></nav>
+      </aside>
+      <article class="lecture-content" id="lecture-content">
+          <div class="lecture-reader-edge" data-lecture-edge="previous">
+            <a href="./network-scope.html">前の節　LAN・WAN・インターネット</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+          <div data-lecture-unit="network-processing">
+            <section class="lecture-section" id="network-processing" aria-labelledby="network-processing-title">
+              <header class="section-heading">
+                <span class="section-number">02</span>
+                <h2 id="network-processing-title">処理モデル</h2>
+              </header>
+<!-- lecture-body:start -->
+          <div class="section-body">
+            <figure class="raster-figure"><picture><source srcset="../assets/lecture-v2/network/processing-models.webp" type="image/webp"><img src="../assets/lecture-v2/network/processing-models.png?v=2" alt="集中処理では端末が入力と表示だけを行い中央コンピュータが処理する一方、分散処理では複数のコンピュータが処理を分担し、その例としてクライアントサーバとP2Pがあることを示す図" width="1700" height="1080" loading="lazy" decoding="async"></picture><figcaption>線の形ではなく、処理を担当する場所に注目する。集中処理の端末は入力・表示が中心だが、<span id="keyword-network-client-server">クライアントサーバ</span>のクライアントは画面処理や入力確認など自分の処理も行う。</figcaption></figure>
+            <p>処理システムは、計算やデータをどこへ置くかによって<span class="lecture-emphasis">集中処理</span>と<span class="lecture-emphasis">分散処理</span>に分類できます。集中処理では、中央コンピュータが主要な処理とデータ管理を担い、端末は主に入力・出力を行います。管理方針を統一しやすい一方、中央へ負荷が集中し、中央の障害が全体へ影響しやすくなります。</p>
+            <p>分散処理では、複数のコンピュータが役割を分担して一つの処理を実現します。機器を増やして負荷を分けたり、障害の影響を局所化したりできますが、データの同期、処理順序、複数箇所の障害対応などが必要です。<span class="lecture-emphasis">クライアントサーバシステム</span>と<span class="lecture-emphasis"><span id="keyword-network-p2p">P2P</span></span>は、集中処理と並ぶ独立分類ではなく、分散処理の代表的な構成です。</p>
+            <div class="compare-grid"><article class="concept-card"><h3>クライアントサーバ</h3><p>クライアントが「このページを送ってほしい」「この商品を検索したい」と要求し、サーバがWebページ・検索結果・ファイルなどを提供します。同じ端末でも、利用する機能によってクライアントにもサーバにもなり得ます。</p></article><article class="concept-card"><h3>P2P</h3><p>各ピアが対等に接続し、データを受け取る側にも提供する側にもなります。特定の1台へ機能を集めない構成を作れますが、参加端末の状態やデータの所在を管理する工夫が必要です。</p></article></div>
+            <div class="key-point"><strong>集中処理と<span data-term-tags="クライアントサーバシステム">クライアントサーバ</span>は、見た目が似ても役割が違う</strong><p>どちらも中央側の大きな機器へ複数端末がつながる図になりやすいですが、集中処理では端末は基本的に入力・表示を担当し、計算は中央へ集めます。クライアントサーバでは、クライアントもプログラムを動かして処理し、必要なサービスやデータをサーバへ要求します。</p></div>
+            <div class="mini-quiz"><b>確認：</b>WebブラウザとWebサーバの関係は分散処理のうち<span class="lecture-emphasis">クライアントサーバシステム</span>、対等な端末が互いにファイル断片を提供する構成は<span class="lecture-emphasis">P2P</span>です。</div>
+    <h3>サーバは、提供するサービスで役割が変わる</h3>
+    <div class="concept-grid"><article class="concept-card"><h3>ファイルサーバ</h3><p>共有ファイルを保存し、利用者ごとの権限を管理する。</p></article><article class="concept-card"><h3>Webサーバ</h3><p>ブラウザからの要求に応じてHTMLや画像、処理結果を返す。</p></article><article class="concept-card"><h3>メールサーバ</h3><p>メールを受け取り、宛先のサーバや利用者へ配送する。</p></article><article class="concept-card"><h3>データベースサーバ</h3><p>データの検索・更新・整合性・同時利用を管理する。</p></article></div>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>仮想化とクラウドサービス</summary>
+      <div class="deep-dive-body"><p><span class="lecture-emphasis">仮想化</span>では、一台の物理コンピュータ上で複数の仮想的なサーバを動かし、CPU・主記憶・ストレージを分配します。必要な時に増減しやすく、故障時の移行や管理を自動化しやすい利点があります。</p><div class="table-wrap"><table class="lecture-table"><thead><tr><th>分類</th><th>利用者が主に使うもの</th><th>例</th></tr></thead><tbody><tr><td>SaaS</td><td>完成したアプリケーション</td><td>Webメール、オンライン文書</td></tr><tr><td>PaaS</td><td>アプリを動かす実行環境</td><td>Webアプリ開発基盤</td></tr><tr><td>IaaS</td><td>仮想サーバ、ネットワーク、ストレージ</td><td>仮想マシンの貸出し</td></tr></tbody></table></div><p>クラウドは「インターネット上にある」だけではなく、資源を必要に応じて利用し、利用量に応じて拡張・管理できるサービス形態です。障害、通信断、事業者への依存、データの所在も検討します。</p></div>
+    </details>
+  </div>
+<!-- lecture-body:end -->
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+          </div>
+          <div class="lecture-reader-edge" data-lecture-edge="next">
+            <a href="./network-protocols.html">次の節　プロトコルと階層</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"ネットワーク","item":"https://mei-chan-nel.com/LectureNote/network.html"},{"@type":"ListItem","position":4,"name":"処理モデル","item":"https://mei-chan-nel.com/LectureNote/network-processing.html"}]}</script>
+  <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  <script src="../assets/term-guides.js"></script>
+  <script type="module" src="./lecture.js?v=36"></script>
+</body>
+</html>

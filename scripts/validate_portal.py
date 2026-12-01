@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from generate_term_guides import DEFAULT_TAG_LIST_PATH, TermMetaParser, read_tag_list
+from update_sitemap import lecture_page_paths
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -636,8 +637,8 @@ def main() -> int:
         errors.append("sitemap.xml contains duplicate URLs")
     expected_portal_paths = [
         "index.html", "study-guide.html", "about.html", "privacy.html", "sitemap.html", "terms/index.html", "books/index.html",
-        "LectureNote/index.html", "LectureNote/society.html", "LectureNote/digital.html", "LectureNote/network.html",
-        "LectureNote/statistics.html", "LectureNote/programming.html", "program-trace/index.html", "mock-exams/index.html", "program-trace/studio/index.html", "program-trace/studio/guide.html",
+        *lecture_page_paths(),
+        "program-trace/index.html", "mock-exams/index.html", "program-trace/studio/index.html", "program-trace/studio/guide.html",
         "lab/index.html", "lab/cpu-memory/index.html", "lab/os-work/index.html", "lab/crypto-communication/index.html", "lab/color-vision/index.html", "lab/thinking-tools/index.html", "lab/radix-conversion/index.html", "lab/digital-image/index.html", "lab/image-compression/index.html", "lab/digital-audio/index.html", "lab/logic-circuit/index.html", "lab/flowchart/index.html", "lab/packet-routing/index.html", "lab/relational-database/index.html", "lab/question-map/index.html",
         *(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "lab" / "statistics").glob("**/index.html")) if path.parent.name not in {"lorenz", "summary", "probability"}), *report.get("learning_pages", []),
     ]

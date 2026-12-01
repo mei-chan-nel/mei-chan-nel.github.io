@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「配列」を学ぶ高校情報Ⅰの講義ノート。共通テスト用プログラム表記を中心に、変数、配列、分岐、反復、関数、フローチャート、探索・整列を学ぶ高校情報Ⅰの講義ノート。">
+  <meta name="theme-color" content="#11394b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="情報Ⅰ Study Atlas">
+  <meta property="og:title" content="配列：プログラミング｜講義ノート｜情報Ⅰ Study Atlas">
+  <meta property="og:description" content="「配列」を学ぶ高校情報Ⅰの講義ノート。共通テスト用プログラム表記を中心に、変数、配列、分岐、反復、関数、フローチャート、探索・整列を学ぶ高校情報Ⅰの講義ノート。">
+  <meta property="og:url" content="https://mei-chan-nel.com/LectureNote/programming-data-structures.html">
+  <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <title>配列：プログラミング｜講義ノート｜情報Ⅰ Study Atlas</title>
+  <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/programming-data-structures.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+</head>
+<body data-field="programming">
+  <a class="skip-link" href="#lecture-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="course-hero">
+      <h1 id="hero-title">プログラミング</h1>
+    </header>
+
+    <div class="page-layout">
+      <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
+        <p>講義ノート</p>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><a class="course-field-link" href="./digital.html">デジタル</a><a class="course-field-link" href="./network.html">ネットワーク</a><a class="course-field-link" href="./statistics.html">統計</a><div class="course-field-group is-current"><a class="course-field-link" href="./programming.html" aria-current="true">プログラミング</a><div class="section-nav" id="section-nav"><a href="./programming-common-test.html" data-section-id="programming-common-test"><span>01</span> 共通テスト用プログラム表記</a><a href="./programming-algorithm.html" data-section-id="programming-algorithm"><span>02</span> アルゴリズムと基本構造</a><a href="./programming-values.html" data-section-id="programming-values"><span>03</span> 値・変数・演算</a><a href="./programming-branch.html" data-section-id="programming-branch"><span>04</span> 条件分岐</a><a href="./programming-for.html" data-section-id="programming-for"><span>05</span> 回数を決めた反復</a><a href="./programming-while.html" data-section-id="programming-while"><span>06</span> 条件が真である間の反復</a><a href="./programming-data-structures.html" data-section-id="programming-data-structures" class="is-active" aria-current="page"><span>07</span> 配列</a><a href="./programming-functions.html" data-section-id="programming-functions"><span>08</span> 関数</a><a href="./programming-sort-search.html" data-section-id="programming-sort-search"><span>09</span> 整列と探索</a><a href="./programming-test.html" data-section-id="programming-test"><span>10</span> テストと練習</a></div></div></nav>
+      </aside>
+      <article class="lecture-content" id="lecture-content">
+          <div class="lecture-reader-edge" data-lecture-edge="previous">
+            <a href="./programming-while.html">前の節　条件が真である間の反復</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+          <div data-lecture-unit="programming-data-structures">
+            <section class="lecture-section" id="programming-data-structures" aria-labelledby="programming-data-structures-title">
+              <header class="section-heading">
+                <span class="section-number">07</span>
+                <h2 id="programming-data-structures-title">配列</h2>
+              </header>
+<!-- lecture-body:start -->
+          <div class="section-body">
+            <pre class="code-block common-test-code">（1）Scores = [72, 85, 91, 68]
+（2）表示する(Scores[0])
+（3）Scores[3] = 70</pre>
+            <p><span class="lecture-emphasis" data-term-tags="配列・リスト"><span id="keyword-programming-array">配列</span></span>は複数の値を順番にまとめたものです。配列の先頭の要素の<span id="keyword-programming-index">添字</span>は、特に説明がなければ0です。4個の要素の添字は0、1、2、3です。</p>
+            <div class="table-wrap"><table class="lecture-table"><thead><tr><th>表し方</th><th>例</th><th>読み方</th></tr></thead><tbody><tr><td>一次元配列</td><td><code>Scores[2]</code></td><td>添字2、つまり3番目の要素</td></tr><tr><td>二次元配列</td><td><code>Data[1,3]</code></td><td>二つの添字で位置を指定</td></tr></tbody></table></div>
+            <div class="key-point"><strong>要素と添字を混同しない</strong><p><code>Scores[2]</code>の2は位置を表す添字で、この例では要素91です。</p></div>
+            <details class="deep-dive">
+              <summary><span class="deep-dive-label">さらに詳しく：</span>二次元配列は行と列の順番</summary>
+              <div class="deep-dive-body">
+                <p>「プログラミング・変数・配列」のQUESTION 020のように、二次元配列を表として読む問題では、添字を<code>[行, 列]</code>の順に確認します。</p>
+                <div class="table-wrap"><table class="lecture-table"><thead><tr><th>行＼列</th><th>0（名前）</th><th>1（年齢）</th><th>2（性別）</th></tr></thead><tbody><tr><th>0</th><td>田中</td><td>25</td><td>男性</td></tr><tr><th>1</th><td>山田</td><td>30</td><td>女性</td></tr><tr><th>2</th><td>鈴木</td><td>23</td><td>女性</td></tr><tr><th>3</th><td>佐藤</td><td>44</td><td>男性</td></tr></tbody></table></div>
+                <pre class="code-block common-test-code">（1）表示する(Kaiin[0, 0], "さんは", Kaiin[0, 1], "歳の", Kaiin[0, 2], "です。")
+（2）表示する(Kaiin[1, 0], "さんは", Kaiin[1, 1], "歳の", Kaiin[1, 2], "です。")
+（3）表示する(Kaiin[2, 0], "さんは", Kaiin[2, 1], "歳の", Kaiin[2, 2], "です。")</pre>
+                <p>最初の添字が行、次の添字が列です。<code>Kaiin[1, 0]</code>は2行目・名前列なので「山田」、<code>Kaiin[0, 1]</code>は1行目・年齢列なので25を表します。行と列を逆にすると別のデータを参照するため、問題文の表と添字の順番を対応させます。</p>
+              </div>
+            </details>
+          </div>
+<!-- lecture-body:end -->
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+          </div>
+          <div class="lecture-reader-edge" data-lecture-edge="next">
+            <a href="./programming-functions.html">次の節　関数</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/LectureNote/programming.html"},{"@type":"ListItem","position":4,"name":"配列","item":"https://mei-chan-nel.com/LectureNote/programming-data-structures.html"}]}</script>
+  <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  <script src="../assets/term-guides.js"></script>
+  <script type="module" src="./lecture.js?v=36"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「時系列と季節調整」を学ぶ高校情報Ⅰの講義ノート。尺度、代表値、分布、相関、回帰、公的統計、時系列データを具体例と図解で学ぶ高校情報Ⅰの講義ノート。">
+  <meta name="theme-color" content="#11394b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="情報Ⅰ Study Atlas">
+  <meta property="og:title" content="時系列と季節調整：統計｜講義ノート｜情報Ⅰ Study Atlas">
+  <meta property="og:description" content="「時系列と季節調整」を学ぶ高校情報Ⅰの講義ノート。尺度、代表値、分布、相関、回帰、公的統計、時系列データを具体例と図解で学ぶ高校情報Ⅰの講義ノート。">
+  <meta property="og:url" content="https://mei-chan-nel.com/LectureNote/statistics-time-series.html">
+  <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <title>時系列と季節調整：統計｜講義ノート｜情報Ⅰ Study Atlas</title>
+  <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/statistics-time-series.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+</head>
+<body data-field="statistics">
+  <a class="skip-link" href="#lecture-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="course-hero">
+      <h1 id="hero-title">統計</h1>
+    </header>
+
+    <div class="page-layout">
+      <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
+        <p>講義ノート</p>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><a class="course-field-link" href="./digital.html">デジタル</a><a class="course-field-link" href="./network.html">ネットワーク</a><div class="course-field-group is-current"><a class="course-field-link" href="./statistics.html" aria-current="true">統計</a><div class="section-nav" id="section-nav"><a href="./statistics-scales.html" data-section-id="statistics-scales"><span>01</span> データと尺度</a><a href="./statistics-data-collection.html" data-section-id="statistics-data-collection"><span>02</span> データの収集と整形</a><a href="./statistics-investigation.html" data-section-id="statistics-investigation"><span>03</span> 統計的探究</a><a href="./statistics-spreadsheet.html" data-section-id="statistics-spreadsheet"><span>04</span> 表計算での処理</a><a href="./statistics-summary.html" data-section-id="statistics-summary"><span>05</span> 代表値と散らばり</a><a href="./statistics-graphs.html" data-section-id="statistics-graphs"><span>06</span> 分布のグラフ</a><a href="./statistics-correlation.html" data-section-id="statistics-correlation"><span>07</span> 散布図と相関</a><a href="./statistics-regression.html" data-section-id="statistics-regression"><span>08</span> 回帰と残差</a><a href="./statistics-normal.html" data-section-id="statistics-normal"><span>09</span> 正規分布と標準化</a><a href="./statistics-public-data.html" data-section-id="statistics-public-data"><span>10</span> 公的データの分析手順</a><a href="./statistics-time-series.html" data-section-id="statistics-time-series" class="is-active" aria-current="page"><span>11</span> 時系列と季節調整</a><a href="./statistics-modeling.html" data-section-id="statistics-modeling"><span>12</span> モデル化とシミュレーション</a></div></div><a class="course-field-link" href="./programming.html">プログラミング</a></nav>
+      </aside>
+      <article class="lecture-content" id="lecture-content">
+          <div class="lecture-reader-edge" data-lecture-edge="previous">
+            <a href="./statistics-public-data.html">前の節　公的データの分析手順</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+          <div data-lecture-unit="statistics-time-series">
+            <section class="lecture-section" id="statistics-time-series" aria-labelledby="statistics-time-series-title">
+              <header class="section-heading">
+                <span class="section-number">11</span>
+                <h2 id="statistics-time-series-title">時系列と季節調整</h2>
+              </header>
+<!-- lecture-body:start -->
+          <div class="section-body">
+            <p><span class="lecture-emphasis">時系列データ</span>は、同じ対象を時間の順に観測したデータです。日ごとの気温、月ごとの売上、四半期ごとのGDPなどが該当します。時間順序を無視して通常の散布図だけで扱うと、長期変化や周期性を見落とすため、横軸を時間として連続した変化を読みます。</p>
+            <figure class="raster-figure"><picture><source srcset="../assets/lecture-v2/statistics/time-series.webp" type="image/webp"><img src="../assets/lecture-v2/statistics/time-series.png" alt="時系列を傾向変動、季節変動、循環変動、不規則変動に分け、各成分の形を示す図" width="1600" height="900" loading="lazy" decoding="async"></picture><figcaption>季節変動は暦に沿ってほぼ一定周期で繰り返し、循環変動は季節より長く周期も一定とは限らない。</figcaption></figure>
+            <div class="table-wrap"><table class="lecture-table"><thead><tr><th>成分</th><th>意味</th><th>例</th></tr></thead><tbody><tr><td><span class="lecture-emphasis">傾向変動 T</span></td><td>長期的に増加・減少する動き</td><td>人口減少、長期的な価格上昇</td></tr><tr><td><span class="lecture-emphasis">季節変動 S</span></td><td>1年・1週・1日など暦に沿って繰り返す動き</td><td>夏の電力需要、週末の来客数</td></tr><tr><td><span class="lecture-emphasis">循環変動 C</span></td><td>季節より長い波で、周期が一定とは限らない動き</td><td>景気循環</td></tr><tr><td><span class="lecture-emphasis">不規則変動 I</span></td><td>事故・災害・一時的イベントなど予測しにくい動き</td><td>台風による交通量減少</td></tr></tbody></table></div>
+            <p>変動幅が水準によらずほぼ一定ならY＝T＋S＋C＋Iの<span class="lecture-emphasis">加法モデル</span>、売上が大きい時期ほど季節変動幅も大きくなるような場合はY＝T×S×C×Iの<span class="lecture-emphasis">乗法モデル</span>で考えます。</p>
+            <h3>移動平均から季節調整済み系列へ</h3>
+            <figure class="raster-figure"><picture><source srcset="../assets/lecture-v2/statistics/seasonal-adjustment.webp" type="image/webp"><img src="../assets/lecture-v2/statistics/seasonal-adjustment.png" alt="36か月の原系列、12か月中心化移動平均、季節指数で割った季節調整済み系列を縦に比較した図" width="1600" height="900" loading="lazy" decoding="async"></picture><figcaption>原系列の毎年繰り返す山谷を季節指数で除くと、基調となる増減を比較しやすくなる。</figcaption></figure>
+            <ol><li><strong>原系列を描く：</strong>欠測、外れ値、周期、長期傾向を確認します。</li><li><strong>移動平均を求める：</strong>月次データなら12か月移動平均で季節変動をならし、傾向×循環を近似します。12のような偶数期間では平均の位置が月と月の間になるため、隣り合う移動平均をさらに平均する<span class="lecture-emphasis">中心化移動平均</span>を使います。</li><li><strong>季節比率を求める：</strong>乗法モデルでは原系列÷中心化移動平均により、おおよそ季節×不規則を取り出します。</li><li><strong>季節指数を作る：</strong>1月どうし、2月どうしのように同じ月の季節比率を平均し、12か月の平均が1になるよう調整します。</li><li><strong>季節調整する：</strong>原系列を対応する月の季節指数で割ります。</li></ol>
+            <p>季節調整済み系列は、原系列を対応する季節指数で割って求めます。季節要因を除いて前月との変化や基調を読みやすくした系列です。ただし不規則変動は残り、季節指数は新しいデータや手法によって改訂されることがあります。元の実数値を示す原系列と、変化を読む季節調整済み系列を目的に応じて使い分けます。</p>
+            <div class="mini-quiz"><b>確認：</b>12か月移動平均を月の位置へ合わせるため、隣り合う二つの移動平均をさらに平均する操作を<span class="lecture-emphasis">中心化</span>といいます。</div>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>実データで季節調整：家計の月別消費支出</summary>
+      <div class="deep-dive-body"><p>総務省統計局「家計調査」の二人以上の世帯について、1世帯当たり1か月の消費支出を使います。原系列には、12月に高く2月に低いという毎年の動きがあり、隣り合う月の比較だけでは一時的な変化を読み取りにくくなります。</p><ol><li><strong>季節指数を作る：</strong>2017〜2019年について、1月どうし、2月どうしの平均を求めます。各月平均を12か月全体の平均で割り、平均が1になる季節指数にします。</li><li><strong>原系列を指数で割る：</strong>例えば12月の指数は約1.126なので、12月の金額を1.126で割り、年末に高くなる傾向をならします。</li><li><strong>調整後の動きを読む：</strong>同じ方法で2019〜2021年を計算し、原系列と季節調整済み系列を重ねます。</li></ol><div class="table-wrap"><table class="lecture-table"><thead><tr><th>月</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th><th>12月</th></tr></thead><tbody><tr><th>季節指数</th><td>1.002</td><td>0.923</td><td>1.052</td><td>1.032</td><td>1.002</td><td>0.942</td><td>0.985</td><td>1.006</td><td>0.973</td><td>0.988</td><td>0.969</td><td>1.126</td></tr></tbody></table></div><figure class="raster-figure"><picture><source srcset="../assets/lecture-v2/statistics/seasonal-adjustment-example.webp" type="image/webp"><img src="../assets/lecture-v2/statistics/seasonal-adjustment-example.png" alt="家計調査の2019年から2021年までの月別消費支出について、原系列と教材用に計算した季節調整済み系列を重ね、2020年春の低下を示した折れ線グラフ" width="1920" height="1080" loading="lazy" decoding="async"></picture><figcaption>季節調整後は毎年の2月の低さや12月の高さがならされる。2020年3月の約27.8万円から5月の約25.2万円へ約9.5%低下し、春の落ち込みが読み取りやすい。</figcaption></figure><p>2020年5月の季節調整済み値は約25万1,568円で、2019年5月の約30万365円より約16.2%低い値です。新型コロナウイルス感染症の拡大と行動制限が重なった時期に大きな落ち込みが見られる、という仮説を立てられます。ただし、この系列だけで低下のすべてが感染症によるものだと因果関係を断定はできません。品目別支出、所得、物価、政策、調査方法の変更も追加確認します。</p><div class="warning"><strong>これは手順を学ぶための簡易計算</strong><p>公的統計の公式な季節調整では、より長い系列を使い、曜日・祝日・うるう年、外れ値、傾向の変化などを統計モデルで扱います。新しいデータが増えると過去の調整値も改訂されます。分析では、使用した手法と取得時点を必ず記録します。</p></div>
+    <a class="official-link" href="https://www.stat.go.jp/data/kakei/longtime/index.html" target="_blank" rel="noopener noreferrer">
+      <span class="official-link-kicker">公式・公的資料</span>
+      <strong>総務省統計局『家計調査 長期時系列表』</strong>
+      <small>月別の支出金額と、主要項目の公式な季節調整値を確認できます。</small>
+      <b aria-hidden="true">↗</b>
+    </a></div>
+    </details>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>移動平均の端と改訂</summary>
+      <div class="deep-dive-body"><p>中心化移動平均は窓の中央へ値を置くため、系列の最初と最後では計算できない期間が生じます。窓を長くすると細かな変化はならされますが、転換点の把握が遅れます。</p><p>季節調整値は、新しいデータが加わると季節指数や傾向の推定が変わり、過去値も改訂されることがあります。速報値と確報値、原系列と季節調整系列を区別します。</p></div>
+    </details>
+
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>指数で時系列を比べる時は、基準年と重みを見る</summary>
+      <div class="deep-dive-body"><p>ある時点を100として他の時点を相対値で表したものが<span class="lecture-emphasis">指数</span>です。基準年の値が50、比較年が60なら指数は120です。単位や規模の違う系列でも変化率を比較しやすくなります。</p><p>物価指数のように複数品目をまとめる場合は、どの品目をどの比率で重みづけするかが結果へ影響します。基準年が変わると品目構成や重みも見直されるため、指数の接続方法、改定、原数値か季節調整値かを確認します。</p></div>
+    </details>
+  </div>
+<!-- lecture-body:end -->
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+          </div>
+          <div class="lecture-reader-edge" data-lecture-edge="next">
+            <a href="./statistics-modeling.html">次の節　モデル化とシミュレーション</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"統計","item":"https://mei-chan-nel.com/LectureNote/statistics.html"},{"@type":"ListItem","position":4,"name":"時系列と季節調整","item":"https://mei-chan-nel.com/LectureNote/statistics-time-series.html"}]}</script>
+  <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  <script src="../assets/term-guides.js"></script>
+  <script type="module" src="./lecture.js?v=36"></script>
+</body>
+</html>

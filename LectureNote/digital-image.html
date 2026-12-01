@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「画像のデジタル化」を学ぶ高校情報Ⅰの講義ノート。2進数、情報量、文字・音・画像のデジタル化、論理回路、コンピュータの構成を図解で学ぶ高校情報Ⅰの講義ノート。">
+  <meta name="theme-color" content="#11394b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="情報Ⅰ Study Atlas">
+  <meta property="og:title" content="画像のデジタル化：デジタル｜講義ノート｜情報Ⅰ Study Atlas">
+  <meta property="og:description" content="「画像のデジタル化」を学ぶ高校情報Ⅰの講義ノート。2進数、情報量、文字・音・画像のデジタル化、論理回路、コンピュータの構成を図解で学ぶ高校情報Ⅰの講義ノート。">
+  <meta property="og:url" content="https://mei-chan-nel.com/LectureNote/digital-image.html">
+  <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
+  <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ">
+  <title>画像のデジタル化：デジタル｜講義ノート｜情報Ⅰ Study Atlas</title>
+  <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/digital-image.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+</head>
+<body data-field="digital">
+  <a class="skip-link" href="#lecture-content">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="../">トップページ</a>
+        <a href="../info1-quiz-app/app/">学習アプリ</a>
+        <a href="../mock-exams/">実戦演習</a>
+        <a href="../lab/">ラボ</a>
+        <a href="../info1-quiz-app/questions/">問題を探す</a>
+        <a href="../terms/">用語一覧</a>
+        <a href="../program-trace/">プログラムトレース</a>
+        <a href="../archive/">解説動画</a>
+        <a href="./" aria-current="page">講義ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="course-hero">
+      <h1 id="hero-title">デジタル</h1>
+    </header>
+
+    <div class="page-layout">
+      <aside class="section-sidebar" aria-label="講義ノートの分野とこのページの見出し">
+        <p>講義ノート</p>
+        <nav class="lecture-course-nav" aria-label="分野と見出し"><a class="course-field-link" href="./society.html">情報社会</a><div class="course-field-group is-current"><a class="course-field-link" href="./digital.html" aria-current="true">デジタル</a><div class="section-nav" id="section-nav"><a href="./digital-analog.html" data-section-id="digital-analog"><span>01</span> アナログとデジタル</a><a href="./digital-bases-bits.html" data-section-id="digital-bases-bits"><span>02</span> 基数・ビット・バイト</a><a href="./digital-conversion.html" data-section-id="digital-conversion"><span>03</span> 基数変換</a><a href="./digital-signed-float-text.html" data-section-id="digital-signed-float-text"><span>04</span> 負数・小数・文字</a><a href="./digital-logic.html" data-section-id="digital-logic"><span>05</span> 論理演算</a><a href="./digital-adders.html" data-section-id="digital-adders"><span>06</span> 加算回路</a><a href="./digital-sound.html" data-section-id="digital-sound"><span>07</span> 音のデジタル化</a><a href="./digital-image.html" data-section-id="digital-image" class="is-active" aria-current="page"><span>08</span> 画像のデジタル化</a><a href="./digital-computer.html" data-section-id="digital-computer"><span>09</span> コンピュータの構成</a><a href="./digital-performance.html" data-section-id="digital-performance"><span>10</span> 有限桁と誤差</a></div></div><a class="course-field-link" href="./network.html">ネットワーク</a><a class="course-field-link" href="./statistics.html">統計</a><a class="course-field-link" href="./programming.html">プログラミング</a></nav>
+      </aside>
+      <article class="lecture-content" id="lecture-content">
+          <div class="lecture-reader-edge" data-lecture-edge="previous">
+            <a href="./digital-sound.html">前の節　音のデジタル化</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+          <div data-lecture-unit="digital-image">
+            <section class="lecture-section" id="digital-image" aria-labelledby="digital-image-title">
+              <header class="section-heading">
+                <span class="section-number">08</span>
+                <h2 id="digital-image-title">画像のデジタル化</h2>
+              </header>
+<!-- lecture-body:start -->
+          <div class="section-body">
+            <figure class="html-figure"><div class="image-type-grid"><article><div class="pixel-preview" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3><span id="keyword-digital-raster">ラスタ形式</span></h3><p>画素ごとの色を保存。写真やスキャン画像に向き、拡大すると画素が見える。</p></article><article><div class="vector-preview" aria-hidden="true"><span></span></div><h3><span id="keyword-digital-vector">ベクタ形式</span></h3><p>点・線・曲線を座標や数式で保存。拡大しても輪郭を滑らかに描き直せる。</p></article></div><figcaption>ラスタ／ベクタはデータ構造の分類。RGB／CMYKは色の表現方法であり、同じ分類階層ではない。</figcaption></figure>
+            <div class="table-wrap"><table class="lecture-table"><thead><tr><th>比較点</th><th>ラスタ形式</th><th>ベクタ形式</th></tr></thead><tbody><tr><td>保存するもの</td><td>格子状に並んだ画素それぞれの色</td><td>点の座標、線・曲線、塗り、文字などの描画命令</td></tr><tr><td>得意なもの</td><td>写真、スキャン画像、細かな濃淡や質感</td><td>ロゴ、アイコン、地図、模式図、文字を含む図</td></tr><tr><td>拡大したとき</td><td>元の画素数を超えると、輪郭がぼけたり階段状に見えたりする</td><td>表示サイズに合わせて描き直すため、輪郭を滑らかに保ちやすい</td></tr><tr><td>編集方法</td><td>画素を選び、色や明るさを直接変更する</td><td>図形の位置・大きさ・輪郭・塗りを部品ごとに変更する</td></tr><tr><td>容量の傾向</td><td>画素数・色深度・圧縮方法の影響が大きい</td><td>単純な図は小さくしやすいが、図形や効果が増えると大きくなる</td></tr><tr><td>代表例</td><td>JPEG、PNG、GIF、WebP、TIFF</td><td>SVG、EPS。PDFはベクタとラスタの両方を含められる</td></tr></tbody></table></div>
+            <p>写真のように画面全体で色が細かく変わる画像は、無数の図形に分けるよりラスタ形式が効率的です。一方、学校のロゴや路線図のように輪郭と面の組合せで表せる図は、ベクタ形式なら小さな表示から印刷まで同じデータを使いやすくなります。</p>
+            <div class="warning"><strong>ファイルを変換しても、元の情報は増えない</strong><p>SVGをPNGへ書き出すと、その時点の画素数をもつラスタ画像になります。反対に、JPEGをSVGファイルへ埋め込んだだけでは、写真の画素が自動的に線や曲線へ変わるわけではありません。用途に合う形式を、作成・編集の段階から選びます。</p></div>
+            <p>ラスタ画像は、画像を画素に区切る<span class="lecture-emphasis">標本化</span>、明るさや色を有限の段階へ割り当てる<span class="lecture-emphasis">量子化</span>、段階値を2進数で表す<span class="lecture-emphasis">符号化</span>の順でデジタル化します。</p>
+            <figure class="raster-figure"><picture><source srcset="../assets/lecture-v2/digital/color-models.webp" type="image/webp"><img src="../assets/lecture-v2/digital/color-models.png" alt="RGBの加法混色とCMYKの減法混色を、重なりによって生じる色まで示して比較した図" width="1600" height="900" loading="lazy" decoding="async"></picture><figcaption>RGBは光を加えると白へ、CMYは光を吸収するインクを重ねると黒へ近づく。印刷では黒インクKも使う。</figcaption></figure>
+            <p>無圧縮画像では、横画素数と縦画素数を掛けた画素数に、1画素あたりのビット数を掛けてデータ量を求めます。式で表すと、無圧縮画像のデータ量[bit]＝横画素数×縦画素数×1画素のビット数です。</p>
+            <p>ディスプレイは光の三原色<span class="lecture-emphasis">RGB</span>を使う加法混色です。R・G・Bを同じ強さで重ねると白になります。プリンタは色材の三原色<span class="lecture-emphasis" data-term-tags="減法混色|RGB">CMY</span>を使う減法混色で、実際には黒の再現とインク量の節約のためKを加えたCMYKを使います。RGB各色8ビットなら1画素は24ビットで、表せる色は2²⁴＝16,777,216色です。</p>
+            <div class="practice"><strong>計算問題：無圧縮のカラー画像</strong><p>800×600画素、1画素24ビットの画像のデータ量は約何Mバイトか。</p><details class="practice-solution"><summary>解答・解説</summary><div><p>画素数は800×600＝480,000画素です。1画素24ビットなので、全体のデータ量は480,000×24＝11,520,000ビットです。</p><p>8ビット＝1バイトなので、11,520,000÷8＝1,440,000バイトです。</p><p>1000バイト＝1kバイト、1000kバイト＝1Mバイトとして、1,440,000バイト＝1,440kバイト＝約1.44Mバイトとなります。これは無圧縮の場合の値で、PNGやJPEGなどで圧縮した後の容量は画像の内容と圧縮方式によって変わります。</p></div></details></div>
+            <div class="warning"><strong><span id="keyword-digital-resolution"><span data-term-tags="解像度">解像度</span></span>という語の違い</strong><p>画面では画素数、印刷やスキャンでは1インチ当たりの点や画素数（dpi・ppi）を指すことがあります。何を表す値か確認します。</p></div>
+    <h3>用途に合わせて、画像形式と圧縮方法を選ぶ</h3>
+    <p>上の式を1920×1080画素、RGB各8 bitへ当てはめると、非圧縮では1920×1080×24＝49,766,400 bit、約6.22 MBです。実際のファイル容量は、形式と画像内容、圧縮方法によって変わります。</p>
+    <div class="table-wrap"><table class="lecture-table"><thead><tr><th>形式</th><th>特徴</th><th>向く用途</th></tr></thead><tbody><tr><td>JPEG</td><td>写真向けの非可逆圧縮。繰返し保存で劣化し得る</td><td>写真、Web掲載</td></tr><tr><td>PNG</td><td>可逆圧縮、透過を扱える</td><td>図、文字を含む画像、画面</td></tr><tr><td>GIF</td><td>色数が限られるが簡単なアニメーションを扱える</td><td>小さな図や短い動き</td></tr><tr><td>SVG</td><td>図形を数式・属性で表すベクタ形式</td><td>ロゴ、アイコン、拡大する図</td></tr></tbody></table></div>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>画像処理では元に戻せるかを意識する</summary>
+      <div class="deep-dive-body"><p>明るさ・コントラスト・色調の補正、トリミング、回転、拡大縮小、フィルタ処理などがあります。画素を間引いた後に拡大しても失った細部は戻りません。編集用の元データを残し、公開用のサイズや圧縮率は別に調整します。</p><p>印刷物ではCMYK、ディスプレイではRGBが基本ですが、機器ごとに表せる色の範囲が異なるため、同じ数値でも完全に同じ色になるとは限りません。</p></div>
+    </details>
+
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>可逆圧縮と非可逆圧縮の中にも複数の考え方がある</summary>
+      <div class="deep-dive-body"><p>同じ値が続く長さを記録するランレングス法、出現頻度の高い記号へ短い符号を割り当てるハフマン法、既出の並びを辞書として参照する方式などがあります。これらは元データへ戻せる<span class="lecture-emphasis" data-term-tags="圧縮">可逆圧縮</span>です。</p><p>JPEGなどの非可逆圧縮は、人が気付きにくい細部を減らして大きく圧縮できます。ただし、保存を繰り返すと劣化が重なります。編集用は元データや可逆形式、配布用は用途に合う圧縮率というように使い分けます。</p></div>
+    </details>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>解像度・色深度・画像サイズを一つの式で結ぶ</summary>
+      <div class="deep-dive-body"><p>圧縮前のラスタ画像のおよそのデータ量は、横画素数×縦画素数×1画素当たりのbit数で求めます。RGB各8 bitなら1画素24 bitです。透明度を8 bit追加する形式では32 bitになります。</p><p>印刷のdpiは1 inch当たりの画素数です。横3000画素の画像を300 dpiで印刷すると横10 inchになります。画素数、物理的な大きさ、dpiのうち二つを決めると残りが決まります。</p></div>
+    </details>
+
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>輪郭のぎざぎざを減らすアンチエイリアシング</summary>
+      <div class="deep-dive-body"><p>斜線や曲線を画素の格子へ置くと、境界が階段状に見える<span class="lecture-emphasis">ジャギー</span>が生じます。アンチエイリアシングは、境界付近の画素へ中間色や透明度を与え、滑らかな輪郭に見せる処理です。</p><p>元の解像度が増えたわけではなく、周囲との平均で見え方を調整しています。小さな文字ではぼやける場合もあるため、表示倍率、背景色、フォントのヒンティングと合わせて調整します。図を縮小する時も、単純な間引きではなく適切な再標本化を使います。</p></div>
+    </details>
+
+    <details class="deep-dive">
+      <summary><span class="deep-dive-label">さらに詳しく：</span>ディザリングで、少ない色から中間の見え方を作る</summary>
+      <div class="deep-dive-body"><p><span class="lecture-emphasis">ディザリング</span>は、使える色が少ない時に異なる色の画素を規則的または確率的に配置し、離れて見た時に中間色や階調があるように感じさせる方法です。新聞写真の網点も似た考え方です。</p><p>色数を増やす処理ではないため、拡大すると点の模様が見えます。滑らかな階調を優先するか、輪郭や細部を残すかで配置方法を選び、表示装置や印刷方法に合わせて評価します。</p></div>
+    </details>
+  </div>
+<!-- lecture-body:end -->
+              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
+            </section>
+          </div>
+          <div class="lecture-reader-edge" data-lecture-edge="next">
+            <a href="./digital-computer.html">次の節　コンピュータの構成</a>
+            <span role="status"></span><button type="button" hidden>再試行</button>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+      <nav aria-label="フッターナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="./">講義ノート</a><a href="../about.html">このサイトについて</a><a href="../study-guide.html">使い方</a><a href="../books/">書籍案内</a><a href="../privacy.html">プライバシーポリシー</a><a href="../sitemap.html">サイトマップ</a></nav>
+    </div>
+    <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"デジタル","item":"https://mei-chan-nel.com/LectureNote/digital.html"},{"@type":"ListItem","position":4,"name":"画像のデジタル化","item":"https://mei-chan-nel.com/LectureNote/digital-image.html"}]}</script>
+  <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  <script src="../assets/term-guides.js"></script>
+  <script type="module" src="./lecture.js?v=36"></script>
+</body>
+</html>
