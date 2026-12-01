@@ -31,14 +31,14 @@ function selectRelatedQuestions(questions, tag, firstStem) {
   return related;
 }
 
-function buildQuestionSet(firstQuestion, related) {
-  const candidates = [...related];
-  const count = Math.min(MAX_QUESTIONS - 1, candidates.length);
+function sampleQuestions(pool, limit) {
+  const candidates = [...pool];
+  const count = Math.min(limit, candidates.length);
   for (let index = 0; index < count; index += 1) {
     const swapIndex = index + Math.floor(Math.random() * (candidates.length - index));
     [candidates[index], candidates[swapIndex]] = [candidates[swapIndex], candidates[index]];
   }
-  return [firstQuestion, ...candidates.slice(0, count)];
+  return candidates.slice(0, count);
 }
 
 export function mountTermQuiz(card, tag, namespace = "") {
@@ -52,7 +52,7 @@ export function mountTermQuiz(card, tag, namespace = "") {
   const initialTotal = Number.isInteger(quizCount) && quizCount >= 1 && quizCount <= MAX_QUESTIONS
     ? quizCount : MAX_QUESTIONS;
 
-  const firstQuestion = {
+  const authoredQuestion = {
     stem: heading.textContent,
     answer_choice_id: String(answerIndex),
     source: card.querySelector(".term-question-source dd")?.textContent.trim(),
@@ -66,9 +66,9 @@ export function mountTermQuiz(card, tag, namespace = "") {
       };
     }),
   };
-  const firstStem = [...heading.childNodes];
-  const firstExplanation = [...originalExplanation.childNodes];
-  let questions = [firstQuestion];
+  const authoredStem = [...heading.childNodes];
+  const authoredExplanation = [...originalExplanation.childNodes];
+  let questions = [authoredQuestion];
   let related = null;
   let index = 0;
   let score = 0;
@@ -97,9 +97,34 @@ export function mountTermQuiz(card, tag, namespace = "") {
   next.textContent = "次の問題";
   actions.append(next);
 
+  const questionPanel = document.createElement("div");
+  questionPanel.append(progress, view.content, message, actions);
+
+  const summary = document.createElement("section");
+  summary.className = "term-quiz-summary";
+  summary.hidden = true;
+  const summaryScore = document.createElement("h3");
+  summaryScore.id = namespace + "term-quiz-score";
+  summaryScore.className = "term-quiz-score";
+  summaryScore.tabIndex = -1;
+  summary.setAttribute("aria-labelledby", summaryScore.id);
+  const correctCount = document.createElement("span");
+  const rate = document.createElement("span");
+  rate.className = "term-quiz-rate";
+  summaryScore.append(correctCount, " ", rate);
+
+  const retryActions = document.createElement("div");
+  retryActions.className = "quiz-actions";
+  const retry = document.createElement("button");
+  retry.className = "quiz-next term-quiz-retry";
+  retry.type = "button";
+  retry.textContent = "もう一度挑戦する";
+  retryActions.append(retry);
+  summary.append(summaryScore, retryActions);
+
   card.classList.replace("question-card", "quiz-question");
   card.setAttribute("aria-live", "polite");
-  card.replaceChildren(progress, view.content, message, actions);
+  card.replaceChildren(questionPanel, summary);
 
   function updateProgress() {
     const total = related ? questions.length : initialTotal;
@@ -107,17 +132,9 @@ export function mountTermQuiz(card, tag, namespace = "") {
   }
 
   function updateNextAction() {
-    const complete = index === questions.length - 1;
     actions.hidden = false;
-    if (complete) {
-      const rate = Math.round(score / questions.length * 100);
-      message.textContent = `正答率 ${rate}%（${questions.length}問中${score}問正解）`;
-      next.textContent = "もう一度挑戦する";
-      next.classList.add("term-quiz-retry");
-    } else {
-      message.textContent = "";
-      next.textContent = "次の問題";
-    }
+    message.textContent = "";
+    next.textContent = index === questions.length - 1 ? "結果を見る" : "次の問題";
   }
 
   async function loadRelatedQuestions() {
@@ -132,8 +149,8 @@ export function mountTermQuiz(card, tag, namespace = "") {
       const data = await response.json();
       if (!Array.isArray(data)) throw new TypeError("問題データの形式が正しくありません。");
 
-      related = selectRelatedQuestions(data, tag, firstQuestion.stem);
-      questions = buildQuestionSet(firstQuestion, related);
+      related = selectRelatedQuestions(data, tag, authoredQuestion.stem);
+      questions = [authoredQuestion, ...sampleQuestions(related, MAX_QUESTIONS - 1)];
       updateProgress();
       updateNextAction();
     } catch (error) {
@@ -155,7 +172,7 @@ export function mountTermQuiz(card, tag, namespace = "") {
     if (choiceId === question.answer_choice_id) score += 1;
 
     view.showResult(question, selectedChoice, correctChoice, {
-      explanationContent: index === 0 ? firstExplanation : undefined,
+      explanationContent: question === authoredQuestion ? authoredExplanation : undefined,
     });
 
     if (related) {
@@ -168,31 +185,51 @@ export function mountTermQuiz(card, tag, namespace = "") {
   function renderQuestion() {
     answered = false;
     const question = questions[index];
-    view.renderQuestion(question, index === 0 ? firstStem : undefined);
+    view.renderQuestion(question, question === authoredQuestion ? authoredStem : undefined);
     updateProgress();
     message.textContent = "";
     actions.hidden = true;
     next.textContent = "次の問題";
-    next.classList.remove("term-quiz-retry");
+  }
+
+  function focusQuiz(target) {
+    target.focus({ preventScroll: true });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    (quizHeading ?? card).scrollIntoView({ block: "start", behavior: reduceMotion ? "instant" : "smooth" });
+  }
+
+  function showSummary() {
+    correctCount.textContent = `${questions.length}問中${score}問正解`;
+    rate.textContent = `${Math.round(score / questions.length * 100)}%`;
+    questionPanel.hidden = true;
+    summary.hidden = false;
+    focusQuiz(summaryScore);
   }
 
   next.addEventListener("click", () => {
-    if (!answered || loading) return;
+    if (!answered || loading || questionPanel.hidden) return;
     if (!related) {
       void loadRelatedQuestions();
       return;
     }
     if (index === questions.length - 1) {
-      questions = buildQuestionSet(firstQuestion, related);
-      index = 0;
-      score = 0;
-    } else {
-      index += 1;
+      showSummary();
+      return;
     }
+    index += 1;
     renderQuestion();
-    view.stem.focus({ preventScroll: true });
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    (quizHeading ?? card).scrollIntoView({ block: "start", behavior: reduceMotion ? "instant" : "smooth" });
+    focusQuiz(view.stem);
+  });
+
+  retry.addEventListener("click", () => {
+    if (summary.hidden) return;
+    questions = sampleQuestions([authoredQuestion, ...related], MAX_QUESTIONS);
+    index = 0;
+    score = 0;
+    summary.hidden = true;
+    questionPanel.hidden = false;
+    renderQuestion();
+    focusQuiz(view.stem);
   });
 
   renderQuestion();

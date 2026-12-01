@@ -433,16 +433,32 @@ test('a term quiz ends after five distinct questions, shows the rate, and restar
   }
   assert.equal(asked.size, 5);
   assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '（5/5）');
-  assert.equal(await quiz.locator('.term-quiz-message').textContent(), '正答率 60%（5問中3問正解）');
-  assert.equal(await quiz.locator('.stem').count(), 1);
   assert.equal(await quiz.locator('.result-panel').isVisible(), true);
+  assert.equal(await quiz.getByRole('button', { name: 'もう一度挑戦する', exact: true }).count(), 0);
 
+  await quiz.getByRole('button', { name: '結果を見る', exact: true }).click();
+  const summary = quiz.locator('.term-quiz-summary');
+  assert.equal(await summary.isVisible(), true);
+  assert.equal(await summary.locator('.term-quiz-score').textContent(), '5問中3問正解 60%');
+  assert.equal(await quiz.locator('.term-quiz-progress').isVisible(), false);
+  assert.equal(await quiz.locator('.result-panel').isVisible(), false);
+  assert.equal(await quiz.locator('.stem').isVisible(), false);
+
+  await page.evaluate(() => { Math.random = () => 0.12; });
   await quiz.getByRole('button', { name: 'もう一度挑戦する', exact: true }).click();
-  assert.equal(await stem.textContent(), firstStem);
+  assert.equal(await stem.textContent(), '関連問題 1');
   assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '（1/5）');
   assert.equal(await quiz.locator('.term-quiz-message').textContent(), '');
   assert.equal(await quiz.locator('.result-panel').isVisible(), false);
+  assert.equal(await summary.isVisible(), false);
+
+  await quiz.locator('[data-choice-id="correct"]').click();
+  await quiz.getByRole('button', { name: '次の問題', exact: true }).click();
+  assert.equal(await stem.textContent(), firstStem);
+  assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '（2/5）');
   assert.equal(await quiz.locator('[data-choice-id="2"]').isEnabled(), true);
+  await quiz.locator('[data-choice-id="2"]').click();
+  assert.match(await quiz.locator('.result-panel .explanation').textContent(), /Wi-Fi Alliance/);
   assert.equal(requests, 1);
   assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('info1LearningRecord:v1'))), stored);
   for (const [slug, total] of [['server', 3], ['memory', 4]]) {
@@ -469,13 +485,17 @@ test('an appended term with no extra questions can complete and retry independen
   });
   const quiz = page.locator('.term-following-article [data-term-quiz]').first();
   await quiz.locator('[data-choice-id="0"]').click();
-  const retry = quiz.getByRole('button', { name: 'もう一度挑戦する', exact: true });
-  await retry.waitFor();
+  const results = quiz.getByRole('button', { name: '結果を見る', exact: true });
+  await results.waitFor();
   assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '（1/1）');
-  assert.equal(await quiz.locator('.term-quiz-message').textContent(), '正答率 0%（1問中0問正解）');
+  await results.click();
+  const score = quiz.locator('.term-quiz-score');
+  assert.equal(await score.textContent(), '1問中0問正解 0%');
+  const retry = quiz.getByRole('button', { name: 'もう一度挑戦する', exact: true });
   await retry.click();
   await quiz.locator('[data-choice-id="2"]').click();
-  assert.equal(await quiz.locator('.term-quiz-message').textContent(), '正答率 100%（1問中1問正解）');
+  await results.click();
+  assert.equal(await score.textContent(), '1問中1問正解 100%');
   assert.equal(await page.locator('[data-term-quiz]').first().locator('.term-quiz-message').textContent(), '');
   assert.equal(await page.evaluate(() => localStorage.getItem('info1LearningRecord:v1')), null);
   assert.deepEqual(errors, []);
