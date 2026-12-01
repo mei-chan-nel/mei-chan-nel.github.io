@@ -11,68 +11,34 @@
   }[char]));
 
   const addTermLinks = () => {
-    const registry = window.StudyAtlasTermGuides || {};
-    const tags = Object.keys(registry);
-    if (!tags.length) return;
+    const registry = window.StudyAtlasTermGuides;
+    if (!registry) return;
 
-    const tagsByText = new Map(tags.map((tag) => [tag, tag]));
-    // Some tags omit the final long vowel used in the lecture text.
-    for (const tag of tags) {
-      const spelling = `${tag}ー`;
-      if (/[ァ-ヺ]$/u.test(tag) && !tagsByText.has(spelling)) tagsByText.set(spelling, tag);
-    }
+    const emphasis = ".lecture-emphasis, strong, b";
+    const excluded = "a, button, summary, pre, code, kbd, samp, script, style, [hidden]";
+    const candidates = `${emphasis}, [data-term-tags]`;
 
-    const latinWordCharacter = /[A-Za-z0-9_Ａ-Ｚａ-ｚ０-９＿]/u;
-    const alternatives = Array.from(tagsByText.keys())
-      .sort((left, right) => right.length - left.length)
-      .map((text) => {
-        const literal = text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        const start = latinWordCharacter.test(text[0]) ? `(?<!${latinWordCharacter.source})` : "";
-        const end = latinWordCharacter.test(text.at(-1)) ? `(?!${latinWordCharacter.source})` : "";
-        return `${start}${literal}${end}`;
-      });
-    const termPattern = new RegExp(alternatives.join("|"), "gu");
-    const excluded = "a, button, summary, pre, code, kbd, samp, figure, script, style, [hidden]";
+    for (const term of content.querySelectorAll(`.section-body :is(${candidates})`)) {
+      if (!term.closest(emphasis) || term.closest(excluded) || term.querySelector(`${excluded}, ${candidates}`)) continue;
+      const text = term.textContent.trim().replace(/\s+/g, " ");
+      const relatedTags = term.dataset.termTags?.split("|") ?? [];
+      const tag = [text, ...relatedTags].find((candidate) => Object.hasOwn(registry, candidate));
+      if (!tag) continue;
 
-    for (const body of content.querySelectorAll(".section-body")) {
-      const visible = [];
-      const collapsed = [];
-      const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
-      while (walker.nextNode()) {
-        const node = walker.currentNode;
-        const parent = node.parentElement;
-        if (!node.data.trim() || parent.closest(excluded)) continue;
-        (parent.closest("details:not([open])") ? collapsed : visible).push(node);
-      }
+      const link = document.createElement("a");
+      link.className = "lecture-term-link";
+      link.href = registry[tag].url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      const description = text === tag ? "用語解説" : `関連する用語解説「${tag}」`;
+      link.setAttribute("aria-label", `${text}（${description}、新しいタブ）`);
 
-      const linkedTags = new Set();
-      for (const node of [...visible, ...collapsed]) {
-        const fragment = document.createDocumentFragment();
-        let offset = 0;
-        for (const { 0: text, index } of node.data.matchAll(termPattern)) {
-          const tag = tagsByText.get(text);
-          if (linkedTags.has(tag)) continue;
-          linkedTags.add(tag);
-
-          const link = document.createElement("a");
-          link.className = "lecture-term-link";
-          link.href = registry[tag].url;
-          link.target = "_blank";
-          link.rel = "noopener";
-          link.setAttribute("aria-label", `${text}の用語解説（新しいタブ）`);
-          const marker = document.createElement("span");
-          marker.className = "lecture-term-link__marker";
-          marker.setAttribute("aria-hidden", "true");
-          marker.textContent = "➚";
-          link.append(text, marker);
-          fragment.append(node.data.slice(offset, index), link);
-          offset = index + text.length;
-        }
-        if (offset) {
-          fragment.append(node.data.slice(offset));
-          node.replaceWith(fragment);
-        }
-      }
+      const marker = document.createElement("span");
+      marker.className = "lecture-term-link__marker";
+      marker.setAttribute("aria-hidden", "true");
+      marker.textContent = "➚";
+      link.append(...term.childNodes, marker);
+      term.append(link);
     }
   };
   addTermLinks();

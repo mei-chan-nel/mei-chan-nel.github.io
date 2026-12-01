@@ -13,6 +13,7 @@ const fields = {
   programming: "プログラミング"
 };
 const checkOnly = process.argv.includes("--check");
+const termTags = new Set(JSON.parse(fs.readFileSync(path.join(root, "data", "term-tag-list.json"), "utf8")));
 const contentStartMarker = "<!-- lecture-content:generated:start -->";
 const contentEndMarker = "<!-- lecture-content:generated:end -->";
 const adsenseLoader = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446";
@@ -105,6 +106,12 @@ const validatePage = (field, label, html) => {
   const scriptIndex = html.indexOf('<script src="./lecture.js');
   if (registryIndex < 0 || scriptIndex < registryIndex) {
     throw new Error(`${field}: the term registry must load before the lecture script`);
+  }
+  for (const [, value] of html.matchAll(/\bdata-term-tags="([^"]*)"/g)) {
+    const tags = decodeHtml(value).split("|");
+    for (const tag of tags) {
+      if (!termTags.has(tag)) throw new Error(`${field}: unknown term tag ${JSON.stringify(tag)}`);
+    }
   }
   if (/\{\{[^{}]+\}\}/.test(html)) throw new Error(`${field}: unresolved cloze marker remains`);
   // Video dimensions alone do not reserve a ratio before lazy metadata loads.

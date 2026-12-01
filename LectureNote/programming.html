@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="./lecture-note.css?v=39">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
   <script src="../assets/manual-ads.js?v=2026080901" defer></script>
-  <link rel="preload" href="./lecture.js?v=33" as="script">
+  <link rel="preload" href="./lecture.js?v=34" as="script">
 </head>
 <body data-field="programming">
   <a class="skip-link" href="#lecture-content">本文へ移動</a>
@@ -76,7 +76,7 @@
 （3）area = width * height
 （4）表示する(area)</pre>
             <div class="step-flow" style="--steps:4"><article class="step-item"><b>入力</b><p>外部から値を受け取る。</p></article><article class="step-item"><b>保存</b><p>値を変数へ代入。</p></article><article class="step-item"><b>処理</b><p>式や制御構造で計算。</p></article><article class="step-item"><b>出力</b><p>表示する(...)で結果を示す。</p></article></div>
-            <p>複雑なプログラムも、文を上から実行する<span class="lecture-emphasis"><span id="keyword-programming-sequence">順次</span></span>、条件によって処理を選ぶ<span class="lecture-emphasis"><span id="keyword-programming-branching">分岐</span></span>、同じ範囲を繰り返す<span class="lecture-emphasis"><span id="keyword-programming-repetition">反復</span></span>を組み合わせて作ります。</p>
+            <p>複雑なプログラムも、文を上から実行する<span class="lecture-emphasis" data-term-tags="アルゴリズム"><span id="keyword-programming-sequence">順次</span></span>、条件によって処理を選ぶ<span class="lecture-emphasis" data-term-tags="アルゴリズム"><span id="keyword-programming-branching">分岐</span></span>、同じ範囲を繰り返す<span class="lecture-emphasis" data-term-tags="アルゴリズム"><span id="keyword-programming-repetition">反復</span></span>を組み合わせて作ります。</p>
             <figure class="raster-figure"><picture><source srcset="../assets/lecture-v2/programming/basic-structures.webp" type="image/webp"><img src="../assets/lecture-v2/programming/basic-structures.png" alt="開始と終了を含む順次・分岐・反復のフローチャートを、処理・入出力・判断・繰返し始端と終端の正しい記号で表した図" width="1800" height="1080" loading="lazy" decoding="async"></picture><figcaption>反復は繰返し始端と繰返し終端を対にして範囲を示し、分岐の線には条件の結果を書きます。</figcaption></figure>
             <div class="table-wrap"><table class="lecture-table"><thead><tr><th>記号</th><th>形</th><th>役割</th></tr></thead><tbody><tr><td>端子</td><td>角丸の長方形</td><td>開始・終了</td></tr><tr><td>処理</td><td>長方形</td><td>計算、代入、手続き</td></tr><tr><td>入出力</td><td>平行四辺形</td><td>入力、表示、読込み、書出し</td></tr><tr><td>判断</td><td>ひし形</td><td>条件に応じて経路を選ぶ</td></tr><tr><td>繰返し</td><td>始端と終端を対にした記号</td><td>指定条件で範囲を繰り返す</td></tr></tbody></table></div>
             <p>アルゴリズムは、正しい結果だけでなく、終了すること、手順が曖昧でないこと、扱う入力の範囲が明確であることも重要です。</p>
@@ -219,7 +219,7 @@
             <pre class="code-block common-test-code">（1）Scores = [72, 85, 91, 68]
 （2）表示する(Scores[0])
 （3）Scores[3] = 70</pre>
-            <p><span class="lecture-emphasis"><span id="keyword-programming-array">配列</span></span>は複数の値を順番にまとめたものです。配列の先頭の要素の<span id="keyword-programming-index">添字</span>は、特に説明がなければ0です。4個の要素の添字は0、1、2、3です。</p>
+            <p><span class="lecture-emphasis" data-term-tags="配列・リスト"><span id="keyword-programming-array">配列</span></span>は複数の値を順番にまとめたものです。配列の先頭の要素の<span id="keyword-programming-index">添字</span>は、特に説明がなければ0です。4個の要素の添字は0、1、2、3です。</p>
             <div class="table-wrap"><table class="lecture-table"><thead><tr><th>表し方</th><th>例</th><th>読み方</th></tr></thead><tbody><tr><td>一次元配列</td><td><code>Scores[2]</code></td><td>添字2、つまり3番目の要素</td></tr><tr><td>二次元配列</td><td><code>Data[1,3]</code></td><td>二つの添字で位置を指定</td></tr></tbody></table></div>
             <div class="key-point"><strong>要素と添字を混同しない</strong><p><code>Scores[2]</code>の2は位置を表す添字で、この例では要素91です。</p></div>
             <details class="deep-dive">
@@ -283,7 +283,7 @@
             </details>
             <h3><span id="keyword-programming-linear-search">線形探索</span>と<span id="keyword-programming-binary-search">二分探索</span></h3>
             <div class="table-wrap"><table class="lecture-table"><thead><tr><th>方法</th><th>調べ方</th><th>前提</th></tr></thead><tbody><tr><td>線形探索</td><td>先頭から一つずつ調べる</td><td>並び順を問わない</td></tr><tr><td>二分探索</td><td>中央と比べ、候補を半分にする</td><td>昇順または降順に整列済み</td></tr></tbody></table></div>
-            <div class="notation-example"><strong>線形探索の表記例</strong><pre class="code-block common-test-code">（1）Data = [18, 25, 31, 42]
+            <div class="notation-example"><strong><span data-term-tags="探索アルゴリズム">線形探索</span>の表記例</strong><pre class="code-block common-test-code">（1）Data = [18, 25, 31, 42]
 （2）atai = 【外部からの入力】
 （3）owari = 0
 （4）i を 0 から 要素数(Data)-1 まで 1 ずつ増やしながら繰り返す：
@@ -381,6 +381,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/LectureNote/programming.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script src="./lecture.js?v=33"></script>
+  <script src="./lecture.js?v=34"></script>
 </body>
 </html>
