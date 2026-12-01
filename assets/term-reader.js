@@ -35,7 +35,7 @@
   controls.addEventListener("click", onPreference);
   render(controls, tag, saved?.manualUnread ? store.beginReading(tag) : saved);
   function begin() {
-    import("./term-reading.js").then(({ startTermReading }) => {
+    import("./term-reading.js?v=2026120103").then(({ startTermReading }) => {
       if (startTermReading({ element, tag, model, store, render, storage })) {
         controls.removeEventListener("click", onPreference);
       }

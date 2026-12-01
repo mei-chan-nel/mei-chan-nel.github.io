@@ -396,3 +396,79 @@ test('late recommendation loading does not override a search or an explicit view
   assert.equal(await page.locator('#term-search').inputValue(),'オーバーフロー');
   await context.close();
 });
+
+test('a term quiz ends after five distinct questions, shows the rate, and restarts without writing learning history', async () => {
+  const stored = { v: 1, q: { saved: [1, 1, 1] } };
+  const { context, page, errors } = await setup({ 'info1LearningRecord:v1': stored });
+  const related = Array.from({ length: 8 }, (_, index) => ({
+    id: `wifi-${index}`,
+    stem: `関連問題 ${index + 1}`,
+    tags: ['Wi-Fi'],
+    choices: [
+      { choice_id: 'correct', label: '0', text: '正しい選択肢' },
+      { choice_id: 'wrong', label: '1', text: '誤った選択肢' },
+    ],
+    answer_choice_id: 'correct',
+    explanation: '関連問題の解説',
+  }));
+  let requests = 0;
+  await page.route('**/completed_questions.json', (route) => {
+    requests += 1;
+    return route.fulfill({ json: [...related, { ...related[0], id: 'duplicate' }] });
+  });
+  await page.goto(`${base}/terms/wi-fi/`);
+  const quiz = page.locator('[data-term-quiz]').first();
+  const stem = quiz.locator('.stem');
+  await stem.waitFor();
+  const firstStem = await stem.textContent();
+
+  await quiz.locator('[data-choice-id="2"]').click();
+  const asked = new Set([firstStem]);
+  for (const answer of ['correct', 'wrong', 'correct', 'wrong']) {
+    await quiz.getByRole('button', { name: '次の問題', exact: true }).click();
+    asked.add(await stem.textContent());
+    await quiz.locator(`[data-choice-id="${answer}"]`).click();
+  }
+  assert.equal(asked.size, 5);
+  assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '第5問 / 全5問');
+  assert.equal(await quiz.locator('.term-quiz-message').textContent(), '正答率 60%（5問中3問正解）');
+  assert.equal(await quiz.locator('.stem').count(), 1);
+  assert.equal(await quiz.locator('.result-panel').isVisible(), true);
+
+  await quiz.getByRole('button', { name: 'もう一度挑戦する', exact: true }).click();
+  assert.equal(await stem.textContent(), firstStem);
+  assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '第1問 / 全5問');
+  assert.equal(await quiz.locator('.term-quiz-message').textContent(), '');
+  assert.equal(await quiz.locator('.result-panel').isVisible(), false);
+  assert.equal(await quiz.locator('[data-choice-id="2"]').isEnabled(), true);
+  assert.equal(requests, 1);
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('info1LearningRecord:v1'))), stored);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('an appended term with no extra questions can complete and retry independently', async () => {
+  const { context, page, errors } = await setup({}, { width: 390, height: 844 });
+  await page.route('**/assets/term-guides.js', (route) => route.fulfill({
+    contentType: 'application/javascript',
+    body: 'window.StudyAtlasTermGuides = { LAN: { url: "/terms/lan/" }, "Wi-Fi": { url: "/terms/wi-fi/" } };',
+  }));
+  await page.route('**/completed_questions.json', (route) => route.fulfill({ json: [] }));
+  await page.goto(`${base}/terms/lan/`);
+  await page.locator('[data-term-article]').first().evaluate((article) => {
+    scrollTo({ top: scrollY + article.getBoundingClientRect().bottom - innerHeight / 2, behavior: 'instant' });
+  });
+  const quiz = page.locator('.term-following-article [data-term-quiz]').first();
+  await quiz.locator('[data-choice-id="0"]').click();
+  const retry = quiz.getByRole('button', { name: 'もう一度挑戦する', exact: true });
+  await retry.waitFor();
+  assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '第1問 / 全1問');
+  assert.equal(await quiz.locator('.term-quiz-message').textContent(), '正答率 0%（1問中0問正解）');
+  await retry.click();
+  await quiz.locator('[data-choice-id="2"]').click();
+  assert.equal(await quiz.locator('.term-quiz-message').textContent(), '正答率 100%（1問中1問正解）');
+  assert.equal(await page.locator('[data-term-quiz]').first().locator('.term-quiz-message').textContent(), '');
+  assert.equal(await page.evaluate(() => localStorage.getItem('info1LearningRecord:v1')), null);
+  assert.deepEqual(errors, []);
+  await context.close();
+});

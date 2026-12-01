@@ -207,6 +207,11 @@
   font-weight: 700;
 }
 
+.term-quiz-retry {
+  --atlas-control: var(--atlas-action);
+  --atlas-control-hover: var(--atlas-action-hover);
+}
+
 .term-question-source {
   margin: 20px 0 0;
   display: grid;
