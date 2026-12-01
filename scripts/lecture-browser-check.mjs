@@ -109,7 +109,6 @@ for (const width of [1280, 390]) {
       await scrollToElement(page, unit(previous));
       await page.waitForURL(base + lesson(previous));
       assert.equal(await page.locator("#section-nav [aria-current]").getAttribute("data-section-id"), previous);
-      assert.equal(await page.locator(".mobile-lecture-position__title").textContent(), "音のデジタル化");
       assert.match(await page.title(), /音のデジタル化/);
       assert.ok(await page.locator(unit(previous) + " .lecture-term-link").count());
       await page.locator(unit(previous) + " .figure-zoom-trigger").first().click();
@@ -130,8 +129,8 @@ for (const width of [1280, 390]) {
       assert.equal(await page.locator('script[data-site-analytics="ga4"]').count(), 1);
 
       if (width === 390) {
-        await page.locator(".mobile-lecture-position__toggle").click();
-        await page.locator(`#mobile-lecture-sections [data-section-id="${initial}"]`).click();
+        assert.equal(await page.locator(".lecture-back-to-top").isVisible(), false);
+        await scrollToElement(page, unit(initial));
       } else {
         await page.locator(`#section-nav [data-section-id="${initial}"]`).click();
       }
@@ -143,6 +142,28 @@ for (const width of [1280, 390]) {
     }
   });
 }
+
+test("phone layout hides the lecture chrome and keeps the standalone contents usable", async () => {
+  const context = await createContext({ viewport: { width: 390, height: 850 } });
+  try {
+    const page = await context.newPage();
+    await page.goto(base + lesson("society"));
+    assert.equal(await page.locator(".course-hero").isVisible(), false);
+    assert.equal(await page.locator(".section-sidebar").isVisible(), false);
+    await page.locator('.lecture-toc a[href="./society-data.html"]').click();
+    await page.waitForURL(base + lesson("society-data"));
+    assert.equal(await page.locator(".section-heading h2").first().isVisible(), true);
+    assert.equal(await page.locator(".course-hero").isVisible(), false);
+    assert.equal(await page.locator(".section-sidebar").isVisible(), false);
+    assert.equal(await page.locator(".mobile-lecture-position").count(), 0);
+    assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).paddingBottom), "0px");
+    await page.setViewportSize({ width: 1280, height: 850 });
+    assert.equal(await page.locator(".course-hero").isVisible(), true);
+    assert.equal(await page.locator(".section-sidebar").isVisible(), true);
+  } finally {
+    await context.close();
+  }
+});
 
 test("scrolling stops at the first and last sections of the current field", async () => {
   const context = await createContext();

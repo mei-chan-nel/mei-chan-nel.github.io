@@ -417,64 +417,18 @@ function updateEdge(edge, item) {
   }
 }
 
-const mobilePosition = document.createElement("div");
-mobilePosition.className = "mobile-lecture-position";
-mobilePosition.innerHTML = `
-  <button class="mobile-lecture-position__toggle" type="button" aria-expanded="false" aria-controls="mobile-lecture-sections">
-    <span class="mobile-lecture-position__field"></span>
-    <span class="mobile-lecture-position__count"></span>
-    <strong class="mobile-lecture-position__title"></strong>
-    <span aria-hidden="true">⌄</span>
-  </button>
-  <nav class="mobile-lecture-position__panel" id="mobile-lecture-sections" aria-label="この分野の節" hidden></nav>`;
-document.body.append(mobilePosition);
-const mobileToggle = mobilePosition.querySelector("button");
-const mobilePanel = mobilePosition.querySelector("nav");
-const mobileTitle = mobilePosition.querySelector(".mobile-lecture-position__title");
-const mobileCount = mobilePosition.querySelector(".mobile-lecture-position__count");
-mobilePosition.querySelector(".mobile-lecture-position__field").textContent = document.querySelector("#hero-title").textContent;
-
-for (const item of toc) {
-  const link = item.link.cloneNode(false);
-  const number = document.createElement("span");
-  number.textContent = `${item.index + 1} / ${toc.length}`;
-  link.append(number, item.title);
-  item.mobileLink = link;
-  mobilePanel.append(link);
-}
-
-function closeMobilePanel(restoreFocus = false) {
-  mobilePanel.hidden = true;
-  mobileToggle.setAttribute("aria-expanded", "false");
-  if (restoreFocus) mobileToggle.focus();
-}
-
-mobileToggle.addEventListener("click", () => {
-  const opening = mobilePanel.hidden;
-  mobilePanel.hidden = !opening;
-  mobileToggle.setAttribute("aria-expanded", String(opening));
-  if (opening) (mobilePanel.querySelector("a[aria-current]") || mobilePanel.querySelector("a"))?.focus();
-});
-mobilePosition.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape" || mobilePanel.hidden) return;
-  event.preventDefault();
-  closeMobilePanel(true);
-});
-
 function followContents(event) {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest("a[data-section-id]");
   const article = mounted.get(link?.dataset.sectionId);
   if (!article) return;
   event.preventDefault();
-  if (mobilePanel.contains(link)) closeMobilePanel(true);
   article.element.scrollIntoView({ block: "start", behavior: "instant" });
   if (location.pathname === new URL(article.url).pathname && location.hash) {
     history.replaceState(history.state, "", article.url);
   }
 }
 sectionNav.addEventListener("click", followContents);
-mobilePanel.addEventListener("click", followContents);
 
 const backToTop = document.createElement("button");
 backToTop.type = "button";
@@ -534,15 +488,11 @@ const reader = startContentReader({
   onActive({ key }) {
     for (const item of toc) {
       const current = item.key === key;
-      for (const link of [item.link, item.mobileLink]) {
-        link.classList.toggle("is-active", current);
-        if (current) link.setAttribute("aria-current", "page");
-        else link.removeAttribute("aria-current");
-      }
+      item.link.classList.toggle("is-active", current);
+      if (current) item.link.setAttribute("aria-current", "page");
+      else item.link.removeAttribute("aria-current");
     }
     const item = tocById.get(key);
-    mobileCount.textContent = `${item.index + 1} / ${toc.length}`;
-    mobileTitle.textContent = item.title;
     sectionScrollCue?.reveal(item.link);
   },
   onViewportChange() {

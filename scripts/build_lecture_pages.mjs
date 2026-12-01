@@ -126,7 +126,7 @@ ${supplement ? supplement + "\n" : ""}          </div>
 ${edge("next", field.sections[index + 1])}
         </article>`;
     save(id, render(fieldId, field, id, { section, content,
-      scripts: '  <script src="../assets/term-guides.js"></script>\n  <script type="module" src="./lecture.js?v=36"></script>',
+      scripts: '  <script src="../assets/term-guides.js"></script>\n  <script type="module" src="./lecture.js?v=37"></script>',
     }));
   }
   const toc = field.sections.map(({ id, title }, index) =>

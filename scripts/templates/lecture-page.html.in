@@ -23,7 +23,7 @@
   <title>{{title}}</title>
   <link rel="canonical" href="{{canonical}}">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=40">
+  <link rel="stylesheet" href="./lecture-note.css?v=41">
 {{head}}
 </head>
 <body data-field="{{field}}">
