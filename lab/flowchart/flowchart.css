@@ -33,7 +33,7 @@
   height: 22px;
 }
 .flowchart-lab .circuit-stage {
-  height: clamp(560px, 72vh, 780px);
+  height: clamp(560px, calc(var(--reader-vh, 1vh) * 72), 780px);
 }
 .flowchart-lab .circuit-toolbar {
   flex-wrap: wrap;
@@ -382,7 +382,7 @@
   font-size: 0.8rem;
 }
 #all-outputs {
-  max-height: 60vh;
+  max-height: calc(var(--reader-vh, 1vh) * 60);
   overflow: auto;
   font-size: 0.85rem;
   overflow-wrap: anywhere;

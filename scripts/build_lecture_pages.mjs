@@ -135,7 +135,7 @@ ${supplement ? supplement + "\n" : ""}          </div>
 ${edge("next", orderedSections[(position + 1) % orderedSections.length], fieldId)}
         </article>`;
     save(id, render(fieldId, field, id, { section, content,
-      scripts: '  <script src="../assets/term-guides.js"></script>\n  <script type="module" src="./lecture.js?v=46"></script>',
+      scripts: '  <script src="../assets/term-guides.js"></script>\n  <script type="module" src="./lecture.js?v=47"></script>',
     }));
   }
   const toc = field.sections.map(({ id, title }, index) =>

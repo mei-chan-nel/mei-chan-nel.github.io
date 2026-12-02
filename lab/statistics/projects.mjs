@@ -19,10 +19,6 @@ const steps = [
 const ui = { dataPage: 0 };
 setupFullscreen(document.querySelector("#statistics-workspace"), draw);
 function draw() {
-  document.querySelector(".workspace-intro").textContent =
-    dataset.origin === "sample"
-      ? "気温の高い月ほどアイスクリームへの支出が多いでしょうか。2016〜2025年の120か月を、分布・代表値・相関から眺めてみましょう。自分の2列の数値データでも、同じように見比べられます。"
-      : `「${dataset.xLabel}」と「${dataset.yLabel}」には、どんな特徴や関係があるでしょうか。同じデータを各ラボへ持ち込み、分布・代表値・相関から見える違いを試せます。`;
   const provenance = document.querySelector("#data-provenance");
   if (provenance) provenance.innerHTML = renderSources(dataset.publicDataset);
   const tabs = document.querySelector("#project-tabs");

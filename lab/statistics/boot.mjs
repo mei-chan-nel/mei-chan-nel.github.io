@@ -14,7 +14,7 @@ const picker=document.querySelector('#lab-picker');
 if(picker)picker.onchange=e=>location.href=`../${e.target.value}/`;
 async function start(){
   await nextPaint();performance.mark('statistics-shell-painted');status('loading','データを読み込んでいます…');
-  const entry=id==='projects'?'./projects.mjs?v=20261026-final-upgrade':['graph-reading','missing-values'].includes(id)?'./foundations/app.mjs?v=20261026-final-upgrade':'./app.mjs?v=20261026-final-upgrade';
+  const entry=id==='projects'?'./projects.mjs?v=2026120211':['graph-reading','missing-values'].includes(id)?'./foundations/app.mjs?v=20261026-final-upgrade':'./app.mjs?v=20261026-final-upgrade';
   try{
     // The generated manifest covers only static dependencies of this lab.
     // Discover them together after the shell paint, avoiding a request waterfall.

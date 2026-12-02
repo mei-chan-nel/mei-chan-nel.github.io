@@ -2,6 +2,7 @@ import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js";
 import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026120210";
 import { createReadingSelection } from "./reading-selection.js?v=2026120204";
+import { mountReaderLab } from "./reader-lab.js?v=2026120211";
 import { createTermTools } from "./term-reading.js?v=2026120210";
 
 const TERM_STYLE = "./term-page.css?v=2026120202";
@@ -29,29 +30,6 @@ function loadStyle(path, before, preload = false) {
   link.href = url.href;
   if (before) before.before(link);
   else document.head.append(link);
-}
-
-function mountLab({ element, label, url }) {
-  const frame = document.createElement("iframe");
-  frame.title = label;
-  frame.src = url;
-  frame.allowFullscreen = true;
-  frame.dataset.readerLabFrame = "";
-  frame.addEventListener("load", () => {
-    const labDocument = frame.contentDocument;
-    if (labDocument?.head) {
-      const style = labDocument.createElement("style");
-      style.textContent = `
-        body > :is(.site-header, .site-footer, .skip-link) { display: none !important; }
-        html { scroll-padding-top: 0 !important; --site-header-height: 0px !important; }
-      `;
-      labDocument.head.append(style);
-    }
-    frame.dataset.ready = "";
-    element.removeAttribute("aria-busy");
-  });
-  element.setAttribute("aria-busy", "true");
-  element.append(frame);
 }
 
 function prepare(source, candidate, namespace) {
@@ -112,7 +90,7 @@ export async function startAtlasReading({
   const registry = window.StudyAtlasTermGuides;
   if (!stream || !registry) return false;
 
-  loadStyle("./atlas-reader.css?v=2026120210");
+  loadStyle("./atlas-reader.css?v=2026120211");
   const entryUrl = new URL(location.href);
   if (!fields) {
     fields = await fetchReadingResource(new URL("../LectureNote/sections.json", import.meta.url), {
@@ -122,6 +100,7 @@ export async function startAtlasReading({
   let termTools;
   let lectureTools;
   let reader;
+  const mountedLabs = new Map();
   const selection = createReadingSelection({
     registry, fields: fields ?? {},
     nextTerm: (point, byTag, activeTag) => termTools.next(point, byTag, activeTag),
@@ -174,7 +153,7 @@ export async function startAtlasReading({
         window.StudyAtlasInitializeAdSlot?.(slot);
       }
     } else {
-      mountLab(article);
+      mountedLabs.set(article, mountReaderLab(article, stream));
     }
   }
 
@@ -187,6 +166,8 @@ export async function startAtlasReading({
     },
     onMount: mount,
     onUnmount(article) {
+      mountedLabs.get(article)?.();
+      mountedLabs.delete(article);
       if (article.kind === "term") termTools?.unmount(article);
       if (article.kind === "lecture") lectureTools?.unmount(article.element);
     },
@@ -198,6 +179,8 @@ export async function startAtlasReading({
       courseNavigation?.onScroll();
     },
     onDispose() {
+      for (const dispose of mountedLabs.values()) dispose();
+      mountedLabs.clear();
       termTools?.dispose();
       lectureTools?.dispose();
     },

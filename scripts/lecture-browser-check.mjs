@@ -326,11 +326,42 @@ test("branch candidates are prefetched, and a lab runs only when selected", asyn
     assert.equal(await page.locator("iframe[data-reader-lab-frame]").count(), 0);
     await scrollPast(down);
     await page.waitForURL(base + lab);
-    const frame = page.frameLocator("iframe[data-reader-lab-frame]");
+    const labWindow = page.locator("iframe[data-reader-lab-frame][data-ready]");
+    const frame = labWindow.contentFrame();
+    const fitted = () => page.waitForFunction(() => {
+      const lab = document.querySelector("iframe[data-reader-lab-frame][data-ready]");
+      const body = lab?.contentDocument.body;
+      return body && Math.abs(lab.clientHeight - body.getBoundingClientRect().height) <= 1;
+    });
+    await fitted();
+    assert.equal(await labWindow.evaluate(el => el.clientWidth), 390);
     await frame.locator("#number-input").fill("31");
     await frame.locator(".convert-button").tap();
     await frame.locator("#assembly").getByText("11111", { exact: false }).first().waitFor();
     assert.equal(requests.some(request => request.path === app), true);
+    await frame.locator("#number-input").fill("12345678901234567890");
+    await frame.locator(".convert-button").tap();
+    await frame.locator("#assembly").getByText("12345678901234567890", { exact: false }).first().waitFor();
+    await fitted();
+    const expandedHeight = await labWindow.evaluate(el => el.clientHeight);
+    assert.ok(expandedHeight > 2 * 850);
+    const scrollBefore = await page.evaluate(() => scrollY);
+    const touch = await context.newCDPSession(page);
+    await touch.send("Input.dispatchTouchEvent", {
+      type: "touchStart", touchPoints: [{ x: 185, y: 720 }],
+    });
+    for (const y of [700, 660, 610, 560, 500, 440]) {
+      await touch.send("Input.dispatchTouchEvent", {
+        type: "touchMove", touchPoints: [{ x: 185, y }],
+      });
+    }
+    await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await page.waitForFunction(y => scrollY > y + 100, scrollBefore);
+    assert.equal(await labWindow.evaluate(el => el.contentWindow.scrollY), 0);
+    await frame.locator("#number-input").fill("31");
+    await frame.locator(".convert-button").tap();
+    await fitted();
+    assert.ok(await labWindow.evaluate(el => el.clientHeight) < expandedHeight);
     await page.goBack();
     await page.waitForURL(base + lesson(initial));
     await page.goForward();
@@ -539,7 +570,12 @@ for (const width of [390, 1280]) {
       assert.equal(await page.locator("iframe[data-reader-lab-frame]").count(), 0);
       await scrollPast(boundary);
       await page.waitForURL(base + "/lab/radix-conversion/");
-      await page.frameLocator("iframe[data-reader-lab-frame]").locator("#conversion-form").waitFor();
+      const labPage = page.locator("iframe[data-reader-lab-frame][data-ready]");
+      await labPage.contentFrame().locator("#conversion-form").waitFor();
+      assert.ok(await labPage.evaluate(frame => {
+        const { left, width } = frame.getBoundingClientRect();
+        return Math.abs(left) < 1 && Math.abs(width - document.documentElement.clientWidth) < 1;
+      }));
       assert.equal(await boundary.getAttribute("data-reader-direction"), "up");
       assert.equal(await page.locator(".atlas-reader-edge + .atlas-reader-edge").count(), 0);
       await page.waitForFunction(() => !document.querySelector("[data-reader-article=lab]").hasAttribute("data-reader-moving"));

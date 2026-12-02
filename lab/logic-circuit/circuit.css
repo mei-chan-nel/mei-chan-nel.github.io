@@ -278,7 +278,7 @@
   margin-top: 3px;
 }
 .circuit-stage.complex-circuit {
-  height: clamp(540px, 68vh, 720px);
+  height: clamp(540px, calc(var(--reader-vh, 1vh) * 68), 720px);
 }
 .circuit-calculation {
   margin: 0 0 12px;
@@ -310,7 +310,7 @@
   overflow-wrap: anywhere;
 }
 .saved-circuit-list {
-  max-height: min(300px, 40dvh);
+  max-height: min(300px, calc(var(--reader-vh, 1dvh) * 40));
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -459,7 +459,7 @@
   width: 100%;
   max-width: 100%;
   min-height: 260px;
-  height: clamp(440px, 62vh, 640px);
+  height: clamp(440px, calc(var(--reader-vh, 1vh) * 62), 640px);
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--white);

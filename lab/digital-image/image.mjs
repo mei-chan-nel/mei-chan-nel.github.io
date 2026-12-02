@@ -432,8 +432,9 @@ function fitViewport() {
     ),
   );
   const top = lab.getBoundingClientRect().top + scrollY;
+  const viewportHeight = parseFloat(document.documentElement.style.getPropertyValue("--reader-viewport-height")) || innerHeight;
   const available =
-    innerHeight -
+    viewportHeight -
     top -
     metrics.getBoundingClientRect().height -
     chrome -

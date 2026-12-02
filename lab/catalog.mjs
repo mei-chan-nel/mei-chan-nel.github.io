@@ -127,7 +127,7 @@ export const contents = [
     id: "digital-image",
     group: "digital-representation",
     styles: ["image.css?v=4"],
-    scripts: ["image.mjs?v=8"],
+    scripts: ["image.mjs?v=9"],
     name: "画像のデジタル化",
     description:
       "画素数と量子化ビット数を変えて、元画像と見比べる。RGBの各成分も表示できます。",
@@ -144,7 +144,7 @@ export const contents = [
   {
     id: "logic-circuit",
     group: "digital-representation",
-    styles: ["circuit.css?v=8"],
+    styles: ["circuit.css?v=9"],
     scripts: ["editor.mjs?v=9"],
     name: "論理回路をつくる",
     description:
@@ -153,7 +153,7 @@ export const contents = [
   {
     id: "flowchart",
     group: "algorithm",
-    styles: ["../logic-circuit/circuit.css?v=8", "flowchart.css?v=5"],
+    styles: ["../logic-circuit/circuit.css?v=9", "flowchart.css?v=6"],
     scripts: ["editor.mjs?v=20261023-range"],
     name: "フローチャートをつくる",
     description:
