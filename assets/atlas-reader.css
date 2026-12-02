@@ -23,6 +23,7 @@
   z-index: 2;
   background-color: var(--paper, #f6f8f7);
   transform-origin: top left;
+  overflow-anchor: none;
   pointer-events: none;
 }
 
@@ -36,6 +37,7 @@
   position: relative;
   z-index: 1;
   margin-block: 16px;
+  overflow-anchor: none;
   color: #17394b;
   text-align: start;
 }
@@ -76,13 +78,20 @@
 
 [data-reader-branch] .atlas-reader-choices a {
   align-self: stretch;
+  padding: 0;
+  transform: translateY(calc(6px + var(--reader-blend) * 10px));
+}
+
+[data-reader-branch] .atlas-reader-sheet {
+  height: 100%;
   padding: clamp(9px, 1.7vw, 21px);
   overflow: hidden;
   background: linear-gradient(155deg, #fff 25%, #f8fbfb 80%, transparent 100%);
   box-shadow: -4px -5px 19px -10px rgb(30 62 77 / 22%);
   border-radius: 2px;
-  opacity: max(0, calc(.82 - var(--reader-blend) * .93));
-  transform: translateY(calc(6px + var(--reader-blend) * 10px));
+  opacity: clamp(0, calc(1.31 - var(--reader-blend) * 2.45), .82);
+  transform-origin: top left;
+  pointer-events: none;
   mask-image: linear-gradient(#000 70%, transparent);
 }
 
@@ -135,12 +144,22 @@
 
 [data-reader-branch] .atlas-reader-choices [data-reader-selected] {
   z-index: 1;
-  opacity: max(0, calc(.95 - var(--reader-blend) * 2.5));
   transform: translateY(calc(-3px - var(--reader-progress) * 35px));
+}
+
+[data-reader-branch] [data-reader-selected] .atlas-reader-sheet {
+  opacity: clamp(0, calc(1.65 - var(--reader-blend) * 1.7), .95);
+}
+
+[data-reader-branch] [data-reader-selected] .atlas-reader-sheet-copy {
+  opacity: clamp(0, calc(2.05 - var(--reader-blend) * 5), 1);
 }
 
 [data-reader-branch] .atlas-reader-choices a:focus-visible {
   z-index: 2;
+}
+
+[data-reader-branch] a:focus-visible :is(.atlas-reader-sheet, .atlas-reader-sheet-copy) {
   opacity: 1;
   mask-image: none;
 }
@@ -150,7 +169,7 @@
   outline-offset: 3px;
 }
 
-[data-reader-count="1"] .atlas-reader-choices a {
+[data-reader-count="1"] .atlas-reader-sheet-copy {
   display: flex;
   align-items: baseline;
   gap: .65rem;
@@ -220,8 +239,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .atlas-reader-choices a, .atlas-reader-lab iframe { transition: none; }
-  .atlas-reader-edge .atlas-reader-choices a { transform: none; opacity: .84; }
-  .atlas-reader-edge .atlas-reader-choices [data-reader-selected] { opacity: 1; }
+  .atlas-reader-edge .atlas-reader-choices a { transform: none; }
+  .atlas-reader-edge [data-reader-selected] :is(.atlas-reader-sheet, .atlas-reader-sheet-copy) { opacity: 1; }
 }
 
 @media print {

@@ -395,6 +395,7 @@ test("a nested lab returns to its immediate source's continuation", async () => 
     assert.deepEqual(await labDown.locator("a").evaluateAll(links => links.map(a => a.pathname)), [
       lesson("digital-computer"),
     ]);
+    await page.locator("iframe[data-reader-lab-frame][data-ready]").waitFor();
     await page.goBack();
     await page.waitForURL(base + lesson("digital-image"));
     await page.goForward();
@@ -493,12 +494,22 @@ for (const width of [390, 1280]) {
         return article && Number(article.style.opacity) > .05 && article.hasAttribute("data-reader-moving")
           && new DOMMatrixReadOnly(getComputedStyle(article).transform).a < .9;
       });
+      const assertAligned = () => page.waitForFunction(() => {
+        const article = document.querySelector('[data-lecture-unit="digital-signed-float-text"]');
+        const preview = document.querySelector('[data-lecture-unit="digital-conversion"] + nav [data-reader-selected] .atlas-reader-sheet');
+        if (!article?.hasAttribute("data-reader-moving") || !preview) return false;
+        const a = article.getBoundingClientRect();
+        const b = preview.getBoundingClientRect();
+        return Math.abs(a.top - b.top) < 1 && Math.abs(a.left - b.left) < 1 && Math.abs(a.width - b.width) < 1;
+      }, null, { timeout: 4000 });
+      await assertAligned();
       const opening = await next.boundingBox();
       await placeStage(205);
       await page.waitForFunction(({ width, y }) => {
         const next = document.querySelector('[data-lecture-unit="digital-signed-float-text"]').getBoundingClientRect();
         return next.width > width + 20 && next.top < y;
       }, opening);
+      await assertAligned();
       assert.equal(await page.locator("iframe[data-reader-lab-frame]").count(), 0);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       const boundary = page.locator(unit("digital-conversion") + " + nav");
@@ -520,7 +531,34 @@ for (const width of [390, 1280]) {
       assert.equal(await boundary.getAttribute("data-reader-direction"), "up");
       assert.equal(await page.locator(".atlas-reader-edge + .atlas-reader-edge").count(), 0);
       await page.waitForFunction(() => !document.querySelector("[data-reader-article=lab]").hasAttribute("data-reader-moving"));
-      await boundary.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().top - 240, behavior: "instant" }));
+      const returnSamples = await boundary.evaluate(async (edge) => {
+        const source = edge.previousElementSibling;
+        const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const samples = [];
+        for (const y of [-90, -15, 40, 85, 115, 112, 119, 170, 240]) {
+          const destination = scrollY + edge.getBoundingClientRect().top - y;
+          scrollTo({ top: destination, behavior: "instant" });
+          await settle();
+          samples.push({
+            y,
+            measured: edge.getBoundingClientRect().top,
+            drift: Math.abs(scrollY - destination),
+            transformed: source.hasAttribute("data-reader-moving"),
+            direction: edge.dataset.readerDirection,
+            article: location.pathname,
+          });
+        }
+        return samples;
+      });
+      for (const sample of returnSamples) {
+        assert.ok(Math.abs(sample.measured - sample.y) < 2 && sample.drift < 2, JSON.stringify(sample));
+        assert.equal(sample.transformed, false);
+        assert.equal(sample.direction, "up");
+      }
+      const visited = returnSamples.map(sample => sample.article);
+      assert.equal(visited[0], "/lab/radix-conversion/");
+      assert.equal(visited.at(-1), lesson("digital-conversion"));
+      assert.equal(visited.filter((url, index) => index && url !== visited[index - 1]).length, 1);
       assert.equal(await boundary.locator('[data-reader-kind="lab"]').count(), 0);
       await boundary.getByRole("button", { name: "元のページに戻る" }).click();
       await page.waitForURL(base + lesson("digital-conversion"));

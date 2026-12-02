@@ -1,6 +1,6 @@
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js";
-import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026120206";
+import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026120207";
 import { createReadingSelection } from "./reading-selection.js?v=2026120204";
 import { createTermTools } from "./term-reading.js?v=2026120204";
 
@@ -139,7 +139,7 @@ export async function startAtlasReading({
   stream.classList.add("atlas-reader-stream");
   stream.querySelectorAll("[data-lecture-edge]").forEach((edge) => edge.remove());
 
-  loadStyle("./atlas-reader.css?v=2026120206");
+  loadStyle("./atlas-reader.css?v=2026120207");
   if (type === "lecture") {
     // Site styles supply the shared term presentation. Keep the lecture rules later in the cascade.
     const lectureStyle = [...document.head.querySelectorAll('link[rel="stylesheet"]')]

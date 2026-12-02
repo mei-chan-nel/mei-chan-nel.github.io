@@ -91,13 +91,19 @@ export function createSheetEdge(direction, load) {
       const subtitle = document.createElement("b");
       const excerpt = document.createElement("p");
       preview.append(subtitle, excerpt);
-      link.append(type, title, preview);
+      const surface = document.createElement("div");
+      surface.className = "atlas-reader-sheet";
+      const copy = document.createElement("div");
+      copy.className = "atlas-reader-sheet-copy";
+      copy.append(type, title, preview);
+      surface.append(copy);
+      link.append(surface);
       const resource = load(option);
       resource.preview ??= resource.html.then((html) => readOpening(html, option)).catch(() => ({}));
-      void resource.preview.then(({ number, subtitle: text, excerpt: copy }) => {
+      void resource.preview.then(({ number, subtitle: text, excerpt: body }) => {
         if (number) title.dataset.sectionNumber = number;
         subtitle.textContent = text || "";
-        excerpt.textContent = copy || "";
+        excerpt.textContent = body || "";
       });
       link.addEventListener("click", (event) => {
         if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -125,53 +131,57 @@ export function layoutBox(element) {
   return new DOMRect(rect.x - matrix.e, rect.y - matrix.f, rect.width / matrix.a, rect.height / matrix.d);
 }
 
-function sheetFrame(page, sheet, fraction, vertical, upward) {
-  const scale = 1 + (sheet.width / page.width - 1) * fraction;
-  const x = (sheet.left - page.left) * fraction;
-  const y = upward ? (sheet.bottom - page.bottom) * vertical + page.height * (1 - scale)
-    : (sheet.top - page.top) * vertical;
-  const height = Math.max(sheet.height / scale, innerHeight * 1.6);
-  const crop = Math.max(0, page.height - height);
-  return {
-    transform: `translate(${x}px, ${y}px) scale(${scale})`,
-    clipPath: upward ? `inset(${crop}px 0 0)` : `inset(0 0 ${crop}px)`,
-  };
-}
-
 export function createSheetMotion(reducedMotion) {
   let moving;
+  let surface;
 
   function reset() {
-    if (!moving) return;
-    for (const name of ["transform", "clip-path", "opacity"]) moving.style.removeProperty(name);
-    moving.removeAttribute("data-reader-moving");
-    moving = null;
+    if (moving) {
+      for (const name of ["transform", "clip-path", "opacity"]) moving.style.removeProperty(name);
+      moving.removeAttribute("data-reader-moving");
+      moving = null;
+    }
+    if (surface) {
+      surface.style.removeProperty("transform");
+      surface = null;
+    }
   }
 
   function paint(edge, element, top, bottom) {
     if (reducedMotion.matches || !edge || !element) { reset(); return; }
-    const up = edge.nav.dataset.readerDirection === "up";
-    const approach = up ? bottom : innerHeight - top;
+    const approach = innerHeight - top;
     const progress = clamp((approach / innerHeight - .12) / .77);
     const blendEnd = innerHeight * .86;
-    // Give the page more scroll distance than the gap between its preview and its final top.
-    const travel = Math.max(innerHeight * .44, bottom - top + 78);
+    // Allow enough scroll for the shared top edge to keep rising as the page expands.
+    const release = .20;
+    const travel = Math.max(innerHeight * .44, (bottom - top + 64) / (1 - release));
     const blend = clamp((approach - blendEnd + travel) / travel);
     edge.nav.style.setProperty("--reader-progress", progress.toFixed(3));
     edge.nav.style.setProperty("--reader-blend", blend.toFixed(3));
     if (blend >= 1 || bottom < 0 || top > innerHeight) { reset(); return; }
+
     const link = edge.sheets.querySelector("[data-reader-selected]");
-    if (!link) { reset(); return; }
-    if (moving !== element) reset();
+    const preview = link?.querySelector(".atlas-reader-sheet");
+    if (!preview) { reset(); return; }
+    if (moving !== element || surface !== preview) reset();
     const page = layoutBox(element);
-    if (!page.width) return;
-    const sheet = link.getBoundingClientRect();
-    const frame = sheetFrame(page, sheet, 1 - ease(blend), 1 - blend, up);
+    const card = link.getBoundingClientRect();
+    if (!page.width || !card.width) { reset(); return; }
+
+    // Both surfaces share their top-left corner and width while the preview gives way to the page.
+    const left = card.left + (page.left - card.left) * ease(blend);
+    const vertical = clamp((blend - release) / (1 - release));
+    const topEdge = card.top + (page.top - card.top) * vertical;
+    const width = card.width + (page.width - card.width) * ease(blend);
+    const scale = width / page.width;
+    const crop = Math.max(0, page.height - innerHeight * 1.6);
     moving = element;
-    element.dataset.readerMoving = "";
-    element.style.transform = frame.transform;
-    element.style.clipPath = frame.clipPath;
-    element.style.opacity = ease(clamp(blend / .6)).toFixed(3);
+    surface = preview;
+    surface.style.transform = `translate(${left - card.left}px, ${topEdge - card.top}px) scale(${width / card.width})`;
+    moving.dataset.readerMoving = "";
+    moving.style.transform = `translate(${left - page.left}px, ${topEdge - page.top}px) scale(${scale})`;
+    moving.style.clipPath = `inset(0 0 ${crop}px)`;
+    moving.style.opacity = ease(clamp((blend - .35) / .23)).toFixed(3);
   }
 
   return { paint, reset };

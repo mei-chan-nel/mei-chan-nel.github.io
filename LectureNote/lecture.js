@@ -1,5 +1,5 @@
 import "../assets/term-state.js?v=2026120203";
-import { startAtlasReading } from "../assets/atlas-reader.js?v=2026120206";
+import { startAtlasReading } from "../assets/atlas-reader.js?v=2026120207";
 
 const content = document.querySelector("#lecture-content");
 const courseNav = document.querySelector(".lecture-course-nav");

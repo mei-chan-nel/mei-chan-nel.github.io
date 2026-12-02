@@ -1,4 +1,4 @@
-import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026120206";
+import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026120207";
 import { createReadingRoute } from "./reading-route.js?v=2026120204";
 
 const LOAD_AHEAD_PX = 450;
@@ -47,6 +47,7 @@ export function startContentReader({
   let disposed = false;
   let upward = false;
   let lastScrollY = window.scrollY;
+  let lastReverseY = lastScrollY;
   let preservedY;
   let touchY = null;
   let prependPending = false;
@@ -227,7 +228,10 @@ export function startContentReader({
     heading.focus({ preventScroll: true });
     const distant = Math.abs(layoutBox(element).top) > window.innerHeight * 1.5;
     element.scrollIntoView({ block: "start", behavior: behavior ?? (distant || motion.matches ? "instant" : "smooth") });
-    if (behavior === "instant") activate(point, fromHistory);
+    if (behavior === "instant") {
+      preservedY = window.scrollY;
+      activate(point, fromHistory);
+    }
     schedule();
   }
 
@@ -279,6 +283,11 @@ export function startContentReader({
         showFace(point, "down", true);
         if (!active.article) activate(next);
         if (chosen?.direction === "up") goTo(next);
+        // A fling can reach beyond the shorter replacement before its layout is available.
+        if (chosen?.direction === "down"
+          && layoutBox(added.element).bottom <= window.innerHeight * .35 + ACTIVE_MARGIN_PX) {
+          goTo(next, "instant");
+        }
       });
     } catch {
       if (!stillCurrent()) return;
@@ -336,7 +345,7 @@ export function startContentReader({
         updateStart();
         const delta = layoutBox(firstPoint.article.element).top - top;
         window.scrollBy({ top: delta, behavior: "instant" });
-        preservedY = lastScrollY = window.scrollY;
+        preservedY = lastReverseY = lastScrollY = window.scrollY;
       });
       prependFailed = false;
     } catch {
@@ -355,8 +364,9 @@ export function startContentReader({
     if (document.hidden) return;
     commitChoice();
     const readingLine = window.innerHeight * .35;
-    const line = readingLine + (layoutBox(active.article.element).top > readingLine + ACTIVE_MARGIN_PX
-      ? ACTIVE_MARGIN_PX : -ACTIVE_MARGIN_PX);
+    const activeTop = layoutBox(active.article.element).top;
+    const line = activeTop > readingLine + ACTIVE_MARGIN_PX
+      ? readingLine + ACTIVE_MARGIN_PX : readingLine - ACTIVE_MARGIN_PX;
     // Browsers can round prepend compensation by one CSS pixel on the next frame.
     if (preservedY !== undefined && Math.abs(window.scrollY - preservedY) > 2) preservedY = undefined;
     if (preservedY === undefined && !switching) {
@@ -367,15 +377,20 @@ export function startContentReader({
         if (layoutBox(points[middle].article.element).top <= line) low = middle;
         else high = middle - 1;
       }
-      activate(points[low]);
+      // The current page stays active within the dead band, even if the scroll direction changes.
+      if (low >= points.indexOf(active) || activeTop > readingLine + ACTIVE_MARGIN_PX) activate(points[low]);
     }
-    if (!upward && active.down.nav.getBoundingClientRect().top > readingLine) showFace(active, "down");
+    if (!upward && window.scrollY - lastReverseY >= ACTIVE_MARGIN_PX
+      && active.down.nav.getBoundingClientRect().top > readingLine + ACTIVE_MARGIN_PX) showFace(active, "down");
     let nearest;
     let distance = Infinity;
     const stages = stageObserver ? visibleStages : [active.before?.down.nav, active.down.nav].filter(Boolean);
     for (const stage of stages) {
       const point = owners.get(stage);
-      if (!stage.hasAttribute("data-reader-branch") || !point?.next || staged?.point === point || switching?.point === point) continue;
+      // Returning uses the previous article in its normal layout. Moving a whole article
+      // above the viewport can perturb scroll anchoring and the browser's visibility estimates.
+      if (stage.dataset.readerDirection !== "down" || !stage.hasAttribute("data-reader-branch")
+        || !point?.next || staged?.point === point || switching?.point === point) continue;
       const { top, bottom } = stage.getBoundingClientRect();
       const offset = Math.abs((top + bottom - innerHeight) / 2);
       if (top < innerHeight && bottom > 0 && offset < distance) {
@@ -385,8 +400,7 @@ export function startContentReader({
     }
     if (nearest) {
       const { point, top, bottom } = nearest;
-      const up = point.down.nav.dataset.readerDirection === "up";
-      sheets.paint(point.down, (up ? point : point.next).article.element, top, bottom);
+      sheets.paint(point.down, point.next.article.element, top, bottom);
     } else {
       sheets.paint(null);
     }
@@ -440,6 +454,7 @@ export function startContentReader({
     if (window.scrollY !== lastScrollY) {
       upward = window.scrollY < lastScrollY;
       lastScrollY = window.scrollY;
+      if (upward) lastReverseY = lastScrollY;
     }
     schedule();
   }
