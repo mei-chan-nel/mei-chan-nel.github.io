@@ -365,7 +365,7 @@ test('jumping to a lower match stays unread until 70% has actually appeared',asy
 });
 
 
-test('all-read recommendations start with all, and no matching recommendations start at the full list',async()=>{
+test('initial view shows unread terms when recommendations are read or unavailable',async()=>{
   for (const noRecommendations of [false,true]) {
     const {context,page}=await setup({
       'info1LearningRecord:v1': noRecommendations?{v:1,q:{removed_question:[1,0,0]}}:learning,
@@ -373,10 +373,10 @@ test('all-read recommendations start with all, and no matching recommendations s
       'studyAtlasTermPreferences:v1':{view:'all',filter:'favorite'},
     });
     await page.goto(`${base}/terms/`);
-    const expected=noRecommendations?termCount:recommended.length;
+    const expected=termCount-new Set(recommended).size;
     await page.waitForFunction(count=>document.querySelector('[data-term-count]').textContent===`${count}件`,expected);
-    assert.equal(await page.locator(`input[name="term-view"][value="${noRecommendations?'all':'recommended'}"]`).isChecked(),true);
-    assert.equal(await page.getByRole('radio',{name:'すべて',exact:true}).isChecked(),true);
+    assert.equal(await page.locator('input[name="term-view"][value="all"]').isChecked(),true);
+    assert.equal(await page.getByRole('radio',{name:'未読',exact:true}).isChecked(),true);
     await context.close();
   }
 });

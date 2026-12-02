@@ -339,6 +339,13 @@ test("branch candidates are prefetched, and a lab runs only when selected", asyn
     await frame.locator(".convert-button").tap();
     await frame.locator("#assembly").getByText("11111", { exact: false }).first().waitFor();
     assert.equal(requests.some(request => request.path === app), true);
+    await page.goBack();
+    await page.waitForURL(base + lesson(initial));
+    await page.goForward();
+    await page.waitForURL(base + lab);
+    assert.equal(await page.locator(".global-nav [aria-current=page]").textContent(), "ラボ");
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+
     await frame.locator("#number-input").fill("12345678901234567890");
     await frame.locator(".convert-button").tap();
     await frame.locator("#assembly").getByText("12345678901234567890", { exact: false }).first().waitFor();
@@ -362,15 +369,12 @@ test("branch candidates are prefetched, and a lab runs only when selected", asyn
     await frame.locator(".convert-button").tap();
     await fitted();
     assert.ok(await labWindow.evaluate(el => el.clientHeight) < expandedHeight);
-    await page.goBack();
-    await page.waitForURL(base + lesson(initial));
-    await page.goForward();
-    await page.waitForURL(base + lab);
-    assert.equal(await page.locator(".global-nav [aria-current=page]").textContent(), "ラボ");
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 
     const labDown = page.locator('[data-reader-article="lab"] + [data-reader-direction="down"]');
     assert.deepEqual(await labDown.locator("a").evaluateAll(anchors => anchors.map(a => a.pathname)), [lesson(next)]);
+    await labDown.evaluate(edge => scrollBy({
+      top: edge.getBoundingClientRect().top - innerHeight * .65, behavior: "instant",
+    }));
     await scrollToElement(page, unit(next));
     await page.waitForURL(base + lesson(next));
     await page.locator('[data-reader-article="lab"]').evaluate((element) => {
