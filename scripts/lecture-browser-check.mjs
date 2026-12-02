@@ -386,7 +386,11 @@ test("a nested lab returns to its immediate source's continuation", async () => 
 
     // Updating an existing read flag does not change a decided result.
     await term.locator("[data-term-read-status]").click();
-    await term.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().bottom - innerHeight * .68, behavior: "instant" }));
+    await term.evaluate(async (el) => {
+      el.scrollIntoView({ block: "start", behavior: "instant" });
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      scrollTo({ top: scrollY + el.getBoundingClientRect().bottom - innerHeight * .68, behavior: "instant" });
+    });
     assert.equal(await down.locator('[data-reader-default]').getAttribute("href"), old);
     await lectureDown.locator('[data-reader-kind="lab"]').click();
     await scrollPast(lectureDown);
