@@ -196,10 +196,14 @@ test('coverage merges only displayed regions, counts overlaps once, and ignores 
 });
 
 
-test('initial view prioritizes unread recommendations, then all recommendations, then all terms',()=>{
+test('initial view prioritizes unread recommendations, then unread terms, then all terms',()=>{
   const scores=new Map([['Alpha',1],['Beta',2]]);
+  const readRecommendations={Alpha:{read:true},Beta:{read:true}};
+  const allRead=Object.fromEntries(terms.map(({tag})=>[tag,{read:true}]));
   assert.deepEqual(plain(model.initialConditions(terms,scores,{Alpha:{read:true}})),{view:'recommended',filter:'unread'});
-  assert.deepEqual(plain(model.initialConditions(terms,scores,{Alpha:{read:true},Beta:{read:true}})),{view:'recommended',filter:'all'});
-  assert.deepEqual(plain(model.initialConditions(terms,new Map(),{})),{view:'all',filter:'all'});
-  assert.deepEqual(plain(model.initialConditions(terms,new Map([['Alpha',0]]),{})),{view:'all',filter:'all'});
+  assert.deepEqual(plain(model.initialConditions(terms,scores,readRecommendations)),{view:'all',filter:'unread'});
+  assert.deepEqual(plain(model.initialConditions(terms,scores,allRead)),{view:'all',filter:'all'});
+  assert.deepEqual(plain(model.initialConditions(terms,new Map(),{})),{view:'all',filter:'unread'});
+  assert.deepEqual(plain(model.initialConditions(terms,new Map(),allRead)),{view:'all',filter:'all'});
+  assert.deepEqual(plain(model.initialConditions(terms,new Map([['Alpha',0],['Unlisted',1]]),{})),{view:'all',filter:'unread'});
 });

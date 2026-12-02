@@ -61,9 +61,11 @@
   }
 
   function initialConditions(terms, scores, states) {
-    const recommended = terms.filter(({tag})=>(scores.get(tag)||0)>0);
-    if (!recommended.length) return {view:"all",filter:"all"};
-    return {view:"recommended",filter:recommended.some(({tag})=>!states[tag]?.read)?"unread":"all"};
+    const unread = terms.filter(({ tag }) => !states[tag]?.read);
+    if (unread.some(({ tag }) => (scores.get(tag) || 0) > 0)) {
+      return { view: "recommended", filter: "unread" };
+    }
+    return { view: "all", filter: unread.length ? "unread" : "all" };
   }
 
   function searchRank(titles, body, words) {

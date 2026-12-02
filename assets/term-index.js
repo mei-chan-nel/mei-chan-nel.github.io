@@ -42,9 +42,10 @@
     node.append(status, star, snippet);
     return { tag, node, link, status, star, icon, snippet };
   });
-  let view = model.hasWrongHistory(records) ? "recommended" : "all";
-  let filter = view === "recommended" ? "unread" : "all";
-  let initialViewPending = view === "recommended";
+  let initialViewPending = model.hasWrongHistory(records);
+  let { view, filter } = initialViewPending
+    ? { view: "recommended", filter: "unread" }
+    : model.initialConditions(terms, scores, store.read());
   search.value = "";
   controls.hidden = false;
 
