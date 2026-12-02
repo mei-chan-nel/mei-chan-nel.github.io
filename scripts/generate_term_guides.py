@@ -17,6 +17,7 @@ DEFAULT_TAG_LIST_PATH = ROOT / "data" / "term-tag-list.json"
 SITE_ORIGIN = "https://mei-chan-nel.com"
 TAG_META = "study-atlas-term-tag"
 FEATURE_VERSION = "2026120204"
+TERM_READER_VERSION = "2026120205"
 TERM_PAGE_STYLE_VERSION = "2026120202"
 QUIZ_VIEW_VERSION = "2026113002"
 TERM_QUIZ_VERSION = "2026120202"
@@ -110,7 +111,8 @@ def enhance_term_page(text: str, related_stems: set[str] | None = None) -> str:
             f'    <script src="../../assets/term-quiz.js?v={TERM_QUIZ_VERSION}" type="module"></script>',
         ])
     text = re.sub(r'\n\s*<script src="../../assets/term-(?:state|reader)\.js[^\"]*" defer></script>', '', text)
-    assets.extend(f'    <script src="../../assets/term-{name}.js?v={FEATURE_VERSION}" defer></script>' for name in ("state", "reader"))
+    assets.extend(f'    <script src="../../assets/term-{name}.js?v={version}" defer></script>'
+                  for name, version in (("state", FEATURE_VERSION), ("reader", TERM_READER_VERSION)))
     return re.sub(r'\s*</head>', lambda _: '\n' + '\n'.join(assets) + '\n  </head>', text, count=1)
 
 

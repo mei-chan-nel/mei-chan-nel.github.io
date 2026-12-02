@@ -333,6 +333,14 @@ test("branch candidates are prefetched, and a lab runs only when selected", asyn
     await page.waitForURL(term);
     assert.equal(await page.locator('iframe[data-reader-lab-frame]').count(), 0);
     assert.equal(await page.locator(unit(initial)).count(), 1);
+    const returnEdge = page.locator(unit(initial) + " + nav");
+    assert.equal(await returnEdge.getAttribute("data-reader-direction"), "up");
+    assert.equal(await returnEdge.locator('[data-reader-default]').getAttribute("href"), base + lesson(initial));
+    assert.equal(await returnEdge.locator('a').evaluateAll(links => links.some(a => a.href === location.href)), false);
+    assert.equal(await page.locator(".atlas-reader-edge + .atlas-reader-edge").count(), 0);
+    await scrollToElement(page, unit(initial));
+    await page.waitForURL(base + lesson(initial));
+    await scrollToElement(page, unit(initial) + " + nav", 650);
     assert.equal(await down.locator('[data-reader-kind="term"]').getAttribute("href"), term);
     assert.equal(await page.evaluate(() => history.length), historySize);
   } finally {
@@ -347,14 +355,15 @@ test("a nested lab returns to its immediate source's continuation", async () => 
     await page.goto(base + "/terms/rgb/");
     const term = page.locator('[data-reader-article="term"]').first();
     const down = page.locator('[data-reader-article="term"] + [data-reader-direction="down"]').first();
+    const old = await down.locator('[data-reader-default]').getAttribute("href");
     await down.locator('[data-reader-kind="lecture"]').click();
     await page.waitForURL(base + lesson("digital-image"));
     const lectureDown = page.locator(unit("digital-image") + ' + [data-reader-direction="down"]');
     assert.equal(await lectureDown.locator('[data-reader-default]').getAttribute("data-reader-kind"), "term");
 
     // Updating an existing read flag does not change a decided result.
-    const old = await down.locator('[data-reader-default]').getAttribute("href");
     await term.locator("[data-term-read-status]").click();
+    await term.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().bottom - innerHeight * .68, behavior: "instant" }));
     assert.equal(await down.locator('[data-reader-default]').getAttribute("href"), old);
     await lectureDown.locator('[data-reader-kind="lab"]').click();
     await page.waitForURL(base + "/lab/digital-image/");
@@ -393,7 +402,7 @@ test("lecture branch samples unique links from the loaded lesson body", async ()
     const candidates = page.locator(unit(initial) + " + nav [data-reader-candidate]");
     await candidates.first().waitFor();
     assert.deepEqual(await candidates.evaluateAll(links => links.map(a => a.pathname)), [
-      lesson("society-media"), "/terms/rgb/",
+      "/terms/rgb/", lesson("society-media"),
     ]);
   } finally {
     await context.close();
@@ -429,7 +438,7 @@ test("a second occurrence of the same lesson retains independent fragment IDs", 
 
 for (const width of [390, 1280]) {
   test(`branch screens reveal the default and lift a chosen preview at ${width}px`, async () => {
-    const context = await createContext({ viewport: { width, height: 850 }, reducedMotion: "no-preference" });
+    const context = await createContext({ viewport: { width, height: 850 }, isMobile: width === 390, hasTouch: width === 390, reducedMotion: "no-preference" });
     try {
       const page = await context.newPage();
       await page.goto(base + lesson("digital-conversion"));
@@ -440,27 +449,48 @@ for (const width of [390, 1280]) {
       assert.equal(await stage.locator('.atlas-reader-preview').count(), 3);
       await primary.locator('.atlas-reader-preview p').filter({ hasText: "補数" }).waitFor();
       await lab.locator('.atlas-reader-preview p').filter({ hasText: "途中計算" }).waitFor();
+      assert.deepEqual(await stage.locator("a").evaluateAll(nodes => nodes.map(n => n.dataset.readerKind)), ["term", "lecture", "lab"]);
+      assert.equal(await stage.getByText("次の教材", { exact: true }).count(), 0);
+      assert.equal(await stage.evaluate(el => getComputedStyle(el).borderTopWidth), "0px");
       const placeStage = (y) => stage.evaluate((node, y) => {
         scrollTo({ top: scrollY + node.getBoundingClientRect().top - y, behavior: "instant" });
       }, y);
-      await placeStage(610);
+      await placeStage(605);
+      await page.waitForFunction(() => Number(document.querySelector('[data-lecture-unit="digital-conversion"] + nav')
+        .style.getPropertyValue("--reader-progress")) > .16);
+      await placeStage(300);
+      const next = page.locator(unit("digital-signed-float-text"));
       await page.waitForFunction(() => {
-        const nav = document.querySelector('[data-lecture-unit="digital-conversion"] + nav');
-        const progress = Number(nav.style.getPropertyValue("--reader-progress"));
-        return progress > .25 && progress < .65;
+        const article = document.querySelector('[data-lecture-unit="digital-signed-float-text"]');
+        return article && Number(article.style.opacity) > .05 && article.hasAttribute("data-reader-moving")
+          && new DOMMatrixReadOnly(getComputedStyle(article).transform).a < .9;
       });
-      await placeStage(280);
-      await page.waitForFunction(() => {
-        const nav = document.querySelector('[data-lecture-unit="digital-conversion"] + nav');
-        const main = nav.querySelector('[data-reader-default]').getBoundingClientRect();
-        const offshoot = nav.querySelector('[data-reader-kind="lab"]').getBoundingClientRect();
-        return offshoot.top - main.top > 19;
-      });
+      const smallWidth = (await next.boundingBox()).width;
+      await placeStage(205);
+      await page.waitForFunction(({ smallWidth }) =>
+        document.querySelector('[data-lecture-unit="digital-signed-float-text"]').getBoundingClientRect().width > smallWidth + 20,
+        { smallWidth });
       assert.equal(await page.locator("iframe[data-reader-lab-frame]").count(), 0);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-      assert.equal(await lab.evaluate((link) => { link.click(); return link.hasAttribute("data-reader-engaged"); }), true);
+      const boundary = page.locator(unit("digital-conversion") + " + nav");
+      await boundary.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().bottom + 40, behavior: "instant" }));
+      await page.waitForURL(base + lesson("digital-signed-float-text"));
+      assert.equal(await boundary.getAttribute("data-reader-direction"), "up");
+      assert.deepEqual(await boundary.locator("a").evaluateAll(links => links.map(a => a.pathname)), [lesson("digital-conversion")]);
+      await scrollToElement(page, unit("digital-conversion"));
+      await page.waitForURL(base + lesson("digital-conversion"));
+      await boundary.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().top - 480, behavior: "instant" }));
+      if (width === 390) await lab.tap();
+      else await lab.click();
       await page.waitForURL(base + "/lab/radix-conversion/");
       await page.frameLocator("iframe[data-reader-lab-frame]").locator("#conversion-form").waitFor();
+      assert.equal(await boundary.getAttribute("data-reader-direction"), "up");
+      assert.equal(await page.locator(".atlas-reader-edge + .atlas-reader-edge").count(), 0);
+      await page.waitForFunction(() => !document.querySelector("[data-reader-article=lab]").hasAttribute("data-reader-moving"));
+      await boundary.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().top - 240, behavior: "instant" }));
+      assert.equal(await boundary.locator('[data-reader-kind="lab"]').count(), 0);
+      await boundary.locator('[data-reader-default]').click();
+      await page.waitForURL(base + lesson("digital-conversion"));
     } finally {
       await context.close();
     }
