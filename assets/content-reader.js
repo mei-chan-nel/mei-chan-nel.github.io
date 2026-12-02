@@ -1,4 +1,4 @@
-import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026120207";
+import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026120208";
 import { createReadingRoute } from "./reading-route.js?v=2026120204";
 
 const LOAD_AHEAD_PX = 450;
@@ -387,10 +387,8 @@ export function startContentReader({
     const stages = stageObserver ? visibleStages : [active.before?.down.nav, active.down.nav].filter(Boolean);
     for (const stage of stages) {
       const point = owners.get(stage);
-      // Returning uses the previous article in its normal layout. Moving a whole article
-      // above the viewport can perturb scroll anchoring and the browser's visibility estimates.
-      if (stage.dataset.readerDirection !== "down" || !stage.hasAttribute("data-reader-branch")
-        || !point?.next || staged?.point === point || switching?.point === point) continue;
+      if (!stage.hasAttribute("data-reader-branch") || !point?.next
+        || staged?.point === point || switching?.point === point) continue;
       const { top, bottom } = stage.getBoundingClientRect();
       const offset = Math.abs((top + bottom - innerHeight) / 2);
       if (top < innerHeight && bottom > 0 && offset < distance) {
@@ -400,7 +398,8 @@ export function startContentReader({
     }
     if (nearest) {
       const { point, top, bottom } = nearest;
-      sheets.paint(point.down, point.next.article.element, top, bottom);
+      const article = point.down.nav.dataset.readerDirection === "up" ? point.article : point.next.article;
+      sheets.paint(point.down, article.element, top, bottom);
     } else {
       sheets.paint(null);
     }

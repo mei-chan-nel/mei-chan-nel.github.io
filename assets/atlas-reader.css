@@ -155,14 +155,40 @@
   opacity: clamp(0, calc(2.05 - var(--reader-blend) * 5), 1);
 }
 
+[data-reader-branch][data-reader-direction="up"] .atlas-reader-sheet {
+  opacity: max(.30, calc(.82 - var(--reader-blend) * .92));
+}
+
+[data-reader-direction="up"] .atlas-reader-choices [data-reader-selected] {
+  transform: translateY(calc(-3px - var(--reader-progress) * 18px));
+}
+
+[data-reader-branch][data-reader-direction="up"] [data-reader-selected] .atlas-reader-sheet {
+  background: #fbfcfc;
+  opacity: clamp(0, calc((.86 - var(--reader-blend)) * 3.2), .97);
+  mask-image: linear-gradient(#000 0%, #000 calc(var(--reader-sheet-depth, 100%) * .68),
+    transparent var(--reader-sheet-depth, 100%));
+}
+
+[data-reader-branch][data-reader-direction="up"] [data-reader-selected] .atlas-reader-sheet-copy {
+  opacity: clamp(0, calc(1.45 - var(--reader-blend) * 2.45), 1);
+}
+
+[data-reader-direction="up"] [data-reader-selected] .atlas-reader-preview {
+  opacity: clamp(0, calc(1.23 - var(--reader-blend) * 3.8), 1);
+}
+
 [data-reader-branch] .atlas-reader-choices a:focus-visible {
   z-index: 2;
 }
 
-[data-reader-branch] a:focus-visible :is(.atlas-reader-sheet, .atlas-reader-sheet-copy) {
+[data-reader-branch] .atlas-reader-choices a:focus-visible :is(.atlas-reader-sheet, .atlas-reader-sheet-copy) {
   opacity: 1;
-  mask-image: none;
 }
+
+[data-reader-direction="down"] a:focus-visible .atlas-reader-sheet { mask-image: none; }
+
+[data-reader-direction="up"] a:focus-visible .atlas-reader-preview { opacity: 1; }
 
 .atlas-reader-choices a:focus-visible, .atlas-reader-edge button:focus-visible {
   outline: 2px solid #376e99;
@@ -240,7 +266,8 @@
 @media (prefers-reduced-motion: reduce) {
   .atlas-reader-choices a, .atlas-reader-lab iframe { transition: none; }
   .atlas-reader-edge .atlas-reader-choices a { transform: none; }
-  .atlas-reader-edge [data-reader-selected] :is(.atlas-reader-sheet, .atlas-reader-sheet-copy) { opacity: 1; }
+  .atlas-reader-edge[data-reader-branch] .atlas-reader-sheet { opacity: .82; }
+  .atlas-reader-edge[data-reader-branch] [data-reader-selected] :is(.atlas-reader-sheet, .atlas-reader-sheet-copy, .atlas-reader-preview) { opacity: 1; }
 }
 
 @media print {

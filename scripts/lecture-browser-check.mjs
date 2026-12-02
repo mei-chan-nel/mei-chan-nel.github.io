@@ -349,6 +349,8 @@ test("branch candidates are prefetched, and a lab runs only when selected", asyn
     const alternate = labUp.locator(`a[href="${term}"]`);
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const positionBeforeChoice = await page.evaluate(() => ({ url: location.href, y: scrollY }));
+    assert.equal(await labUp.locator('[data-reader-selected] .atlas-reader-sheet')
+      .evaluate(sheet => getComputedStyle(sheet).transform), "none");
     await alternate.tap();
     assert.equal(await alternate.getAttribute("data-reader-selected"), "");
     assert.deepEqual(await page.evaluate(() => ({ url: location.href, y: scrollY })), positionBeforeChoice);
@@ -543,8 +545,13 @@ for (const width of [390, 1280]) {
           const destination = scrollY + edge.getBoundingClientRect().top - y;
           scrollTo({ top: destination, behavior: "instant" });
           await settle();
+          const sheet = edge.querySelector("[data-reader-selected] .atlas-reader-sheet").getBoundingClientRect();
+          const page = source.getBoundingClientRect();
           samples.push({
             y,
+            width: sheet.width,
+            gap: sheet.top - page.bottom,
+            offset: Math.abs(sheet.left - page.left),
             measured: edge.getBoundingClientRect().top,
             drift: Math.abs(scrollY - destination),
             transformed: source.hasAttribute("data-reader-moving"),
@@ -559,6 +566,12 @@ for (const width of [390, 1280]) {
         assert.equal(sample.transformed, false);
         assert.equal(sample.direction, "up");
       }
+      const firstPreview = returnSamples[0];
+      const expandedPreview = returnSamples.at(-1);
+      assert.ok(expandedPreview.width > firstPreview.width + 20);
+      assert.ok(expandedPreview.gap >= 0 && expandedPreview.gap < firstPreview.gap);
+      assert.ok(expandedPreview.offset <= firstPreview.offset);
+      assert.ok(Math.abs(returnSamples[4].width - returnSamples[5].width) < 10);
       const visited = returnSamples.map(sample => sample.article);
       assert.equal(visited[0], "/lab/radix-conversion/");
       assert.equal(visited.at(-1), lesson("digital-conversion"));
