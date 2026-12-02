@@ -34,6 +34,12 @@ function scrollToElement(page, selector, offset = 100) {
   }, offset);
 }
 
+function scrollPast(boundary) {
+  return boundary.evaluate(el => {
+    scrollTo({ top: scrollY + el.getBoundingClientRect().bottom + 40, behavior: "instant" });
+  });
+}
+
 test("all 57 static lessons and 5 tables of contents work with JavaScript disabled", async () => {
   const context = await createContext({ javaScriptEnabled: false });
   try {
@@ -129,7 +135,7 @@ for (const width of [1280, 390]) {
       const units = await page.locator("[data-lecture-unit]").count();
       assert.equal(await page.locator('[data-lecture-unit] [data-ad-initialized="true"]').count(), units);
       assert.equal(await page.evaluate(() => window.adsbygoogle.length), units);
-      assert.equal(await page.evaluate(() => history.length), 2, "scrolling did not add history entries");
+      assert.equal(await page.evaluate(() => history.length), 3, "the starting lesson has one history entry");
       assert.equal(await page.locator('script[data-site-analytics="ga4"]').count(), 1);
 
       if (width === 390) {
@@ -176,7 +182,11 @@ test("the first and last sections join in both directions", async () => {
     const first = orderedSections[0].id;
     const last = orderedSections.at(-1).id;
     await page.goto(base + lesson(first));
-    await page.locator('[data-lecture-edge="previous"] [data-reader-default]').click();
+    await page.locator('[data-lecture-edge="previous"] [data-reader-default]').waitFor();
+    await page.mouse.move(650, 180);
+    await page.mouse.wheel(0, -180);
+    await page.locator(unit(last)).first().waitFor({ state: "attached" });
+    await scrollToElement(page, unit(last));
     await page.waitForURL(base + lesson(last));
     assert.equal(await page.locator(unit(last)).count(), 1);
     await page.goto(base + lesson(last));
@@ -251,9 +261,9 @@ test("failed neighbor fetch can be retried without losing the current chapter", 
     const edge = page.locator('[data-lecture-edge="next"]');
     await edge.waitFor();
     await scrollToElement(page, '[data-lecture-edge="next"]', 740);
-    await edge.locator("button").waitFor();
+    await edge.getByRole("button", { name: "再試行" }).waitFor();
     assert.equal(await page.locator(unit("society-data")).count(), 1);
-    await edge.locator("button").click();
+    await edge.getByRole("button", { name: "再試行" }).click();
     await page.locator(unit("society-media")).waitFor({ state: "attached" });
     assert.equal(attempts, 2);
   } finally {
@@ -299,7 +309,6 @@ test("branch candidates are prefetched, and a lab runs only when selected", asyn
     const labCard = down.locator('[data-reader-kind="lab"]');
     await labCard.waitFor();
     const term = await down.locator('[data-reader-kind="term"]').getAttribute("href");
-    const historySize = await page.evaluate(() => history.length);
     for (const url of [lab, lesson(next), new URL(term).pathname]) {
       await page.waitForFunction(path => performance.getEntriesByType("resource").some(entry =>
         new URL(entry.name).pathname === path && entry.initiatorType === "fetch"), url);
@@ -309,13 +318,20 @@ test("branch candidates are prefetched, and a lab runs only when selected", asyn
     assert.equal(await page.locator("iframe[data-reader-lab-frame]").count(), 0);
 
     await labCard.tap();
+    assert.equal(await labCard.getAttribute("data-reader-selected"), "");
+    assert.equal(page.url(), base + lesson(initial));
+    assert.equal(await page.locator("iframe[data-reader-lab-frame]").count(), 0);
+    await scrollPast(down);
     await page.waitForURL(base + lab);
     const frame = page.frameLocator("iframe[data-reader-lab-frame]");
     await frame.locator("#number-input").fill("31");
     await frame.locator(".convert-button").tap();
     await frame.locator("#assembly").getByText("11111", { exact: false }).first().waitFor();
     assert.equal(requests.some(request => request.path === app), true);
-    assert.equal(await page.evaluate(() => history.length), historySize);
+    await page.goBack();
+    await page.waitForURL(base + lesson(initial));
+    await page.goForward();
+    await page.waitForURL(base + lab);
     assert.equal(await page.locator(".global-nav [aria-current=page]").textContent(), "ラボ");
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 
@@ -329,7 +345,14 @@ test("branch candidates are prefetched, and a lab runs only when selected", asyn
     await page.waitForURL(base + lab);
     const labUp = page.locator('[data-reader-direction="up"]:has(+ [data-reader-article="lab"])');
     assert.equal(await labUp.locator('[data-reader-default]').getAttribute("href"), base + lesson(initial));
-    await labUp.locator(`a[href="${term}"]`).tap();
+    await labUp.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().top - 85, behavior: "instant" }));
+    const alternate = labUp.locator(`a[href="${term}"]`);
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const positionBeforeChoice = await page.evaluate(() => ({ url: location.href, y: scrollY }));
+    await alternate.tap();
+    assert.equal(await alternate.getAttribute("data-reader-selected"), "");
+    assert.deepEqual(await page.evaluate(() => ({ url: location.href, y: scrollY })), positionBeforeChoice);
+    await page.evaluate(() => scrollBy({ top: -160, behavior: "instant" }));
     await page.waitForURL(term);
     assert.equal(await page.locator('iframe[data-reader-lab-frame]').count(), 0);
     assert.equal(await page.locator(unit(initial)).count(), 1);
@@ -342,7 +365,6 @@ test("branch candidates are prefetched, and a lab runs only when selected", asyn
     await page.waitForURL(base + lesson(initial));
     await scrollToElement(page, unit(initial) + " + nav", 650);
     assert.equal(await down.locator('[data-reader-kind="term"]').getAttribute("href"), term);
-    assert.equal(await page.evaluate(() => history.length), historySize);
   } finally {
     await context.close();
   }
@@ -357,6 +379,7 @@ test("a nested lab returns to its immediate source's continuation", async () => 
     const down = page.locator('[data-reader-article="term"] + [data-reader-direction="down"]').first();
     const old = await down.locator('[data-reader-default]').getAttribute("href");
     await down.locator('[data-reader-kind="lecture"]').click();
+    await scrollPast(down);
     await page.waitForURL(base + lesson("digital-image"));
     const lectureDown = page.locator(unit("digital-image") + ' + [data-reader-direction="down"]');
     assert.equal(await lectureDown.locator('[data-reader-default]').getAttribute("data-reader-kind"), "term");
@@ -366,11 +389,16 @@ test("a nested lab returns to its immediate source's continuation", async () => 
     await term.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().bottom - innerHeight * .68, behavior: "instant" }));
     assert.equal(await down.locator('[data-reader-default]').getAttribute("href"), old);
     await lectureDown.locator('[data-reader-kind="lab"]').click();
+    await scrollPast(lectureDown);
     await page.waitForURL(base + "/lab/digital-image/");
     const labDown = page.locator('[data-reader-article="lab"] + [data-reader-direction="down"]');
     assert.deepEqual(await labDown.locator("a").evaluateAll(links => links.map(a => a.pathname)), [
       lesson("digital-computer"),
     ]);
+    await page.goBack();
+    await page.waitForURL(base + lesson("digital-image"));
+    await page.goForward();
+    await page.waitForURL(base + "/lab/digital-image/");
     await page.reload();
     await page.locator('main.lab-content-page').waitFor();
     assert.equal(await page.locator("[data-reader-article]").count(), 0);
@@ -465,11 +493,12 @@ for (const width of [390, 1280]) {
         return article && Number(article.style.opacity) > .05 && article.hasAttribute("data-reader-moving")
           && new DOMMatrixReadOnly(getComputedStyle(article).transform).a < .9;
       });
-      const smallWidth = (await next.boundingBox()).width;
+      const opening = await next.boundingBox();
       await placeStage(205);
-      await page.waitForFunction(({ smallWidth }) =>
-        document.querySelector('[data-lecture-unit="digital-signed-float-text"]').getBoundingClientRect().width > smallWidth + 20,
-        { smallWidth });
+      await page.waitForFunction(({ width, y }) => {
+        const next = document.querySelector('[data-lecture-unit="digital-signed-float-text"]').getBoundingClientRect();
+        return next.width > width + 20 && next.top < y;
+      }, opening);
       assert.equal(await page.locator("iframe[data-reader-lab-frame]").count(), 0);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       const boundary = page.locator(unit("digital-conversion") + " + nav");
@@ -482,6 +511,10 @@ for (const width of [390, 1280]) {
       await boundary.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().top - 480, behavior: "instant" }));
       if (width === 390) await lab.tap();
       else await lab.click();
+      assert.equal(await lab.getAttribute("data-reader-selected"), "");
+      assert.equal(page.url(), base + lesson("digital-conversion"));
+      assert.equal(await page.locator("iframe[data-reader-lab-frame]").count(), 0);
+      await scrollPast(boundary);
       await page.waitForURL(base + "/lab/radix-conversion/");
       await page.frameLocator("iframe[data-reader-lab-frame]").locator("#conversion-form").waitFor();
       assert.equal(await boundary.getAttribute("data-reader-direction"), "up");
@@ -489,7 +522,7 @@ for (const width of [390, 1280]) {
       await page.waitForFunction(() => !document.querySelector("[data-reader-article=lab]").hasAttribute("data-reader-moving"));
       await boundary.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().top - 240, behavior: "instant" }));
       assert.equal(await boundary.locator('[data-reader-kind="lab"]').count(), 0);
-      await boundary.locator('[data-reader-default]').click();
+      await boundary.getByRole("button", { name: "元のページに戻る" }).click();
       await page.waitForURL(base + lesson("digital-conversion"));
     } finally {
       await context.close();

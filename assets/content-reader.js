@@ -1,4 +1,4 @@
-import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026120205";
+import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026120206";
 import { createReadingRoute } from "./reading-route.js?v=2026120204";
 
 const LOAD_AHEAD_PX = 450;
@@ -51,7 +51,22 @@ export function startContentReader({
   let touchY = null;
   let prependPending = false;
   let prependFailed = false;
-  let explicitRequest = 0;
+  let staged;
+  let switching;
+  const historySession = performance.timeOrigin;
+  const historyPoints = new Map([[0, initial]]);
+  initial.historyId = 0;
+
+  function writeHistory(point, back = null, method = "replaceState") {
+    if (point.historyId === undefined) {
+      point.historyId = historyPoints.size;
+      historyPoints.set(point.historyId, point);
+    }
+    history[method]({
+      ...history.state,
+      atlasReader: { session: historySession, point: point.historyId, back },
+    }, "", point.article.url);
+  }
 
   function load(candidate, retry = false) {
     const url = new URL(candidate.url);
@@ -81,36 +96,52 @@ export function startContentReader({
     first.element.before(start.nav);
   }
 
+  function stageChoice(point, candidate, direction) {
+    if (staged?.point !== point || switching) cancelChoice();
+    const alreadySelected = direction === "up" ? point.candidate.url === candidate.url
+      : (point.next?.candidate ?? point.plan.primary)?.url === candidate.url;
+    staged = alreadySelected ? null : { point, candidate, direction, y: window.scrollY };
+    point.down.select(candidate);
+    point.down.nav.toggleAttribute("data-reader-awaiting", Boolean(staged) && direction === "down");
+    point.down.nav.style.removeProperty("--reader-progress");
+    point.down.nav.style.removeProperty("--reader-blend");
+    schedule();
+  }
+
   // Both approaches to one boundary share the same space and the same cached plan.
   function showFace(point, direction, force = false) {
     const edge = point.down;
     if (!point.plan || (!force && edge.nav.dataset.readerDirection === direction)) return;
     if (direction === "up" && !point.next) return;
+    if (staged?.point === point && staged.direction !== direction) staged = null;
     edge.face(direction);
+    edge.nav.toggleAttribute("data-reader-awaiting", staged?.point === point && direction === "down");
     edge.nav.style.removeProperty("--reader-progress");
     edge.nav.style.removeProperty("--reader-blend");
-    if (direction === "down") {
-      const { options, primary } = point.plan;
-      edge.render(options, primary, (candidate, link) => void extend(point, candidate, true, link));
-      edge.select(point.next?.candidate ?? primary);
-      return;
-    }
+    const { options, primary } = point.plan;
     const next = point.next;
-    const options = next.origin ? route.returnChoices(next, point.plan.options) : [point.candidate];
-    edge.render(options, point.candidate, (candidate, link) => {
-      if (candidate.url === point.candidate.url) {
-        explicitRequest++;
-        goTo(point, link.getBoundingClientRect());
+    const goingBack = direction === "up";
+    const candidates = goingBack
+      ? (next.origin ? route.returnChoices(next, options) : [point.candidate])
+      : options;
+    edge.render(candidates, goingBack ? point.candidate : primary,
+      (candidate) => stageChoice(point, candidate, direction));
+    edge.select(staged?.point === point ? staged.candidate
+      : goingBack ? point.candidate : next?.candidate ?? primary);
+    edge.setReturn(goingBack && next.origin ? () => {
+      if (active !== point && point.historyId === history.state?.atlasReader?.back) {
+        history.back();
       } else {
-        void extend(point, candidate, true, link);
+        cancelChoice();
+        goTo(point, "instant");
       }
-    });
+    } : null);
   }
 
   function updateStart() {
     if (!start) return;
     const candidate = previous(points[0].candidate);
-    start.render(candidate ? [candidate] : [], candidate, () => void prepend(true));
+    start.render(candidate ? [candidate] : [], candidate, () => {});
     if (candidate) preload([candidate]);
   }
 
@@ -155,6 +186,7 @@ export function startContentReader({
     point.article = point.down = null;
     point.next = null;
     point.pending = null;
+    if (staged?.point === point) staged = null;
   }
 
   function withoutScrollAnchor(change) {
@@ -168,59 +200,66 @@ export function startContentReader({
     }
   }
 
-  function activate(point) {
-    if (active === point) return;
+  function activate(point, fromHistory = false) {
+    if (active === point && !fromHistory) return;
+    const current = history.state?.atlasReader;
+    // Keep the source on its own history entry when the stream takes a branch.
+    const source = point.origin ?? (current?.back == null && point !== initial ? initial : null);
+    if (!fromHistory && source?.article && current?.back !== source.historyId && points.indexOf(active) <= points.indexOf(source)) {
+      writeHistory(source, current?.back);
+      writeHistory(point, source.historyId, "pushState");
+    } else {
+      writeHistory(point, current?.back);
+    }
     active = point;
     if (point.before?.next === point) showFace(point.before, "up");
     if (!upward) showFace(point, "down");
-    const { article } = point;
-    document.title = article.title;
-    if (location.href !== article.url) {
-      history.scrollRestoration = "manual";
-      history.replaceState(history.state, "", article.url);
-    }
-    onActive?.(article);
+    document.title = point.article.title;
+    onActive?.(point.article);
   }
 
-  function goTo(point, from) {
+  function goTo(point, behavior, fromHistory) {
     if (!point.article) return;
-    sheets.finishArrival();
     sheets.reset();
     const { element } = point.article;
     const heading = element.querySelector("h1, h2") ?? element;
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
     const distant = Math.abs(layoutBox(element).top) > window.innerHeight * 1.5;
-    element.scrollIntoView({ block: "start", behavior: from || distant || motion.matches ? "instant" : "smooth" });
-    if (from) {
-      activate(point);
-      sheets.reveal(element, from);
-    }
+    element.scrollIntoView({ block: "start", behavior: behavior ?? (distant || motion.matches ? "instant" : "smooth") });
+    if (behavior === "instant") activate(point, fromHistory);
     schedule();
   }
 
-  async function extend(point, candidate, explicit, link, retry = false) {
-    if (!point.article || (!explicit && (point.next || point.pending || (point.failed && !retry)))) return;
+  function cancelChoice() {
+    const pending = staged ?? switching;
+    staged = null;
+    switching = null;
+    if (pending?.point.article) showFace(pending.point, pending.point.down.nav.dataset.readerDirection, true);
+  }
+
+  function restoreHistory(event) {
+    const saved = event.state?.atlasReader;
+    if (saved?.session !== historySession) return;
+    let point = historyPoints.get(saved.point);
+    while (point && !point.article) point = point.before;
+    if (!point) return;
+    cancelChoice();
+    goTo(point, "instant", true);
+  }
+
+  async function extend(point, candidate, chosen = null, retry = false) {
+    if (!point.article || (!chosen && (point.next || point.pending || (point.failed && !retry)))) return;
     const control = point.down;
-    const request = explicit ? ++explicitRequest : null;
     const pending = {};
     point.pending = pending;
     point.failed = false;
     const stillCurrent = () => !disposed && point.article && point.pending === pending
-      && (!explicit || request === explicitRequest);
-    if (link) link.dataset.readerEngaged = "";
+      && (!chosen || switching === chosen);
     let timer;
     try {
       const { primary } = await route.choices(point);
-      if (!stillCurrent()) return;
-      candidate ??= primary;
-      if (!candidate) return;
-      if (point.next?.candidate.url === candidate.url) {
-        if (explicit) {
-          goTo(point.next, link?.getBoundingClientRect());
-        }
-        return;
-      }
+      if (!stillCurrent() || point.next?.candidate.url === candidate.url) return;
       timer = setTimeout(() => {
         if (stillCurrent()) control.setStatus("loading");
       }, 250);
@@ -228,9 +267,8 @@ export function startContentReader({
       if (!stillCurrent()) return;
       const added = prepare(html, candidate, `reader-${++sequence}-`);
       const next = route.child(point, candidate, primary);
-      const from = link?.getBoundingClientRect();
       withoutScrollAnchor(() => {
-        sheets.reset();
+        if (chosen) sheets.reset();
         const after = points.indexOf(point) + 1;
         for (const removed of points.splice(after)) unmount(removed);
         points.push(next);
@@ -239,28 +277,42 @@ export function startContentReader({
         mount(next, added);
         updateBoundary();
         showFace(point, "down", true);
-        if (explicit) {
-          if (!active.article) activate(next);
-          goTo(next, from);
-        }
+        if (!active.article) activate(next);
+        if (chosen?.direction === "up") goTo(next);
       });
     } catch {
       if (!stillCurrent()) return;
       point.failed = true;
-      control.setStatus("error", () => void extend(point, candidate, explicit, link, true));
+      control.setStatus("error", () => {
+        if (chosen) switching = chosen;
+        void extend(point, candidate, chosen, true);
+      });
     } finally {
       clearTimeout(timer);
+      if (switching && switching === chosen) switching = null;
       if (point.pending === pending) {
+        if (staged?.point !== point) control.nav.removeAttribute("data-reader-awaiting");
         point.pending = null;
-        if (link) delete link.dataset.readerEngaged;
         if (!point.failed) control.setStatus(null);
       }
       schedule();
     }
   }
 
-  async function prepend(explicit, retry = false) {
-    if (prependPending || !start || (prependFailed && !explicit && !retry)) return;
+  function commitChoice() {
+    if (!staged) return;
+    const { point, direction, y, candidate } = staged;
+    const { top, bottom } = point.down.nav.getBoundingClientRect();
+    const ready = direction === "down" ? window.scrollY > y && top <= innerHeight * .74
+      : window.scrollY < y && bottom >= innerHeight * .48;
+    if (!ready) return;
+    switching = staged;
+    staged = null;
+    void extend(point, candidate, switching);
+  }
+
+  async function prepend(retry = false) {
+    if (prependPending || !start || (prependFailed && !retry)) return;
     const firstPoint = points[0];
     const candidate = previous(firstPoint.candidate);
     if (!candidate) return;
@@ -287,10 +339,9 @@ export function startContentReader({
         preservedY = lastScrollY = window.scrollY;
       });
       prependFailed = false;
-      if (explicit) goTo(newHead);
     } catch {
       prependFailed = true;
-      start.setStatus("error", () => void prepend(explicit, true));
+      start.setStatus("error", () => void prepend(true));
     } finally {
       clearTimeout(timer);
       prependPending = false;
@@ -302,12 +353,13 @@ export function startContentReader({
   function update() {
     frame = 0;
     if (document.hidden) return;
+    commitChoice();
     const readingLine = window.innerHeight * .35;
     const line = readingLine + (layoutBox(active.article.element).top > readingLine + ACTIVE_MARGIN_PX
       ? ACTIVE_MARGIN_PX : -ACTIVE_MARGIN_PX);
     // Browsers can round prepend compensation by one CSS pixel on the next frame.
     if (preservedY !== undefined && Math.abs(window.scrollY - preservedY) > 2) preservedY = undefined;
-    if (preservedY === undefined) {
+    if (preservedY === undefined && !switching) {
       let low = 0;
       let high = points.length - 1;
       while (low < high) {
@@ -323,7 +375,7 @@ export function startContentReader({
     const stages = stageObserver ? visibleStages : [active.before?.down.nav, active.down.nav].filter(Boolean);
     for (const stage of stages) {
       const point = owners.get(stage);
-      if (!point?.next || stage.dataset.readerCount < 2) continue;
+      if (!stage.hasAttribute("data-reader-branch") || !point?.next || staged?.point === point || switching?.point === point) continue;
       const { top, bottom } = stage.getBoundingClientRect();
       const offset = Math.abs((top + bottom - innerHeight) / 2);
       if (top < innerHeight && bottom > 0 && offset < distance) {
@@ -343,12 +395,12 @@ export function startContentReader({
     const bounds = last.down.nav.hidden ? layoutBox(last.article.element) : last.down.nav.getBoundingClientRect();
     const edgeTop = last.down.nav.hidden ? bounds.bottom : bounds.top;
     if (edgeTop <= window.innerHeight + LOAD_AHEAD_PX) {
-      if (last.plan?.primary) void extend(last, last.plan.primary, false);
+      if (last.plan?.primary && staged?.point !== last && switching?.point !== last) void extend(last, last.plan.primary);
       else if (!last.plan) last.down.setStatus("loading");
     }
     if (start && upward) {
       const top = start.nav.getBoundingClientRect().top;
-      if (top >= -LOAD_AHEAD_PX && top <= window.innerHeight) void prepend(false);
+      if (top >= -LOAD_AHEAD_PX && top <= window.innerHeight) void prepend();
     }
   }
 
@@ -360,7 +412,9 @@ export function startContentReader({
       const { article } = points[index];
       const { top, bottom } = layoutBox(article.element);
       if (top >= window.innerHeight) break;
-      if (bottom > 0) visible.push({ article, top });
+      if (bottom > 0 && !article.element.previousElementSibling?.hasAttribute("data-reader-awaiting")) {
+        visible.push({ article, top });
+      }
     }
     return visible;
   }
@@ -376,7 +430,7 @@ export function startContentReader({
       }
     });
     if (nearest) {
-      explicitRequest++;
+      cancelChoice();
       goTo(nearest);
     }
     return Boolean(nearest);
@@ -430,10 +484,8 @@ export function startContentReader({
   const resize = typeof ResizeObserver === "function" ? new ResizeObserver(schedule) : null;
   resize?.observe(stream);
   stream.addEventListener("click", followFragment, { signal });
-  motion.addEventListener?.("change", () => { sheets.finishArrival(); schedule(); }, { signal });
-  for (const type of ["wheel", "pointerdown", "keydown"]) {
-    window.addEventListener(type, sheets.finishArrival, { passive: true, signal });
-  }
+  motion.addEventListener?.("change", schedule, { signal });
+  window.addEventListener("popstate", restoreHistory, { signal });
   window.addEventListener("scroll", onScroll, { passive: true, signal });
   window.addEventListener("resize", schedule, { signal });
   document.addEventListener("visibilitychange", schedule, { signal });
@@ -453,11 +505,12 @@ export function startContentReader({
     resize?.disconnect();
     stageObserver?.disconnect?.();
     visibleStages.clear();
-    sheets.finishArrival();
     sheets.reset();
     onDispose?.();
   }, { signal });
+  history.scrollRestoration = "manual";
   mount(initial, first);
+  writeHistory(initial);
   updateStart();
   updateBoundary();
   onActive?.(first);

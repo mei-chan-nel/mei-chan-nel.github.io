@@ -34,7 +34,17 @@ export function createSheetEdge(direction, load) {
   retry.textContent = "再試行";
   let retryAction;
   retry.addEventListener("click", () => retryAction?.());
-  nav.append(sheets, status, retry);
+  const back = document.createElement("button");
+  back.type = "button";
+  back.className = "atlas-reader-return";
+  back.textContent = "元のページに戻る";
+  back.hidden = true;
+  nav.append(sheets, back, status, retry);
+
+  function setReturn(action) {
+    back.hidden = !action;
+    back.onclick = action;
+  }
 
   function face(value) {
     nav.dataset.readerDirection = value;
@@ -92,7 +102,7 @@ export function createSheetEdge(direction, load) {
       link.addEventListener("click", (event) => {
         if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        choose(option, link);
+        choose(option);
       });
       return link;
     }));
@@ -102,7 +112,7 @@ export function createSheetEdge(direction, load) {
 
   face(direction);
   setStatus(null);
-  return { nav, sheets, face, render, select, setStatus };
+  return { nav, sheets, face, render, select, setStatus, setReturn };
 }
 
 // Layout and URL selection track the full-size document even while its pixels are moving.
@@ -115,11 +125,11 @@ export function layoutBox(element) {
   return new DOMRect(rect.x - matrix.e, rect.y - matrix.f, rect.width / matrix.a, rect.height / matrix.d);
 }
 
-function sheetFrame(page, sheet, fraction, upward) {
+function sheetFrame(page, sheet, fraction, vertical, upward) {
   const scale = 1 + (sheet.width / page.width - 1) * fraction;
   const x = (sheet.left - page.left) * fraction;
-  const y = upward ? (sheet.bottom - page.bottom) * fraction + page.height * (1 - scale)
-    : (sheet.top - page.top) * fraction;
+  const y = upward ? (sheet.bottom - page.bottom) * vertical + page.height * (1 - scale)
+    : (sheet.top - page.top) * vertical;
   const height = Math.max(sheet.height / scale, innerHeight * 1.6);
   const crop = Math.max(0, page.height - height);
   return {
@@ -130,7 +140,6 @@ function sheetFrame(page, sheet, fraction, upward) {
 
 export function createSheetMotion(reducedMotion) {
   let moving;
-  let arrival;
 
   function reset() {
     if (!moving) return;
@@ -139,36 +148,15 @@ export function createSheetMotion(reducedMotion) {
     moving = null;
   }
 
-  function finishArrival() {
-    if (!arrival) return;
-    arrival.animation.cancel();
-    arrival.element.removeAttribute("data-reader-moving");
-    arrival = null;
-  }
-
-  function reveal(element, from) {
-    if (!from || reducedMotion.matches || !from.width) return;
-    finishArrival();
-    reset();
-    const page = layoutBox(element);
-    if (!page.width) return;
-    element.dataset.readerMoving = "";
-    const first = sheetFrame(page, from, 1, false);
-    const animation = element.animate([
-      { ...first, opacity: .7 },
-      { transform: "none", clipPath: `inset(0 0 ${Math.max(0, page.height - innerHeight * 1.6)}px)`, opacity: 1 },
-    ], { duration: 420, easing: "cubic-bezier(.18,.72,.23,1)" });
-    arrival = { element, animation };
-    animation.onfinish = () => { if (arrival?.animation === animation) finishArrival(); };
-  }
-
   function paint(edge, element, top, bottom) {
-    if (arrival) return;
     if (reducedMotion.matches || !edge || !element) { reset(); return; }
     const up = edge.nav.dataset.readerDirection === "up";
     const approach = up ? bottom : innerHeight - top;
     const progress = clamp((approach / innerHeight - .12) / .77);
-    const blend = ease(clamp((progress - .40) / .56));
+    const blendEnd = innerHeight * .86;
+    // Give the page more scroll distance than the gap between its preview and its final top.
+    const travel = Math.max(innerHeight * .44, bottom - top + 78);
+    const blend = clamp((approach - blendEnd + travel) / travel);
     edge.nav.style.setProperty("--reader-progress", progress.toFixed(3));
     edge.nav.style.setProperty("--reader-blend", blend.toFixed(3));
     if (blend >= 1 || bottom < 0 || top > innerHeight) { reset(); return; }
@@ -178,7 +166,7 @@ export function createSheetMotion(reducedMotion) {
     const page = layoutBox(element);
     if (!page.width) return;
     const sheet = link.getBoundingClientRect();
-    const frame = sheetFrame(page, sheet, 1 - blend, up);
+    const frame = sheetFrame(page, sheet, 1 - ease(blend), 1 - blend, up);
     moving = element;
     element.dataset.readerMoving = "";
     element.style.transform = frame.transform;
@@ -186,5 +174,5 @@ export function createSheetMotion(reducedMotion) {
     element.style.opacity = ease(clamp(blend / .6)).toFixed(3);
   }
 
-  return { paint, reset, reveal, finishArrival };
+  return { paint, reset };
 }
