@@ -139,6 +139,5 @@
   .hero-lead { margin-top: .9rem; }
   .hero-visual { display: none; }
   .home-action-grid, .home-misc-grid { grid-template-columns: 1fr; gap: .65rem; }
-  .home-misc-grid p { display: none; }
   .home-other-grid { gap: .5rem; }
 }
