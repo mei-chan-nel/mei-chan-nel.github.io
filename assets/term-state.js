@@ -190,6 +190,7 @@
     }
     return {
       read,
+      get failed() { return failed; },
       reload() { failed = false; return read(); },
       toggleRead: (tag) => update(tag, (state) => {
         state.read = !state.read;
@@ -233,7 +234,19 @@
     };
   };
 
+  function renderPageControls(articleControls, term, state = {}) {
+    const status = articleControls.querySelector("[data-term-read-status]");
+    const star = articleControls.querySelector("[data-term-favorite]");
+    articleControls.hidden = false;
+    status.textContent = state.read ? "既読" : "未読";
+    status.setAttribute("aria-pressed", String(Boolean(state.read)));
+    status.setAttribute("aria-label", `${term}を${state.read ? "未読に戻す" : "既読にする"}`);
+    star.setAttribute("aria-pressed", String(Boolean(state.favorite)));
+    star.setAttribute("aria-label", `${term}をお気に入り${state.favorite ? "から解除" : "に登録"}`);
+    star.firstElementChild.textContent = state.favorite ? "★" : "☆";
+  }
+
   const scope = typeof window === "undefined" ? globalThis : window;
   scope.StudyAtlasTerms = Object.freeze({ CONFIG, normalize, keywords, questionState, loadLearning, hasWrongHistory,
-    recommendationScores, initialConditions, searchRank, matchRanges, excerpt, selectTerms, createStore, lazyData, createReadingClock, mergeCoverage, coverageRatio, visibleRange });
+    recommendationScores, initialConditions, searchRank, matchRanges, excerpt, selectTerms, createStore, lazyData, createReadingClock, mergeCoverage, coverageRatio, visibleRange, renderPageControls });
 })();

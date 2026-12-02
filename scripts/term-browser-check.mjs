@@ -350,6 +350,7 @@ test('jumping to a lower match stays unread until 70% has actually appeared',asy
   await page.bringToFront();
   await page.locator('mark.term-search-hit').first().waitFor();
   await page.clock.runFor(1500);
+  await page.locator('.term-reading-status').first().waitFor({ state: 'attached' });
   assert.equal(await page.locator('[data-term-read-status]').first().textContent(),'未読');
   for(const fraction of [0,.12,.24,.36,.48,.6]) {
     await page.evaluate(fraction=>{

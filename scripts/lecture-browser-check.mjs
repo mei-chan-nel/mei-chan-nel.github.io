@@ -53,7 +53,7 @@ test("all 57 static lessons and 5 tables of contents work with JavaScript disabl
           video.hasAttribute("poster") && video.querySelector("source[src]"))), true, id);
         const position = orderedSections.findIndex(section => section.id === id);
         for (const [direction, offset] of [["previous", -1], ["next", 1]]) {
-          const neighbor = orderedSections[position + offset];
+          const neighbor = orderedSections[(position + offset + orderedSections.length) % orderedSections.length];
           const edge = page.locator(`[data-lecture-edge="${direction}"]`);
           assert.equal(await edge.isVisible(), Boolean(neighbor));
           if (neighbor) assert.equal(await edge.locator("a").getAttribute("href"), `./${neighbor.id}.html`);
@@ -169,14 +169,21 @@ test("phone layout hides the lecture chrome and keeps the standalone contents us
   }
 });
 
-test("scrolling stops at the first and last sections of the whole course", async () => {
+test("the first and last sections join in both directions", async () => {
   const context = await createContext();
   try {
     const page = await context.newPage();
-    await page.goto(base + lesson(orderedSections[0].id));
-    assert.equal(await page.locator('[data-lecture-edge="previous"]').isVisible(), false);
-    await page.goto(base + lesson(orderedSections.at(-1).id));
-    assert.equal(await page.locator('[data-lecture-edge="next"]').isVisible(), false);
+    const first = orderedSections[0].id;
+    const last = orderedSections.at(-1).id;
+    await page.goto(base + lesson(first));
+    await page.locator('[data-lecture-edge="previous"] [data-reader-default]').click();
+    await page.waitForURL(base + lesson(last));
+    assert.equal(await page.locator(unit(last)).count(), 1);
+    await page.goto(base + lesson(last));
+    await scrollToElement(page, '[data-lecture-edge="next"]', 740);
+    await page.locator(unit(first)).waitFor({ state: "attached" });
+    await scrollToElement(page, unit(first));
+    await page.waitForURL(base + lesson(first));
   } finally {
     await context.close();
   }
@@ -242,6 +249,8 @@ test("failed neighbor fetch can be retried without losing the current chapter", 
     });
     await page.goto(base + lesson("society-data"));
     const edge = page.locator('[data-lecture-edge="next"]');
+    await edge.waitFor();
+    await scrollToElement(page, '[data-lecture-edge="next"]', 740);
     await edge.locator("button").waitFor();
     assert.equal(await page.locator(unit("society-data")).count(), 1);
     await edge.locator("button").click();
@@ -270,6 +279,149 @@ test("term guides still append forward with their own active URL and controls", 
     await page.waitForURL(base + target);
     assert.equal(await page.locator('.breadcrumb [aria-current="page"]').textContent(), tag);
     assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+});
+
+test("branch candidates are prefetched, and a lab runs only when selected", async () => {
+  const context = await createContext({ viewport: { width: 390, height: 850 }, isMobile: true, hasTouch: true });
+  try {
+    const page = await context.newPage();
+    const app = "/lab/radix-conversion/app.mjs";
+    const lab = "/lab/radix-conversion/";
+    const initial = "digital-conversion";
+    const next = "digital-signed-float-text";
+    const requests = [];
+    page.on("request", request => requests.push({ path: new URL(request.url()).pathname, type: request.resourceType() }));
+    await page.goto(base + lesson(initial));
+    const down = page.locator(unit(initial) + ' + [data-reader-direction="down"]');
+    const labCard = down.locator('[data-reader-kind="lab"]');
+    await labCard.waitFor();
+    const term = await down.locator('[data-reader-kind="term"]').getAttribute("href");
+    const historySize = await page.evaluate(() => history.length);
+    for (const url of [lab, lesson(next), new URL(term).pathname]) {
+      await page.waitForFunction(path => performance.getEntriesByType("resource").some(entry =>
+        new URL(entry.name).pathname === path && entry.initiatorType === "fetch"), url);
+    }
+    assert.equal(requests.some(request => request.path === app), false);
+    assert.equal(requests.some(request => request.path === lab && request.type === "document"), false);
+    assert.equal(await page.locator("iframe[data-reader-lab-frame]").count(), 0);
+
+    await labCard.tap();
+    await page.waitForURL(base + lab);
+    const frame = page.frameLocator("iframe[data-reader-lab-frame]");
+    await frame.locator("#number-input").fill("31");
+    await frame.locator(".convert-button").tap();
+    await frame.locator("#assembly").getByText("11111", { exact: false }).first().waitFor();
+    assert.equal(requests.some(request => request.path === app), true);
+    assert.equal(await page.evaluate(() => history.length), historySize);
+    assert.equal(await page.locator(".global-nav [aria-current=page]").textContent(), "ラボ");
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+
+    const labDown = page.locator('[data-reader-article="lab"] + [data-reader-direction="down"]');
+    assert.deepEqual(await labDown.locator("a").evaluateAll(anchors => anchors.map(a => a.pathname)), [lesson(next)]);
+    await scrollToElement(page, unit(next));
+    await page.waitForURL(base + lesson(next));
+    await page.locator('[data-reader-article="lab"]').evaluate((element) => {
+      scrollTo({ top: scrollY + element.getBoundingClientRect().top - 100, behavior: "instant" });
+    });
+    await page.waitForURL(base + lab);
+    const labUp = page.locator('[data-reader-direction="up"]:has(+ [data-reader-article="lab"])');
+    assert.equal(await labUp.locator('[data-reader-default]').getAttribute("href"), base + lesson(initial));
+    await labUp.locator(`a[href="${term}"]`).tap();
+    await page.waitForURL(term);
+    assert.equal(await page.locator('iframe[data-reader-lab-frame]').count(), 0);
+    assert.equal(await page.locator(unit(initial)).count(), 1);
+    assert.equal(await down.locator('[data-reader-kind="term"]').getAttribute("href"), term);
+    assert.equal(await page.evaluate(() => history.length), historySize);
+  } finally {
+    await context.close();
+  }
+});
+
+test("a nested lab returns to its immediate source's continuation", async () => {
+  const context = await createContext();
+  try {
+    const page = await context.newPage();
+    await page.goto(base + "/terms/rgb/");
+    const term = page.locator('[data-reader-article="term"]').first();
+    const down = page.locator('[data-reader-article="term"] + [data-reader-direction="down"]').first();
+    await down.locator('[data-reader-kind="lecture"]').click();
+    await page.waitForURL(base + lesson("digital-image"));
+    const lectureDown = page.locator(unit("digital-image") + ' + [data-reader-direction="down"]');
+    assert.equal(await lectureDown.locator('[data-reader-default]').getAttribute("data-reader-kind"), "term");
+
+    // Updating an existing read flag does not change a decided result.
+    const old = await down.locator('[data-reader-default]').getAttribute("href");
+    await term.locator("[data-term-read-status]").click();
+    assert.equal(await down.locator('[data-reader-default]').getAttribute("href"), old);
+    await lectureDown.locator('[data-reader-kind="lab"]').click();
+    await page.waitForURL(base + "/lab/digital-image/");
+    const labDown = page.locator('[data-reader-article="lab"] + [data-reader-direction="down"]');
+    assert.deepEqual(await labDown.locator("a").evaluateAll(links => links.map(a => a.pathname)), [
+      lesson("digital-computer"),
+    ]);
+    await page.reload();
+    await page.locator('main.lab-content-page').waitFor();
+    assert.equal(await page.locator("[data-reader-article]").count(), 0);
+    assert.equal(await page.locator("[data-reader-candidate]").count(), 0);
+    assert.equal(new URL(page.url()).pathname, "/lab/digital-image/");
+  } finally {
+    await context.close();
+  }
+});
+
+test("lecture branch samples unique links from the loaded lesson body", async () => {
+  const context = await createContext();
+  try {
+    await context.addInitScript(() => { Math.random = () => .6; });
+    const page = await context.newPage();
+    const initial = "society-data";
+    await page.route(url => url.pathname === lesson(initial), async route => {
+      const response = await route.fetch();
+      const links = `<div class="section-body"><a href="/terms/bit/">ビット</a>
+        <a href="/terms/bit/#term-heading">別のビットのリンク</a>
+        <a href="/terms/rgb/index.html">RGB</a></div>`;
+      const html = (await response.text()).replace(
+        /<!-- lecture-body:start -->[\s\S]*?<!-- lecture-body:end -->/,
+        links,
+      );
+      await route.fulfill({ response, body: html });
+    });
+    await page.goto(base + lesson(initial));
+    const candidates = page.locator(unit(initial) + " + nav [data-reader-candidate]");
+    await candidates.first().waitFor();
+    assert.deepEqual(await candidates.evaluateAll(links => links.map(a => a.pathname)), [
+      lesson("society-media"), "/terms/rgb/",
+    ]);
+  } finally {
+    await context.close();
+  }
+});
+
+test("a second occurrence of the same lesson retains independent fragment IDs", async () => {
+  const context = await createContext();
+  try {
+    const page = await context.newPage();
+    const first = orderedSections[0].id;
+    await page.goto(base + lesson(first));
+    for (const { id } of orderedSections) {
+      await page.locator(unit(id)).first().waitFor({ state: "attached" });
+      await page.locator(unit(id) + ' + nav [data-reader-default]').first().evaluate((edge) => {
+        scrollTo({ top: scrollY + edge.getBoundingClientRect().top - innerHeight * .75, behavior: "instant" });
+      });
+    }
+    const repeated = page.locator(unit(first)).nth(1);
+    await repeated.waitFor({ state: "attached" });
+    const ids = await page.locator(unit(first) + " [id]").evaluateAll(nodes => nodes.map(node => node.id));
+    assert.ok(ids.length > 2);
+    assert.equal(new Set(ids).size, ids.length);
+    await repeated.evaluate((element) => {
+      scrollTo({ top: scrollY + element.getBoundingClientRect().top - 100, behavior: "instant" });
+    });
+    await page.waitForURL(base + lesson(first));
+    assert.equal(await page.locator("#section-nav [aria-current]").getAttribute("data-section-id"), first);
   } finally {
     await context.close();
   }

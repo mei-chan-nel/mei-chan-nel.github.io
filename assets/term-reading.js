@@ -1,10 +1,7 @@
-import "./term-guides.js";
-import { extractArticle, startContentReader } from "./content-reader.js";
 import { availableTerms, chooseTerm } from "./term-order.js";
 import { createTermReadingProgress } from "./term-reading-progress.js";
 
 const ARTICLE_SELECTOR = "[data-term-article]";
-const BODY_SELECTOR = ".term-copy";
 
 function openRanking(terms, model, storage) {
   let worker;
@@ -56,217 +53,134 @@ function mountArticleTools({ element, key, namespace }) {
   const quiz = element.querySelector("[data-term-quiz]");
   if (quiz) {
     import("./term-quiz.js?v=2026120202")
-      .then(({ mountTermQuiz }) => mountTermQuiz(quiz, key, namespace))
+      .then(({ mountTermQuiz }) => {
+        if (quiz.isConnected) mountTermQuiz(quiz, key, namespace);
+      })
       .catch((error) => console.warn("確認テストを開始できませんでした。", error));
   }
   const mixer = element.querySelector("[data-rgb-mixer]");
   if (mixer) {
     import("../terms/rgb/rgb-mixer.js?v=2026120102")
-      .then(() => window.StudyAtlasRgbMixer(mixer))
+      .then(() => {
+        if (mixer.isConnected) window.StudyAtlasRgbMixer(mixer);
+      })
       .catch((error) => console.warn("RGBミキサーを開始できませんでした。", error));
   }
 }
 
-function createStatus(end) {
-  const status = document.createElement("div");
-  status.className = "term-reading-status";
-  const message = document.createElement("p");
-  message.setAttribute("role", "status");
-  const actions = document.createElement("div");
-  actions.hidden = true;
-  const retry = document.createElement("button");
-  retry.type = "button";
-  retry.className = "button button-ghost";
-  retry.textContent = "再試行";
-  const index = document.createElement("a");
-  index.href = "/terms/";
-  index.textContent = "用語一覧に戻る";
-  actions.append(retry, index);
-  status.append(message, actions);
-  end.after(status);
-
-  const labels = {
-    loading: "次の用語解説を読み込んでいます…",
-    error: "次の用語解説を読み込めませんでした。",
-    end: "追加できる用語解説はありません。",
-  };
-  let current;
-  return {
-    retry,
-    update(state) {
-      if (current === state) return;
-      current = state;
-      message.textContent = labels[state] ?? "";
-      actions.hidden = state !== "error" && state !== "end";
-      retry.hidden = state !== "error";
-    },
-  };
-}
-
-export function startTermReading({ element, tag, model, store, render, storage }) {
-  const main = element?.closest("main");
-  const body = element?.querySelector(BODY_SELECTOR);
-  const registry = window.StudyAtlasTermGuides;
-  if (!main || !body || !Object.hasOwn(registry, tag)) return false;
-
-  const stylesheet = document.createElement("link");
-  stylesheet.rel = "stylesheet";
-  stylesheet.href = new URL("./term-reading.css", import.meta.url);
-  document.head.append(stylesheet);
-
+export function createTermTools({ stream, registry, model, store, storage, initialElement, visibleArticles }) {
   const terms = Object.keys(registry);
-  const shown = new Set();
-  const ranking = openRanking(terms, model, storage);
-  const breadcrumb = main.querySelector('.breadcrumb [aria-current="page"]');
-  const end = document.createElement("div");
-  end.setAttribute("aria-hidden", "true");
-  main.append(end);
-  const status = createStatus(end);
+  const controls = new Set();
+  const events = new AbortController();
+  const { signal } = events;
+  let ranking;
   let pageActive = true;
-  const controlsByTerm = new Map();
   const progress = createTermReadingProgress({
-    model,
-    store,
+    model, store, storage,
     startTime: performance.now(),
-    onChange(term, state, previous) {
-      updateControls(term);
-      if (state.read !== Boolean(previous?.read) && !shown.has(term)) reader.reconsider();
-    },
+    onChange: (tag) => updateControls(tag),
   });
+  if (initialElement) progress.markVisited(initialElement);
 
-  progress.markVisited(element);
-  const reader = startContentReader({
-    first: { element, body, key: tag, url: location.href, title: document.title },
-    end,
-    async selectNext({ current, last }) {
-      const candidates = availableTerms(terms, shown, current.key, last.key);
+  function render(node) {
+    const tag = node.dataset.termPageState;
+    model.renderPageControls(node, tag, progress.get(tag));
+    if (store.failed) node.parentElement.querySelector("[data-term-storage-message]").textContent =
+      "このブラウザでは既読・お気に入りを保存できません。";
+  }
+
+  function updateControls(tag) {
+    for (const node of controls) {
+      if (!tag || node.dataset.termPageState === tag) render(node);
+    }
+  }
+
+  function sample(flush = false) {
+    const foreground = pageActive && document.visibilityState === "visible" && document.hasFocus();
+    const visible = foreground ? visibleArticles().filter(({ article }) => article.kind === "term") : [];
+    progress.sample(visible, performance.now(), window.innerHeight, flush);
+  }
+
+  function flush() {
+    sample(true);
+  }
+
+  function reload() {
+    progress.reload();
+    ranking?.refresh();
+    updateControls();
+  }
+
+  stream.addEventListener("click", (event) => {
+    const node = event.target.closest("[data-term-page-state]");
+    if (!node) return;
+    const tag = node.dataset.termPageState;
+    if (event.target.closest("[data-term-read-status]")) {
+      progress.toggleRead(tag, node.closest(ARTICLE_SELECTOR));
+    } else if (event.target.closest("[data-term-favorite]")) {
+      progress.toggleFavorite(tag);
+    }
+  }, { signal });
+  window.addEventListener("storage", (event) => {
+    if (event.storageArea === localStorage && [null, model.CONFIG.storageKey,
+      model.CONFIG.learningKey, model.CONFIG.legacyLearningKey].includes(event.key)) reload();
+  }, { signal });
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    pageActive = true;
+    reload();
+    sample();
+  }, { signal });
+  window.addEventListener("pagehide", () => {
+    pageActive = false;
+    flush();
+  }, { signal });
+  window.addEventListener("focus", () => sample(), { signal });
+  window.addEventListener("blur", flush, { signal });
+  document.addEventListener("visibilitychange", flush, { signal });
+  const timer = setInterval(flush, 1000);
+
+  return {
+    sample,
+    async next(point, candidateForTag, activeTag) {
+      let prior = point.before;
+      while (prior && prior.candidate.kind !== "term") prior = prior.before;
+      const shown = new Set(prior?.shownTerms);
+      if (shown.has(point.candidate.key)) shown.clear();
+      shown.add(point.candidate.key);
+      point.shownTerms = shown;
+      const candidates = availableTerms(terms, shown, activeTag, point.candidate.key);
       if (!candidates.length) return null;
-      const read = new Set(candidates.filter((candidate) => progress.get(candidate)?.read));
+      const read = new Set(candidates.filter((tag) => progress.get(tag)?.read));
       let next;
-      if (candidates.some((candidate) => !read.has(candidate))) {
+      if (candidates.some((tag) => !read.has(tag))) {
+        ranking ??= openRanking(terms, model, storage);
         const personal = await ranking.personal();
-        next = personal.find((candidate) => candidates.includes(candidate) && !read.has(candidate));
+        next = personal.find((tag) => candidates.includes(tag) && !read.has(tag));
         if (!next) next = chooseTerm(candidates, read, [], await ranking.global);
       } else {
         next = chooseTerm(candidates, read, [], []);
       }
-      return { key: next, url: registry[next].url };
+      return candidateForTag(next);
     },
-    prepare(html, candidate, url, namespace) {
-      const { element: article, title, source } = extractArticle(html, {
-        selector: ARTICLE_SELECTOR, url, namespace,
-      });
-      const sourceTag = source.querySelector('meta[name="study-atlas-term-tag"]')?.content;
-      const articleBody = article.querySelector(BODY_SELECTOR);
-      if (sourceTag !== candidate.key || !articleBody) throw new Error("Article markup does not match");
-      article.classList.add("term-following-article");
-      return { element: article, body: articleBody, title, key: candidate.key, url: url.href, namespace };
-    },
-    onMount(article) {
-      if (shown.has(article.key)) shown.clear();
-      shown.add(article.key);
-      const controls = article.element.querySelector("[data-term-page-state]");
-      if (controls) {
-        controls.dataset.termPageState = article.key;
-        if (!controlsByTerm.has(article.key)) controlsByTerm.set(article.key, []);
-        controlsByTerm.get(article.key).push(controls);
-        render(controls, article.key, progress.get(article.key));
+    mount(article) {
+      const node = article.element.querySelector("[data-term-page-state]");
+      if (node) {
+        node.dataset.termPageState = article.key;
+        controls.add(node);
+        render(node);
       }
       if (article.namespace) mountArticleTools(article);
     },
-    onActive(article) {
-      if (breadcrumb) breadcrumb.textContent = article.key;
+    unmount(article) {
+      controls.delete(article.element.querySelector("[data-term-page-state]"));
     },
-    onViewportChange: sampleProgress,
-    onStatus: status.update,
-    onDispose() {
-      onPageHide();
-      ranking.close();
-      clearInterval(progressTimer);
-      window.removeEventListener("storage", onStorage);
-      window.removeEventListener("pageshow", onPageShow);
-      window.removeEventListener("pagehide", onPageHide);
-      window.removeEventListener("focus", sampleOnFocus);
-      window.removeEventListener("blur", flushProgress);
-      document.removeEventListener("visibilitychange", flushProgress);
-      main.removeEventListener("click", onPreference);
+    dispose() {
+      pageActive = false;
+      flush();
+      ranking?.close();
+      clearInterval(timer);
+      events.abort();
     },
-  });
-
-  function updateControls(term) {
-    for (const [key, controls] of controlsByTerm) {
-      if (term && key !== term) continue;
-      for (const node of controls) render(node, key, progress.get(key));
-    }
-  }
-
-  function onPreference(event) {
-    const controls = event.target.closest("[data-term-page-state]");
-    if (!controls) return;
-    const term = controls.dataset.termPageState;
-    if (event.target.closest("[data-term-read-status]")) {
-      progress.toggleRead(term, controls.closest(ARTICLE_SELECTOR));
-    } else if (event.target.closest("[data-term-favorite]")) {
-      progress.toggleFavorite(term);
-    }
-  }
-
-  function sampleProgress(flush = false) {
-    const foreground = pageActive && document.visibilityState === "visible" && document.hasFocus();
-    const visible = foreground ? reader.visibleArticles() : [];
-    progress.sample(visible, performance.now(), window.innerHeight, flush);
-  }
-
-  function sampleOnFocus() {
-    sampleProgress();
-  }
-
-  function flushProgress() {
-    sampleProgress(true);
-  }
-
-  function reloadProgress() {
-    const readChanged = progress.reload();
-    updateControls();
-    if (readChanged) reader.reconsider();
-  }
-
-  function onStorage(event) {
-    if (event.storageArea !== localStorage) return;
-    const { key } = event;
-    if (key === null) {
-      reloadProgress();
-      ranking.refresh();
-      reader.reconsider();
-    } else if (key === model.CONFIG.learningKey || key === model.CONFIG.legacyLearningKey) {
-      if (ranking.refresh()) reader.reconsider();
-    } else if (key === model.CONFIG.storageKey) {
-      reloadProgress();
-    }
-  }
-
-  function onPageHide() {
-    pageActive = false;
-    flushProgress();
-  }
-
-  function onPageShow(event) {
-    if (!event.persisted) return;
-    pageActive = true;
-    reloadProgress();
-    ranking.refresh();
-    reader.reconsider();
-    sampleProgress();
-  }
-
-  const progressTimer = setInterval(flushProgress, 1000);
-  main.addEventListener("click", onPreference);
-  status.retry.addEventListener("click", reader.reconsider);
-  window.addEventListener("storage", onStorage);
-  window.addEventListener("pageshow", onPageShow);
-  window.addEventListener("pagehide", onPageHide);
-  window.addEventListener("focus", sampleOnFocus);
-  window.addEventListener("blur", flushProgress);
-  document.addEventListener("visibilitychange", flushProgress);
-  return true;
+  };
 }

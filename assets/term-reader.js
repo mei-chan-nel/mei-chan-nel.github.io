@@ -14,17 +14,7 @@
     element.querySelector("[data-term-storage-message]").textContent = "このブラウザでは既読・お気に入りを保存できません。";
   });
 
-  function render(articleControls, term, state = {}) {
-    const status = articleControls.querySelector("[data-term-read-status]");
-    const star = articleControls.querySelector("[data-term-favorite]");
-    articleControls.hidden = false;
-    status.textContent = state.read ? "既読" : "未読";
-    status.setAttribute("aria-pressed", String(Boolean(state.read)));
-    status.setAttribute("aria-label", `${term}を${state.read ? "未読に戻す" : "既読にする"}`);
-    star.setAttribute("aria-pressed", String(Boolean(state.favorite)));
-    star.setAttribute("aria-label", `${term}をお気に入り${state.favorite ? "から解除" : "に登録"}`);
-    star.firstElementChild.textContent = state.favorite ? "★" : "☆";
-  }
+  const render = model.renderPageControls;
 
   function onPreference(event) {
     if (event.target.closest("[data-term-read-status]")) render(controls, tag, store.toggleRead(tag));
@@ -35,8 +25,8 @@
   controls.addEventListener("click", onPreference);
   render(controls, tag, saved?.manualUnread ? store.beginReading(tag) : saved);
   function begin() {
-    import("./term-reading.js?v=2026120202").then(({ startTermReading }) => {
-      if (startTermReading({ element, tag, model, store, render, storage })) {
+    import("./atlas-reader.js").then(async ({ startAtlasReading }) => {
+      if (await startAtlasReading({ type: "term", element, tag, model, store, storage })) {
         controls.removeEventListener("click", onPreference);
       }
     }).catch((error) => console.warn("用語解説の連続表示を開始できませんでした。", error));

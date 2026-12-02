@@ -121,7 +121,7 @@ for (const [fieldId, field] of Object.entries(fields)) {
     }
     const position = sectionOrder.get(id);
     const content = `<article class="lecture-content" id="lecture-content">
-${edge("previous", orderedSections[position - 1], fieldId)}
+${edge("previous", orderedSections[(position - 1 + orderedSections.length) % orderedSections.length], fieldId)}
           <div data-lecture-unit="${id}">
             <section class="lecture-section" id="${id}" aria-labelledby="${id}-title">
               <header class="section-heading">
@@ -132,10 +132,10 @@ ${body}
               <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
             </section>
 ${supplement ? supplement + "\n" : ""}          </div>
-${edge("next", orderedSections[position + 1], fieldId)}
+${edge("next", orderedSections[(position + 1) % orderedSections.length], fieldId)}
         </article>`;
     save(id, render(fieldId, field, id, { section, content,
-      scripts: '  <script src="../assets/term-guides.js"></script>\n  <script type="module" src="./lecture.js?v=38"></script>',
+      scripts: '  <script src="../assets/term-guides.js"></script>\n  <script type="module" src="./lecture.js?v=39"></script>',
     }));
   }
   const toc = field.sections.map(({ id, title }, index) =>
