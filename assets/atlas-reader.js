@@ -1,9 +1,11 @@
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js";
-import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026120209";
+import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026120210";
 import { createReadingSelection } from "./reading-selection.js?v=2026120204";
-import { createTermTools } from "./term-reading.js?v=2026120204";
+import { createTermTools } from "./term-reading.js?v=2026120210";
 
+const TERM_STYLE = "./term-page.css?v=2026120202";
+const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=42";
 const TERM = "[data-term-article]";
 const LECTURE = "[data-lecture-unit]";
 const INDEX = {
@@ -12,12 +14,18 @@ const INDEX = {
   lab: { path: "/lab/", label: "ラボ" },
 };
 
-function loadStyle(path, before) {
+function loadStyle(path, before, preload = false) {
   const url = new URL(path, import.meta.url);
-  const links = [...document.head.querySelectorAll('link[rel="stylesheet"]')];
-  if (links.some((link) => new URL(link.href).pathname === url.pathname)) return;
-  const link = document.createElement("link");
-  link.rel = "stylesheet";
+  const links = document.head.querySelectorAll('link[rel="stylesheet"], link[rel="preload"][as="style"]');
+  let link;
+  for (const existing of links) {
+    if (new URL(existing.href).pathname !== url.pathname) continue;
+    if (existing.rel === "stylesheet" || preload) return;
+    link = existing;
+  }
+  link ??= document.createElement("link");
+  if (preload) link.as = "style";
+  link.rel = preload ? "preload" : "stylesheet";
   link.href = url.href;
   if (before) before.before(link);
   else document.head.append(link);
@@ -46,13 +54,11 @@ function mountLab({ element, label, url }) {
   element.append(frame);
 }
 
-function prepare(html, candidate, namespace) {
+function prepare(source, candidate, namespace) {
   const url = new URL(candidate.url);
   if (candidate.kind === "lab") {
-    const parsed = document.createElement("template");
-    parsed.innerHTML = html;
-    const title = parsed.content.querySelector("title")?.textContent.trim();
-    if (!title || !parsed.content.querySelector("main")) throw new Error("Lab markup is incomplete");
+    const title = source.querySelector("title")?.textContent.trim();
+    if (!title || !source.querySelector("main")) throw new Error("Lab markup is incomplete");
     const element = document.createElement("section");
     element.className = "atlas-reader-lab";
     const heading = document.createElement("h2");
@@ -63,7 +69,7 @@ function prepare(html, candidate, namespace) {
   }
 
   const term = candidate.kind === "term";
-  const { element, title, source } = extractArticle(html, { selector: term ? TERM : LECTURE, url, namespace });
+  const { element, title } = extractArticle(source, { selector: term ? TERM : LECTURE, url, namespace });
   if (!term) {
     if (element.dataset.lectureUnit !== candidate.key) throw new Error("Section markup does not match");
     return { ...candidate, title, element, namespace };
@@ -106,6 +112,7 @@ export async function startAtlasReading({
   const registry = window.StudyAtlasTermGuides;
   if (!stream || !registry) return false;
 
+  loadStyle("./atlas-reader.css?v=2026120210");
   const entryUrl = new URL(location.href);
   if (!fields) {
     fields = await fetchReadingResource(new URL("../LectureNote/sections.json", import.meta.url), {
@@ -139,7 +146,6 @@ export async function startAtlasReading({
   stream.classList.add("atlas-reader-stream");
   stream.querySelectorAll("[data-lecture-edge]").forEach((edge) => edge.remove());
 
-  loadStyle("./atlas-reader.css?v=2026120209");
   if (type === "lecture") {
     // Site styles supply the shared term presentation. Keep the lecture rules later in the cascade.
     const lectureStyle = [...document.head.querySelectorAll('link[rel="stylesheet"]')]
@@ -149,7 +155,7 @@ export async function startAtlasReading({
 
   function mount(article) {
     if (article.kind === "term") {
-      loadStyle("./term-page.css?v=2026120202");
+      loadStyle(TERM_STYLE);
       if (article.element.querySelector("[data-term-quiz]")) {
         loadStyle("../info1-quiz-app/app/question-view.css?v=2026113002");
       }
@@ -161,7 +167,7 @@ export async function startAtlasReading({
       });
       termTools.mount(article);
     } else if (article.kind === "lecture") {
-      loadStyle("../LectureNote/lecture-note.css?v=42");
+      loadStyle(LECTURE_STYLE);
       lectureTools ??= createLectureTools();
       lectureTools.mount(article.element);
       for (const slot of article.element.querySelectorAll("[data-manual-ad]")) {
@@ -175,6 +181,10 @@ export async function startAtlasReading({
   reader = startContentReader({
     first: firstArticle, stream, ...selection,
     prepare,
+    preloadStyles({ kind }) {
+      if (kind === "lecture") loadStyle(LECTURE_STYLE, null, true);
+      if (kind === "term") loadStyle(TERM_STYLE, null, true);
+    },
     onMount: mount,
     onUnmount(article) {
       if (article.kind === "term") termTools?.unmount(article);

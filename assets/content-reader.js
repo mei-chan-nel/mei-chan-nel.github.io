@@ -1,15 +1,15 @@
-import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026120209";
+import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026120210";
 import { createReadingRoute } from "./reading-route.js?v=2026120209";
 
 const LOAD_AHEAD_PX = 450;
 const ACTIVE_MARGIN_PX = 20;
 const CACHE_SIZE = 12;
 
-export async function fetchReadingResource(url, { format = "text", timeout = 10000 } = {}) {
+export async function fetchReadingResource(url, { format = "text", timeout = 10000, priority = "low" } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
   try {
-    const response = await fetch(url, { mode: "same-origin", priority: "low", signal: controller.signal });
+    const response = await fetch(url, { mode: "same-origin", priority, signal: controller.signal });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return await (format === "json" ? response.json() : response.text());
   } finally {
@@ -18,7 +18,7 @@ export async function fetchReadingResource(url, { format = "text", timeout = 100
 }
 
 export function startContentReader({
-  first, stream, defaultNext, related, previous, prepare, onMount, onUnmount, onActive, onViewportChange, onDispose,
+  first, stream, defaultNext, related, previous, prepare, preloadStyles, onMount, onUnmount, onActive, onViewportChange, onDispose,
 }) {
   const route = createReadingRoute({
     defaultNext: (point) => defaultNext(point, active.candidate),
@@ -69,13 +69,39 @@ export function startContentReader({
     }, "", point.article.url);
   }
 
-  function load(candidate, retry = false) {
+  function load(candidate, retry = false, priority = "low") {
     const url = new URL(candidate.url);
-    if (url.origin !== location.origin) return { html: Promise.reject(new Error("Expected a same-origin article")) };
+    if (url.origin !== location.origin) return { source: Promise.reject(new Error("Expected a same-origin article")) };
     const key = url.pathname + url.search;
     let pending = retry ? null : cache.get(key);
     if (!pending) {
-      pending = { html: fetchReadingResource(url) };
+      const source = fetchReadingResource(url, { priority }).then((html) => {
+        const template = document.createElement("template");
+        template.innerHTML = html;
+        return template.content;
+      });
+      const resource = {};
+      const makeArticle = (root) => prepare(root, candidate, `reader-${++sequence}-`);
+      let prepared;
+      let taken = false;
+      resource.source = source;
+      resource.take = (root) => {
+        taken = true;
+        const article = prepared ?? makeArticle(root);
+        prepared = null;
+        return article;
+      };
+      void source.then((root) => {
+        const warm = () => {
+          if (!taken && !disposed && cache.get(key) === resource) {
+            try { prepared = makeArticle(root); } catch { /* Report invalid content if the reader opens it. */ }
+          }
+        };
+        if (window.requestIdleCallback) window.requestIdleCallback(warm);
+        else setTimeout(warm, 0);
+      }).catch(() => {});
+      preloadStyles?.(candidate);
+      pending = resource;
     }
     cache.delete(key);
     cache.set(key, pending);
@@ -84,7 +110,7 @@ export function startContentReader({
   }
 
   function preload(options) {
-    for (const candidate of options) void load(candidate).html.catch(() => {});
+    for (const candidate of options) void load(candidate).source.catch(() => {});
   }
 
   function schedule() {
@@ -103,8 +129,7 @@ export function startContentReader({
     staged = selected?.url === candidate.url ? null : { point, candidate, y: window.scrollY };
     point.down.select(candidate);
     point.down.nav.toggleAttribute("data-reader-awaiting", Boolean(staged));
-    point.down.nav.style.removeProperty("--reader-progress");
-    point.down.nav.style.removeProperty("--reader-blend");
+    paintBoundary();
     schedule();
   }
 
@@ -113,7 +138,7 @@ export function startContentReader({
     if (!point.plan || (!force && edge.nav.dataset.readerDirection === direction)) return;
     if (direction === "up" && !point.next) return;
     edge.face(direction);
-    edge.nav.style.removeProperty("--reader-progress");
+    edge.nav.style.removeProperty("--reader-lift");
     edge.nav.style.removeProperty("--reader-blend");
     if (direction === "up") {
       if (staged?.point === point) staged = null;
@@ -167,8 +192,8 @@ export function startContentReader({
       point.plan = plan;
       // Keep the boundary height stable when returning from a three-way branch.
       point.down.nav.toggleAttribute("data-reader-branch", plan.options.length > 1);
+      if (plan.primary) void load(plan.primary, false, "auto").source.catch(() => {});
       showFace(point, point.down.nav.dataset.readerDirection, true);
-      preload(plan.options);
       schedule();
     };
     if (point.plan) render(point.plan);
@@ -241,7 +266,11 @@ export function startContentReader({
     const pending = staged ?? switching;
     staged = null;
     switching = null;
-    if (pending?.point.article) showFace(pending.point, pending.point.down.nav.dataset.readerDirection, true);
+    if (pending?.point.article) {
+      const point = pending.point;
+      point.down.nav.removeAttribute("data-reader-awaiting");
+      point.down.select(point.next?.candidate ?? point.plan.primary);
+    }
   }
 
   function restoreHistory(event) {
@@ -269,9 +298,10 @@ export function startContentReader({
       timer = setTimeout(() => {
         if (stillCurrent()) control.setStatus("loading");
       }, 250);
-      const html = await load(candidate, retry).html;
+      const resource = load(candidate, retry, "auto");
+      const source = await resource.source;
       if (!stillCurrent()) return;
-      const added = prepare(html, candidate, `reader-${++sequence}-`);
+      const added = resource.take(source);
       const next = route.child(point, candidate, primary);
       withoutScrollAnchor(() => {
         if (chosen) sheets.reset();
@@ -282,7 +312,8 @@ export function startContentReader({
         point.down.nav.after(added.element);
         mount(next, added);
         updateBoundary();
-        showFace(point, "down", true);
+        showFace(point, "down", retry);
+        point.down.select(staged?.point === point ? staged.candidate : candidate);
         if (!active.article) activate(next);
         // A fling can reach beyond the shorter replacement before its layout is available.
         if (chosen
@@ -305,6 +336,7 @@ export function startContentReader({
         point.pending = null;
         if (!point.failed) control.setStatus(null);
       }
+      if (point.next && !disposed && !document.hidden) paintBoundary();
       schedule();
     }
   }
@@ -327,9 +359,10 @@ export function startContentReader({
     prependPending = true;
     let timer = setTimeout(() => start.setStatus("loading"), 250);
     try {
-      const html = await load(candidate, retry).html;
+      const resource = load(candidate, retry, "auto");
+      const source = await resource.source;
       if (disposed) return;
-      const extra = prepare(html, candidate, `reader-${++sequence}-`);
+      const extra = resource.take(source);
       const newHead = route.predecessor(firstPoint);
       newHead.article = extra;
       newHead.plan = await route.choices(newHead);
@@ -355,6 +388,31 @@ export function startContentReader({
       prependPending = false;
       upward = false;
       schedule();
+    }
+  }
+
+  function paintBoundary() {
+    let nearest;
+    let distance = Infinity;
+    // Include the reading position immediately, even before observer notifications arrive.
+    const stages = new Set(visibleStages);
+    stages.add(active.down.nav);
+    if (active.before?.down) stages.add(active.before.down.nav);
+    for (const stage of stages) {
+      const point = owners.get(stage);
+      if (stage.hidden || !stage.hasAttribute("data-reader-branch") || !point) continue;
+      const { top, bottom } = stage.getBoundingClientRect();
+      const offset = Math.abs((top + bottom - innerHeight) / 2);
+      if (top < innerHeight && bottom > 0 && offset < distance) {
+        distance = offset;
+        nearest = { point, top, bottom };
+      }
+    }
+    if (nearest) {
+      const { point, top, bottom } = nearest;
+      sheets.paint(point.down, point.next?.article.element, top, bottom);
+    } else {
+      sheets.paint(null);
     }
   }
 
@@ -384,26 +442,7 @@ export function startContentReader({
       && layoutBox(active.article.element).bottom > readingLine - ACTIVE_MARGIN_PX) {
       withoutScrollAnchor(() => showFace(active, "down"));
     }
-    let nearest;
-    let distance = Infinity;
-    const stages = stageObserver ? visibleStages : [active.before?.down.nav, active.down.nav].filter(Boolean);
-    for (const stage of stages) {
-      const point = owners.get(stage);
-      if (stage.hidden || !stage.hasAttribute("data-reader-branch") || !point?.next
-        || staged?.point === point || switching?.point === point) continue;
-      const { top, bottom } = stage.getBoundingClientRect();
-      const offset = Math.abs((top + bottom - innerHeight) / 2);
-      if (top < innerHeight && bottom > 0 && offset < distance) {
-        distance = offset;
-        nearest = { point, top, bottom };
-      }
-    }
-    if (nearest) {
-      const { point, top, bottom } = nearest;
-      sheets.paint(point.down, point.next.article.element, top, bottom);
-    } else {
-      sheets.paint(null);
-    }
+    paintBoundary();
     onViewportChange?.();
     const last = points.at(-1);
     const bounds = last.down.nav.hidden ? layoutBox(last.article.element) : last.down.nav.getBoundingClientRect();
@@ -561,12 +600,10 @@ export function preserveDocumentLinks(url) {
 }
 
 
-export function extractArticle(html, { selector, url, namespace }) {
-  // Template contents stay inert until the selected article is inserted.
-  const parsed = document.createElement("template");
-  parsed.innerHTML = html;
-  const element = parsed.content.querySelector(selector);
-  const title = parsed.content.querySelector("title")?.textContent.trim();
+export function extractArticle(source, { selector, url, namespace }) {
+  // Each occurrence gets its own IDs and controls. The cached template stays inert.
+  const element = source.querySelector(selector)?.cloneNode(true);
+  const title = source.querySelector("title")?.textContent.trim();
   if (!element || !title) throw new Error("Article markup is incomplete");
 
   element.querySelectorAll("script, style, link, meta, base, iframe, object, embed").forEach((node) => node.remove());
@@ -609,5 +646,5 @@ export function extractArticle(html, { selector, url, namespace }) {
       }
     }
   }
-  return { element, title, source: parsed.content };
+  return { element, title };
 }

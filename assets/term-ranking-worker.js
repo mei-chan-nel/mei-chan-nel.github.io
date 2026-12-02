@@ -7,6 +7,7 @@ const model = self.StudyAtlasTerms;
 const STATS_URL = "https://yygezzpowsvpzarqdtls.supabase.co/rest/v1/rpc/get_question_stats";
 const PUBLISHABLE_KEY = "sb_publishable_rQmX7MCx_8W3nz-xWXQBpA_CHzdRQSk";
 const BATCH_SIZE = 200;
+const MAX_CONCURRENT_BATCHES = 3;
 let related;
 
 async function fetchJson(url, options, signal) {
@@ -31,25 +32,31 @@ async function loadGlobal(index) {
   const stats = new Map();
   // セッションの統計取得に共通の上限を設け、部分的に取得できた集計は活用する。
   const signal = AbortSignal.timeout(6500);
-  for (let start = 0; start < ids.length && !signal.aborted; start += BATCH_SIZE) {
-    const batch = ids.slice(start, start + BATCH_SIZE);
-    try {
-      const result = await fetchJson(STATS_URL, {
-        method: "POST",
-        headers: {
-          apikey: PUBLISHABLE_KEY,
-          Authorization: `Bearer ${PUBLISHABLE_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ p_ids: batch }),
-      }, signal);
-      for (const id of batch) {
-        if (result?.questions?.[id]) stats.set(id, result.questions[id]);
+  let offset = 0;
+  let failed = false;
+  async function readBatches() {
+    while (offset < ids.length && !signal.aborted && !failed) {
+      const batch = ids.slice(offset, offset + BATCH_SIZE);
+      offset += BATCH_SIZE;
+      try {
+        const result = await fetchJson(STATS_URL, {
+          method: "POST",
+          headers: {
+            apikey: PUBLISHABLE_KEY,
+            Authorization: `Bearer ${PUBLISHABLE_KEY}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ p_ids: batch }),
+        }, signal);
+        for (const id of batch) {
+          if (result?.questions?.[id]) stats.set(id, result.questions[id]);
+        }
+      } catch {
+        failed = true;
       }
-    } catch {
-      break;
     }
   }
+  await Promise.all(Array.from({ length: MAX_CONCURRENT_BATCHES }, readBatches));
   return rankGlobal(index, stats);
 }
 

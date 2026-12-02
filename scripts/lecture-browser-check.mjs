@@ -492,8 +492,10 @@ for (const width of [390, 1280]) {
         scrollTo({ top: scrollY + node.getBoundingClientRect().top - y, behavior: "instant" });
       }, y);
       await placeStage(605);
-      await page.waitForFunction(() => Number(document.querySelector('[data-lecture-unit="digital-conversion"] + nav')
-        .style.getPropertyValue("--reader-progress")) > .16);
+      await page.waitForFunction(() => {
+        const edge = document.querySelector('[data-lecture-unit="digital-conversion"] + nav');
+        return edge.querySelector("[data-reader-selected]").getBoundingClientRect().top < edge.getBoundingClientRect().top - 9;
+      });
       await placeStage(300);
       const next = page.locator(unit("digital-signed-float-text"));
       await page.waitForFunction(() => {
@@ -579,3 +581,48 @@ for (const width of [390, 1280]) {
     }
   });
 }
+
+test("a delayed branch keeps its cards, lift and boundary height through the handoff", async () => {
+  const context = await createContext({ viewport: { width: 390, height: 850 }, hasTouch: true, reducedMotion: "no-preference" });
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  try {
+    await context.route("**/LectureNote/network-routing.html", async route => {
+      await gate;
+      await route.continue();
+    });
+    const page = await context.newPage();
+    await page.goto(base + "/terms/bps/");
+    const boundary = page.locator("[data-reader-article]").first().locator("xpath=following-sibling::nav[1]");
+    const lecture = boundary.locator('[data-reader-kind="lecture"]');
+    await lecture.waitFor();
+    await boundary.evaluate(n => scrollBy(0, n.getBoundingClientRect().top - 420));
+    await page.waitForFunction(() => document.querySelector("[data-reader-moving]"));
+    const before = await lecture.evaluate(link => {
+      const edge = link.closest("nav");
+      const selected = edge.querySelector("[data-reader-selected]");
+      return { lift: selected.getBoundingClientRect().top - edge.getBoundingClientRect().top, height: edge.offsetHeight };
+    });
+    assert.ok(before.lift < -9);
+    const card = await lecture.elementHandle();
+    await lecture.tap();
+    const afterTap = await card.evaluate(link => link.getBoundingClientRect().top - link.closest("nav").getBoundingClientRect().top);
+    assert.ok(Math.abs(before.lift - afterTap) < 1);
+    assert.equal(page.url(), base + "/terms/bps/");
+    await page.evaluate(() => scrollBy(0, 90));
+    await boundary.getByRole("status").filter({ hasText: "読み込んでいます" }).waitFor();
+    assert.equal(await boundary.evaluate(n => n.offsetHeight), before.height);
+    release();
+    await page.waitForFunction(() => document.querySelector('[data-lecture-unit="network-routing"][data-reader-moving]'));
+    assert.equal(await card.evaluate(link => link.isConnected && link.hasAttribute("data-reader-selected")), true);
+    const aligned = await card.evaluate(link => {
+      const sheet = link.querySelector(".atlas-reader-sheet").getBoundingClientRect();
+      const article = link.closest("nav").nextElementSibling.getBoundingClientRect();
+      return Math.max(Math.abs(sheet.top - article.top), Math.abs(sheet.left - article.left), Math.abs(sheet.width - article.width));
+    });
+    assert.ok(aligned < 1, `handoff drifted by ${aligned}px`);
+  } finally {
+    release();
+    await context.close();
+  }
+});

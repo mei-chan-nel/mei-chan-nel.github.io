@@ -40,7 +40,7 @@ function openRanking(terms, model, storage) {
   }
 
   try {
-    worker = new Worker(new URL("./term-ranking-worker.js", import.meta.url), { type: "module" });
+    worker = new Worker(new URL("./term-ranking-worker.js?v=2026120210", import.meta.url), { type: "module" });
     worker.addEventListener("error", close);
     worker.addEventListener("messageerror", close);
     worker.addEventListener("message", ({ data }) => {

@@ -8,16 +8,19 @@ function plainText(node) {
 }
 
 // Copy only text from the inert document. Previewing a lab never creates a frame or form.
-function readOpening(html, { kind, description }) {
-  const template = document.createElement("template");
-  template.innerHTML = html;
-  const root = template.content;
+function readOpening(root, { kind, description }) {
   const body = root.querySelector(kind === "term" ? ".term-copy" : kind === "lecture" ? ".section-body" : "main");
-  const paragraph = [...body?.querySelectorAll("p") ?? []].map(plainText).find((text) => text.length >= 18);
+  let excerpt = description;
+  if (!excerpt && body) {
+    for (const paragraph of body.querySelectorAll("p")) {
+      const text = plainText(paragraph);
+      if (text.length >= 18) { excerpt = text; break; }
+    }
+  }
   return {
     number: kind === "lecture" ? plainText(root.querySelector(".section-heading .section-number")) : "",
     subtitle: plainText(body?.querySelector(kind === "lab" ? "label span, h2" : "h2, h3, figcaption")),
-    excerpt: (description || paragraph || root.querySelector('meta[name="description"]')?.content || "").slice(0, 260),
+    excerpt: (excerpt || root.querySelector('meta[name="description"]')?.content || "").slice(0, 260),
   };
 }
 
@@ -45,6 +48,7 @@ export function createSheetEdge(direction, load) {
     const message = state === "error" ? "教材を読み込めませんでした。"
       : state === "loading" ? "教材を読み込んでいます…" : "";
     if (status.textContent !== message) status.textContent = message;
+    nav.toggleAttribute("data-reader-loading", state === "loading");
     retry.hidden = state !== "error";
     retryAction = action;
     nav.hidden = !sheets.childElementCount && !message;
@@ -89,7 +93,7 @@ export function createSheetEdge(direction, load) {
       surface.append(copy);
       link.append(surface);
       const resource = load(option);
-      resource.preview ??= resource.html.then((html) => readOpening(html, option)).catch(() => ({}));
+      resource.preview ??= resource.source.then((root) => readOpening(root, option)).catch(() => ({}));
       void resource.preview.then(({ number, subtitle: text, excerpt: body }) => {
         if (number) title.dataset.sectionNumber = number;
         subtitle.textContent = text || "";
@@ -112,13 +116,13 @@ export function createSheetEdge(direction, load) {
 }
 
 // Layout and URL selection track the full-size document even while its pixels are moving.
+const poses = new WeakMap();
+
 export function layoutBox(element) {
   const rect = element.getBoundingClientRect();
-  if (!element.hasAttribute("data-reader-moving")) return rect;
-  const transform = getComputedStyle(element).transform;
-  if (transform === "none") return rect;
-  const matrix = new DOMMatrixReadOnly(transform);
-  return new DOMRect(rect.x - matrix.e, rect.y - matrix.f, rect.width / matrix.a, rect.height / matrix.d);
+  const pose = poses.get(element);
+  if (!pose) return rect;
+  return new DOMRect(rect.x - pose.x, rect.y - pose.y, rect.width / pose.scale, rect.height / pose.scale);
 }
 
 export function createSheetMotion(reducedMotion) {
@@ -129,6 +133,7 @@ export function createSheetMotion(reducedMotion) {
     if (moving) {
       for (const name of ["transform", "clip-path", "opacity"]) moving.style.removeProperty(name);
       moving.removeAttribute("data-reader-moving");
+      poses.delete(moving);
       moving = null;
     }
     if (surface) {
@@ -138,38 +143,42 @@ export function createSheetMotion(reducedMotion) {
   }
 
   function paint(edge, element, top, bottom) {
-    if (reducedMotion.matches || !edge || !element || bottom <= top) { reset(); return; }
+    if (reducedMotion.matches || !edge || bottom <= top) { reset(); return; }
     const approach = innerHeight - top;
     const release = .20;
     const travel = Math.max(innerHeight * .44, (bottom - top + 64) / (1 - release));
-    const blend = clamp((approach - innerHeight * .86 + travel) / travel);
+    const blend = element ? clamp((approach - innerHeight * .86 + travel) / travel) : 0;
     const progress = clamp((approach / innerHeight - .12) / .77);
-    edge.nav.style.setProperty("--reader-progress", progress.toFixed(3));
-    edge.nav.style.setProperty("--reader-blend", blend.toFixed(3));
-    if (blend >= 1 || bottom < 0 || top > innerHeight) { reset(); return; }
-
+    const lift = -3 - progress * 35;
     const link = edge.sheets.querySelector("[data-reader-selected]");
     const preview = link?.querySelector(".atlas-reader-sheet");
-    if (!preview) { reset(); return; }
     if (moving !== element || surface !== preview) reset();
-    const page = layoutBox(element);
-    const card = link.getBoundingClientRect();
-    if (!page.width || !card.width || !card.height) { reset(); return; }
+
+    // Sample the grid and the page before changing either transform for this frame.
+    const animate = element && preview && blend < 1 && bottom > 0 && top < innerHeight;
+    const page = animate && layoutBox(element);
+    const card = animate && link.getBoundingClientRect();
+    const cardTop = animate && edge.sheets.getBoundingClientRect().top + link.offsetTop + lift;
+    edge.nav.style.setProperty("--reader-lift", `${lift}px`);
+    edge.nav.style.setProperty("--reader-blend", blend.toFixed(4));
+    if (!animate || !page.width || !card.width) { reset(); return; }
 
     const expansion = ease(blend);
     const left = card.left + (page.left - card.left) * expansion;
     const width = card.width + (page.width - card.width) * expansion;
     const vertical = clamp((blend - release) / (1 - release));
-    const topEdge = card.top + (page.top - card.top) * vertical;
+    const topEdge = cardTop + (page.top - cardTop) * vertical;
     const previewScale = width / card.width;
     surface = preview;
-    surface.style.transform = `translate(${left - card.left}px, ${topEdge - card.top}px) scale(${previewScale})`;
+    surface.style.transform = `translate(${left - card.left}px, ${topEdge - cardTop}px) scale(${previewScale})`;
 
     const scale = width / page.width;
     const crop = Math.max(0, page.height - innerHeight * 1.6);
     moving = element;
     moving.dataset.readerMoving = "";
-    moving.style.transform = `translate(${left - page.left}px, ${topEdge - page.top}px) scale(${scale})`;
+    const pose = { x: left - page.left, y: topEdge - page.top, scale };
+    poses.set(moving, pose);
+    moving.style.transform = `translate(${pose.x}px, ${pose.y}px) scale(${scale})`;
     moving.style.clipPath = `inset(0 0 ${crop}px)`;
     moving.style.opacity = ease(clamp((blend - .35) / .23)).toFixed(3);
   }

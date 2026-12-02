@@ -32,7 +32,7 @@
 .atlas-reader-stream .atlas-reader-edge + .term-following-article { margin-top: 0; }
 
 .atlas-reader-edge {
-  --reader-progress: 0;
+  --reader-lift: -3px;
   --reader-blend: 0;
   position: relative;
   z-index: 1;
@@ -144,7 +144,7 @@
 
 [data-reader-branch] .atlas-reader-choices [data-reader-selected] {
   z-index: 1;
-  transform: translateY(calc(-3px - var(--reader-progress) * 35px));
+  transform: translateY(var(--reader-lift));
 }
 
 [data-reader-branch] [data-reader-selected] .atlas-reader-sheet {
@@ -153,6 +153,10 @@
 
 [data-reader-branch] [data-reader-selected] .atlas-reader-sheet-copy {
   opacity: clamp(0, calc(2.05 - var(--reader-blend) * 5), 1);
+}
+
+[data-reader-awaiting] [data-reader-selected] :is(.atlas-reader-sheet, .atlas-reader-sheet-copy) {
+  opacity: .95;
 }
 
 [data-reader-branch] .atlas-reader-choices a:focus-visible {
@@ -187,6 +191,19 @@
 }
 
 .atlas-reader-status:empty { display: none; }
+
+.atlas-reader-edge[data-reader-branch][data-reader-loading] .atlas-reader-status {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  z-index: 2;
+  margin: 0;
+  padding: .2em .55em;
+  border-radius: .3em;
+  background: var(--paper, #f6f8f7);
+  pointer-events: none;
+}
+
 .atlas-reader-edge button {
   min-height: 44px;
   margin-top: 8px;
