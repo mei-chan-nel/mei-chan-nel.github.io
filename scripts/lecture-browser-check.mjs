@@ -182,7 +182,10 @@ test("the first and last sections join in both directions", async () => {
     const first = orderedSections[0].id;
     const last = orderedSections.at(-1).id;
     await page.goto(base + lesson(first));
-    await page.locator('[data-lecture-edge="previous"] [data-reader-default]').waitFor();
+    const previous = page.locator('.atlas-reader-edge[data-lecture-edge="previous"]');
+    await previous.waitFor({ state: "attached" });
+    assert.equal(await previous.isVisible(), false);
+    assert.equal(await previous.locator("a").count(), 0);
     await page.mouse.move(650, 180);
     await page.mouse.wheel(0, -180);
     await page.locator(unit(last)).first().waitFor({ state: "attached" });
@@ -343,30 +346,28 @@ test("branch candidates are prefetched, and a lab runs only when selected", asyn
       scrollTo({ top: scrollY + element.getBoundingClientRect().top - 100, behavior: "instant" });
     });
     await page.waitForURL(base + lab);
-    const labUp = page.locator('[data-reader-direction="up"]:has(+ [data-reader-article="lab"])');
-    assert.equal(await labUp.locator('[data-reader-default]').getAttribute("href"), base + lesson(initial));
-    await labUp.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().top - 85, behavior: "instant" }));
-    const alternate = labUp.locator(`a[href="${term}"]`);
-    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    const positionBeforeChoice = await page.evaluate(() => ({ url: location.href, y: scrollY }));
-    assert.equal(await labUp.locator('[data-reader-selected] .atlas-reader-sheet')
-      .evaluate(sheet => getComputedStyle(sheet).transform), "none");
+    const returnEdge = page.locator(unit(initial) + " + nav");
+    assert.equal(await returnEdge.getAttribute("data-reader-direction"), "up");
+    assert.equal(await returnEdge.isVisible(), false);
+    assert.equal(await returnEdge.locator("a, button:not([hidden])").count(), 0);
+    await scrollToElement(page, unit(initial));
+    await page.waitForURL(base + lesson(initial));
+    assert.equal(await returnEdge.isVisible(), false);
+
+    await page.locator(unit(initial)).evaluate(el => {
+      scrollTo({ top: scrollY + el.getBoundingClientRect().bottom - 570, behavior: "instant" });
+    });
+    const alternate = down.locator('[data-reader-kind="term"]');
+    assert.equal(await alternate.getAttribute("href"), term);
     await alternate.tap();
     assert.equal(await alternate.getAttribute("data-reader-selected"), "");
-    assert.deepEqual(await page.evaluate(() => ({ url: location.href, y: scrollY })), positionBeforeChoice);
-    await page.evaluate(() => scrollBy({ top: -160, behavior: "instant" }));
+    assert.equal(page.url(), base + lesson(initial));
+    await scrollPast(down);
     await page.waitForURL(term);
     assert.equal(await page.locator('iframe[data-reader-lab-frame]').count(), 0);
     assert.equal(await page.locator(unit(initial)).count(), 1);
-    const returnEdge = page.locator(unit(initial) + " + nav");
-    assert.equal(await returnEdge.getAttribute("data-reader-direction"), "up");
-    assert.equal(await returnEdge.locator('[data-reader-default]').getAttribute("href"), base + lesson(initial));
-    assert.equal(await returnEdge.locator('a').evaluateAll(links => links.some(a => a.href === location.href)), false);
+    assert.equal(await returnEdge.isVisible(), false);
     assert.equal(await page.locator(".atlas-reader-edge + .atlas-reader-edge").count(), 0);
-    await scrollToElement(page, unit(initial));
-    await page.waitForURL(base + lesson(initial));
-    await scrollToElement(page, unit(initial) + " + nav", 650);
-    assert.equal(await down.locator('[data-reader-kind="term"]').getAttribute("href"), term);
   } finally {
     await context.close();
   }
@@ -522,10 +523,13 @@ for (const width of [390, 1280]) {
       await boundary.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().bottom + 40, behavior: "instant" }));
       await page.waitForURL(base + lesson("digital-signed-float-text"));
       assert.equal(await boundary.getAttribute("data-reader-direction"), "up");
-      assert.deepEqual(await boundary.locator("a").evaluateAll(links => links.map(a => a.pathname)), [lesson("digital-conversion")]);
+      assert.equal(await boundary.isVisible(), false);
+      assert.equal(await boundary.locator("a").count(), 0);
       await scrollToElement(page, unit("digital-conversion"));
       await page.waitForURL(base + lesson("digital-conversion"));
-      await boundary.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().top - 480, behavior: "instant" }));
+      await page.locator(unit("digital-conversion")).evaluate(el => {
+        scrollTo({ top: scrollY + el.getBoundingClientRect().bottom - 480, behavior: "instant" });
+      });
       if (width === 390) await lab.tap();
       else await lab.click();
       assert.equal(await lab.getAttribute("data-reader-selected"), "");
@@ -539,23 +543,21 @@ for (const width of [390, 1280]) {
       await page.waitForFunction(() => !document.querySelector("[data-reader-article=lab]").hasAttribute("data-reader-moving"));
       const returnSamples = await boundary.evaluate(async (edge) => {
         const source = edge.previousElementSibling;
+        const next = edge.nextElementSibling;
         const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         const samples = [];
-        for (const y of [-90, -15, 40, 85, 115, 112, 119, 170, 240]) {
-          const destination = scrollY + edge.getBoundingClientRect().top - y;
+        for (const y of [-90, -15, 40, 85, 275, 308, 304, 312, 325, 321, 328, 385]) {
+          const destination = scrollY + next.getBoundingClientRect().top - y;
           scrollTo({ top: destination, behavior: "instant" });
           await settle();
-          const sheet = edge.querySelector("[data-reader-selected] .atlas-reader-sheet").getBoundingClientRect();
-          const page = source.getBoundingClientRect();
           samples.push({
             y,
-            width: sheet.width,
-            gap: sheet.top - page.bottom,
-            offset: Math.abs(sheet.left - page.left),
-            measured: edge.getBoundingClientRect().top,
+            measured: next.getBoundingClientRect().top,
+            gap: next.getBoundingClientRect().top - source.getBoundingClientRect().bottom,
             drift: Math.abs(scrollY - destination),
             transformed: source.hasAttribute("data-reader-moving"),
-            direction: edge.dataset.readerDirection,
+            height: edge.getBoundingClientRect().height,
+            candidates: edge.querySelectorAll("[data-reader-candidate]").length,
             article: location.pathname,
           });
         }
@@ -563,22 +565,15 @@ for (const width of [390, 1280]) {
       });
       for (const sample of returnSamples) {
         assert.ok(Math.abs(sample.measured - sample.y) < 2 && sample.drift < 2, JSON.stringify(sample));
+        assert.ok(sample.gap >= 0 && sample.gap <= 32, JSON.stringify(sample));
         assert.equal(sample.transformed, false);
-        assert.equal(sample.direction, "up");
+        assert.equal(sample.height, 0);
+        assert.equal(sample.candidates, 0);
       }
-      const firstPreview = returnSamples[0];
-      const expandedPreview = returnSamples.at(-1);
-      assert.ok(expandedPreview.width > firstPreview.width + 20);
-      assert.ok(expandedPreview.gap >= 0 && expandedPreview.gap < firstPreview.gap);
-      assert.ok(expandedPreview.offset <= firstPreview.offset);
-      assert.ok(Math.abs(returnSamples[4].width - returnSamples[5].width) < 10);
       const visited = returnSamples.map(sample => sample.article);
       assert.equal(visited[0], "/lab/radix-conversion/");
       assert.equal(visited.at(-1), lesson("digital-conversion"));
       assert.equal(visited.filter((url, index) => index && url !== visited[index - 1]).length, 1);
-      assert.equal(await boundary.locator('[data-reader-kind="lab"]').count(), 0);
-      await boundary.getByRole("button", { name: "元のページに戻る" }).click();
-      await page.waitForURL(base + lesson("digital-conversion"));
     } finally {
       await context.close();
     }

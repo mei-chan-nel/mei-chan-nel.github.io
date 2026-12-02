@@ -34,17 +34,7 @@ export function createSheetEdge(direction, load) {
   retry.textContent = "再試行";
   let retryAction;
   retry.addEventListener("click", () => retryAction?.());
-  const back = document.createElement("button");
-  back.type = "button";
-  back.className = "atlas-reader-return";
-  back.textContent = "元のページに戻る";
-  back.hidden = true;
-  nav.append(sheets, back, status, retry);
-
-  function setReturn(action) {
-    back.hidden = !action;
-    back.onclick = action;
-  }
+  nav.append(sheets, status, retry);
 
   function face(value) {
     nav.dataset.readerDirection = value;
@@ -118,7 +108,7 @@ export function createSheetEdge(direction, load) {
 
   face(direction);
   setStatus(null);
-  return { nav, sheets, face, render, select, setStatus, setReturn };
+  return { nav, sheets, face, render, select, setStatus };
 }
 
 // Layout and URL selection track the full-size document even while its pixels are moving.
@@ -143,30 +133,25 @@ export function createSheetMotion(reducedMotion) {
     }
     if (surface) {
       surface.style.removeProperty("transform");
-      surface.style.removeProperty("--reader-sheet-depth");
       surface = null;
     }
   }
 
   function paint(edge, element, top, bottom) {
     if (reducedMotion.matches || !edge || !element || bottom <= top) { reset(); return; }
-    const returning = edge.nav.dataset.readerDirection === "up";
     const approach = innerHeight - top;
-    const height = bottom - top;
     const release = .20;
-    const travel = Math.max(innerHeight * .44, (height + 64) / (1 - release));
-    // Keep the returning preview steady when the mobile browser chrome changes height.
-    const blend = returning ? clamp((top / height + .36) / 2.6)
-      : clamp((approach - innerHeight * .86 + travel) / travel);
-    const progress = returning ? blend : clamp((approach / innerHeight - .12) / .77);
+    const travel = Math.max(innerHeight * .44, (bottom - top + 64) / (1 - release));
+    const blend = clamp((approach - innerHeight * .86 + travel) / travel);
+    const progress = clamp((approach / innerHeight - .12) / .77);
     edge.nav.style.setProperty("--reader-progress", progress.toFixed(3));
     edge.nav.style.setProperty("--reader-blend", blend.toFixed(3));
-    if ((!returning && blend >= 1) || bottom < 0 || top > innerHeight) { reset(); return; }
+    if (blend >= 1 || bottom < 0 || top > innerHeight) { reset(); return; }
 
     const link = edge.sheets.querySelector("[data-reader-selected]");
     const preview = link?.querySelector(".atlas-reader-sheet");
     if (!preview) { reset(); return; }
-    if (moving !== (returning ? null : element) || surface !== preview) reset();
+    if (moving !== element || surface !== preview) reset();
     const page = layoutBox(element);
     const card = link.getBoundingClientRect();
     if (!page.width || !card.width || !card.height) { reset(); return; }
@@ -174,19 +159,11 @@ export function createSheetMotion(reducedMotion) {
     const expansion = ease(blend);
     const left = card.left + (page.left - card.left) * expansion;
     const width = card.width + (page.width - card.width) * expansion;
-    const vertical = returning ? expansion : clamp((blend - release) / (1 - release));
-    const join = returning ? page.bottom : page.top;
-    const topEdge = card.top + (join - card.top) * vertical;
+    const vertical = clamp((blend - release) / (1 - release));
+    const topEdge = card.top + (page.top - card.top) * vertical;
     const previewScale = width / card.width;
     surface = preview;
     surface.style.transform = `translate(${left - card.left}px, ${topEdge - card.top}px) scale(${previewScale})`;
-
-    // On return only the preview moves. Fade it out before it reaches the following article.
-    if (returning) {
-      const depth = clamp((bottom - topEdge) / (card.height * previewScale));
-      surface.style.setProperty("--reader-sheet-depth", `${depth * 100}%`);
-      return;
-    }
 
     const scale = width / page.width;
     const crop = Math.max(0, page.height - innerHeight * 1.6);

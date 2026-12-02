@@ -1,5 +1,5 @@
-import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026120208";
-import { createReadingRoute } from "./reading-route.js?v=2026120204";
+import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026120209";
+import { createReadingRoute } from "./reading-route.js?v=2026120209";
 
 const LOAD_AHEAD_PX = 450;
 const ACTIVE_MARGIN_PX = 20;
@@ -97,52 +97,54 @@ export function startContentReader({
     first.element.before(start.nav);
   }
 
-  function stageChoice(point, candidate, direction) {
+  function stageChoice(point, candidate) {
     if (staged?.point !== point || switching) cancelChoice();
-    const alreadySelected = direction === "up" ? point.candidate.url === candidate.url
-      : (point.next?.candidate ?? point.plan.primary)?.url === candidate.url;
-    staged = alreadySelected ? null : { point, candidate, direction, y: window.scrollY };
+    const selected = point.next?.candidate ?? point.plan.primary;
+    staged = selected?.url === candidate.url ? null : { point, candidate, y: window.scrollY };
     point.down.select(candidate);
-    point.down.nav.toggleAttribute("data-reader-awaiting", Boolean(staged) && direction === "down");
+    point.down.nav.toggleAttribute("data-reader-awaiting", Boolean(staged));
     point.down.nav.style.removeProperty("--reader-progress");
     point.down.nav.style.removeProperty("--reader-blend");
     schedule();
   }
 
-  // Both approaches to one boundary share the same space and the same cached plan.
   function showFace(point, direction, force = false) {
     const edge = point.down;
     if (!point.plan || (!force && edge.nav.dataset.readerDirection === direction)) return;
     if (direction === "up" && !point.next) return;
-    if (staged?.point === point && staged.direction !== direction) staged = null;
     edge.face(direction);
-    edge.nav.toggleAttribute("data-reader-awaiting", staged?.point === point && direction === "down");
     edge.nav.style.removeProperty("--reader-progress");
     edge.nav.style.removeProperty("--reader-blend");
+    if (direction === "up") {
+      if (staged?.point === point) staged = null;
+      const next = point.next.article.element;
+      withoutScrollAnchor(() => {
+        sheets.reset();
+        const before = layoutBox(next).top;
+        edge.nav.removeAttribute("data-reader-awaiting");
+        edge.render([], null);
+        const delta = layoutBox(next).top - before;
+        if (delta && before < innerHeight) {
+          // Removing a tray above the current page must keep that page on the same screen pixels.
+          const y = window.scrollY;
+          window.scrollBy({ top: delta, behavior: "instant" });
+          preservedY = lastScrollY = window.scrollY;
+          lastReverseY += lastScrollY - y;
+        }
+      });
+      return;
+    }
+
     const { options, primary } = point.plan;
-    const next = point.next;
-    const goingBack = direction === "up";
-    const candidates = goingBack
-      ? (next.origin ? route.returnChoices(next, options) : [point.candidate])
-      : options;
-    edge.render(candidates, goingBack ? point.candidate : primary,
-      (candidate) => stageChoice(point, candidate, direction));
-    edge.select(staged?.point === point ? staged.candidate
-      : goingBack ? point.candidate : next?.candidate ?? primary);
-    edge.setReturn(goingBack && next.origin ? () => {
-      if (active !== point && point.historyId === history.state?.atlasReader?.back) {
-        history.back();
-      } else {
-        cancelChoice();
-        goTo(point, "instant");
-      }
-    } : null);
+    edge.nav.toggleAttribute("data-reader-awaiting", staged?.point === point);
+    edge.render(options, primary, (candidate) => stageChoice(point, candidate));
+    edge.select(staged?.point === point ? staged.candidate : point.next?.candidate ?? primary);
   }
 
   function updateStart() {
     if (!start) return;
     const candidate = previous(points[0].candidate);
-    start.render(candidate ? [candidate] : [], candidate, () => {});
+    start.setStatus(null);
     if (candidate) preload([candidate]);
   }
 
@@ -282,9 +284,8 @@ export function startContentReader({
         updateBoundary();
         showFace(point, "down", true);
         if (!active.article) activate(next);
-        if (chosen?.direction === "up") goTo(next);
         // A fling can reach beyond the shorter replacement before its layout is available.
-        if (chosen?.direction === "down"
+        if (chosen
           && layoutBox(added.element).bottom <= window.innerHeight * .35 + ACTIVE_MARGIN_PX) {
           goTo(next, "instant");
         }
@@ -310,11 +311,9 @@ export function startContentReader({
 
   function commitChoice() {
     if (!staged) return;
-    const { point, direction, y, candidate } = staged;
-    const { top, bottom } = point.down.nav.getBoundingClientRect();
-    const ready = direction === "down" ? window.scrollY > y && top <= innerHeight * .74
-      : window.scrollY < y && bottom >= innerHeight * .48;
-    if (!ready) return;
+    const { point, y, candidate } = staged;
+    const { top } = point.down.nav.getBoundingClientRect();
+    if (window.scrollY <= y || top > innerHeight * .74) return;
     switching = staged;
     staged = null;
     void extend(point, candidate, switching);
@@ -381,13 +380,16 @@ export function startContentReader({
       if (low >= points.indexOf(active) || activeTop > readingLine + ACTIVE_MARGIN_PX) activate(points[low]);
     }
     if (!upward && window.scrollY - lastReverseY >= ACTIVE_MARGIN_PX
-      && active.down.nav.getBoundingClientRect().top > readingLine + ACTIVE_MARGIN_PX) showFace(active, "down");
+      && active.down.nav.dataset.readerDirection === "up"
+      && layoutBox(active.article.element).bottom > readingLine - ACTIVE_MARGIN_PX) {
+      withoutScrollAnchor(() => showFace(active, "down"));
+    }
     let nearest;
     let distance = Infinity;
     const stages = stageObserver ? visibleStages : [active.before?.down.nav, active.down.nav].filter(Boolean);
     for (const stage of stages) {
       const point = owners.get(stage);
-      if (!stage.hasAttribute("data-reader-branch") || !point?.next
+      if (stage.hidden || !stage.hasAttribute("data-reader-branch") || !point?.next
         || staged?.point === point || switching?.point === point) continue;
       const { top, bottom } = stage.getBoundingClientRect();
       const offset = Math.abs((top + bottom - innerHeight) / 2);
@@ -398,8 +400,7 @@ export function startContentReader({
     }
     if (nearest) {
       const { point, top, bottom } = nearest;
-      const article = point.down.nav.dataset.readerDirection === "up" ? point.article : point.next.article;
-      sheets.paint(point.down, article.element, top, bottom);
+      sheets.paint(point.down, point.next.article.element, top, bottom);
     } else {
       sheets.paint(null);
     }
@@ -412,7 +413,7 @@ export function startContentReader({
       else if (!last.plan) last.down.setStatus("loading");
     }
     if (start && upward) {
-      const top = start.nav.getBoundingClientRect().top;
+      const top = layoutBox(points[0].article.element).top;
       if (top >= -LOAD_AHEAD_PX && top <= window.innerHeight) void prepend();
     }
   }

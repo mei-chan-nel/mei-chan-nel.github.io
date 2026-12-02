@@ -28,14 +28,6 @@ export function createReadingRoute({ defaultNext, related, previous }) {
     })();
   }
 
-  function returnChoices(point, alternatives) {
-    const origin = point.origin;
-    return origin ? [
-      origin.candidate,
-      ...alternatives.filter((item) => item.url !== point.candidate.url),
-    ] : [];
-  }
-
   function child(point, candidate, primary) {
     if (point.next?.candidate.url === candidate.url) return point.next;
     let result = point.children.get(candidate.url);
@@ -55,5 +47,5 @@ export function createReadingRoute({ defaultNext, related, previous }) {
     return result;
   }
 
-  return { node, choices, returnChoices, child, predecessor, relations };
+  return { node, choices, child, predecessor, relations };
 }
