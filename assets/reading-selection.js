@@ -12,13 +12,14 @@ export function createReadingSelection({ registry, fields, nextTerm, linkTerms }
       url: new URL(`/LectureNote/${id}.html`, location.origin).href,
     })));
   const lectures = new Map(curriculum.map((section, index) => [section.key, { ...section, index }]));
-  const labNames = new Map([
-    ...labs.map(({ id, name }) => [id, name]), ...Object.entries(statisticsLabTitles),
+  const labDetails = new Map([
+    ...Object.entries(statisticsLabTitles).map(([key, label]) => [key, { label }]),
+    ...labs.map(({ id, name, description }) => [id, { label: name, description }]),
   ]);
 
   function lab(key) {
-    const label = labNames.get(key);
-    return label ? { kind: "lab", key, label, url: new URL(`/lab/${key}/`, location.origin).href } : null;
+    const detail = labDetails.get(key);
+    return detail ? { kind: "lab", key, ...detail, url: new URL(`/lab/${key}/`, location.origin).href } : null;
   }
 
   function neighbor({ kind, key }, offset) {

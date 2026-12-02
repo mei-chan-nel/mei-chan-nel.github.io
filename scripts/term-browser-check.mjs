@@ -502,3 +502,44 @@ test('an appended term with no extra questions can complete and retry independen
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+test('search title and excerpt entries still continue when paint and ranking notifications stall', async () => {
+  for (const link of ['a[href^="./bit/"]', '.term-excerpt-link']) {
+    const { context, page, errors } = await setup({}, { width: 390, height: 844 });
+    try {
+      await context.addInitScript(() => {
+        window.PerformanceObserver = class {
+          static supportedEntryTypes = ["paint"];
+          observe() {}
+          disconnect() {}
+        };
+        const OriginalWorker = window.Worker;
+        window.Worker = class extends OriginalWorker {
+          postMessage() {}
+        };
+      });
+      await page.goto(base + "/terms/");
+      await page.locator('#term-search').fill('オーバーフロー');
+      const result = page.locator('#term-results li').filter({ has: page.locator('a[href^="./bit/"]') });
+      await result.locator('.term-excerpt-link').waitFor();
+      await result.locator(link).first().click();
+      await page.waitForURL('**/terms/bit/#term-find=*');
+      await page.locator('mark.term-search-hit').first().waitFor();
+
+      const documentId = await page.evaluate(() => (window.searchReaderTest = crypto.randomUUID()));
+      await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+      const next = page.locator('.term-following-article').first();
+      await next.waitFor({ state: "attached" });
+      const tag = await next.locator("[data-term-page-state]").getAttribute("data-term-page-state");
+      const target = await page.evaluate(key => window.StudyAtlasTermGuides[key].url, tag);
+      await next.evaluate(article => {
+        scrollTo({ top: scrollY + article.getBoundingClientRect().top - 75, behavior: "instant" });
+      });
+      await page.waitForURL(base + target);
+      assert.equal(await page.evaluate(() => window.searchReaderTest), documentId);
+      assert.deepEqual(errors, []);
+    } finally {
+      await context.close();
+    }
+  }
+});

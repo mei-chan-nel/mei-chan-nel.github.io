@@ -426,3 +426,43 @@ test("a second occurrence of the same lesson retains independent fragment IDs", 
     await context.close();
   }
 });
+
+for (const width of [390, 1280]) {
+  test(`branch screens reveal the default and lift a chosen preview at ${width}px`, async () => {
+    const context = await createContext({ viewport: { width, height: 850 }, reducedMotion: "no-preference" });
+    try {
+      const page = await context.newPage();
+      await page.goto(base + lesson("digital-conversion"));
+      const stage = page.locator(unit("digital-conversion") + ' + [data-reader-direction="down"]');
+      const primary = stage.locator('[data-reader-default]');
+      const lab = stage.locator('[data-reader-kind="lab"]');
+      await primary.waitFor();
+      assert.equal(await stage.locator('.atlas-reader-preview').count(), 3);
+      await primary.locator('.atlas-reader-preview p').filter({ hasText: "補数" }).waitFor();
+      await lab.locator('.atlas-reader-preview p').filter({ hasText: "途中計算" }).waitFor();
+      const placeStage = (y) => stage.evaluate((node, y) => {
+        scrollTo({ top: scrollY + node.getBoundingClientRect().top - y, behavior: "instant" });
+      }, y);
+      await placeStage(610);
+      await page.waitForFunction(() => {
+        const nav = document.querySelector('[data-lecture-unit="digital-conversion"] + nav');
+        const progress = Number(nav.style.getPropertyValue("--reader-progress"));
+        return progress > .25 && progress < .65;
+      });
+      await placeStage(280);
+      await page.waitForFunction(() => {
+        const nav = document.querySelector('[data-lecture-unit="digital-conversion"] + nav');
+        const main = nav.querySelector('[data-reader-default]').getBoundingClientRect();
+        const offshoot = nav.querySelector('[data-reader-kind="lab"]').getBoundingClientRect();
+        return offshoot.top - main.top > 19;
+      });
+      assert.equal(await page.locator("iframe[data-reader-lab-frame]").count(), 0);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      assert.equal(await lab.evaluate((link) => { link.click(); return link.hasAttribute("data-reader-engaged"); }), true);
+      await page.waitForURL(base + "/lab/radix-conversion/");
+      await page.frameLocator("iframe[data-reader-lab-frame]").locator("#conversion-form").waitFor();
+    } finally {
+      await context.close();
+    }
+  });
+}

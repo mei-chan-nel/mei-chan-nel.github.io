@@ -5,6 +5,8 @@ const ARTICLE_SELECTOR = "[data-term-article]";
 
 function openRanking(terms, model, storage) {
   let worker;
+  let globalDeadline;
+  let personalDeadline;
   let history;
   let requestId = 0;
   let personal = Promise.resolve([]);
@@ -13,6 +15,8 @@ function openRanking(terms, model, storage) {
   const global = new Promise((resolve) => { resolveGlobal = resolve; });
 
   function close() {
+    clearTimeout(globalDeadline);
+    clearTimeout(personalDeadline);
     worker?.terminate();
     worker = null;
     resolvePersonal([]);
@@ -24,10 +28,12 @@ function openRanking(terms, model, storage) {
     if (!worker || history === value) return false;
     history = value;
     resolvePersonal([]);
+    clearTimeout(personalDeadline);
     if (value === "{}") {
       personal = Promise.resolve([]);
     } else {
       personal = new Promise((resolve) => { resolvePersonal = resolve; });
+      personalDeadline = setTimeout(resolvePersonal, 3500, []);
       worker.postMessage({ type: "history", value, requestId: ++requestId });
     }
     return true;
@@ -38,9 +44,17 @@ function openRanking(terms, model, storage) {
     worker.addEventListener("error", close);
     worker.addEventListener("messageerror", close);
     worker.addEventListener("message", ({ data }) => {
-      if (data.type === "global") resolveGlobal(data.order);
-      if (data.type === "personal" && data.requestId === requestId) resolvePersonal(data.order);
+      if (data.type === "global") {
+        clearTimeout(globalDeadline);
+        resolveGlobal(data.order);
+      }
+      if (data.type === "personal" && data.requestId === requestId) {
+        clearTimeout(personalDeadline);
+        resolvePersonal(data.order);
+      }
     });
+    // Keep reading available when the statistics service or worker stalls.
+    globalDeadline = setTimeout(resolveGlobal, 3500, []);
     worker.postMessage({ type: "init", terms });
     refresh();
   } catch {

@@ -1,8 +1,8 @@
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js";
-import { extractArticle, preserveDocumentLinks, startContentReader } from "./content-reader.js";
-import { createReadingSelection } from "./reading-selection.js";
-import { createTermTools } from "./term-reading.js";
+import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026120204";
+import { createReadingSelection } from "./reading-selection.js?v=2026120204";
+import { createTermTools } from "./term-reading.js?v=2026120204";
 
 const TERM = "[data-term-article]";
 const LECTURE = "[data-lecture-unit]";
@@ -106,14 +106,12 @@ export async function startAtlasReading({
   const registry = window.StudyAtlasTermGuides;
   if (!stream || !registry) return false;
 
-  if (!fields) {
-    try {
-      const response = await fetch(new URL("../LectureNote/sections.json", import.meta.url), { signal: AbortSignal.timeout(5000) });
-      if (response.ok) fields = await response.json();
-    } catch { /* Keep the term reader available if the curriculum is temporarily unavailable. */ }
-  }
-
   const entryUrl = new URL(location.href);
+  if (!fields) {
+    fields = await fetchReadingResource(new URL("../LectureNote/sections.json", import.meta.url), {
+      format: "json", timeout: 2500,
+    }).catch(() => ({}));
+  }
   let termTools;
   let lectureTools;
   let reader;
@@ -141,7 +139,7 @@ export async function startAtlasReading({
   stream.classList.add("atlas-reader-stream");
   stream.querySelectorAll("[data-lecture-edge]").forEach((edge) => edge.remove());
 
-  loadStyle("./atlas-reader.css");
+  loadStyle("./atlas-reader.css?v=2026120204");
   if (type === "lecture") {
     // Site styles supply the shared term presentation. Keep the lecture rules later in the cascade.
     const lectureStyle = [...document.head.querySelectorAll('link[rel="stylesheet"]')]

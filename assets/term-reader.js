@@ -24,26 +24,11 @@
   const saved = store.read()[tag];
   controls.addEventListener("click", onPreference);
   render(controls, tag, saved?.manualUnread ? store.beginReading(tag) : saved);
-  function begin() {
-    import("./atlas-reader.js").then(async ({ startAtlasReading }) => {
-      if (await startAtlasReading({ type: "term", element, tag, model, store, storage })) {
-        controls.removeEventListener("click", onPreference);
-      }
-    }).catch((error) => console.warn("用語解説の連続表示を開始できませんでした。", error));
-  }
-  requestAnimationFrame(() => setTimeout(() => {
-    if (!window.PerformanceObserver?.supportedEntryTypes?.includes("paint")) {
-      requestAnimationFrame(begin);
-      return;
+  import("./atlas-reader.js?v=2026120204").then(async ({ startAtlasReading }) => {
+    if (await startAtlasReading({ type: "term", element, tag, model, store, storage })) {
+      controls.removeEventListener("click", onPreference);
     }
-    const observer = new PerformanceObserver((list) => {
-      if (list.getEntriesByName("first-contentful-paint").length) {
-        observer.disconnect();
-        begin();
-      }
-    });
-    observer.observe({ type: "paint", buffered: true });
-  }, 0));
+  }).catch((error) => console.warn("用語解説の連続表示を開始できませんでした。", error));
 })();
 
 // Locate normalized search words inside the explanation, preserving the article markup.
@@ -90,6 +75,5 @@
     }
   }
   window.addEventListener('hashchange',jumpToMatch);
-  window.addEventListener('load',jumpToMatch,{once:true});
   jumpToMatch();
 })();

@@ -28,11 +28,11 @@ export function createReadingRoute({ defaultNext, related, previous }) {
     })();
   }
 
-  async function returnChoices(point) {
+  function returnChoices(point, alternatives) {
     const origin = point.origin;
     return origin ? [
       origin.candidate,
-      ...(await choices(origin)).options.filter((item) => item.url !== point.candidate.url),
+      ...alternatives.filter((item) => item.url !== point.candidate.url),
     ] : [];
   }
 
