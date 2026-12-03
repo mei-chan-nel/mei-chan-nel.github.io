@@ -1,12 +1,13 @@
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js";
-import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026120210";
+import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026120212";
 import { createReadingSelection } from "./reading-selection.js?v=2026120204";
+import { createReaderCourse } from "./reader-course.js?v=2026120212";
 import { mountReaderLab } from "./reader-lab.js?v=2026120211";
 import { createTermTools } from "./term-reading.js?v=2026120210";
 
-const TERM_STYLE = "./term-page.css?v=2026120202";
-const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=42";
+const TERM_STYLE = "./term-page.css?v=2026120212";
+const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=43";
 const TERM = "[data-term-article]";
 const LECTURE = "[data-lecture-unit]";
 const INDEX = {
@@ -64,7 +65,7 @@ function prepare(source, candidate, namespace) {
   return { ...candidate, title, element, body, namespace, styles };
 }
 
-function updateNavigation(article, breadcrumb, courseNavigation) {
+function updateNavigation(article, breadcrumb) {
   const index = INDEX[article.kind];
   for (const link of document.querySelectorAll(".global-nav > a, .site-footer nav > a")) {
     if (new URL(link.href).pathname === index.path) link.setAttribute("aria-current", "page");
@@ -80,17 +81,16 @@ function updateNavigation(article, breadcrumb, courseNavigation) {
     const current = breadcrumb.querySelector('[aria-current="page"]');
     if (current) current.textContent = article.fieldLabel ? `${article.fieldLabel}／${article.label}` : article.label;
   }
-  courseNavigation?.update(article);
 }
 
 export async function startAtlasReading({
-  type, element, tag, courseNavigation, fields, model, store, storage,
+  type, element, tag, fields, sidebar, onActive, onScroll, model, store, storage,
 }) {
   const stream = type === "lecture" ? element.closest("#lecture-content") : element.closest("main");
   const registry = window.StudyAtlasTermGuides;
   if (!stream || !registry) return false;
 
-  loadStyle("./atlas-reader.css?v=2026120211");
+  loadStyle("./atlas-reader.css?v=2026120212");
   const entryUrl = new URL(location.href);
   if (!fields) {
     fields = await fetchReadingResource(new URL("../LectureNote/sections.json", import.meta.url), {
@@ -132,6 +132,11 @@ export async function startAtlasReading({
     loadStyle("./site.css?v=2026110906", lectureStyle);
   }
 
+  const course = selection.lectures.size ? createReaderCourse({
+    stream, fields, sidebar,
+    follow: (key) => reader?.followMounted("lecture", key),
+  }) : null;
+
   function mount(article) {
     if (article.kind === "term") {
       loadStyle(TERM_STYLE);
@@ -172,13 +177,16 @@ export async function startAtlasReading({
       if (article.kind === "lecture") lectureTools?.unmount(article.element);
     },
     onActive(article) {
-      updateNavigation(article, breadcrumb, courseNavigation);
+      updateNavigation(article, breadcrumb);
+      course?.update(article);
+      onActive?.(article);
     },
     onViewportChange() {
       termTools?.sample();
-      courseNavigation?.onScroll();
+      onScroll?.();
     },
     onDispose() {
+      course?.dispose();
       for (const dispose of mountedLabs.values()) dispose();
       mountedLabs.clear();
       termTools?.dispose();

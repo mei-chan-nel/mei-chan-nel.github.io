@@ -8,6 +8,15 @@
   font-size: clamp(2rem, 4.6vw, 3.5rem);
 }
 
+.term-heading-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--atlas-muted);
+  font-size: .8rem;
+  text-underline-offset: .2em;
+}
+
 .term-copy {
   max-width: 800px;
 }

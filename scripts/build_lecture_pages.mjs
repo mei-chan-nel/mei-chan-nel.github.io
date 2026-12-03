@@ -126,7 +126,10 @@ ${edge("previous", orderedSections[(position - 1 + orderedSections.length) % ord
             <section class="lecture-section" id="${id}" aria-labelledby="${id}-title">
               <header class="section-heading">
                 <span class="section-number">${number(index)}</span>
-                <h2 id="${id}-title">${escape(title)}</h2>
+                <div>
+                  <a class="lecture-heading-link" href="./">講義ノートトップ</a>
+                  <h2 id="${id}-title">${escape(title)}</h2>
+                </div>
               </header>
 ${body}
               <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
@@ -135,7 +138,7 @@ ${supplement ? supplement + "\n" : ""}          </div>
 ${edge("next", orderedSections[(position + 1) % orderedSections.length], fieldId)}
         </article>`;
     save(id, render(fieldId, field, id, { section, content,
-      scripts: '  <script src="../assets/term-guides.js"></script>\n  <script type="module" src="./lecture.js?v=47"></script>',
+      scripts: '  <script src="../assets/term-guides.js"></script>\n  <script type="module" src="./lecture.js?v=48"></script>',
     }));
   }
   const toc = field.sections.map(({ id, title }, index) =>

@@ -24,7 +24,7 @@
   const saved = store.read()[tag];
   controls.addEventListener("click", onPreference);
   render(controls, tag, saved?.manualUnread ? store.beginReading(tag) : saved);
-  import("./atlas-reader.js?v=2026120211").then(async ({ startAtlasReading }) => {
+  import("./atlas-reader.js?v=2026120212").then(async ({ startAtlasReading }) => {
     if (await startAtlasReading({ type: "term", element, tag, model, store, storage })) {
       controls.removeEventListener("click", onPreference);
     }

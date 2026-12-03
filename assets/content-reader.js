@@ -191,7 +191,7 @@ export function startContentReader({
       if (point.article !== article || disposed) return;
       point.plan = plan;
       // Keep the boundary height stable when returning from a three-way branch.
-      point.down.nav.toggleAttribute("data-reader-branch", plan.options.length > 1);
+      point.down.nav.toggleAttribute("data-reader-preview", plan.options.length > 0);
       if (plan.primary) void load(plan.primary, false, "auto").source.catch(() => {});
       showFace(point, point.down.nav.dataset.readerDirection, true);
       schedule();
@@ -400,7 +400,7 @@ export function startContentReader({
     if (active.before?.down) stages.add(active.before.down.nav);
     for (const stage of stages) {
       const point = owners.get(stage);
-      if (stage.hidden || !stage.hasAttribute("data-reader-branch") || !point) continue;
+      if (stage.hidden || !stage.hasAttribute("data-reader-preview") || !point) continue;
       const { top, bottom } = stage.getBoundingClientRect();
       const offset = Math.abs((top + bottom - innerHeight) / 2);
       if (top < innerHeight && bottom > 0 && offset < distance) {

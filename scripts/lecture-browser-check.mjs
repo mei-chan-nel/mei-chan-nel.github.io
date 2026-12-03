@@ -583,6 +583,25 @@ for (const width of [390, 1280]) {
       assert.equal(await boundary.getAttribute("data-reader-direction"), "up");
       assert.equal(await page.locator(".atlas-reader-edge + .atlas-reader-edge").count(), 0);
       await page.waitForFunction(() => !document.querySelector("[data-reader-article=lab]").hasAttribute("data-reader-moving"));
+      const labEdge = page.locator('[data-reader-article="lab"] + nav');
+      const onlyCard = labEdge.locator('[data-reader-selected] .atlas-reader-sheet');
+      await onlyCard.waitFor();
+      assert.equal(await labEdge.locator("[data-reader-candidate]").count(), 1);
+      assert.equal(await onlyCard.locator(".atlas-reader-preview p").isVisible(), true);
+      await labEdge.evaluate(edge => scrollBy({
+        top: edge.getBoundingClientRect().top - 300, behavior: "instant",
+      }));
+      await page.waitForFunction(() => {
+        const edge = document.querySelector('[data-reader-article="lab"] + nav');
+        const article = edge.nextElementSibling;
+        const card = edge.querySelector(".atlas-reader-sheet");
+        if (!article?.hasAttribute("data-reader-moving") || !card) return false;
+        const pageBox = article.getBoundingClientRect();
+        const cardBox = card.getBoundingClientRect();
+        return pageBox.width > card.parentElement.offsetWidth + 10
+          && Math.abs(pageBox.width - cardBox.width) < 1
+          && Math.abs(pageBox.top - cardBox.top) < 1;
+      });
       const returnSamples = await boundary.evaluate(async (edge) => {
         const source = edge.previousElementSibling;
         const next = edge.nextElementSibling;
@@ -621,6 +640,52 @@ for (const width of [390, 1280]) {
     }
   });
 }
+
+test("the desktop contents belongs to the active lesson in either reading direction", async () => {
+  const context = await createContext({ viewport: { width: 1280, height: 850 } });
+  try {
+    const page = await context.newPage();
+    const sidebar = page.locator(".atlas-reader-course .section-sidebar");
+    const assertLesson = async (key) => {
+      await page.waitForURL(base + lesson(key));
+      await sidebar.waitFor();
+      assert.equal(await sidebar.locator("#section-nav [aria-current=page]").getAttribute("data-section-id"), key);
+      assert.ok(await page.locator(unit(key)).evaluate((article) =>
+        document.querySelector(".atlas-reader-course .section-sidebar").getBoundingClientRect().right
+          < article.getBoundingClientRect().left));
+      assert.equal(await page.locator(unit(key) + " .lecture-heading-link").evaluate(a => a.pathname), "/LectureNote/");
+    };
+
+    await page.goto(base + "/terms/bps/");
+    const term = page.locator('[data-reader-article="term"]').first();
+    const edge = term.locator("xpath=following-sibling::nav[1]");
+    await edge.locator('[data-reader-kind="lecture"]').waitFor();
+    assert.equal(await sidebar.isVisible(), false);
+    assert.equal(await term.locator(".term-heading-link").evaluate(a => a.pathname), "/terms/");
+    await edge.locator('[data-reader-kind="lecture"]').click();
+    await scrollPast(edge);
+    await scrollToElement(page, unit("network-routing"));
+    await assertLesson("network-routing");
+    const chapter = sidebar.locator('a[data-section-id="network-dns"]');
+    await chapter.click();
+    await assertLesson("network-dns");
+
+    const lessonEdge = page.locator(unit("network-dns") + " + nav");
+    const candidate = lessonEdge.locator('[data-reader-kind="term"]');
+    const termURL = await candidate.getAttribute("href");
+    await candidate.click();
+    await scrollPast(lessonEdge);
+    await scrollToElement(page, unit("network-dns") + " + nav + [data-reader-article=term]");
+    await page.waitForURL(termURL);
+    assert.equal(await sidebar.isVisible(), false);
+    const currentTerm = page.locator(unit("network-dns") + " + nav + [data-reader-article=term]");
+    assert.equal(await currentTerm.locator(".term-heading-link").evaluate(a => a.pathname), "/terms/");
+    await scrollToElement(page, unit("network-dns"));
+    await assertLesson("network-dns");
+  } finally {
+    await context.close();
+  }
+});
 
 test("a delayed branch keeps its cards, lift and boundary height through the handoff", async () => {
   const context = await createContext({ viewport: { width: 390, height: 850 }, hasTouch: true, reducedMotion: "no-preference" });

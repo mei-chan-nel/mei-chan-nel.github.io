@@ -17,8 +17,8 @@ DEFAULT_TAG_LIST_PATH = ROOT / "data" / "term-tag-list.json"
 SITE_ORIGIN = "https://mei-chan-nel.com"
 TAG_META = "study-atlas-term-tag"
 FEATURE_VERSION = "2026120204"
-TERM_READER_VERSION = "2026120211"
-TERM_PAGE_STYLE_VERSION = "2026120202"
+TERM_READER_VERSION = "2026120212"
+TERM_PAGE_STYLE_VERSION = "2026120212"
 QUIZ_VIEW_VERSION = "2026113002"
 TERM_QUIZ_VERSION = "2026120202"
 TERM_SEARCH_VERSION = "20261202-initial-view"
@@ -75,6 +75,7 @@ def enhance_term_page(text: str, related_stems: set[str] | None = None) -> str:
     text = re.sub(r'\n\s*<!-- term-learning:start -->.*?<!-- term-learning:end -->', '', text, flags=re.S)
     controls = '''
         <!-- term-learning:start -->
+        <a class="term-heading-link" href="../../terms/">用語一覧</a>
         <div class="term-page-state" data-term-page-state hidden>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>

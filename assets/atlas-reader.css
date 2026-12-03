@@ -1,5 +1,48 @@
 .atlas-reader-stream {
+  position: relative;
   min-width: 0;
+}
+
+.page-layout:has(> .atlas-reader-stream) {
+  display: block;
+}
+
+.atlas-reader-course {
+  display: none;
+}
+
+@media (min-width: 1081px) {
+  .atlas-reader-course:not([hidden]) {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 270px;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .atlas-reader-course .section-sidebar {
+    pointer-events: auto;
+  }
+
+  .atlas-reader-stream.subpage.term-page {
+    width: min(1500px, calc(100% - 40px));
+    max-width: none;
+  }
+
+  .atlas-reader-stream > [data-reader-article="lecture"],
+  .atlas-reader-stream > [data-reader-article="lecture"] + .atlas-reader-edge,
+  .atlas-reader-stream > [data-lecture-edge="previous"] {
+    margin-inline-start: 300px;
+  }
+
+  .atlas-reader-stream > [data-reader-article="term"],
+  .atlas-reader-stream > [data-reader-article="term"] + .atlas-reader-edge,
+  .atlas-reader-stream.subpage > :is(.breadcrumb, .manual-ad-slot) {
+    max-width: 1040px;
+    margin-inline: auto;
+  }
 }
 
 .atlas-reader-stream .atlas-reader-article {
@@ -53,7 +96,7 @@
   gap: clamp(8px, 2vw, 22px);
 }
 
-.atlas-reader-edge[data-reader-branch] {
+.atlas-reader-edge[data-reader-preview] {
   margin-block: clamp(28px, 5vw, 58px) 0;
 }
 
@@ -72,17 +115,17 @@
   text-decoration: none;
 }
 
-[data-reader-branch] .atlas-reader-choices {
+[data-reader-preview] .atlas-reader-choices {
   height: clamp(154px, 25svh, 234px);
 }
 
-[data-reader-branch] .atlas-reader-choices a {
+[data-reader-preview] .atlas-reader-choices a {
   align-self: stretch;
   padding: 0;
   transform: translateY(calc(6px + var(--reader-blend) * 10px));
 }
 
-[data-reader-branch] .atlas-reader-sheet {
+[data-reader-preview] .atlas-reader-sheet {
   height: 100%;
   padding: clamp(9px, 1.7vw, 21px);
   overflow: hidden;
@@ -142,16 +185,16 @@
 
 .atlas-reader-preview b:empty { display: none; }
 
-[data-reader-branch] .atlas-reader-choices [data-reader-selected] {
+[data-reader-preview] .atlas-reader-choices [data-reader-selected] {
   z-index: 1;
   transform: translateY(var(--reader-lift));
 }
 
-[data-reader-branch] [data-reader-selected] .atlas-reader-sheet {
+[data-reader-preview] [data-reader-selected] .atlas-reader-sheet {
   opacity: clamp(0, calc(1.65 - var(--reader-blend) * 1.7), .95);
 }
 
-[data-reader-branch] [data-reader-selected] .atlas-reader-sheet-copy {
+[data-reader-preview] [data-reader-selected] .atlas-reader-sheet-copy {
   opacity: clamp(0, calc(2.05 - var(--reader-blend) * 5), 1);
 }
 
@@ -159,11 +202,11 @@
   opacity: .95;
 }
 
-[data-reader-branch] .atlas-reader-choices a:focus-visible {
+[data-reader-preview] .atlas-reader-choices a:focus-visible {
   z-index: 2;
 }
 
-[data-reader-branch] .atlas-reader-choices a:focus-visible :is(.atlas-reader-sheet, .atlas-reader-sheet-copy) {
+[data-reader-preview] .atlas-reader-choices a:focus-visible :is(.atlas-reader-sheet, .atlas-reader-sheet-copy) {
   opacity: 1;
 }
 
@@ -174,15 +217,10 @@
   outline-offset: 3px;
 }
 
-[data-reader-count="1"] .atlas-reader-sheet-copy {
-  display: flex;
-  align-items: baseline;
-  gap: .65rem;
+[data-reader-preview][data-reader-count="1"] .atlas-reader-choices a {
+  width: min(76%, 460px);
+  justify-self: center;
 }
-
-[data-reader-count="1"] .atlas-reader-sheet-title { margin: 0; }
-[data-reader-count="1"] .atlas-reader-preview { display: none; }
-[data-reader-branch][data-reader-count="1"] .atlas-reader-choices a { align-self: center; }
 
 .atlas-reader-status {
   margin: 8px 0 0;
@@ -192,7 +230,7 @@
 
 .atlas-reader-status:empty { display: none; }
 
-.atlas-reader-edge[data-reader-branch][data-reader-loading] .atlas-reader-status {
+.atlas-reader-edge[data-reader-preview][data-reader-loading] .atlas-reader-status {
   position: absolute;
   inset-inline-end: 0;
   bottom: 0;
@@ -258,10 +296,11 @@ html:has(.atlas-reader-lab[data-reader-lab-overlay]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .atlas-reader-choices a { transition: none; }
   .atlas-reader-edge .atlas-reader-choices a { transform: none; }
-  .atlas-reader-edge[data-reader-branch] .atlas-reader-sheet { opacity: .82; }
-  .atlas-reader-edge[data-reader-branch] [data-reader-selected] :is(.atlas-reader-sheet, .atlas-reader-sheet-copy, .atlas-reader-preview) { opacity: 1; }
+  .atlas-reader-edge[data-reader-preview] .atlas-reader-sheet { opacity: .82; }
+  .atlas-reader-edge[data-reader-preview] [data-reader-selected] :is(.atlas-reader-sheet, .atlas-reader-sheet-copy, .atlas-reader-preview) { opacity: 1; }
 }
 
 @media print {
   .atlas-reader-edge { display: none; }
+  .atlas-reader-stream > [data-reader-article="lecture"] { margin-inline-start: 0; }
 }
