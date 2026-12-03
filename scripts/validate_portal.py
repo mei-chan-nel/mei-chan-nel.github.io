@@ -525,10 +525,6 @@ def main() -> int:
     top_text = (ROOT / "index.html").read_text(encoding="utf-8")
     main_match = re.search(r'<main id="main-content">(.*?)</main>', top_text, flags=re.DOTALL)
     main_text = main_match.group(1) if main_match else ""
-    if '<h2 id="home-actions-heading">メインコンテンツ</h2>' not in top_text:
-        errors.append("index.html: main content heading is missing or outdated")
-    if '<h2 id="home-sub-heading">サブコンテンツ</h2>' not in top_text:
-        errors.append("index.html: sub content heading is missing")
     if '<h2 id="home-misc-heading">その他</h2>' not in top_text:
         errors.append("index.html: other content heading is missing")
     if any(text in main_text for text in ("INFORMATION I · STUDY ATLAS", "高校「情報Ⅰ」を、わかりやすく学ぶ", "CHOOSE YOUR STEP", "LEARNING RESOURCES", "SUPPORTING INFORMATION")):
@@ -541,7 +537,8 @@ def main() -> int:
         errors.append("index.html: home card arrows should be removed")
     class_positions = [main_text.find(marker) for marker in (
         'class="hero"', 'class="section home-actions-section"',
-        'class="section home-sub-section"', 'class="section home-misc-section"',
+        'class="section home-sub-section"', 'class="section home-experience-section"',
+        'class="section home-misc-section"',
     )]
     if any(position < 0 for position in class_positions) or class_positions != sorted(class_positions):
         errors.append("index.html: required top-page section order is missing")
@@ -550,36 +547,39 @@ def main() -> int:
     hero_map_match = re.search(r'<div class="hero-map"[^>]*>.*?</div>\s*</div>', top_text, flags=re.DOTALL)
     if "hero-stats" in top_text or (hero_map_match and "<a" in hero_map_match.group(0)):
         errors.append("index.html: counts/map requirements are not satisfied")
-    action_match = re.search(r'<section class="section home-actions-section"[^>]*>(.*?)</section>', main_text, flags=re.DOTALL)
-    sub_match = re.search(r'<section class="section home-sub-section"[^>]*>(.*?)</section>', main_text, flags=re.DOTALL)
-    if action_match is None or '<div class="home-action-grid">' not in action_match.group(1):
-        errors.append("index.html: main content card grid is missing")
-    else:
-        action_text = action_match.group(1)
-        expected_actions = ("学習アプリ", "実戦演習", "Interactive Lab")
-        action_positions = [action_text.find(f"<h3>{label}</h3>") for label in expected_actions]
-        if any(position < 0 for position in action_positions) or action_positions != sorted(action_positions):
-            errors.append("index.html: main content cards are missing or out of order")
-        for href, label in (("./info1-quiz-app/app/", "学習アプリ"), ("./mock-exams/", "実戦演習"), ("./lab/", "Interactive Lab")):
-            if not re.search(r'<a class="home-action-card" href="' + re.escape(href) + r'">[^\n]*<div class="home-action-heading">[^\n]*<h3>' + re.escape(label) + r'</h3></div>', action_text):
-                errors.append(f"index.html: main content card/link mismatch: {label}")
-        if "共通テスト過去問およびオリジナル模試を受験できます。" not in action_text:
-            errors.append("index.html: mock exam description is outdated")
-        if "さまざまなアプリを操作し、実験や可視化を通して情報のしくみを学べます。" not in action_text:
-            errors.append("index.html: interactive lab description is outdated")
-        if "home-action-card--main" in action_text or "home-action-label" in action_text:
-            errors.append("index.html: former learning app highlight remains")
-    if sub_match is None or '<div class="home-misc-grid">' not in sub_match.group(1):
-        errors.append("index.html: sub content card grid is missing")
-    else:
-        sub_text = sub_match.group(1)
-        expected_sub = ("問題を探す", "用語を調べる", "プログラムを実行する", "解説動画を見る", "講義ノートを読む")
-        sub_positions = [sub_text.find(f"<h3>{label}</h3>") for label in expected_sub]
-        if any(position < 0 for position in sub_positions) or sub_positions != sorted(sub_positions):
-            errors.append("index.html: sub content cards are missing or out of order")
-        for href, label in (("./info1-quiz-app/questions/", "問題を探す"), ("./terms/", "用語を調べる"), ("./program-trace/", "プログラムを実行する"), ("./archive/", "解説動画を見る"), ("./LectureNote/", "講義ノートを読む")):
-            if not re.search(r'<a class="home-action-card" href="' + re.escape(href) + r'">[^\n]*<h3>' + re.escape(label) + r'</h3>', sub_text):
-                errors.append(f"index.html: sub content card/link mismatch: {label}")
+    home_sections = [
+        ("actions", "問題演習", (
+            ("./info1-quiz-app/app/", "学習アプリ"),
+            ("./mock-exams/", "実戦演習"),
+        )),
+        ("sub", "知識・理解", (
+            ("./terms/", "用語一覧"),
+            ("./LectureNote/", "講義ノート"),
+            ("./archive/", "解説動画"),
+            ("./info1-quiz-app/questions/", "問題検索"),
+        )),
+        ("experience", "実験・体験", (
+            ("./lab/", "Interactive Lab"),
+            ("./program-trace/", "プログラム実行"),
+        )),
+    ]
+    for section, heading, expected_cards in home_sections:
+        match = re.search(rf'<section class="section home-{section}-section"[^>]*>(.*?)</section>', main_text, flags=re.DOTALL)
+        if match is None or '<div class="home-misc-grid">' not in match.group(1):
+            errors.append(f"index.html: {heading} card grid is missing")
+            continue
+        section_text = match.group(1)
+        if f'<h2 id="home-{section}-heading">{heading}</h2>' not in section_text:
+            errors.append(f"index.html: {heading} heading is missing or outdated")
+        cards = re.findall(r'<a class="home-action-card" href="([^"]+)">[^\n]*?<h3>([^<]+)</h3>', section_text)
+        if cards != list(expected_cards):
+            errors.append(f"index.html: {heading} cards, links or order are outdated")
+    if "共通テスト過去問およびオリジナル模試を受験できます。" not in main_text:
+        errors.append("index.html: mock exam description is outdated")
+    if "さまざまなアプリを操作し、実験や可視化を通して情報のしくみを学べます。" not in main_text:
+        errors.append("index.html: interactive lab description is outdated")
+    if "home-action-card--main" in main_text or "home-action-label" in main_text:
+        errors.append("index.html: former learning app highlight remains")
     misc_match = re.search(r'<section class="section home-misc-section"[^>]*>(.*?)</section>', main_text, flags=re.DOTALL)
     if misc_match is None:
         errors.append("index.html: other content section is missing")
