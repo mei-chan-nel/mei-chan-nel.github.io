@@ -382,16 +382,11 @@ test("branch candidates are prefetched, and a lab runs only when selected", asyn
     });
     await page.waitForURL(base + lab);
     const returnEdge = page.locator(unit(initial) + " + nav");
-    assert.equal(await returnEdge.getAttribute("data-reader-direction"), "up");
-    assert.equal(await returnEdge.isVisible(), false);
-    assert.equal(await returnEdge.locator("a, button:not([hidden])").count(), 0);
-    await scrollToElement(page, unit(initial));
+    await returnEdge.evaluate(edge => scrollBy({
+      top: edge.getBoundingClientRect().top - 460, behavior: "instant",
+    }));
     await page.waitForURL(base + lesson(initial));
-    assert.equal(await returnEdge.isVisible(), false);
-
-    await page.locator(unit(initial)).evaluate(el => {
-      scrollTo({ top: scrollY + el.getBoundingClientRect().bottom - 570, behavior: "instant" });
-    });
+    assert.equal(await labCard.getAttribute("data-reader-selected"), "");
     const alternate = down.locator('[data-reader-kind="term"]');
     assert.equal(await alternate.getAttribute("href"), term);
     await alternate.tap();
@@ -401,7 +396,7 @@ test("branch candidates are prefetched, and a lab runs only when selected", asyn
     await page.waitForURL(term);
     assert.equal(await page.locator('iframe[data-reader-lab-frame]').count(), 0);
     assert.equal(await page.locator(unit(initial)).count(), 1);
-    assert.equal(await returnEdge.isVisible(), false);
+    assert.equal(await returnEdge.locator("[data-reader-selected]").getAttribute("href"), term);
     assert.equal(await page.locator(".atlas-reader-edge + .atlas-reader-edge").count(), 0);
   } finally {
     await context.close();
@@ -559,14 +554,15 @@ for (const width of [390, 1280]) {
       const boundary = page.locator(unit("digital-conversion") + " + nav");
       await boundary.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().bottom + 40, behavior: "instant" }));
       await page.waitForURL(base + lesson("digital-signed-float-text"));
-      assert.equal(await boundary.getAttribute("data-reader-direction"), "up");
-      assert.equal(await boundary.isVisible(), false);
-      assert.equal(await boundary.locator("a").count(), 0);
-      await scrollToElement(page, unit("digital-conversion"));
+      // Return directly to the same intermediate frame, then choose another route.
+      await placeStage(300);
+      await assertAligned();
+      const closing = await next.boundingBox();
+      for (const axis of ["x", "y", "width"]) {
+        assert.ok(Math.abs(opening[axis] - closing[axis]) < 2, `reverse ${axis}`);
+      }
+      await placeStage(480);
       await page.waitForURL(base + lesson("digital-conversion"));
-      await page.locator(unit("digital-conversion")).evaluate(el => {
-        scrollTo({ top: scrollY + el.getBoundingClientRect().bottom - 480, behavior: "instant" });
-      });
       if (width === 390) await lab.tap();
       else await lab.click();
       assert.equal(await lab.getAttribute("data-reader-selected"), "");
@@ -580,7 +576,7 @@ for (const width of [390, 1280]) {
         const { left, width } = frame.getBoundingClientRect();
         return Math.abs(left) < 1 && Math.abs(width - document.documentElement.clientWidth) < 1;
       }));
-      assert.equal(await boundary.getAttribute("data-reader-direction"), "up");
+      assert.equal(await lab.getAttribute("data-reader-selected"), "");
       assert.equal(await page.locator(".atlas-reader-edge + .atlas-reader-edge").count(), 0);
       await page.waitForFunction(() => !document.querySelector("[data-reader-article=lab]").hasAttribute("data-reader-moving"));
       const labEdge = page.locator('[data-reader-article="lab"] + nav');
@@ -603,34 +599,27 @@ for (const width of [390, 1280]) {
           && Math.abs(pageBox.top - cardBox.top) < 1;
       });
       const returnSamples = await boundary.evaluate(async (edge) => {
-        const source = edge.previousElementSibling;
-        const next = edge.nextElementSibling;
-        const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         const samples = [];
-        for (const y of [-90, -15, 40, 85, 275, 308, 304, 312, 325, 321, 328, 385]) {
-          const destination = scrollY + next.getBoundingClientRect().top - y;
+        for (const y of [-250, -100, -40, 10, 90, 86, 92, 170, 240, 320, 450]) {
+          const destination = scrollY + edge.getBoundingClientRect().top - y;
           scrollTo({ top: destination, behavior: "instant" });
-          await settle();
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          const next = edge.nextElementSibling;
+          const sheet = edge.querySelector("[data-reader-selected] .atlas-reader-sheet");
           samples.push({
-            y,
-            measured: next.getBoundingClientRect().top,
-            gap: next.getBoundingClientRect().top - source.getBoundingClientRect().bottom,
             drift: Math.abs(scrollY - destination),
-            transformed: source.hasAttribute("data-reader-moving"),
-            height: edge.getBoundingClientRect().height,
-            candidates: edge.querySelectorAll("[data-reader-candidate]").length,
+            width: next.getBoundingClientRect().width,
+            topError: next.hasAttribute("data-reader-moving")
+              ? Math.abs(next.getBoundingClientRect().top - sheet.getBoundingClientRect().top) : 0,
             article: location.pathname,
           });
         }
         return samples;
       });
       for (const sample of returnSamples) {
-        assert.ok(Math.abs(sample.measured - sample.y) < 2 && sample.drift < 2, JSON.stringify(sample));
-        assert.ok(sample.gap >= 0 && sample.gap <= 32, JSON.stringify(sample));
-        assert.equal(sample.transformed, false);
-        assert.equal(sample.height, 0);
-        assert.equal(sample.candidates, 0);
+        assert.ok(sample.drift < 2 && sample.topError < 1, JSON.stringify(sample));
       }
+      assert.ok(returnSamples.at(-1).width < returnSamples[0].width * .6);
       const visited = returnSamples.map(sample => sample.article);
       assert.equal(visited[0], "/lab/radix-conversion/");
       assert.equal(visited.at(-1), lesson("digital-conversion"));

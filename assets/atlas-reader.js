@@ -1,6 +1,6 @@
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js";
-import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026120212";
+import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026120301";
 import { createReadingSelection } from "./reading-selection.js?v=2026120204";
 import { createReaderCourse } from "./reader-course.js?v=2026120212";
 import { mountReaderLab } from "./reader-lab.js?v=2026120211";

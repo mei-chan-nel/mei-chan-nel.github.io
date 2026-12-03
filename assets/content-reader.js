@@ -47,7 +47,6 @@ export function startContentReader({
   let disposed = false;
   let upward = false;
   let lastScrollY = window.scrollY;
-  let lastReverseY = lastScrollY;
   let preservedY;
   let touchY = null;
   let prependPending = false;
@@ -133,33 +132,8 @@ export function startContentReader({
     schedule();
   }
 
-  function showFace(point, direction, force = false) {
+  function renderChoices(point) {
     const edge = point.down;
-    if (!point.plan || (!force && edge.nav.dataset.readerDirection === direction)) return;
-    if (direction === "up" && !point.next) return;
-    edge.face(direction);
-    edge.nav.style.removeProperty("--reader-lift");
-    edge.nav.style.removeProperty("--reader-blend");
-    if (direction === "up") {
-      if (staged?.point === point) staged = null;
-      const next = point.next.article.element;
-      withoutScrollAnchor(() => {
-        sheets.reset();
-        const before = layoutBox(next).top;
-        edge.nav.removeAttribute("data-reader-awaiting");
-        edge.render([], null);
-        const delta = layoutBox(next).top - before;
-        if (delta && before < innerHeight) {
-          // Removing a tray above the current page must keep that page on the same screen pixels.
-          const y = window.scrollY;
-          window.scrollBy({ top: delta, behavior: "instant" });
-          preservedY = lastScrollY = window.scrollY;
-          lastReverseY += lastScrollY - y;
-        }
-      });
-      return;
-    }
-
     const { options, primary } = point.plan;
     edge.nav.toggleAttribute("data-reader-awaiting", staged?.point === point);
     edge.render(options, primary, (candidate) => stageChoice(point, candidate));
@@ -190,10 +164,10 @@ export function startContentReader({
     const render = (plan) => {
       if (point.article !== article || disposed) return;
       point.plan = plan;
-      // Keep the boundary height stable when returning from a three-way branch.
+      // Keep this boundary in flow so returning retraces the same animation.
       point.down.nav.toggleAttribute("data-reader-preview", plan.options.length > 0);
       if (plan.primary) void load(plan.primary, false, "auto").source.catch(() => {});
-      showFace(point, point.down.nav.dataset.readerDirection, true);
+      renderChoices(point);
       schedule();
     };
     if (point.plan) render(point.plan);
@@ -240,8 +214,6 @@ export function startContentReader({
       writeHistory(point, current?.back);
     }
     active = point;
-    if (point.before?.next === point) showFace(point.before, "up");
-    if (!upward) showFace(point, "down");
     document.title = point.article.title;
     onActive?.(point.article);
   }
@@ -312,7 +284,7 @@ export function startContentReader({
         point.down.nav.after(added.element);
         mount(next, added);
         updateBoundary();
-        showFace(point, "down", retry);
+        if (retry) renderChoices(point);
         point.down.select(staged?.point === point ? staged.candidate : candidate);
         if (!active.article) activate(next);
         // A fling can reach beyond the shorter replacement before its layout is available.
@@ -373,11 +345,10 @@ export function startContentReader({
         points.unshift(newHead);
         firstPoint.before = newHead;
         mount(newHead, extra);
-        showFace(newHead, "up");
         updateStart();
         const delta = layoutBox(firstPoint.article.element).top - top;
         window.scrollBy({ top: delta, behavior: "instant" });
-        preservedY = lastReverseY = lastScrollY = window.scrollY;
+        preservedY = lastScrollY = window.scrollY;
       });
       prependFailed = false;
     } catch {
@@ -437,11 +408,6 @@ export function startContentReader({
       // The current page stays active within the dead band, even if the scroll direction changes.
       if (low >= points.indexOf(active) || activeTop > readingLine + ACTIVE_MARGIN_PX) activate(points[low]);
     }
-    if (!upward && window.scrollY - lastReverseY >= ACTIVE_MARGIN_PX
-      && active.down.nav.dataset.readerDirection === "up"
-      && layoutBox(active.article.element).bottom > readingLine - ACTIVE_MARGIN_PX) {
-      withoutScrollAnchor(() => showFace(active, "down"));
-    }
     paintBoundary();
     onViewportChange?.();
     const last = points.at(-1);
@@ -493,7 +459,7 @@ export function startContentReader({
     if (window.scrollY !== lastScrollY) {
       upward = window.scrollY < lastScrollY;
       lastScrollY = window.scrollY;
-      if (upward) lastReverseY = lastScrollY;
+      if (staged && upward) staged.y = Math.min(staged.y, lastScrollY);
     }
     schedule();
   }
