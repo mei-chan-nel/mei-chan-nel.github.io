@@ -229,8 +229,8 @@ for (const account of [false, true])
     if (
       await ask(
         account
-          ? "Study Atlasの認証アカウントを削除"
-          : "クラウド上のデータを削除",
+          ? "StudyAtlasへの認証を削除"
+          : "クラウド上のデータのみを削除",
         account
           ? "Googleで本人確認し、クラウドの全記録、Study Atlasの認証登録、この端末の学習記録を削除します。Google アカウントは引き続き使えます。"
           : "クラウドの全記録を削除し、自動同期を停止します。この端末の学習記録は残ります。",
