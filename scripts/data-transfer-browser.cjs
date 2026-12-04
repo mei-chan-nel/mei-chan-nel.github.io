@@ -131,7 +131,7 @@ async function run() {
         await p.locator(".home-other-grid h3").allTextContents(),
         ["このサイトについて", "使い方", "データ引き継ぎ", "書籍案内"],
       );
-      assert.ok(await p.locator(".home-transfer-card p").isVisible());
+      assert.equal(await p.locator(".home-transfer-card p").count(), 0);
       await p.locator(".home-transfer-card").click();
       await p.locator("#login").waitFor();
       assert.ok(
