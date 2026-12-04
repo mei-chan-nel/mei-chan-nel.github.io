@@ -86,7 +86,9 @@ function render(s) {
         timeStyle: "short",
       }).format(s.last)
     : "未同期";
-  $("management").hidden = !member || foreign;
+  $("management").hidden = !member;
+  for (const id of ["logout-remove", "erase-cloud", "erase-account"])
+    $(id).hidden = foreign;
   $("sync").hidden = foreign;
   $("switch-account").hidden = !foreign;
   $("reset").hidden = s.status !== "reset";
@@ -139,13 +141,11 @@ function run(fn) {
     }
   };
 }
-function ask(title, message, label, device = false) {
+function ask(title, message, label) {
   const d = $("confirm");
   $("dialog-title").textContent = title;
   $("dialog-message").textContent = message;
   $("dialog-ok").textContent = label;
-  $("device-choice").hidden = !device;
-  $("keep").checked = true;
   d.returnValue = "";
   d.showModal();
   return new Promise((resolve) =>
@@ -175,32 +175,29 @@ $("cancel").onclick = () => {
   $("notice").textContent =
     "引き継ぎを保留しました。「今すぐ同期する」から再開できます。";
 };
-$("logout").onclick = run(async () => {
-  const foreign = current.status === "foreign";
-  if (
-    !(await ask(
-      "ログアウト",
-      foreign
+function logoutWith(erase) {
+  return run(async () => {
+    const message = erase
+      ? "未同期の変更を送信してから、この端末の学習記録・作品・下書きを削除します。クラウドの記録は残ります。"
+      : current.status === "foreign"
         ? "現在のログインを終了します。"
-        : "未同期の変更を送信します。端末に残した記録とログアウト後に追加する記録は、このアカウントの端末データとして扱います。",
-      "ログアウト",
-      !foreign,
-    ))
-  )
-    return;
-  const erase = !foreign && $("remove").checked;
-  if (
-    (await logout(erase))?.unconfirmed &&
-    (await ask(
-      "クラウドへの保存を確認できません",
-      erase
-        ? "この端末の未同期データも削除され、復元できません。削除してログアウトしますか？"
-        : "未同期の変更を端末に残します。同じアカウントで再度ログインすると同期を再開できます。",
-      "ログアウトする",
-    ))
-  )
-    await logout(erase, true);
-});
+        : "未同期の変更を送信し、学習記録をこの端末に残します。";
+    if (!(await ask("ログアウト", message, "ログアウト"))) return;
+    if (
+      (await logout(erase))?.unconfirmed &&
+      (await ask(
+        "クラウドへの保存を確認できません",
+        erase
+          ? "この端末の未同期データも削除され、復元できません。削除してログアウトしますか？"
+          : "未同期の変更を端末に残します。同じアカウントで再度ログインすると同期を再開できます。",
+        "ログアウトする",
+      ))
+    )
+      await logout(erase, true);
+  });
+}
+$("logout-keep").onclick = logoutWith(false);
+$("logout-remove").onclick = logoutWith(true);
 $("switch-account").onclick = run(async () => {
   if (
     await ask(

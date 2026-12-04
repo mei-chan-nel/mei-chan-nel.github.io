@@ -197,6 +197,21 @@ async function run() {
     );
     await b.goto(origin + "/data-transfer/");
     await status(b);
+    for (const page of [a, b]) {
+      await page.locator("#management summary").click();
+      const sizes = await page.locator(".management-actions button").evaluateAll(
+        buttons => buttons.map(button => {
+          const {width, height} = button.getBoundingClientRect();
+          return [width, height];
+        }),
+      );
+      assert.equal(sizes.length, 4);
+      assert.ok(sizes[0][0] > 0 && sizes[0][1] > 0);
+      for (const [width, height] of sizes) {
+        assert.ok(Math.abs(width - sizes[0][0]) < 1);
+        assert.ok(Math.abs(height - sizes[0][1]) < 1);
+      }
+    }
     await management(a, "#erase-cloud");
     await status(a, "クラウド削除後・自動同期停止中");
     await b.click("#sync");
@@ -209,8 +224,7 @@ async function run() {
     const originalUid = await a.evaluate(
       () => window.demoServices.auth.currentUser.uid,
     );
-    await a.click("#logout");
-    await a.click("#dialog-ok");
+    await management(a, "#logout-keep");
     await a.locator("#login").waitFor();
     await login(a, "other-" + email);
     await status(a, "アカウントの切り替え待ち");
@@ -223,6 +237,15 @@ async function run() {
     await status(a);
     assert.equal(await read(a, key), null);
     assert.equal(await manifest(a), undefined);
+    await b.click("#reset-cloud");
+    await b.click("#dialog-ok");
+    await status(b);
+    await management(b, "#logout-remove");
+    await b.locator("#login").waitFor();
+    assert.equal(await read(b, key), null);
+    await login(b);
+    await status(b);
+    assert.ok(await read(b, key));
     await management(b, "#erase-account");
     await b.locator("#login").waitFor();
     assert.equal(await read(b, key), null);

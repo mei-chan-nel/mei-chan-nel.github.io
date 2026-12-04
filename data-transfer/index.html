@@ -18,8 +18,8 @@
     <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
   <link rel="canonical" href="https://mei-chan-nel.com/data-transfer/">
   <link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/site.css">
-  <link rel="stylesheet" href="./transfer.css">
-  <script src="../assets/site-header.js?v=20261101-nav-order" defer></script><script type="module" src="./page.mjs"></script>
+  <link rel="stylesheet" href="./transfer.css?v=20261204-management">
+  <script src="../assets/site-header.js?v=20261101-nav-order" defer></script><script type="module" src="./page.mjs?v=20261204-management"></script>
 </head><body><a class="skip-link" href="#main-content">本文へ移動</a>
 <header class="site-header">
       <div class="header-inner">
@@ -37,7 +37,7 @@
         <div id="guest"><button id="login" class="google-login" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.205c0-.638-.057-1.252-.164-1.841H9v3.482h4.844a4.14 4.14 0 0 1-1.796 2.716v2.258h2.909c1.702-1.567 2.683-3.875 2.683-6.615Z"/><path fill="#34A853" d="M9 18c2.43 0 4.468-.806 5.957-2.18l-2.91-2.258c-.805.54-1.836.86-3.047.86-2.345 0-4.33-1.584-5.037-3.71H.955v2.332A9 9 0 0 0 9 18Z"/><path fill="#FBBC05" d="M3.963 10.712A5.41 5.41 0 0 1 3.68 9c0-.595.102-1.173.283-1.712V4.956H.955A9 9 0 0 0 0 9c0 1.452.348 2.827.955 4.044l3.008-2.332Z"/><path fill="#EA4335" d="M9 3.578c1.322 0 2.508.454 3.44 1.346l2.582-2.581C13.463.891 11.426 0 9 0A9 9 0 0 0 .955 4.956l3.008 2.332C4.67 5.162 6.655 3.578 9 3.578Z"/></svg>Google でログイン</button>
         <p class="hint">引き継ぎ先でも同じアカウントを選んでください。共用端末では、使い終わったらログアウトしてください。</p></div>
         <div id="member" hidden><strong id="account"></strong><dl><dt>同期状態</dt><dd id="status" role="status"></dd><dt>最終同期</dt><dd id="last">未同期</dd></dl>
-        <div class="actions"><button id="sync" class="button button-primary">今すぐ同期する</button><button id="switch-account" class="button button-ghost" hidden>この端末を今のアカウントに切り替える</button><button id="logout" class="button button-ghost">ログアウト</button></div></div>
+        <div class="actions"><button id="sync" class="button button-primary">今すぐ同期する</button><button id="switch-account" class="button button-ghost" hidden>この端末を今のアカウントに切り替える</button></div></div>
         <p id="notice" role="status" aria-live="polite"></p>
       </section>
       <section id="merge" class="transfer-panel" hidden><h2>初回のデータ引き継ぎ</h2>
@@ -51,15 +51,16 @@
       <section id="reset" class="transfer-panel" hidden><h2>引き継ぎの再開</h2><p>クラウドデータが削除されたため、自動同期を停止しました。この端末の記録をどう扱うか選んでください。</p><div class="actions"><button id="reset-cloud" class="button button-ghost">クラウドの内容に合わせる</button><button id="reset-merge" class="button button-ghost">端末の記録も引き継ぐ</button></div></section>
       <section class="transfer-panel"><h2>引き継げるデータ</h2>
         <ul><li>学習アプリの解答履歴・学習日・保存問題</li><li>実戦演習の採点結果・中断した答案</li><li>用語の既読状態・お気に入り</li><li>保存した自作プログラム</li><li>Interactive Labで名前を付けて保存した作品</li></ul>
-        <p class="hint">編集中のプログラムやLabの途中状態、受験中の答案、出題条件は端末内に保存します。</p>
       </section>
       <details id="management" class="transfer-panel" hidden><summary>データ管理</summary>
-        <p>共用端末の記録だけを消す場合は、ログアウト時に「この端末からデータを削除する」を選んでください。</p>
-        <div class="actions"><button id="erase-cloud" class="button button-ghost">クラウド上のデータのみを削除</button><button id="erase-account" class="button button-ghost">StudyAtlasへの認証を削除</button></div>
+        <div class="actions management-actions">
+          <button id="logout-keep" class="button button-ghost">ログアウト（端末のデータを維持）</button>
+          <button id="logout-remove" class="button button-ghost">ログアウト（端末のデータを削除）</button>
+          <button id="erase-cloud" class="button button-ghost">クラウド上のデータのみを削除</button><button id="erase-account" class="button button-ghost">StudyAtlasへの認証を削除</button>
+        </div>
       </details>
       <p><a href="../privacy.html">プライバシーポリシー</a></p>
       <dialog id="confirm" aria-labelledby="dialog-title"><form method="dialog"><h2 id="dialog-title"></h2><p id="dialog-message"></p>
-        <fieldset id="device-choice" hidden><legend>この端末の学習データ</legend><label><input type="radio" name="device" id="keep" checked> この端末にデータを残す</label><label><input type="radio" name="device" id="remove"> この端末からデータを削除する（共用端末向け）</label></fieldset>
         <div class="actions"><button class="button button-ghost" value="cancel" autofocus>キャンセル</button><button id="dialog-ok" class="button button-primary" value="ok">実行する</button></div></form></dialog>
     </main>
 <footer class="site-footer">
