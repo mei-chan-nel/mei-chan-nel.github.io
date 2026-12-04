@@ -4,10 +4,6 @@
   padding: 1rem var(--atlas-gutter) 3rem;
   color: var(--atlas-ink);
 }
-.transfer-page > h1 {
-  font-size: clamp(1.8rem, 5vw, 2.6rem);
-  margin: 1.25rem 0 0.5rem;
-}
 .transfer-page p,
 .transfer-page li {
   line-height: 1.75;
