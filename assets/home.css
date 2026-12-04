@@ -98,6 +98,18 @@
 .icon-about { --icon-position: 80%; }
 .icon-help { --icon-position: 90%; }
 .icon-book { --icon-position: 100%; }
+.icon-transfer { position: relative; }
+.icon-transfer::before, .icon-transfer::after {
+  content: "";
+  position: absolute;
+  width: 1.25rem;
+  height: .55rem;
+  background: currentColor;
+  mask: none;
+  clip-path: polygon(0 40%, 79% 40%, 67% 15%, 74% 0, 100% 50%, 74% 100%, 67% 85%, 79% 60%, 0 60%);
+}
+.icon-transfer::before { top: .2rem; }
+.icon-transfer::after { bottom: .2rem; transform: rotate(180deg); }
 
 .home-misc-grid a.home-action-card {
   padding: .875rem 1rem;
@@ -141,6 +153,3 @@
   .home-action-grid, .home-misc-grid { grid-template-columns: 1fr; gap: .65rem; }
   .home-other-grid { gap: .5rem; }
 }
-
-.icon-transfer { font-size: 1.5rem; font-weight: 650; }
-.icon-transfer::before { display: none; }

@@ -132,6 +132,17 @@ async function run() {
         ["このサイトについて", "使い方", "データ引き継ぎ", "書籍案内"],
       );
       assert.equal(await p.locator(".home-transfer-card p").count(), 0);
+      const offsets = await p.locator(".home-other-card").evaluateAll((cards) =>
+        cards.map((card) => {
+          const icon = card
+            .querySelector(".home-action-icon")
+            .getBoundingClientRect();
+          const title = card.querySelector("h3").getBoundingClientRect();
+          return (icon.top + icon.bottom - title.top - title.bottom) / 2;
+        }),
+      );
+      assert.ok(offsets.every((offset) => Math.abs(offset) < 1));
+
       await p.locator(".home-transfer-card").click();
       await p.locator("#login").waitFor();
       assert.ok(
@@ -197,19 +208,34 @@ async function run() {
     );
     await b.goto(origin + "/data-transfer/");
     await status(b);
+    await b.setViewportSize({ width: 320, height: 812 });
     for (const page of [a, b]) {
       await page.locator("#management summary").click();
-      const sizes = await page.locator(".management-actions button").evaluateAll(
-        buttons => buttons.map(button => {
-          const {width, height} = button.getBoundingClientRect();
-          return [width, height];
-        }),
-      );
+      const sizes = await page
+        .locator(".management-actions button")
+        .evaluateAll((buttons) =>
+          buttons.map((button) => {
+            const { width, height, x, y } = button.getBoundingClientRect();
+            const label = document.createRange();
+            label.selectNodeContents(button);
+            const lines = new Set(
+              Array.from(label.getClientRects(), (rect) => rect.y),
+            );
+            return [width, height, x, y, lines.size];
+          }),
+        );
       assert.equal(sizes.length, 4);
       assert.ok(sizes[0][0] > 0 && sizes[0][1] > 0);
-      for (const [width, height] of sizes) {
+      for (const [i, [width, height, x, y, lines]] of sizes.entries()) {
+        assert.equal(
+          lines,
+          1,
+          `wrapped button ${i} at viewport ${page.viewportSize().width}`,
+        );
         assert.ok(Math.abs(width - sizes[0][0]) < 1);
         assert.ok(Math.abs(height - sizes[0][1]) < 1);
+        assert.equal(x, sizes[0][2]);
+        if (i) assert.ok(y >= sizes[i - 1][3] + sizes[i - 1][1]);
       }
     }
     await management(a, "#erase-cloud");

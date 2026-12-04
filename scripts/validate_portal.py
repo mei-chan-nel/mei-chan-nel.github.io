@@ -607,7 +607,7 @@ def main() -> int:
         errors.append("home-learning.js: safe question-history summary is missing or lecture state leaked")
     site_css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
     home_css = (ROOT / "assets" / "home.css").read_text(encoding="utf-8")
-    if 'href="./assets/home.css"' not in top_text:
+    if not re.search(r'href="\./assets/home\.css(?:\?[^"]*)?"', top_text):
         errors.append("index.html: missing home stylesheet")
     for marker in (".home-action-grid", ".home-action-heading", ".home-misc-grid"):
         if marker not in home_css:
