@@ -7,8 +7,7 @@ import {
   eraseCloud,
   switchAccount,
 } from "../assets/transfer/session.mjs";
-import { GROUPS, count } from "../assets/transfer/model.mjs";
-import { capture } from "../assets/transfer/local.mjs";
+import { GROUPS } from "../assets/transfer/model.mjs";
 const $ = (id) => document.getElementById(id);
 const labels = {
   learning: "解答履歴",
@@ -102,18 +101,6 @@ function render(s) {
   $("notice").textContent = foreign
     ? "この端末には前のアカウントの記録があります。前の記録を端末に残す場合はログアウトしてください。今のアカウントに切り替えると、この端末の前の記録を削除します。"
     : s.message || "";
-  $("counts").hidden = !member || foreign;
-  if (member && !foreign)
-    try {
-      const d = capture(localStorage);
-      $("counts").textContent =
-        "この端末の記録　" +
-        ["learning", "saved", "read", "exams", "programs"]
-          .map((g) => labels[g] + " " + count(g, d[g]) + "件")
-          .join(" ／ ");
-    } catch {
-      $("counts").hidden = true;
-    }
   for (const b of document.querySelectorAll(
     "#member button,#merge button,#management button,#reset button",
   ))
