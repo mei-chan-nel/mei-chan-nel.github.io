@@ -129,7 +129,7 @@ async function run() {
       await p.goto(origin + "/");
       assert.deepEqual(
         await p.locator(".home-other-grid h3").allTextContents(),
-        ["このサイトについて", "使い方", "データ引き継ぎ", "書籍案内"],
+        ["このサイトについて", "使い方", "データ同期", "書籍案内"],
       );
       assert.equal(await p.locator(".home-transfer-card p").count(), 0);
       const offsets = await p.locator(".home-other-card").evaluateAll((cards) =>
@@ -151,19 +151,28 @@ async function run() {
         ),
       );
     }
+    const specification = a.locator(".sync-specification");
+    assert.equal(
+      await specification.evaluate((details) => details.open),
+      false,
+    );
+    await specification.locator("summary").click();
+    assert.equal(await specification.locator("li").count(), 5);
+    assert.ok(await specification.locator("li").first().isVisible());
+    await specification.locator("summary").click();
     await write(a, key, record("101", 100));
     await login(a);
     await status(a);
     await write(b, key, record("00", 200));
     await login(b);
-    await status(b, "初回データ引き継ぎ未完了");
+    await status(b, "初回データ同期未完了");
     const initial = await manifest(a);
     await b.click("#cancel");
     await b.goto(origin + "/terms/");
     assert.deepEqual((await read(b, key)).q.q, record("00", 200).q.q);
     assert.deepEqual(await manifest(a), initial);
-    await b.goto(origin + "/data-transfer/");
-    await status(b, "初回データ引き継ぎ未完了");
+    await b.goto(origin + "/data-sync/");
+    await status(b, "初回データ同期未完了");
     await b.check("#advanced");
     const modes = b.locator('select[data-groups="learning"]');
     assert.equal(await modes.locator("option").count(), 4);
@@ -206,7 +215,7 @@ async function run() {
     assert.ok(
       Object.values((await read(a, terms)).terms).every((v) => !v.favorite),
     );
-    await b.goto(origin + "/data-transfer/");
+    await b.goto(origin + "/data-sync/");
     await status(b);
     await b.setViewportSize({ width: 320, height: 812 });
     for (const page of [a, b]) {

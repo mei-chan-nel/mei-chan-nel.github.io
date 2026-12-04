@@ -2,11 +2,11 @@
 <html lang="ja"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
-  <title>データ引き継ぎ｜情報Ⅰ Study Atlas</title>
+  <title>データ同期｜情報Ⅰ Study Atlas</title>
   <meta name="description" content="Googleアカウントで学習履歴や保存作品をスマートフォンとPCの間で引き継げます。">
     <meta name="theme-color" content="#102f35" />
     <meta property="og:type" content="website" /><meta property="og:locale" content="ja_JP" /><meta property="og:site_name" content="情報Ⅰ Study Atlas" />
-    <meta property="og:title" content="データ引き継ぎ｜情報Ⅰ Study Atlas" /><meta property="og:description" content="Google アカウントで学習記録や保存作品を端末間で引き継げます。" /><meta property="og:url" content="https://mei-chan-nel.com/data-transfer/" />
+    <meta property="og:title" content="データ同期｜情報Ⅰ Study Atlas" /><meta property="og:description" content="Google アカウントで学習記録や保存作品を端末間で引き継げます。" /><meta property="og:url" content="https://mei-chan-nel.com/data-sync/" />
     <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
     <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
     <meta property="og:image:type" content="image/png" />
@@ -16,7 +16,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
     <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
-  <link rel="canonical" href="https://mei-chan-nel.com/data-transfer/">
+  <link rel="canonical" href="https://mei-chan-nel.com/data-sync/">
   <link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="./transfer.css?v=20261204-single-column">
   <script src="../assets/site-header.js?v=20261101-nav-order" defer></script><script type="module" src="./page.mjs?v=20261204-management"></script>
@@ -31,25 +31,25 @@
       </div>
     </header>
     <main id="main-content" class="subpage transfer-page">
-      <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../">学習トップ</a><span aria-hidden="true">/</span><span aria-current="page">データ引き継ぎ</span></nav>
-      <h1 class="visually-hidden">データ引き継ぎ</h1>
+      <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../">学習トップ</a><span aria-hidden="true">/</span><span aria-current="page">データ同期</span></nav>
+      <h1 class="visually-hidden">データ同期</h1>
       <section class="transfer-panel"><h2>Google アカウント</h2>
         <div id="guest"><button id="login" class="google-login" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.205c0-.638-.057-1.252-.164-1.841H9v3.482h4.844a4.14 4.14 0 0 1-1.796 2.716v2.258h2.909c1.702-1.567 2.683-3.875 2.683-6.615Z"/><path fill="#34A853" d="M9 18c2.43 0 4.468-.806 5.957-2.18l-2.91-2.258c-.805.54-1.836.86-3.047.86-2.345 0-4.33-1.584-5.037-3.71H.955v2.332A9 9 0 0 0 9 18Z"/><path fill="#FBBC05" d="M3.963 10.712A5.41 5.41 0 0 1 3.68 9c0-.595.102-1.173.283-1.712V4.956H.955A9 9 0 0 0 0 9c0 1.452.348 2.827.955 4.044l3.008-2.332Z"/><path fill="#EA4335" d="M9 3.578c1.322 0 2.508.454 3.44 1.346l2.582-2.581C13.463.891 11.426 0 9 0A9 9 0 0 0 .955 4.956l3.008 2.332C4.67 5.162 6.655 3.578 9 3.578Z"/></svg>Google でログイン</button>
-        <p class="hint">引き継ぎ先でも同じアカウントを選んでください。</p></div>
+        <p class="hint">別の端末でも同じアカウントを選んでください。</p></div>
         <div id="member" hidden><strong id="account"></strong><dl><dt>同期状態</dt><dd id="status" role="status"></dd><dt>最終同期</dt><dd id="last">未同期</dd></dl>
         <div class="actions"><button id="sync" class="button button-primary">今すぐ同期する</button><button id="switch-account" class="button button-ghost" hidden>この端末を今のアカウントに切り替える</button></div></div>
         <p id="notice" role="status" aria-live="polite"></p>
       </section>
-      <section id="merge" class="transfer-panel" hidden><h2>初回のデータ引き継ぎ</h2>
-        <p>この端末とクラウドに異なるデータがあります。引き継ぎ方法を選んでください。</p>
-        <fieldset><legend>引き継ぎ方法</legend><label><input type="radio" name="mode" id="recommended" checked> デフォルトの設定（推奨）</label>
+      <section id="merge" class="transfer-panel" hidden><h2>初回のデータ同期</h2>
+        <p>この端末とクラウドに異なるデータがあります。同期方法を選んでください。</p>
+        <fieldset><legend>同期方法</legend><label><input type="radio" name="mode" id="recommended" checked> デフォルトの設定（推奨）</label>
           <p class="hint">解答履歴は問題ごとに解答回数が多い方を採用します。同数なら最終解答が新しい方、それも同じならクラウド側を使います。学習日は両方をまとめ、中断した演習は新しい方を残します。</p>
           <label><input type="radio" name="mode" id="advanced"> 詳細を自分で設定</label></fieldset>
         <div id="choices" hidden></div><p class="hint">確定すると選んだ方法で端末とクラウドを更新します。採用されなかった履歴や置き換えたデータは復元できません。</p>
-        <div class="actions"><button id="accept" class="button button-primary">この内容で引き継ぐ</button><button id="cancel" class="button button-ghost">キャンセル</button></div>
+        <div class="actions"><button id="accept" class="button button-primary">この内容で同期する</button><button id="cancel" class="button button-ghost">キャンセル</button></div>
       </section>
-      <section id="reset" class="transfer-panel" hidden><h2>引き継ぎの再開</h2><p>クラウドデータが削除されたため、自動同期を停止しました。この端末の記録をどう扱うか選んでください。</p><div class="actions"><button id="reset-cloud" class="button button-ghost">クラウドの内容に合わせる</button><button id="reset-merge" class="button button-ghost">端末の記録も引き継ぐ</button></div></section>
-      <section class="transfer-panel"><h2>引き継げるデータ</h2>
+      <section id="reset" class="transfer-panel" hidden><h2>同期の再開</h2><p>クラウドデータが削除されたため、自動同期を停止しました。この端末の記録をどう扱うか選んでください。</p><div class="actions"><button id="reset-cloud" class="button button-ghost">クラウドの内容に合わせる</button><button id="reset-merge" class="button button-ghost">端末の記録も同期する</button></div></section>
+      <section class="transfer-panel"><h2>同期できるデータ</h2>
         <ul><li>学習アプリの解答履歴・学習日・保存問題</li><li>実戦演習の採点結果・中断した答案</li><li>用語の既読状態・お気に入り</li><li>保存した自作プログラム</li><li>Interactive Labで名前を付けて保存した作品</li></ul>
       </section>
       <details id="management" class="transfer-panel" hidden><summary>データ管理</summary>
@@ -58,6 +58,16 @@
           <button id="logout-remove" class="button button-ghost">ログアウト（端末のデータを削除）</button>
           <button id="erase-cloud" class="button button-ghost">クラウド上のデータのみを削除</button><button id="erase-account" class="button button-ghost">StudyAtlasへの認証を削除</button>
         </div>
+      </details>
+      <details class="sync-specification">
+        <summary>同期の詳しい仕様</summary>
+        <ul>
+          <li><strong>初回の同期</strong>　端末とクラウドの片方にだけデータがある場合は、その記録を同期します。両方に異なる記録がある場合は、方法を選んで確定するまで同期を保留します。</li>
+          <li><strong>履歴が異なる場合</strong>　推奨設定では、問題ごとに解答回数が多い履歴を使います。同数なら最後の解答が新しい方、日時も同じならクラウド側を使います。学習日は両方をまとめ、同じ実戦演習の中断は新しい方を優先します。保存した作品を両方で変更した場合は、別々の作品として残します。</li>
+          <li><strong>同期のタイミング</strong>　学習アプリの記録は、画面の切り替えや結果表示のとき、または学習中に約2分間隔で同期します。用語の既読やお気に入り、作品の名前付き保存、実戦演習の中断や採点は、操作に応じて同期します。「今すぐ同期する」で、同期対象すべての更新を確認できます。</li>
+          <li><strong>通信が途切れた場合</strong>　学習は続けられます。変更は端末に保存し、通信が戻ったときや次回アクセスしたときに同期します。同期状態と最終同期はGoogle アカウント欄で確認できます。</li>
+          <li><strong>上書きと削除</strong>　上書きや削除で失った記録は、同期機能から復元できません。クラウド上のデータのみを削除すると自動同期は止まり、端末の記録は残ります。</li>
+        </ul>
       </details>
       <p><a href="../privacy.html">プライバシーポリシー</a></p>
       <dialog id="confirm" aria-labelledby="dialog-title"><form method="dialog"><h2 id="dialog-title"></h2><p id="dialog-message"></p>
@@ -88,5 +98,5 @@
       </div>
       <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
     </footer>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"データ引き継ぎ","item":"https://mei-chan-nel.com/data-transfer/"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"データ同期","item":"https://mei-chan-nel.com/data-sync/"}]}</script>
 </body></html>

@@ -1,8 +1,8 @@
-# Googleログインとデータ引き継ぎ
+# Googleログインとデータ同期
 
 ## 利用方法
 
-トップページの「その他」で「使い方」と「書籍案内」の間にある「データ引き継ぎ」から開く。公開時のURLは `https://mei-chan-nel.com/data-transfer/`。
+トップページの「その他」で「使い方」と「書籍案内」の間にある「データ同期」から開く。公開時のURLは `https://mei-chan-nel.com/data-sync/`。
 
 ログインは任意。初めて使う人はそのまま学習できる。引き継ぐ人は専用ページでGoogle アカウントを選び、別の端末でも同じアカウントを使う。専用ページにアカウント表示、同期状態と最終同期時刻、手動同期、初回統合、ログアウト、クラウドデータ削除、Study Atlasの認証アカウント削除、プライバシーポリシーへのリンクをまとめた。
 
@@ -108,7 +108,7 @@ node scripts/data-transfer-browser.cjs
 
 | 対象 | ファイル |
 | --- | --- |
-| 入口・専用ページ・プライバシー | ポータルの `index.html`、`assets/home.css`、`data-transfer/`、`privacy.html` |
+| 入口・専用ページ・プライバシー | ポータルの `index.html`、`assets/home.css`、`data-sync/`、`privacy.html` |
 | ログイン・保存形式・統合・Firestore | ポータルの `assets/transfer/`、`firebase.json`、`firestore.rules`、`firestore.indexes.json` |
 | 通常ページからの同期 | ポータルの `assets/site-header.js`、`assets/term-*.js`、`mock-exams/app.mjs`・`engine/`、対象Labの `documents.mjs`、Studioの `projects/program-trace-studio/src/storage.ts` とビルド済みファイル |
 | 解答記録・画面遷移 | `info1-quiz-app` の `app/learning-record.js`、`app/app.js`、`app/index.html` |

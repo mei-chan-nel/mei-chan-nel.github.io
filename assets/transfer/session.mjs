@@ -12,7 +12,7 @@ import { synchronize, state } from "./sync.mjs";
 import { GROUPS, INTERVAL, RECHECK, groupsFor } from "./model.mjs";
 import { clearDevice } from "./local.mjs";
 
-const manager = location.pathname.includes("/data-transfer/"),
+const manager = location.pathname.includes("/data-sync/"),
   scope = groupsFor(location.pathname);
 const listeners = new Set();
 let services,
@@ -46,7 +46,7 @@ function message(e) {
 }
 function lock(fn) {
   if (!navigator.locks)
-    throw Error("データ引き継ぎにはHTTPSとWeb Locks対応のブラウザが必要です。");
+    throw Error("データ同期にはHTTPSとWeb Locks対応のブラウザが必要です。");
   return navigator.locks.request("study-atlas-transfer", fn);
 }
 function context() {

@@ -25,8 +25,8 @@ const states = {
   pending: "未同期のデータあり",
   offline: "オフライン・端末内に保存済み",
   error: "同期失敗",
-  initial: "初回データ引き継ぎ未完了",
-  choice: "初回データ引き継ぎ未完了",
+  initial: "初回データ同期未完了",
+  choice: "初回データ同期未完了",
   foreign: "アカウントの切り替え待ち",
   reset: "クラウド削除後・自動同期停止中",
 };
@@ -173,7 +173,7 @@ $("cancel").onclick = () => {
   canceled = true;
   $("merge").hidden = true;
   $("notice").textContent =
-    "引き継ぎを保留しました。「今すぐ同期する」から再開できます。";
+    "同期を保留しました。「今すぐ同期する」から再開できます。";
 };
 function logoutWith(erase) {
   return run(async () => {
@@ -227,7 +227,7 @@ for (const mode of ["cloud", "merge"])
   $("reset-" + mode).onclick = run(async () => {
     if (
       await ask(
-        "引き継ぎを再開",
+        "同期を再開",
         mode === "cloud"
           ? "この端末の記録を現在のクラウドの内容に置き換えます。"
           : "この端末の記録をクラウドに再登録します。",

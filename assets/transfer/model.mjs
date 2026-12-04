@@ -39,7 +39,7 @@ export async function digest(s) {
   ).join("");
 }
 export function groupsFor(path) {
-  if (path.includes("/data-transfer/")) return GROUPS;
+  if (path.includes("/data-sync/")) return GROUPS;
   if (path.includes("/terms/")) return ["read", "favorite", "learning"];
   if (/\/(app|question-map)\//.test(path)) return ["learning", "days", "saved"];
   if (path.includes("/mock-exams/")) return ["exams", "pauses"];
