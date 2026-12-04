@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    match /users/{uid} {
+      allow get, delete: if owner(uid);
+      allow create, update: if owner(uid)
+        && request.resource.data.keys().hasOnly(['v','generation','heads'])
+        && request.resource.data.v == 1 && request.resource.data.generation is string
+        && request.resource.data.generation.size() == 36 && request.resource.data.heads is map
+        && request.resource.data.heads.size() <= 490;
+      match /blocks/{id} {
+        allow get, delete: if owner(uid);
+        allow create, update: if owner(uid)
+          && id.matches('(learning|days|saved|read|favorite|exams|pauses|programs|circuit|flow|cpu)-[0-9]{1,2}[ab]*')
+          && request.resource.data.keys().hasOnly(['body'])
+          && request.resource.data.body is bytes && request.resource.data.body.size() <= 720000
+          && id in getAfter(/databases/$(database)/documents/users/$(uid)).data.heads;
+      }
+    }
+  }
+}

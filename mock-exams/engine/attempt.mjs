@@ -1,3 +1,4 @@
+import { checkpoint, preservePendingPause } from "./checkpoint.mjs";
 import { grade } from "./scoring.mjs";
 import { mergeDelivery, recoverDelivery } from "./delivery.mjs";
 export const compatibleVersion = (id, version) =>
@@ -35,6 +36,10 @@ export function pause(a, now = Date.now()) {
   a.updatedAt = now;
 }
 export function resume(a, show = false, now = Date.now()) {
+  if (a.status === "graded") {
+    a.gradeUpdatedAt = a.updatedAt;
+    a.gradeElapsedMs = a.elapsedMs;
+  }
   a.startedAt = now;
   a.status = "active";
   a.showCorrectness = show;
@@ -42,6 +47,10 @@ export function resume(a, show = false, now = Date.now()) {
 }
 export function submit(exam, a, now = Date.now()) {
   pause(a, now);
+  delete a.gradeUpdatedAt;
+  delete a.gradeElapsedMs;
+  delete a.gradeBeforeExtension;
+  delete a.localOnlyPause;
   a.gradingKind = "final";
   a.review = null;
   a.gradedAnswers = structuredClone(a.answers);
@@ -114,7 +123,10 @@ export class AttemptStore {
   }
   save(a) {
     const key = PREFIX + "attempt:" + a.id;
+    if (globalThis.StudyAtlasChanges?.writable() === false) throw Error("ページを開き直してください。");
     const previous = this.load(a.id);
+    if (previous?.status === "paused" && a.status === "active")
+      preservePendingPause(previous);
     if (previous?.isSample) a.isSample = true;
     if (previous?.discardedAt) {
       a.discardedAt = previous.discardedAt;
@@ -157,6 +169,7 @@ export class AttemptStore {
     a.startedAt = null;
     a.status = "paused";
     this.save(a);
+    checkpoint(a);
   }
 }
 export function restoreAttempt(exam, raw) {
@@ -234,6 +247,11 @@ export function restoreAttempt(exam, raw) {
     review: null,
     gradingKind: raw.gradingKind === "interim" ? "interim" : "final",
   };
+  if (a.sectionIds.includes(raw.resumeSectionId)) a.resumeSectionId = raw.resumeSectionId;
+  if (Number.isFinite(raw.gradeUpdatedAt)) a.gradeUpdatedAt = raw.gradeUpdatedAt;
+  if (Number.isFinite(raw.gradeElapsedMs)) a.gradeElapsedMs = raw.gradeElapsedMs;
+  if (raw.gradeBeforeExtension) a.gradeBeforeExtension = true;
+  if (raw.localOnlyPause) a.localOnlyPause = true;
   if (raw.isSample === true) a.isSample = true;
   if (raw.result) {
     a.gradedAnswers = checkAnswers(

@@ -1,0 +1,25 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "blocks",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "users",
+      "fieldPath": "heads",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "users",
+      "fieldPath": "generation",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "users",
+      "fieldPath": "v",
+      "indexes": []
+    }
+  ]
+}

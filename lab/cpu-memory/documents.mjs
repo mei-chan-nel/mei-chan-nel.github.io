@@ -66,15 +66,19 @@ export function saveProgram(storage, document, id) {
     updatedAt: Date.now(),
     document: value,
   };
+  if (globalThis.StudyAtlasChanges?.writable() === false) throw Error("ページを開き直してください。");
   storage.setItem(
     SAVED_KEY,
     JSON.stringify([record, ...records.filter((r) => r.id !== record.id)]),
   );
+  globalThis.StudyAtlasChanges?.mark("cpu", record.id, "put", {base: old?.updatedAt ?? null});
   return copy(record);
 }
 export function removeProgram(storage, id) {
+  if (globalThis.StudyAtlasChanges?.writable() === false) throw Error("ページを開き直してください。");
   storage.setItem(
     SAVED_KEY,
     JSON.stringify(readPrograms(storage).filter((r) => r.id !== id)),
   );
+  globalThis.StudyAtlasChanges?.mark("cpu", id, "delete");
 }

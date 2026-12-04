@@ -162,6 +162,7 @@ export class CircuitStorage {
   }
   put(key, value) {
     try {
+      if (globalThis.StudyAtlasChanges?.writable() === false) throw Error("ページを開き直してください。");
       this.storage.setItem(key, value);
     } catch {
       throw new Error(
@@ -289,6 +290,7 @@ export class CircuitStorage {
         record,
       ]),
     );
+    globalThis.StudyAtlasChanges?.mark("circuit", record.id, "put", {base: existing?.updatedAt ?? null});
     return record;
   }
   remove(id) {
@@ -296,5 +298,6 @@ export class CircuitStorage {
       SAVED_KEY,
       JSON.stringify(this.list().filter((item) => item.id !== id)),
     );
+    globalThis.StudyAtlasChanges?.mark("circuit", id, "delete");
   }
 }

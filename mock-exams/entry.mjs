@@ -1,4 +1,5 @@
 // Catalog only: exam data, grading, history tables and reading UI load on demand.
+import "../assets/transfer/changes.mjs";
 import { bindHeaderScroll, mountCompactNav } from "../assets/atlas-compact-nav.mjs";
 import { AttemptStore } from "./engine/attempt.mjs";
 import {
@@ -63,6 +64,9 @@ function render() {
     onError: notify,
   });
 }
+window.addEventListener("atlas:applied", event => {
+  if (event.detail.some(g => g === "exams" || g === "pauses")) render();
+});
 if (location.hash) launch();
 else {
   // Fresh visits start with the catalog defaults. The full app handles in-page navigation.

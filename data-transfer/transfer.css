@@ -1,0 +1,108 @@
+.transfer-page {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1rem var(--atlas-gutter) 3rem;
+  color: var(--atlas-ink);
+}
+.transfer-page > h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  margin: 1.25rem 0 0.5rem;
+}
+.transfer-page p,
+.transfer-page li {
+  line-height: 1.75;
+}
+.transfer-panel {
+  background: var(--atlas-surface);
+  border: 1px solid var(--atlas-line);
+  border-radius: var(--atlas-radius);
+  padding: clamp(1rem, 3vw, 1.6rem);
+  margin: 1rem 0;
+}
+.transfer-panel h2,
+.transfer-page dialog h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.75rem;
+}
+.transfer-page .hint {
+  font-size: 0.9rem;
+  color: var(--atlas-muted);
+}
+.transfer-page [hidden] {
+  display: none !important;
+}
+.transfer-page .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+.transfer-page button {
+  cursor: pointer;
+  min-height: 44px;
+  font: inherit;
+}
+.transfer-page button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+.google-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #747775;
+  border-radius: 4px;
+  background: white;
+  padding: 0 12px;
+  color: #1f1f1f;
+  font-weight: 500;
+}
+.google-login:hover {
+  background: #f8fafd;
+}
+.transfer-panel dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.3rem 1rem;
+  background: var(--atlas-soft);
+  padding: 0.7rem 1rem;
+}
+.transfer-panel dd {
+  margin: 0;
+}
+#account {
+  overflow-wrap: anywhere;
+}
+.transfer-page fieldset {
+  border: 1px solid var(--atlas-line);
+  border-radius: 0.5rem;
+  padding: 0.6rem 1rem;
+}
+.transfer-page label {
+  display: block;
+  padding: 0.4rem 0;
+}
+.transfer-page select {
+  display: block;
+  min-height: 44px;
+  width: 100%;
+  max-width: 100%;
+  font: inherit;
+}
+.transfer-page summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.transfer-page dialog {
+  max-width: min(31rem, 92vw);
+  border: 1px solid var(--atlas-line);
+  border-radius: var(--atlas-radius);
+  padding: 1.25rem;
+  color: var(--atlas-ink);
+}
+.transfer-page dialog::backdrop {
+  background: rgb(13 34 51 / 0.48);
+}
+.transfer-page :is(#notice, #counts):empty {
+  display: none;
+}

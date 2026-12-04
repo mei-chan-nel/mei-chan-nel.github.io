@@ -585,7 +585,7 @@ def main() -> int:
         errors.append("index.html: other content section is missing")
     else:
         misc_text = misc_match.group(1)
-        expected_misc = ("このサイトについて", "使い方", "書籍案内")
+        expected_misc = ("このサイトについて", "使い方", "データ引き継ぎ", "書籍案内")
         misc_positions = [misc_text.find(f"<h3>{label}</h3>") for label in expected_misc]
         if any(position < 0 for position in misc_positions) or misc_positions != sorted(misc_positions):
             errors.append("index.html: other content cards are missing or out of order")
@@ -636,7 +636,7 @@ def main() -> int:
     if len(sitemap_urls) != len(set(sitemap_urls)):
         errors.append("sitemap.xml contains duplicate URLs")
     expected_portal_paths = [
-        "index.html", "study-guide.html", "about.html", "privacy.html", "sitemap.html", "terms/index.html", "books/index.html",
+        "index.html", "study-guide.html", "data-transfer/index.html", "about.html", "privacy.html", "sitemap.html", "terms/index.html", "books/index.html",
         *lecture_page_paths(),
         "program-trace/index.html", "mock-exams/index.html", "program-trace/studio/index.html", "program-trace/studio/guide.html",
         "lab/index.html", "lab/cpu-memory/index.html", "lab/os-work/index.html", "lab/crypto-communication/index.html", "lab/color-vision/index.html", "lab/thinking-tools/index.html", "lab/radix-conversion/index.html", "lab/digital-image/index.html", "lab/image-compression/index.html", "lab/digital-audio/index.html", "lab/logic-circuit/index.html", "lab/flowchart/index.html", "lab/packet-routing/index.html", "lab/relational-database/index.html", "lab/question-map/index.html",

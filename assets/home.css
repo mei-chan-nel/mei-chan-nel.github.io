@@ -141,3 +141,7 @@
   .home-action-grid, .home-misc-grid { grid-template-columns: 1fr; gap: .65rem; }
   .home-other-grid { gap: .5rem; }
 }
+
+.home-transfer-card p { margin: .2rem 0 0; color: var(--atlas-muted); font-size: .8rem; line-height: 1.5; }
+.icon-transfer { font-size: 1.5rem; font-weight: 650; }
+.icon-transfer::before { display: none; }

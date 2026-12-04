@@ -184,9 +184,16 @@
     function update(tag, transform) {
       const states = read();
       const state = { read: false, favorite: false, time: 0, reach: 0, coverage: [], ...states[tag] };
+      const previous = { read: !!state.read, favorite: !!state.favorite };
       transform(state);
       memory = { ...states, [tag]: state };
-      try { storage.setItem(CONFIG.storageKey, JSON.stringify({ v: 1, terms: memory })); failed = false; }
+      try {
+        if (globalThis.StudyAtlasChanges?.writable() === false) return state;
+        storage.setItem(CONFIG.storageKey, JSON.stringify({ v: 1, terms: memory }));
+        failed = false;
+        for (const field of ["read", "favorite"]) if (previous[field] !== !!state[field])
+          globalThis.StudyAtlasChanges?.mark(field, tag, state[field] ? "put" : "delete");
+      }
       catch (_) { failed = true; onError(); }
       return state;
     }

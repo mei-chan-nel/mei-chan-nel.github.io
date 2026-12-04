@@ -15,6 +15,8 @@ export class ProgramStorage {
         }
     }
     put(key, value) {
+        if (globalThis.window?.StudyAtlasChanges?.writable() === false)
+            throw new StudioError('ページを開き直してください。');
         try {
             this.storage.setItem(PREFIX + key, value);
         }
@@ -62,7 +64,11 @@ export class ProgramStorage {
             throw new StudioError('名前付き保存は100件までです。不要なものを削除するか、ファイルに書き出してください。');
         const record = { id: existing?.id ?? crypto.randomUUID(), updatedAt: Date.now(), draft: validateDraft(draft) };
         this.put('saved', JSON.stringify([...records.filter(item => item.id !== record.id), record]));
+        globalThis.window?.StudyAtlasChanges?.mark('programs', record.id, 'put', { base: existing?.updatedAt ?? null });
         return record;
     }
-    remove(id) { this.put('saved', JSON.stringify(this.list().filter(item => item.id !== id))); }
+    remove(id) {
+        this.put('saved', JSON.stringify(this.list().filter(item => item.id !== id)));
+        globalThis.window?.StudyAtlasChanges?.mark('programs', id, 'delete');
+    }
 }

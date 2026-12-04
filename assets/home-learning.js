@@ -30,11 +30,20 @@
   const summaryNode = document.querySelector("[data-home-app-summary]");
   if (!summaryNode) return;
 
-  try {
-    const record = JSON.parse(localStorage.getItem(learningStorageKey) || "null");
-    const summary = summarizeQuestionRecord(record);
-    summaryNode.textContent = summary?.summary || "学習履歴はこのブラウザに保存されます";
-  } catch (_error) {
-    summaryNode.textContent = "学習履歴はこのブラウザに保存されます";
+  function refresh() {
+    try {
+      const record = JSON.parse(localStorage.getItem(learningStorageKey) || "null");
+      const summary = summarizeQuestionRecord(record);
+      summaryNode.textContent = summary?.summary || "学習履歴はこのブラウザに保存されます";
+    } catch (_error) {
+      summaryNode.textContent = "学習履歴はこのブラウザに保存されます";
+    }
   }
+  refresh();
+  window.addEventListener?.("atlas:applied", event => {
+    if (event.detail.includes("learning")) refresh();
+  });
+  window.addEventListener?.("storage", event => {
+    if (!event.key || event.key === learningStorageKey) refresh();
+  });
 })();

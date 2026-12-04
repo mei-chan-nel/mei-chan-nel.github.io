@@ -40,6 +40,7 @@ def read_portal_urls() -> list[str]:
     paths = [
         "index.html",
         "study-guide.html",
+        "data-transfer/index.html",
         "about.html",
         "privacy.html",
         "sitemap.html",

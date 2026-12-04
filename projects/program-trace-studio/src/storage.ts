@@ -1,6 +1,11 @@
 import { validateDraft } from './documents.js';
 import { LIMITS, StudioError } from './errors.js';
 import type { Draft } from './types.js';
+declare global {
+  interface Window {
+    StudyAtlasChanges?: { mark(group: string, key: string, action?: string, extra?: {base?: number|null}): void; writable(): boolean }
+  }
+}
 const PREFIX = 'mei-program-studio:v1:';
 export interface SavedProgram { id: string; updatedAt: number; draft: Draft }
 export class ProgramStorage {
@@ -9,6 +14,7 @@ export class ProgramStorage {
     try { return this.storage.getItem(PREFIX + key); } catch { throw new StudioError('このブラウザではローカル保存を利用できません。ファイルに書き出して保存してください。'); }
   }
   private put(key: string, value: string): void {
+    if (globalThis.window?.StudyAtlasChanges?.writable() === false) throw new StudioError('ページを開き直してください。');
     try { this.storage.setItem(PREFIX + key, value); } catch { throw new StudioError('ブラウザに保存できませんでした。保存容量・設定を確認するか、ファイルに書き出してください。'); }
   }
   draft(): Draft | null {
@@ -36,7 +42,11 @@ export class ProgramStorage {
     if (!existing && records.length >= 100) throw new StudioError('名前付き保存は100件までです。不要なものを削除するか、ファイルに書き出してください。');
     const record: SavedProgram = { id: existing?.id ?? crypto.randomUUID(), updatedAt: Date.now(), draft: validateDraft(draft) };
     this.put('saved', JSON.stringify([...records.filter(item => item.id !== record.id), record]));
+    globalThis.window?.StudyAtlasChanges?.mark('programs', record.id, 'put', {base: existing?.updatedAt ?? null});
     return record;
   }
-  remove(id: string): void { this.put('saved', JSON.stringify(this.list().filter(item => item.id !== id))); }
+  remove(id: string): void {
+    this.put('saved', JSON.stringify(this.list().filter(item => item.id !== id)));
+    globalThis.window?.StudyAtlasChanges?.mark('programs', id, 'delete');
+  }
 }

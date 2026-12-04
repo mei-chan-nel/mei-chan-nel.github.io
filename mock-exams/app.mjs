@@ -1,3 +1,4 @@
+import { checkpoint } from "./engine/checkpoint.mjs";
 import { defaultCatalogView, renderCatalogContents } from "./ui/catalog-page.mjs?v=20261120-mobile-confirm";
 import {
   grade,
@@ -433,10 +434,13 @@ function persist() {
     return false;
   }
 }
-function pauseActiveAttempt(reportPause = false) {
+function pauseActiveAttempt(reportPause = false, transfer = true) {
   if (attempt?.status !== "active" || reviewing || readingMode) return false;
   pause(attempt);
-  persist();
+  attempt.resumeSectionId = sectionId;
+  if (transfer) delete attempt.localOnlyPause;
+  else attempt.localOnlyPause = true;
+  if (persist() && transfer) checkpoint(attempt);
   if (reportPause) trackExamAction("pause", exam, attempt, "ungraded");
   return true;
 }
@@ -747,7 +751,7 @@ async function openAttempt(id, action = "result", scope = null) {
   reviewing = false;
   solution = false;
   readingMode = false;
-  sectionId = scope || navigationContext.scopeSectionId || a.sectionIds[0];
+  sectionId = scope || navigationContext.scopeSectionId || (action === "resume" && attempt.resumeSectionId) || a.sectionIds[0];
   if (attempt.result && action === "review") openReview();
   else if (attempt.result && action === "resume" && isInterrupted(attempt))
     resumeGraded();
@@ -903,8 +907,7 @@ function renderWorkspace() {
     $(".book-nav").append(
       button("採点結果", () => {
         if (attempt.status === "active" && !reviewing) {
-          pause(attempt);
-          persist();
+          pauseActiveAttempt();
         }
         renderResults();
       }),
@@ -1376,7 +1379,7 @@ function doGrade(kind = "final") {
   if ($("#answer-dialog").open) $("#answer-dialog").close();
   submit(exam, attempt);
   attempt.gradingKind = kind === "interim" ? "interim" : "final";
-  persist();
+  if (persist()) checkpoint(attempt);
   trackExamAction(
     "grade",
     exam,
@@ -1427,14 +1430,20 @@ window.addEventListener("pageshow", (event) => {
   )
     restoreNavigation(state).catch(() => leave());
 });
+let traversingHistory = false;
+window.navigation?.addEventListener("navigate", event => {
+  traversingHistory = event.navigationType === "traverse" && !event.destination.sameDocument;
+});
 window.addEventListener("pagehide", () => {
   documentLeaving = true;
   if (attempt?.mode === "timed") {
-    if (pauseActiveAttempt(true)) {
+    if (pauseActiveAttempt(true, traversingHistory)) {
       releaseLock?.();
       releaseLock = null;
     }
-  } else if (attempt?.status === "active" && !reviewing && !readingMode) persist();
+  } else if (traversingHistory) pauseActiveAttempt();
+  else if (attempt?.status === "active" && !reviewing && !readingMode) persist();
+  traversingHistory = false;
   const current = window.history.state?.studyAtlasMock;
   if (current) {
     const saved = {
@@ -1687,10 +1696,11 @@ function resumeGraded() {
       [
         "時間制限を外して同じ受験を続ける",
         () => {
+          resume(attempt, false);
+          attempt.gradeBeforeExtension = true;
           attempt.continuedAfterDeadline = true;
           attempt.originalMode ||= attempt.mode;
           attempt.mode = "untimed";
-          resume(attempt, false);
           persist();
           renderWorkspace();
         },
@@ -1702,6 +1712,11 @@ function resumeGraded() {
     renderWorkspace();
   }
 }
+window.addEventListener("atlas:applied", event => {
+  if (!event.detail.some(g => g === "exams" || g === "pauses")) return;
+  if (document.body.dataset.view === "history") renderHistory();
+  else if (document.body.dataset.view === "catalog") renderCatalog();
+});
 export async function initializeApp({ entries, view, action } = {}) {
   try {
     catalog =

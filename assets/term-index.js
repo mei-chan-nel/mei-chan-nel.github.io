@@ -197,6 +197,9 @@
     render();
     if (view === "recommended") void ensureRecommendations();
   };
+  window.addEventListener("atlas:applied", event => {
+    if (event.detail.some(g => ["read", "favorite", "learning"].includes(g))) refresh();
+  });
   window.addEventListener("storage", (event) => {
     if (event.key === null || [CONFIG.storageKey, CONFIG.learningKey, CONFIG.legacyLearningKey].includes(event.key)) refresh();
   });

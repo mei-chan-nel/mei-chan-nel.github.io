@@ -1,4 +1,5 @@
 // Lab pages keep their static navigation and independent canvas layout.
+import "../assets/transfer/changes.mjs";
 import { bindHeaderScroll, mountCompactNav } from "../assets/atlas-compact-nav.mjs";
 
 const header = document.querySelector(".site-header");

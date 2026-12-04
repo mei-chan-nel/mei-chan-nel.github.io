@@ -149,6 +149,7 @@ export class FlowStorage {
     };
   }
   saveDraft(d, id, baseline) {
+    if (globalThis.StudyAtlasChanges?.writable() === false) throw Error("ページを開き直してください。");
     this.storage.setItem(
       DRAFT_KEY,
       JSON.stringify({
@@ -186,15 +187,20 @@ export class FlowStorage {
       document: validateDocument(d),
     };
     const index = list.findIndex((r) => r.id === record.id);
+    const previousUpdate = list[index]?.updated;
     if (index < 0) list.push(record);
     else list[index] = record;
+    if (globalThis.StudyAtlasChanges?.writable() === false) throw Error("ページを開き直してください。");
     this.storage.setItem(SAVED_KEY, JSON.stringify(list));
+    globalThis.StudyAtlasChanges?.mark("flow", record.id, "put", {base: previousUpdate ?? null});
     return record;
   }
   remove(id) {
+    if (globalThis.StudyAtlasChanges?.writable() === false) throw Error("ページを開き直してください。");
     this.storage.setItem(
       SAVED_KEY,
       JSON.stringify(this.list().filter((r) => r.id !== id)),
     );
+    globalThis.StudyAtlasChanges?.mark("flow", id, "delete");
   }
 }

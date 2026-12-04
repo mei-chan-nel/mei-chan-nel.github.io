@@ -135,6 +135,9 @@ export function createTermTools({ stream, registry, model, store, storage, initi
       progress.toggleFavorite(tag);
     }
   }, { signal });
+  window.addEventListener("atlas:applied", event => {
+    if (event.detail.some(g => ["read", "favorite", "learning"].includes(g))) reload();
+  }, { signal });
   window.addEventListener("storage", (event) => {
     if (event.storageArea === localStorage && [null, model.CONFIG.storageKey,
       model.CONFIG.learningKey, model.CONFIG.legacyLearningKey].includes(event.key)) reload();
@@ -180,6 +183,7 @@ export function createTermTools({ stream, registry, model, store, storage, initi
     mount(article) {
       const node = article.element.querySelector("[data-term-page-state]");
       if (node) {
+        if (!controls.size) window.dispatchEvent(new CustomEvent("atlas:scope", {detail: ["read", "favorite", "learning"]}));
         node.dataset.termPageState = article.key;
         controls.add(node);
         render(node);

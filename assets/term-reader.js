@@ -21,6 +21,9 @@
     if (event.target.closest("[data-term-favorite]")) render(controls, tag, store.toggleFavorite(tag));
   }
 
+  window.addEventListener("atlas:applied", event => {
+    if (event.detail.some(g => g === "read" || g === "favorite")) render(controls, tag, store.reload()[tag]);
+  });
   const saved = store.read()[tag];
   controls.addEventListener("click", onPreference);
   render(controls, tag, saved?.manualUnread ? store.beginReading(tag) : saved);

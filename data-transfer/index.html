@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+  <title>データ引き継ぎ｜情報Ⅰ Study Atlas</title>
+  <meta name="description" content="Googleアカウントで学習履歴や保存作品をスマートフォンとPCの間で引き継げます。">
+    <meta name="theme-color" content="#102f35" />
+    <meta property="og:type" content="website" /><meta property="og:locale" content="ja_JP" /><meta property="og:site_name" content="情報Ⅰ Study Atlas" />
+    <meta property="og:title" content="データ引き継ぎ｜情報Ⅰ Study Atlas" /><meta property="og:description" content="Google アカウントで学習記録や保存作品を端末間で引き継げます。" /><meta property="og:url" content="https://mei-chan-nel.com/data-transfer/" />
+    <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1734" />
+    <meta property="og:image:height" content="907" />
+    <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
+  <link rel="canonical" href="https://mei-chan-nel.com/data-transfer/">
+  <link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="./transfer.css">
+  <script src="../assets/site-header.js?v=20261101-nav-order" defer></script><script type="module" src="./page.mjs"></script>
+</head><body><a class="skip-link" href="#main-content">本文へ移動</a>
+<header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../">
+          <span class="brand-mark" aria-hidden="true">I</span>
+          <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+        </a>
+        <nav class="global-nav" aria-label="メインナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="../archive/">解説動画</a><a href="../LectureNote/">講義ノート</a></nav>
+      </div>
+    </header>
+    <main id="main-content" class="subpage transfer-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../">学習トップ</a><span aria-hidden="true">/</span><span aria-current="page">データ引き継ぎ</span></nav>
+      <h1>データ引き継ぎ</h1>
+      <p>Google アカウントでログインすると、学習履歴や保存済みデータをスマートフォンやPCなどの端末間で引き継げます。すべての教材はログインせずに使えます。</p>
+      <section class="transfer-panel"><h2>Google アカウント</h2>
+        <div id="guest"><button id="login" class="google-login" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.205c0-.638-.057-1.252-.164-1.841H9v3.482h4.844a4.14 4.14 0 0 1-1.796 2.716v2.258h2.909c1.702-1.567 2.683-3.875 2.683-6.615Z"/><path fill="#34A853" d="M9 18c2.43 0 4.468-.806 5.957-2.18l-2.91-2.258c-.805.54-1.836.86-3.047.86-2.345 0-4.33-1.584-5.037-3.71H.955v2.332A9 9 0 0 0 9 18Z"/><path fill="#FBBC05" d="M3.963 10.712A5.41 5.41 0 0 1 3.68 9c0-.595.102-1.173.283-1.712V4.956H.955A9 9 0 0 0 0 9c0 1.452.348 2.827.955 4.044l3.008-2.332Z"/><path fill="#EA4335" d="M9 3.578c1.322 0 2.508.454 3.44 1.346l2.582-2.581C13.463.891 11.426 0 9 0A9 9 0 0 0 .955 4.956l3.008 2.332C4.67 5.162 6.655 3.578 9 3.578Z"/></svg>Google でログイン</button>
+        <p class="hint">引き継ぎ先でも同じアカウントを選んでください。共用端末では、使い終わったらログアウトしてください。</p></div>
+        <div id="member" hidden><strong id="account"></strong><dl><dt>同期状態</dt><dd id="status" role="status"></dd><dt>最終同期</dt><dd id="last">未同期</dd></dl>
+        <div class="actions"><button id="sync" class="button button-primary">今すぐ同期する</button><button id="switch-account" class="button button-ghost" hidden>この端末を今のアカウントに切り替える</button><button id="logout" class="button button-ghost">ログアウト</button></div></div>
+        <p id="notice" role="status" aria-live="polite"></p>
+      </section>
+      <section id="merge" class="transfer-panel" hidden><h2>初回のデータ引き継ぎ</h2>
+        <p>この端末とクラウドに異なるデータがあります。引き継ぎ方法を選んでください。</p>
+        <fieldset><legend>引き継ぎ方法</legend><label><input type="radio" name="mode" id="recommended" checked> デフォルトの設定（推奨）</label>
+          <p class="hint">解答履歴は問題ごとに解答回数が多い方を採用します。同数なら最終解答が新しい方、それも同じならクラウド側を使います。学習日は両方をまとめ、中断した演習は新しい方を残します。</p>
+          <label><input type="radio" name="mode" id="advanced"> 詳細を自分で設定</label></fieldset>
+        <div id="choices" hidden></div><p class="hint">確定すると選んだ方法で端末とクラウドを更新します。採用されなかった履歴や置き換えたデータは復元できません。</p>
+        <div class="actions"><button id="accept" class="button button-primary">この内容で引き継ぐ</button><button id="cancel" class="button button-ghost">キャンセル</button></div>
+      </section>
+      <section id="reset" class="transfer-panel" hidden><h2>引き継ぎの再開</h2><p>クラウドデータが削除されたため、自動同期を停止しました。この端末の記録をどう扱うか選んでください。</p><div class="actions"><button id="reset-cloud" class="button button-ghost">クラウドの内容に合わせる</button><button id="reset-merge" class="button button-ghost">端末の記録も引き継ぐ</button></div></section>
+      <section class="transfer-panel"><h2>引き継げるデータ</h2>
+        <ul><li>学習アプリの解答履歴・学習日・保存問題</li><li>実戦演習の採点結果・中断した答案</li><li>用語の既読状態・お気に入り</li><li>保存した自作プログラム</li><li>論理回路・フローチャート・CPUと記憶装置で名前を付けて保存した作品</li></ul>
+        <p class="hint">編集中のプログラムやLabの途中状態、受験中の答案、出題条件は端末内に保存します。</p><p id="counts" hidden></p>
+      </section>
+      <details id="management" class="transfer-panel" hidden><summary>データ管理</summary>
+        <p>共用端末の記録だけを消す場合は、ログアウト時に「この端末からデータを削除する」を選んでください。</p>
+        <div class="actions"><button id="erase-cloud" class="button button-ghost">クラウド上のデータを削除</button><button id="erase-account" class="button button-ghost">Study Atlasの認証アカウントを削除</button></div>
+      </details>
+      <p><a href="../privacy.html">プライバシーポリシー</a></p>
+      <dialog id="confirm" aria-labelledby="dialog-title"><form method="dialog"><h2 id="dialog-title"></h2><p id="dialog-message"></p>
+        <fieldset id="device-choice" hidden><legend>この端末の学習データ</legend><label><input type="radio" name="device" id="keep" checked> この端末にデータを残す</label><label><input type="radio" name="device" id="remove"> この端末からデータを削除する（共用端末向け）</label></fieldset>
+        <div class="actions"><button class="button button-ghost" value="cancel" autofocus>キャンセル</button><button id="dialog-ok" class="button button-primary" value="ok">実行する</button></div></form></dialog>
+    </main>
+<footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">情報Ⅰ Study Atlas</p>
+          <p class="footer-copy">知識を、ひろげ、つなげる</p>
+        </div>
+        <nav aria-label="フッターナビゲーション">
+          <a href="../">トップページ</a>
+          <a href="../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../mock-exams/">実戦演習</a>
+          <a href="../lab/">ラボ</a>
+          <a href="../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../terms/">用語一覧</a>
+          <a href="../program-trace/">プログラムトレース</a>
+          <a href="../archive/">解説動画</a>
+          <a href="../LectureNote/">講義ノート</a>
+          <a href="../about.html">このサイトについて</a>
+          <a href="../study-guide.html">使い方</a>
+          <a href="../books/">書籍案内</a>
+          <a href="../privacy.html">プライバシーポリシー</a>
+          <a href="../sitemap.html">サイトマップ</a>
+        </nav>
+      </div>
+      <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+    </footer>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"データ引き継ぎ","item":"https://mei-chan-nel.com/data-transfer/"}]}</script>
+</body></html>

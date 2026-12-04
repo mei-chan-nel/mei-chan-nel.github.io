@@ -580,6 +580,7 @@ window.addEventListener("keydown", event => {
   setMapExpanded(false);
   expandButton.focus({ preventScroll: true });
 }, true);
+window.addEventListener("atlas:applied", event => { if (event.detail.includes("learning")) updateHistory(); });
 window.addEventListener("storage", event => { if (!event.key || ["info1LearningRecord:v1", "info1QuizStats:v4"].includes(event.key)) updateHistory(); });
 window.addEventListener("pageshow", updateHistory);
 window.addEventListener("focus", updateHistory);
