@@ -22,10 +22,10 @@
   letter-spacing: -.065em;
 }
 .hero-slogan em { color: var(--atlas-terracotta); font-style: normal; }
-.hero-copy { text-align: center; }
+.hero-copy { text-align: left; }
 .hero-copy p { max-width: 32rem; }
-.hero-lead { margin: 1.25rem auto 0; color: var(--atlas-muted); font-size: 1rem; line-height: 1.95; }
-.hero-about-link { margin: .9rem auto 0; }
+.hero-lead { margin: 1.25rem 0 0; color: var(--atlas-muted); font-size: 1rem; line-height: 1.95; }
+.hero-about-link { margin: .9rem 0 0; }
 .hero-about-link a { display: inline-block; padding: .45rem 0; color: var(--atlas-accent); font-size: .9rem; font-weight: 650; text-underline-offset: .35em; }
 
 .hero-visual { min-width: 0; display: grid; justify-items: center; gap: 18px; }
@@ -138,8 +138,6 @@
 
 @media screen and (min-width: 64rem) {
   .home-page { --home-width: var(--atlas-frame); }
-  .hero-copy { text-align: left; }
-  .hero-lead, .hero-about-link { margin-inline: 0; }
 }
 
 @media (max-width: 58rem) {
