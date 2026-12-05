@@ -181,7 +181,7 @@ function logoutWith(erase) {
       ? "未同期の変更を送信してから、この端末の学習記録・作品・下書きを削除します。クラウドの記録は残ります。"
       : current.status === "foreign"
         ? "現在のログインを終了します。"
-        : "未同期の変更を送信し、学習記録をこの端末に残します。";
+        : "未同期の変更を送信してログアウトします。この端末の学習記録とクラウドの記録は残ります。";
     if (!(await ask("ログアウト", message, "ログアウト"))) return;
     if (
       (await logout(erase))?.unconfirmed &&
@@ -208,20 +208,18 @@ $("switch-account").onclick = run(async () => {
   )
     await switchAccount();
 });
-for (const account of [false, true])
-  $(account ? "erase-account" : "erase-cloud").onclick = run(async () => {
+for (const eraseDevice of [false, true])
+  $(eraseDevice ? "erase-account" : "erase-cloud").onclick = run(async () => {
     if (
       await ask(
-        account
-          ? "StudyAtlasへの認証を削除"
-          : "クラウド上のデータのみを削除",
-        account
-          ? "Googleで本人確認し、クラウドの全記録、Study Atlasの認証登録、この端末の学習記録を削除します。Google アカウントは引き続き使えます。"
-          : "クラウドの全記録を削除し、自動同期を停止します。この端末の学習記録は残ります。",
-        "削除する",
+        "ログアウト",
+        eraseDevice
+          ? "Googleで本人確認し、クラウドの全記録とStudy Atlasの認証登録を削除します。この端末の学習記録・作品・下書きも削除してログアウトします。削除したデータは復元できません。Google アカウント自体は削除されません。"
+          : "Googleで本人確認し、クラウドの全記録とStudy Atlasの認証登録を削除してログアウトします。この端末の学習記録・作品・下書きは残ります。削除したクラウドデータは復元できません。Google アカウント自体は削除されません。",
+        "削除してログアウト",
       )
     )
-      await eraseCloud(account);
+      await eraseCloud(eraseDevice);
   });
 for (const mode of ["cloud", "merge"])
   $("reset-" + mode).onclick = run(async () => {
