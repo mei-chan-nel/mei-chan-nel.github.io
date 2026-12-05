@@ -19,7 +19,7 @@
   <link rel="canonical" href="https://mei-chan-nel.com/data-sync/">
   <link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="./transfer.css?v=20261204-single-column">
-  <script src="../assets/site-header.js?v=20261101-nav-order" defer></script><script type="module" src="./page.mjs?v=20261204-management"></script>
+  <script src="../assets/site-header.js?v=20261101-nav-order" defer></script><script type="module" src="./page.mjs?v=20261206-logout"></script>
 </head><body><a class="skip-link" href="#main-content">本文へ移動</a>
 <header class="site-header">
       <div class="header-inner">
@@ -52,11 +52,11 @@
       <section class="transfer-panel"><h2>同期できるデータ</h2>
         <ul><li>学習アプリの解答履歴・学習日・保存問題</li><li>実戦演習の採点結果・中断した答案</li><li>用語の既読状態・お気に入り</li><li>保存した自作プログラム</li><li>Interactive Labで名前を付けて保存した作品</li></ul>
       </section>
-      <details id="management" class="transfer-panel" hidden><summary>データ管理</summary>
+      <details id="management" class="transfer-panel" hidden><summary>ログアウト</summary>
         <div class="actions management-actions">
-          <button id="logout-keep" class="button button-ghost">ログアウト（端末のデータを維持）</button>
-          <button id="logout-remove" class="button button-ghost">ログアウト（端末のデータを削除）</button>
-          <button id="erase-cloud" class="button button-ghost">クラウド上のデータのみを削除</button><button id="erase-account" class="button button-ghost">StudyAtlasへの認証を削除</button>
+          <button id="logout-keep" class="button button-ghost">端末データ：維持 クラウド：維持</button>
+          <button id="logout-remove" class="button button-ghost">端末データ：削除 クラウド：維持</button>
+          <button id="erase-cloud" class="button button-ghost">端末データ：維持 クラウド：削除</button><button id="erase-account" class="button button-ghost">端末データ：削除 クラウド：削除</button>
         </div>
       </details>
       <details class="sync-specification">
@@ -66,7 +66,7 @@
           <li><strong>履歴が異なる場合</strong>　推奨設定では、問題ごとに解答回数が多い履歴を使います。同数なら最後の解答が新しい方、日時も同じならクラウド側を使います。学習日は両方をまとめ、同じ実戦演習の中断は新しい方を優先します。保存した作品を両方で変更した場合は、別々の作品として残します。</li>
           <li><strong>同期のタイミング</strong>　学習アプリの記録は、画面の切り替えや結果表示のとき、または学習中に約2分間隔で同期します。用語の既読やお気に入り、作品の名前付き保存、実戦演習の中断や採点は、操作に応じて同期します。「今すぐ同期する」で、同期対象すべての更新を確認できます。</li>
           <li><strong>通信が途切れた場合</strong>　学習は続けられます。変更は端末に保存し、通信が戻ったときや次回アクセスしたときに同期します。同期状態と最終同期はGoogle アカウント欄で確認できます。</li>
-          <li><strong>上書きと削除</strong>　上書きや削除で失った記録は、同期機能から復元できません。クラウド上のデータのみを削除すると自動同期は止まり、端末の記録は残ります。</li>
+          <li><strong>上書きと削除</strong>　上書きや削除で失った記録は、同期機能から復元できません。ログアウト時にクラウドを削除する場合は、クラウドの全記録とStudy Atlasの認証登録を削除します。端末の記録を残すかどうかは選択できます。</li>
         </ul>
       </details>
       <p><a href="../privacy.html">プライバシーポリシー</a></p>
