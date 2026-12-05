@@ -287,13 +287,12 @@ export async function switchAccount() {
     location.reload();
   });
 }
-export async function eraseCloud(account) {
+export async function eraseCloud(eraseDevice) {
   const ctx = context();
-  if (account)
-    await services.authApi.reauthenticateWithPopup(
-      user,
-      new services.authApi.GoogleAuthProvider(),
-    );
+  await services.authApi.reauthenticateWithPopup(
+    user,
+    new services.authApi.GoogleAuthProvider(),
+  );
   return lock(async () => {
     ctx.guard();
     show({ status: "working", message: "" });
@@ -303,26 +302,21 @@ export async function eraseCloud(account) {
     delete p.receipt;
     localStorage.setItem(stateKey(ctx.uid), JSON.stringify(p));
     try {
-      const generation = await ctx.cloud.erase(account);
+      await ctx.cloud.erase(true);
       ctx.guard();
-      if (account) {
-        await services.authApi.deleteUser(services.auth.currentUser);
+      await services.authApi.deleteUser(services.auth.currentUser);
+      if (eraseDevice) {
         forget(ctx.uid);
       } else {
+        // Keep the native learning data and drafts, but detach the deleted
+        // Firebase account so a future login starts with a clean sync state.
         for (const op of pending(localStorage, ctx.uid))
           localStorage.removeItem(op.name);
-        localStorage.setItem(
-          stateKey(ctx.uid),
-          JSON.stringify({
-            generation,
-            ready: false,
-            blocked: true,
-            heads: {},
-            checked: {},
-            last: 0,
-          }),
-        );
-        show({ status: "reset", last: 0 });
+        localStorage.removeItem(stateKey(ctx.uid));
+        if (localStorage.getItem(OWNER) === ctx.uid)
+          localStorage.removeItem(OWNER);
+        if (localStorage.getItem(LOGIN) === ctx.uid)
+          localStorage.removeItem(LOGIN);
       }
     } catch (e) {
       show({
