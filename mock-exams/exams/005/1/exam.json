@@ -1,0 +1,1929 @@
+{
+  "schemaVersion": 1,
+  "id": "005",
+  "version": 1,
+  "title": "情報Ⅰ 実戦演習 No.005",
+  "durationSeconds": 3600,
+  "maxPoints": 100,
+  "sections": [
+    {
+      "id": "q1",
+      "title": "第1問",
+      "maxPoints": 20,
+      "problem": "q1.html",
+      "screenProblem": "screen/q1.html",
+      "sourceProblem": "source/Q1_005_problem.htm",
+      "sourceSha256": "6511abc28a38fae9c798f48d62bcf3e95363af251a0e863ad67a06a4b7fb4a50",
+      "solution": "q1-solution.html",
+      "screenSolution": "screen/q1-solution.html",
+      "sourceSolution": "source/Q1_005_answers.htm",
+      "solutionSha256": "6438d2fb03f48d202e6ed2953e11514f20651959b397da29443b6e1f4312672d"
+    },
+    {
+      "id": "q2a",
+      "title": "第2問A",
+      "maxPoints": 15,
+      "problem": "q2a.html",
+      "screenProblem": "screen/q2a.html",
+      "sourceProblem": "source/Q2A_No005_problem.html",
+      "sourceSha256": "bcbe784a60c8608d0e56bb9eb6c2be9d66e5662d12bdd18b74160dc47b2644f8",
+      "solution": "q2a-solution.html",
+      "screenSolution": "screen/q2a-solution.html",
+      "sourceSolution": "source/Q2A_No005_answers.html",
+      "solutionSha256": "08e95b6537deeaf79bd5a5c32724f78c244f073f0e0a66895ec6dd5f62a37b0b"
+    },
+    {
+      "id": "q2b",
+      "title": "第2問B",
+      "maxPoints": 15,
+      "sourceVersion": "1.3.0",
+      "problem": "q2b.html",
+      "screenProblem": "screen/q2b.html",
+      "sourceProblem": "source/Q2B_005_problem_v1.3.0.html",
+      "sourceSha256": "6d492ab7e944890ffd0112fb97fdc38cec001c5bc327d6bfda9c073381b76919",
+      "solution": "q2b-solution.html",
+      "screenSolution": "screen/q2b-solution.html",
+      "sourceSolution": "source/Q2B_005_answers_v1.3.0.html",
+      "solutionSha256": "44a0bc0c73cf26f5add5364fd65a5111e48cfa43e2619964b2dd75792726a134"
+    },
+    {
+      "id": "q3",
+      "title": "第3問",
+      "maxPoints": 25,
+      "sourceVersion": "1.7.7",
+      "problem": "q3.html",
+      "screenProblem": "screen/q3.html",
+      "sourceProblem": "source/Q3_005_problem_v1.7.7.html",
+      "sourceSha256": "3e0b4247ec462494c2bba60c65601413c9527fa2f883715a9c2d399c4a3b859f",
+      "solution": "q3-solution.html",
+      "screenSolution": "screen/q3-solution.html",
+      "sourceSolution": "source/Q3_005_solution_v1.7.7.html",
+      "solutionSha256": "3ae6bdfa234bd831385cc066092aeaec456e5287d5c4c509654aba8e65ae1a38"
+    },
+    {
+      "id": "q4",
+      "title": "第4問",
+      "maxPoints": 25,
+      "sourceVersion": "3.2.5",
+      "problem": "q4.html",
+      "screenProblem": "screen/q4.html",
+      "sourceProblem": "source/Q4_005_problem_v3.2.5.html",
+      "sourceSha256": "8a2de9c89a740d50e42f08f4e2aa22fae226ad9315b312c66ed0d68b27f7022b",
+      "solution": "q4-solution.html",
+      "screenSolution": "screen/q4-solution.html",
+      "sourceSolution": "source/Q4_005_explanation_v3.2.5.html",
+      "solutionSha256": "e77a6907e0a95b4c4f0a7814316b5141510e91cec1c3ee48bfb3f64c754b64d1"
+    }
+  ],
+  "fields": [
+    {
+      "id": "q1-ア",
+      "sectionId": "q1",
+      "label": "ア",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "CSVで公開されたデータは，利用条件にかかわらず再配布できる。"
+        },
+        {
+          "value": "1",
+          "text": "オープンデータでは，出典の表示を条件にしてはならない。"
+        },
+        {
+          "value": "2",
+          "text": "利用条件に従えば，営利目的でも加工や再配布ができる。"
+        },
+        {
+          "value": "3",
+          "text": "無償で公開すれば，加工後のデータの再配布を禁じてもよい。"
+        },
+        {
+          "value": "4",
+          "text": "加工や再配布を認めていれば，利用を非営利目的に限ってもよい。"
+        }
+      ]
+    },
+    {
+      "id": "q1-イ",
+      "sectionId": "q1",
+      "label": "イ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "通信内容の暗号化は，主に情報の完全性を保つためのものである。"
+        },
+        {
+          "value": "1",
+          "text": "変更履歴は，主に機密性を保つために記録するものである。"
+        },
+        {
+          "value": "2",
+          "text": "バックアップは，主に機密性を保つために作成するものである。"
+        },
+        {
+          "value": "3",
+          "text": "編集権限の制限は，主にファイルの完全性を保つためのものである。"
+        },
+        {
+          "value": "4",
+          "text": "閲覧権限の制限は，主にファイルの可用性を保つためのものである。"
+        }
+      ]
+    },
+    {
+      "id": "q1-ウ",
+      "sectionId": "q1",
+      "label": "ウ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "716～720文字目"
+        },
+        {
+          "value": "1",
+          "text": "724～728文字目"
+        },
+        {
+          "value": "2",
+          "text": "725～729文字目"
+        },
+        {
+          "value": "3",
+          "text": "734～738文字目"
+        }
+      ]
+    },
+    {
+      "id": "q1-エ",
+      "sectionId": "q1",
+      "label": "エ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "1件目のデータレコードが抜け落ちた。"
+        },
+        {
+          "value": "1",
+          "text": "2件目と同じ内容のデータレコードがもう1件記録された。"
+        },
+        {
+          "value": "2",
+          "text": "1件目の振込金額が，2件目と同じ金額に変わった。"
+        },
+        {
+          "value": "3",
+          "text": "2件目と3件目の振込金額が入れ替わった。"
+        }
+      ]
+    },
+    {
+      "id": "q1-オ",
+      "sectionId": "q1",
+      "label": "オ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "手順1で必ず誤りが見つかる。"
+        },
+        {
+          "value": "1",
+          "text": "手順1で誤りが見つからない場合でも，手順2で必ず誤りが見つかる。"
+        },
+        {
+          "value": "2",
+          "text": "手順2までに誤りが見つからない場合でも，手順3で必ず誤りが見つかる。"
+        },
+        {
+          "value": "3",
+          "text": "手順3まで行っても，誤りが見つからない場合がある。"
+        }
+      ]
+    },
+    {
+      "id": "q1-カ",
+      "sectionId": "q1",
+      "label": "カ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "催しを会場で分け，それぞれ題名の五十音順に並べている。"
+        },
+        {
+          "value": "1",
+          "text": "催しを種類で分け，それぞれ満足度の高い順に並べている。"
+        },
+        {
+          "value": "2",
+          "text": "催しを開始時刻で分け，それぞれ題名の五十音順に並べている。"
+        },
+        {
+          "value": "3",
+          "text": "催しを会場で分け，それぞれ満足度の高い順に並べている。"
+        },
+        {
+          "value": "4",
+          "text": "催しを種類で分け，それぞれ題名の五十音順に並べている。"
+        },
+        {
+          "value": "5",
+          "text": "催しを開始時刻で分け，それぞれ満足度の高い順に並べている。"
+        }
+      ]
+    },
+    {
+      "id": "q1-キ",
+      "sectionId": "q1",
+      "label": "キ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "催しを会場で分け，各会場で題名の五十音順に並べる。"
+        },
+        {
+          "value": "1",
+          "text": "催しを開始時刻で分け，各時刻で題名の五十音順に並べる。"
+        },
+        {
+          "value": "2",
+          "text": "催しを開始時刻で分け，各時刻で満足度の高い順に並べる。"
+        },
+        {
+          "value": "3",
+          "text": "催しを会場で分け，各会場で満足度の高い順に並べる。"
+        }
+      ]
+    },
+    {
+      "id": "q1-ク",
+      "sectionId": "q1",
+      "label": "ク",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "IP"
+        },
+        {
+          "value": "1",
+          "text": "DNS"
+        },
+        {
+          "value": "2",
+          "text": "TCP"
+        },
+        {
+          "value": "3",
+          "text": "HTTP"
+        },
+        {
+          "value": "4",
+          "text": "HTML"
+        },
+        {
+          "value": "5",
+          "text": "URL"
+        }
+      ]
+    },
+    {
+      "id": "q1-ケ",
+      "sectionId": "q1",
+      "label": "ケ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "IP"
+        },
+        {
+          "value": "1",
+          "text": "DNS"
+        },
+        {
+          "value": "2",
+          "text": "TCP"
+        },
+        {
+          "value": "3",
+          "text": "HTTP"
+        },
+        {
+          "value": "4",
+          "text": "HTML"
+        },
+        {
+          "value": "5",
+          "text": "URL"
+        }
+      ]
+    },
+    {
+      "id": "q1-コ",
+      "sectionId": "q1",
+      "label": "コ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "自宅のWi-Fiを経由してWebサーバと通信できる状態にあり，自動的に設定されたDNSサーバからもWebページPのドメイン名に対応するIPアドレスが得られていた。"
+        },
+        {
+          "value": "1",
+          "text": "自宅のWi-Fiを経由してWebサーバと通信できる状態にあったが，自動的に設定されたDNSサーバからWebページPのドメイン名に対応するIPアドレスが得られていなかった。"
+        },
+        {
+          "value": "2",
+          "text": "自宅のWi-Fiを経由してWebサーバと通信できない状態にあったが，自動的に設定されたDNSサーバからWebページPのドメイン名に対応するIPアドレスは得られていた。"
+        },
+        {
+          "value": "3",
+          "text": "自宅のWi-Fiを経由してWebサーバと通信できない状態にあり，自動的に設定されたDNSサーバからもWebページPのドメイン名に対応するIPアドレスが得られていなかった。"
+        }
+      ]
+    },
+    {
+      "id": "q2a-ア",
+      "label": "ア",
+      "sectionId": "q2a",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "項目Ⅰ：受付時に候補があったか、項目Ⅱ：利用者が受け取りを希望したか"
+        },
+        {
+          "value": "1",
+          "text": "項目Ⅰ：受付後に新しい候補が加わったか、項目Ⅱ：利用者に現物を渡したか"
+        },
+        {
+          "value": "2",
+          "text": "項目Ⅰ：受付時に候補があったか、項目Ⅱ：利用者に現物を渡したか"
+        },
+        {
+          "value": "3",
+          "text": "項目Ⅰ：受付後に新しい候補が加わったか、項目Ⅱ：利用者が受け取りを希望したか"
+        }
+      ]
+    },
+    {
+      "id": "q2a-イ",
+      "label": "イ",
+      "sectionId": "q2a",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "33，35"
+        },
+        {
+          "value": "1",
+          "text": "33，35，36"
+        },
+        {
+          "value": "2",
+          "text": "32，33，35，36"
+        },
+        {
+          "value": "3",
+          "text": "36"
+        }
+      ]
+    },
+    {
+      "id": "q2a-ウ",
+      "label": "ウ",
+      "sectionId": "q2a",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "ふたの色"
+        },
+        {
+          "value": "1",
+          "text": "飲み口"
+        },
+        {
+          "value": "2",
+          "text": "肩ひも"
+        },
+        {
+          "value": "3",
+          "text": "容量"
+        }
+      ]
+    },
+    {
+      "id": "q2a-エ",
+      "label": "エ",
+      "sectionId": "q2a",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "現物を見せる前に，利用者に傷や目印を説明してもらい，現物と照合する。"
+        },
+        {
+          "value": "1",
+          "text": "候補の品物番号を電話で伝え，窓口で同じ番号を答えられるか確かめる。"
+        },
+        {
+          "value": "2",
+          "text": "候補の水筒の底にある目印を伝え，心当たりがあるか尋ねる。"
+        },
+        {
+          "value": "3",
+          "text": "窓口でふたの色と容量を再び尋ね，電話での回答と一致するか確かめる。"
+        }
+      ]
+    },
+    {
+      "id": "q2a-オ",
+      "label": "オ",
+      "sectionId": "q2a",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "品物番号31をシステムの登録から削除する。"
+        },
+        {
+          "value": "1",
+          "text": "照会21をシステムの登録から削除する。"
+        },
+        {
+          "value": "2",
+          "text": "照会22の候補から品物番号31を外す。"
+        },
+        {
+          "value": "3",
+          "text": "照会21の候補から品物番号31を外す。"
+        }
+      ]
+    },
+    {
+      "id": "q2a-カ",
+      "label": "カ",
+      "sectionId": "q2a",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "照会41：71，73、照会42：候補なし、照会43：71"
+        },
+        {
+          "value": "1",
+          "text": "照会41：終了、照会42：候補なし、照会43：71，73"
+        },
+        {
+          "value": "2",
+          "text": "照会41：終了、照会42：73、照会43：71"
+        },
+        {
+          "value": "3",
+          "text": "照会41：71，73、照会42：73、照会43：71，73"
+        }
+      ]
+    },
+    {
+      "id": "q2b-キ",
+      "sectionId": "q2b",
+      "label": "キ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "換気扇：停止，端末：28 ℃"
+        },
+        {
+          "value": "1",
+          "text": "換気扇：停止，端末：31 ℃"
+        },
+        {
+          "value": "2",
+          "text": "換気扇：運転，端末：28 ℃"
+        },
+        {
+          "value": "3",
+          "text": "換気扇：運転，端末：31 ℃"
+        }
+      ]
+    },
+    {
+      "id": "q2b-ク",
+      "sectionId": "q2b",
+      "label": "ク",
+      "type": "text",
+      "maxLength": 1,
+      "allowed": "0123456789"
+    },
+    {
+      "id": "q2b-ケ",
+      "sectionId": "q2b",
+      "label": "ケ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "どちらでも低くなった"
+        },
+        {
+          "value": "1",
+          "text": "前者では変わらず，後者では低くなった"
+        },
+        {
+          "value": "2",
+          "text": "前者では低くなり，後者では変わらなかった"
+        },
+        {
+          "value": "3",
+          "text": "どちらでも変わらなかった"
+        }
+      ]
+    },
+    {
+      "id": "q2b-コ",
+      "sectionId": "q2b",
+      "label": "コ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "20"
+        },
+        {
+          "value": "1",
+          "text": "26"
+        },
+        {
+          "value": "2",
+          "text": "34"
+        },
+        {
+          "value": "3",
+          "text": "50"
+        }
+      ]
+    },
+    {
+      "id": "q2b-サ",
+      "sectionId": "q2b",
+      "label": "サ",
+      "type": "text",
+      "maxLength": 1,
+      "allowed": "0123456789"
+    },
+    {
+      "id": "q2b-シ",
+      "sectionId": "q2b",
+      "label": "シ",
+      "type": "text",
+      "maxLength": 1,
+      "allowed": "0123456789"
+    },
+    {
+      "id": "q2b-ス",
+      "sectionId": "q2b",
+      "label": "ス",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "一時的に暗くなることが繰り返される場合，方法Bの方が頻繁な開閉を抑えられる。しばらく暗くなる場合，方法Bの方が早くカーテンを開ける。"
+        },
+        {
+          "value": "1",
+          "text": "一時的に暗くなることが繰り返される場合，方法Bの方が頻繁な開閉を抑えられる。しばらく暗くなる場合，方法Cの方が早くカーテンを開ける。"
+        },
+        {
+          "value": "2",
+          "text": "一時的に暗くなることが繰り返される場合，方法Cの方が頻繁な開閉を抑えられる。しばらく暗くなる場合，方法Bの方が早くカーテンを開ける。"
+        },
+        {
+          "value": "3",
+          "text": "一時的に暗くなることが繰り返される場合，方法Cの方が頻繁な開閉を抑えられる。しばらく暗くなる場合，方法Cの方が早くカーテンを開ける。"
+        }
+      ]
+    },
+    {
+      "id": "q3-ア",
+      "sectionId": "q3",
+      "label": "ア",
+      "type": "text",
+      "allowed": "0123456789",
+      "maxLength": 1
+    },
+    {
+      "id": "q3-イ",
+      "sectionId": "q3",
+      "label": "イ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "Kaito[i]"
+        },
+        {
+          "value": "1",
+          "text": "Kaito[k]"
+        },
+        {
+          "value": "2",
+          "text": "Ninzu[i]"
+        },
+        {
+          "value": "3",
+          "text": "Ninzu[k]"
+        }
+      ]
+    },
+    {
+      "id": "q3-ウ",
+      "sectionId": "q3",
+      "label": "ウ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "i == 1"
+        },
+        {
+          "value": "1",
+          "text": "i == kaitosu"
+        },
+        {
+          "value": "2",
+          "text": "j == 1"
+        },
+        {
+          "value": "3",
+          "text": "j == 3"
+        },
+        {
+          "value": "4",
+          "text": "k == 1"
+        },
+        {
+          "value": "5",
+          "text": "k == 3"
+        }
+      ]
+    },
+    {
+      "id": "q3-エ",
+      "sectionId": "q3",
+      "label": "エ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "20"
+        },
+        {
+          "value": "1",
+          "text": "280"
+        },
+        {
+          "value": "2",
+          "text": "300"
+        },
+        {
+          "value": "3",
+          "text": "410"
+        },
+        {
+          "value": "4",
+          "text": "490"
+        },
+        {
+          "value": "5",
+          "text": "900"
+        }
+      ]
+    },
+    {
+      "id": "q3-オ",
+      "sectionId": "q3",
+      "label": "オ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "20"
+        },
+        {
+          "value": "1",
+          "text": "280"
+        },
+        {
+          "value": "2",
+          "text": "300"
+        },
+        {
+          "value": "3",
+          "text": "410"
+        },
+        {
+          "value": "4",
+          "text": "490"
+        },
+        {
+          "value": "5",
+          "text": "900"
+        }
+      ]
+    },
+    {
+      "id": "q3-カ",
+      "sectionId": "q3",
+      "label": "カ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "Ninzu[k] > Ninzu[k - 1]"
+        },
+        {
+          "value": "1",
+          "text": "Ninzu[k] < Ninzu[k - 1]"
+        },
+        {
+          "value": "2",
+          "text": "Ninzu[k] > Ninzu[zantei]"
+        },
+        {
+          "value": "3",
+          "text": "Ninzu[k] < Ninzu[zantei]"
+        }
+      ]
+    },
+    {
+      "id": "q3-キ",
+      "sectionId": "q3",
+      "label": "キ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "１番が１位のとき，１位のテーマ番号が nii に代入される。"
+        },
+        {
+          "value": "1",
+          "text": "１番が１位のとき，３位のテーマ番号が nii に代入される。"
+        },
+        {
+          "value": "2",
+          "text": "１番が２位のとき，１位のテーマ番号が nii に代入される。"
+        },
+        {
+          "value": "3",
+          "text": "１番が２位のとき，３位のテーマ番号が nii に代入される。"
+        }
+      ]
+    },
+    {
+      "id": "q3-ク",
+      "sectionId": "q3",
+      "label": "ク",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "もし ichii == 1 ならば： ／ zantei = 1 ／ そうでなければ： ／ zantei = 2"
+        },
+        {
+          "value": "1",
+          "text": "もし ichii == 1 ならば： ／ zantei = 2 ／ そうでなければ： ／ zantei = 1"
+        },
+        {
+          "value": "2",
+          "text": "もし ichii == 2 ならば： ／ zantei = 2 ／ そうでなければ： ／ zantei = 1"
+        },
+        {
+          "value": "3",
+          "text": "もし ichii == 2 ならば： ／ zantei = 1 ／ そうでなければ： ／ zantei = 2"
+        }
+      ]
+    },
+    {
+      "id": "q3-ケ",
+      "sectionId": "q3",
+      "label": "ケ",
+      "type": "text",
+      "allowed": "0123456789",
+      "maxLength": 1
+    },
+    {
+      "id": "q3-コ",
+      "sectionId": "q3",
+      "label": "コ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "(04)と(05)の間（組合せごと）"
+        },
+        {
+          "value": "1",
+          "text": "(05)と(06)の間（回答者ごと）"
+        },
+        {
+          "value": "2",
+          "text": "(06)と(07)の間（欄ごと）"
+        },
+        {
+          "value": "3",
+          "text": "(09)の繰り返しを終えた後・(10)の前"
+        }
+      ]
+    },
+    {
+      "id": "q3-サ",
+      "sectionId": "q3",
+      "label": "サ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "0"
+        },
+        {
+          "value": "1",
+          "text": "1"
+        },
+        {
+          "value": "2",
+          "text": "a"
+        },
+        {
+          "value": "3",
+          "text": "a + 1"
+        }
+      ]
+    },
+    {
+      "id": "q3-シ",
+      "sectionId": "q3",
+      "label": "シ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "k == a and k == b"
+        },
+        {
+          "value": "1",
+          "text": "k == a or k == b"
+        },
+        {
+          "value": "2",
+          "text": "k != a and k != b"
+        },
+        {
+          "value": "3",
+          "text": "k != a or k != b"
+        }
+      ]
+    },
+    {
+      "id": "q4-ア",
+      "sectionId": "q4",
+      "label": "ア",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "減速等は台数が増えたが割合は下がり，停止等は台数も割合も増えた。"
+        },
+        {
+          "value": "1",
+          "text": "減速等も停止等も台数と割合がともに増え，いずれもしない車は台数と割合がともに減った。"
+        },
+        {
+          "value": "2",
+          "text": "停止等は台数も割合も増えたが，いずれもしない車は台数が減っても割合は上がった。"
+        },
+        {
+          "value": "3",
+          "text": "停止等も減速等も台数と割合がともに増え，増えた台数は減速等の方が多かった。"
+        }
+      ]
+    },
+    {
+      "id": "q4-イ",
+      "sectionId": "q4",
+      "label": "イ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "映像を確認する必要はなく，図2の「停止等」と「減速等」の台数を足し，観測した車全体の台数で割る。"
+        },
+        {
+          "value": "1",
+          "text": "図2を使う必要はなく，映像に映っている横断しようとする歩行者ごとに，渡り始めるまでに通過した車を数え，1人当たりの平均台数を求める。"
+        },
+        {
+          "value": "2",
+          "text": "図2を使う必要はなく，映像を見て，車が横断歩道に近づいたときに渡ろうとする歩行者がいた場合に限り，道を譲った車の割合を求める。"
+        },
+        {
+          "value": "3",
+          "text": "映像で道を譲った車を数え，図2に示された観測車全体の台数で割る。"
+        }
+      ]
+    },
+    {
+      "id": "q4-ウ",
+      "sectionId": "q4",
+      "label": "ウ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "南側だけで優先割合が高くなった"
+        },
+        {
+          "value": "1",
+          "text": "北側だけで優先割合が高くなった"
+        },
+        {
+          "value": "2",
+          "text": "両方で優先割合が高くなり，増加の幅は北側の方が大きかった"
+        },
+        {
+          "value": "3",
+          "text": "両方で優先割合が高くなり，増加の幅は南側の方が大きかった"
+        }
+      ]
+    },
+    {
+      "id": "q4-エ",
+      "sectionId": "q4",
+      "label": "エ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "北側には設置していないので，北側での変化を差し引けば，南側の設置による変化だけを取り出せる。"
+        },
+        {
+          "value": "1",
+          "text": "北側には設置していないが，南側で速度を落とした車がそのまま北側を通ることもあるので，北側にも設置の影響が及んだ可能性がある。"
+        },
+        {
+          "value": "2",
+          "text": "北側でも上がっているので，南側と北側の上昇は同じ理由で起きたと判断できる。"
+        },
+        {
+          "value": "3",
+          "text": "両地点を同じ時間帯に観測したので，二つの期間で歩行者が渡ろうとした場面の割合も同じとみなせる。"
+        }
+      ]
+    },
+    {
+      "id": "q4-オ",
+      "sectionId": "q4",
+      "label": "オ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "(x) / (100+x)×S+(100) / (100+x)×N"
+        },
+        {
+          "value": "1",
+          "text": "(x) / (100)×S+(100−x) / (100)×N"
+        },
+        {
+          "value": "2",
+          "text": "(100−x) / (100)×S+(x) / (100)×N"
+        },
+        {
+          "value": "3",
+          "text": "(100) / (200−x)×S+(100−x) / (200−x)×N"
+        }
+      ]
+    },
+    {
+      "id": "q4-カ",
+      "sectionId": "q4",
+      "label": "カ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "約67"
+        },
+        {
+          "value": "1",
+          "text": "約71"
+        },
+        {
+          "value": "2",
+          "text": "約75"
+        },
+        {
+          "value": "3",
+          "text": "約86"
+        }
+      ]
+    },
+    {
+      "id": "q4-キ",
+      "sectionId": "q4",
+      "label": "キ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "試験設置中は北側より南側の優先割合が高く，「え」ではその南側の車が占める割合を大きくしたため。"
+        },
+        {
+          "value": "1",
+          "text": "試験設置中は北側より南側の優先割合が高いが，「え」ではその南側の車が占める割合を小さくしたため。"
+        },
+        {
+          "value": "2",
+          "text": "試験設置中は南側より北側の優先割合が高く，「え」ではその北側の車が占める割合を大きくしたため。"
+        },
+        {
+          "value": "3",
+          "text": "試験設置中は南側より北側の優先割合が高いが，「え」ではその北側の車が占める割合を小さくしたため。"
+        }
+      ]
+    },
+    {
+      "id": "q4-ク",
+      "sectionId": "q4",
+      "label": "ク",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "どちらの方向でも優先割合は二回続けて上がらなかった"
+        },
+        {
+          "value": "1",
+          "text": "どちらの方向でも優先割合が二回続けて上がった"
+        },
+        {
+          "value": "2",
+          "text": "北行きだけで優先割合が二回続けて上がった"
+        },
+        {
+          "value": "3",
+          "text": "南行きだけで優先割合が二回続けて上がった"
+        }
+      ]
+    },
+    {
+      "id": "q4-ケ",
+      "sectionId": "q4",
+      "label": "ケ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "本設置後は，北行きの対象台数が南行きより多い場合に限り，全体の優先割合が高い。"
+        },
+        {
+          "value": "1",
+          "text": "本設置後は，どちらの方向の優先割合も試験設置中の全体の優先割合を上回るため，全体でも高い。"
+        },
+        {
+          "value": "2",
+          "text": "本設置後は，北行きの優先割合が試験設置中の北行きより低いため，全体でも低い。"
+        },
+        {
+          "value": "3",
+          "text": "本設置後は，方向によって優先割合の増減が異なるため，方向別の対象台数が分からなければ判断できない。"
+        }
+      ]
+    },
+    {
+      "id": "q4-コ",
+      "sectionId": "q4",
+      "label": "コ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "Ⅰ・Ⅱのどちらでもない"
+        },
+        {
+          "value": "1",
+          "text": "Ⅰ・Ⅱの両方"
+        },
+        {
+          "value": "2",
+          "text": "Ⅱだけ"
+        },
+        {
+          "value": "3",
+          "text": "Ⅰだけ"
+        }
+      ]
+    },
+    {
+      "id": "q4-サ",
+      "sectionId": "q4",
+      "label": "サ",
+      "type": "choice",
+      "choices": [
+        {
+          "value": "0",
+          "text": "同じ交差点で後日に観測し，歩行者がいなかったときも含めて，停止や減速をした車の割合を調べる。"
+        },
+        {
+          "value": "1",
+          "text": "同じ交差点で後日に観測し，歩行者が渡ろうとしたときに道を譲った車の割合を進行方向別に調べる。"
+        },
+        {
+          "value": "2",
+          "text": "近くの別の整備箇所で後日に観測し，歩行者が渡ろうとしたときに道を譲った車の割合を進行方向別に調べる。"
+        },
+        {
+          "value": "3",
+          "text": "周辺住民に後日同じアンケートを行い，車の速度を抑える効果が続いていると思う人の割合を調べる。"
+        }
+      ]
+    }
+  ],
+  "scoring": [
+    {
+      "id": "q1-01",
+      "sectionId": "q1",
+      "question": 1,
+      "fields": [
+        "q1-ア"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q1-02",
+      "sectionId": "q1",
+      "question": 1,
+      "fields": [
+        "q1-イ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "3"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q1-03",
+      "sectionId": "q1",
+      "question": 2,
+      "fields": [
+        "q1-ウ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q1-04",
+      "sectionId": "q1",
+      "question": 2,
+      "fields": [
+        "q1-エ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "3"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q1-05",
+      "sectionId": "q1",
+      "question": 2,
+      "fields": [
+        "q1-オ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q1-06",
+      "sectionId": "q1",
+      "question": 3,
+      "fields": [
+        "q1-カ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "4"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q1-07",
+      "sectionId": "q1",
+      "question": 3,
+      "fields": [
+        "q1-キ"
+      ],
+      "maxPoints": 3,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q1-08",
+      "sectionId": "q1",
+      "question": 4,
+      "fields": [
+        "q1-ク",
+        "q1-ケ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "1",
+            "3"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q1-09",
+      "sectionId": "q1",
+      "question": 4,
+      "fields": [
+        "q1-コ"
+      ],
+      "maxPoints": 3,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q2a-01",
+      "sectionId": "q2a",
+      "question": 1,
+      "fields": [
+        "q2a-ア"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q2a-02",
+      "sectionId": "q2a",
+      "question": 2,
+      "fields": [
+        "q2a-イ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q2a-03",
+      "sectionId": "q2a",
+      "question": 2,
+      "fields": [
+        "q2a-ウ"
+      ],
+      "maxPoints": 3,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q2a-04",
+      "sectionId": "q2a",
+      "question": 3,
+      "fields": [
+        "q2a-エ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q2a-05",
+      "sectionId": "q2a",
+      "question": 3,
+      "fields": [
+        "q2a-オ"
+      ],
+      "maxPoints": 3,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "3"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q2a-06",
+      "sectionId": "q2a",
+      "question": 4,
+      "fields": [
+        "q2a-カ"
+      ],
+      "maxPoints": 3,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q2b-01",
+      "sectionId": "q2b",
+      "question": 1,
+      "fields": [
+        "q2b-キ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q2b-02",
+      "sectionId": "q2b",
+      "question": 2,
+      "fields": [
+        "q2b-ク"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "4"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q2b-03",
+      "sectionId": "q2b",
+      "question": 2,
+      "fields": [
+        "q2b-ケ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q2b-04",
+      "sectionId": "q2b",
+      "question": 3,
+      "fields": [
+        "q2b-コ"
+      ],
+      "maxPoints": 3,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q2b-05",
+      "sectionId": "q2b",
+      "question": 4,
+      "fields": [
+        "q2b-サ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "5"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q2b-06",
+      "sectionId": "q2b",
+      "question": 4,
+      "fields": [
+        "q2b-シ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "3"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q2b-07",
+      "sectionId": "q2b",
+      "question": 4,
+      "fields": [
+        "q2b-ス"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q3-01",
+      "sectionId": "q3",
+      "question": 1,
+      "fields": [
+        "q3-ア"
+      ],
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "4"
+          ]
+        ]
+      },
+      "maxPoints": 2
+    },
+    {
+      "id": "q3-02",
+      "sectionId": "q3",
+      "question": 1,
+      "fields": [
+        "q3-イ"
+      ],
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "3"
+          ]
+        ]
+      },
+      "maxPoints": 3
+    },
+    {
+      "id": "q3-03",
+      "sectionId": "q3",
+      "question": 2,
+      "fields": [
+        "q3-ウ"
+      ],
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "2"
+          ]
+        ]
+      },
+      "maxPoints": 3
+    },
+    {
+      "id": "q3-04",
+      "sectionId": "q3",
+      "question": 2,
+      "fields": [
+        "q3-エ"
+      ],
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "4"
+          ]
+        ]
+      },
+      "maxPoints": 2
+    },
+    {
+      "id": "q3-05",
+      "sectionId": "q3",
+      "question": 2,
+      "fields": [
+        "q3-オ"
+      ],
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "1"
+          ]
+        ]
+      },
+      "maxPoints": 2
+    },
+    {
+      "id": "q3-06",
+      "sectionId": "q3",
+      "question": 3,
+      "fields": [
+        "q3-カ"
+      ],
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "2"
+          ]
+        ]
+      },
+      "maxPoints": 2
+    },
+    {
+      "id": "q3-07",
+      "sectionId": "q3",
+      "question": 3,
+      "fields": [
+        "q3-キ"
+      ],
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "maxPoints": 1
+    },
+    {
+      "id": "q3-08",
+      "sectionId": "q3",
+      "question": 3,
+      "fields": [
+        "q3-ク"
+      ],
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "1"
+          ]
+        ]
+      },
+      "maxPoints": 2
+    },
+    {
+      "id": "q3-09",
+      "sectionId": "q3",
+      "question": 4,
+      "fields": [
+        "q3-ケ"
+      ],
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "3"
+          ]
+        ]
+      },
+      "maxPoints": 1
+    },
+    {
+      "id": "q3-10",
+      "sectionId": "q3",
+      "question": 4,
+      "fields": [
+        "q3-コ"
+      ],
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "1"
+          ]
+        ]
+      },
+      "maxPoints": 2
+    },
+    {
+      "id": "q3-11",
+      "sectionId": "q3",
+      "question": 4,
+      "fields": [
+        "q3-サ"
+      ],
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "3"
+          ]
+        ]
+      },
+      "maxPoints": 2
+    },
+    {
+      "id": "q3-12",
+      "sectionId": "q3",
+      "question": 4,
+      "fields": [
+        "q3-シ"
+      ],
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "1"
+          ]
+        ]
+      },
+      "maxPoints": 3
+    },
+    {
+      "id": "q4-01",
+      "sectionId": "q4",
+      "question": 1,
+      "fields": [
+        "q4-ア"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q4-02",
+      "sectionId": "q4",
+      "question": 1,
+      "fields": [
+        "q4-イ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q4-03",
+      "sectionId": "q4",
+      "question": 2,
+      "fields": [
+        "q4-ウ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "3"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q4-04",
+      "sectionId": "q4",
+      "question": 2,
+      "fields": [
+        "q4-エ"
+      ],
+      "maxPoints": 3,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q4-05",
+      "sectionId": "q4",
+      "question": 3,
+      "fields": [
+        "q4-オ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q4-06",
+      "sectionId": "q4",
+      "question": 3,
+      "fields": [
+        "q4-カ"
+      ],
+      "maxPoints": 3,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q4-07",
+      "sectionId": "q4",
+      "question": 3,
+      "fields": [
+        "q4-キ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q4-08",
+      "sectionId": "q4",
+      "question": 4,
+      "fields": [
+        "q4-ク"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "3"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q4-09",
+      "sectionId": "q4",
+      "question": 4,
+      "fields": [
+        "q4-ケ"
+      ],
+      "maxPoints": 3,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q4-10",
+      "sectionId": "q4",
+      "question": 4,
+      "fields": [
+        "q4-コ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "3"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q4-11",
+      "sectionId": "q4",
+      "question": 4,
+      "fields": [
+        "q4-サ"
+      ],
+      "maxPoints": 2,
+      "rule": {
+        "kind": "exact",
+        "patterns": [
+          [
+            "1"
+          ]
+        ]
+      }
+    }
+  ]
+}

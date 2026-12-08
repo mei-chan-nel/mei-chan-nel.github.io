@@ -1,0 +1,189 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="横断歩道の手前で観測した車の動き。試験設置前は合計312台。停止等が98台（31.4％），減速等が125台（40.1％），いずれもしないが89台（28.5％）。試験設置中は合計380台。停止等が164台（43.2％），減速等が158台（41.6％），いずれもしないが58台（15.3％）。" width="540pt" height="201.6pt" viewBox="0 0 540 201.6" version="1.1">
+ <title>横断歩道の手前で観測した車の動き</title>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 201.6  L 540 201.6  L 540 0  L 0 0  z " style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 118.8 155.232  L 459 155.232  L 459 56.448  L 118.8 56.448  z " style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m5a15ea844d" d="M 0 0  L 0 3.5  " style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m5a15ea844d" x="118.8" y="155.232" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle" x="118.8" y="171.78325" transform="rotate(-0 118.8 171.78325)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m5a15ea844d" x="186.84" y="155.232" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle" x="186.84" y="171.78325" transform="rotate(-0 186.84 171.78325)">20</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m5a15ea844d" x="254.88" y="155.232" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle" x="254.88" y="171.78325" transform="rotate(-0 254.88 171.78325)">40</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m5a15ea844d" x="322.92" y="155.232" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle" x="322.92" y="171.78325" transform="rotate(-0 322.92 171.78325)">60</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m5a15ea844d" x="390.96" y="155.232" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle" x="390.96" y="171.78325" transform="rotate(-0 390.96 171.78325)">80</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m5a15ea844d" x="459" y="155.232" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle" x="459" y="171.78325" transform="rotate(-0 459 171.78325)">100</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle" x="288.9" y="188.08325" transform="rotate(-0 288.9 188.08325)">各期間に観測した車全体に占める割合（％）</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7"/>
+     <g id="text_8">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: end" x="111.8" y="88.164716" transform="rotate(-0 111.8 88.164716)">試験設置前</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8"/>
+     <g id="text_9">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: end" x="111.8" y="133.066534" transform="rotate(-0 111.8 133.066534)">試験設置中</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 118.8 67.673455  L 225.657692 67.673455  L 225.657692 99.104727  L 118.8 99.104727  z " clip-path="url(#p47af2550a6)" style="fill: #345e54; stroke: #303a38; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 225.657692 67.673455  L 361.955769 67.673455  L 361.955769 99.104727  L 225.657692 99.104727  z " clip-path="url(#p47af2550a6)" style="fill: url(#hfb00fc8917); stroke: #303a38; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 361.955769 67.673455  L 459 67.673455  L 459 99.104727  L 361.955769 99.104727  z " clip-path="url(#p47af2550a6)" style="fill: #e5ebe8; stroke: #303a38; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 118.8 112.575273  L 265.623158 112.575273  L 265.623158 144.006545  L 118.8 144.006545  z " clip-path="url(#p47af2550a6)" style="fill: #345e54; stroke: #303a38; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 265.623158 112.575273  L 407.074737 112.575273  L 407.074737 144.006545  L 265.623158 144.006545  z " clip-path="url(#p47af2550a6)" style="fill: url(#hfb00fc8917); stroke: #303a38; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 407.074737 112.575273  L 459 112.575273  L 459 144.006545  L 407.074737 144.006545  z " clip-path="url(#p47af2550a6)" style="fill: #e5ebe8; stroke: #303a38; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 118.8 155.232  L 459 155.232  " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle" x="493.02" y="87.032646" transform="rotate(-0 493.02 87.032646)">312台</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #ffffff" transform="translate(154.571034 79.350922)">31.4％</text>
+    <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #ffffff" transform="translate(159.568846 94.22976)">98台</text>
+   </g>
+   <g id="text_12">
+    <g id="patch_10">
+     <path d="M 274.708918 98.41851  L 312.904543 98.41851  L 312.904543 68.359672  L 274.708918 68.359672  z " style="fill: #9fafaa"/>
+    </g>
+    <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #182823" transform="translate(276.148918 79.350922)">40.1％</text>
+    <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #182823" transform="translate(277.816731 94.22976)">125台</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #182823" transform="translate(392.820072 79.350922)">28.5％</text>
+    <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #182823" transform="translate(397.817885 94.22976)">89台</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle" x="493.02" y="131.934464" transform="rotate(-0 493.02 131.934464)">380台</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #ffffff" transform="translate(174.553766 124.25274)">43.2％</text>
+    <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #ffffff" transform="translate(176.221579 139.131578)">164台</text>
+   </g>
+   <g id="text_16">
+    <g id="patch_11">
+     <path d="M 317.251135 143.320328  L 355.44676 143.320328  L 355.44676 113.26149  L 317.251135 113.26149  z " style="fill: #9fafaa"/>
+    </g>
+    <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #182823" transform="translate(318.691135 124.25274)">41.6％</text>
+    <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #182823" transform="translate(320.358947 139.131578)">158台</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #182823" transform="translate(415.379556 124.25274)">15.3％</text>
+    <text style="font-size: 12px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; fill: #182823" transform="translate(420.377368 139.131578)">58台</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11.5px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: middle" x="493.02" y="61.952622" transform="rotate(-0 493.02 61.952622)">合計</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_12">
+     <path d="M 149.2 31.186393  L 171.2 31.186393  L 171.2 23.486393  L 149.2 23.486393  z " style="fill: #345e54; stroke: #303a38; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 11px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="180" y="31.186393" transform="rotate(-0 180 31.186393)">停止等</text>
+    </g>
+    <g id="patch_13">
+     <path d="M 235 31.186393  L 257 31.186393  L 257 23.486393  L 235 23.486393  z " style="fill: url(#hfb00fc8917); stroke: #303a38; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 11px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="265.8" y="31.186393" transform="rotate(-0 265.8 31.186393)">減速等</text>
+    </g>
+    <g id="patch_14">
+     <path d="M 320.8 31.186393  L 342.8 31.186393  L 342.8 23.486393  L 320.8 23.486393  z " style="fill: #e5ebe8; stroke: #303a38; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 11px; font-family: 'Noto Sans CJK JP', 'DejaVu Sans'; text-anchor: start" x="351.6" y="31.186393" transform="rotate(-0 351.6 31.186393)">いずれもしない</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p47af2550a6">
+   <rect x="118.8" y="56.448" width="340.2" height="98.784"/>
+  </clipPath>
+ </defs>
+ <defs>
+  <pattern id="hfb00fc8917" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="#9fafaa"/>
+   <path d="M -36 36  L 36 -36  M -32 40  L 40 -32  M -28 44  L 44 -28  M -24 48  L 48 -24  M -20 52  L 52 -20  M -16 56  L 56 -16  M -12 60  L 60 -12  M -8 64  L 64 -8  M -4 68  L 68 -4  M 0 72  L 72 0  M 4 76  L 76 4  M 8 80  L 80 8  M 12 84  L 84 12  M 16 88  L 88 16  M 20 92  L 92 20  M 24 96  L 96 24  M 28 100  L 100 28  M 32 104  L 104 32  M 36 108  L 108 36  " style="fill: #303a38; stroke: #303a38; stroke-width: 1.0; stroke-linecap: butt; stroke-linejoin: miter"/>
+  </pattern>
+ </defs>
+</svg>
