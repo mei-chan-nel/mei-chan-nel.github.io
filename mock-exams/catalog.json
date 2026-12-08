@@ -71,5 +71,11 @@
     "version": 1,
     "title": "情報Ⅰ 実戦演習 No.004",
     "manifest": "exams/004/1/exam.json"
+  },
+  {
+    "id": "005",
+    "version": 1,
+    "title": "情報Ⅰ 実戦演習 No.005",
+    "manifest": "exams/005/1/exam.json"
   }
 ]

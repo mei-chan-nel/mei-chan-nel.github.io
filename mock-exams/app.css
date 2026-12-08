@@ -1549,14 +1549,8 @@ button.column-clear {
 #catalog-type,
 #catalog-time {
   display: grid;
-}
-#catalog-type {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: 42rem;
-}
-#catalog-time {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 24rem;
 }
 .filter-label-short { display: none; }
 @media (max-width: 600px) {
@@ -1581,12 +1575,5 @@ button.column-clear {
     margin-inline: auto;
   }
   .mode-choices { max-inline-size: 46rem; margin-inline: auto; }
-  .catalog-exam > .exam-card-actions {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-  }
-  .catalog-exam .exam-card-actions > button { padding-inline: .75rem; }
-  .catalog-exam [data-start] { min-inline-size: 6rem; }
   .history-page, .results { max-width: none; }
 }

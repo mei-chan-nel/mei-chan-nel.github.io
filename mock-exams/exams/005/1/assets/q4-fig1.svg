@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 238" role="img" aria-labelledby="setup-title setup-desc">
+<title id="setup-title">試験設置の位置と路面の形</title><desc id="setup-desc">左は見取り図。南北に延びる車道を横切る横断歩道が交差点の北側と南側に一つずつある。北側は路面を変えず観測のみ，南側は仮設して観測した。右は南側の横断歩道を横から見た図。前後の車道から路面が緩やかに上がり，少し高くなった中央の平らな部分が横断歩道である。</desc>
+<style>
+text{fill:#202722;font:17px 'Noto Sans CJK JP','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif} .head{font-size:19px;font-weight:600}.small{font-size:14px}.call{font-size:16px}.edge{stroke:#394541;stroke-width:1.4;fill:none}.arrow{marker-end:url(#arrow)}
+</style>
+<defs>
+<marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#394541"/></marker>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M-1 5L5-1M1 7L7 1" stroke="#85968f" stroke-width="1"/></pattern>
+</defs>
+<text x="183" y="25" text-anchor="middle" class="head">交差点を上から見た図</text>
+<text x="558" y="25" text-anchor="middle" class="head">南側の横断歩道を横から見た図</text>
+<path d="M96 44H166V97H217V149H166V218H96V149H23V97H96Z" fill="#e7ebe9" stroke="#53605b" stroke-width="1.3"/>
+<path d="M27 79V56" class="edge arrow"/><text x="27" y="49" text-anchor="middle" class="small">北</text>
+<rect x="97" y="66" width="68" height="18" fill="#abb5b2" stroke="#46544d"/>
+<rect x="97" y="163" width="68" height="26" fill="#496f61" stroke="#315446"/>
+<path d="M104 70v10m9-10v10m9-10v10m9-10v10m9-10v10m9-10v10m9-10v10m-54 99v-15m9 15v-15m9 15v-15m9 15v-15m9 15v-15m9 15v-15m9 15v-15" stroke="white" stroke-width="4"/>
+<path d="M177 73H166M177 176H166" class="edge"/>
+<text x="181" y="71" class="call">北側の横断歩道</text><text x="181" y="91" class="small">路面は変えずに観測</text>
+<text x="181" y="172" class="call">南側の横断歩道</text><text x="181" y="192" class="small">仮設して観測</text>
+<path d="M365 46V213" stroke="#d1dad6"/>
+<path d="M398 157H425L521 150H595L691 157H719V175H398Z" fill="#e7ebe9"/>
+<path d="M425 157L521 150H595L691 157Z" fill="url(#hatch)"/>
+<path d="M398 157H425L521 150H595L691 157H719" class="edge" style="stroke-width:1.7"/>
+<path d="M521 150H595" stroke="#315446" stroke-width="3" stroke-linecap="butt"/>
+<text x="558" y="113" text-anchor="middle">横断歩道</text><path d="M558 121V144" class="edge arrow"/>
+<text x="421" y="137" text-anchor="middle" class="small">車道</text>
+<text x="698" y="137" text-anchor="middle" class="small">車道</text>
+<path d="M498 203H620" class="edge arrow"/><text x="557" y="226" text-anchor="middle" class="small">車が進む向きの例</text>
+</svg>

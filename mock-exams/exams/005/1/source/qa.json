@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 1,
+  "answers": {
+    "q1-ア": "2",
+    "q1-イ": "3",
+    "q1-ウ": "2",
+    "q1-エ": "3",
+    "q1-オ": "2",
+    "q1-カ": "4",
+    "q1-キ": "2",
+    "q1-ク": "1",
+    "q1-ケ": "3",
+    "q1-コ": "1",
+    "q2a-ア": "2",
+    "q2a-イ": "1",
+    "q2a-ウ": "0",
+    "q2a-エ": "0",
+    "q2a-オ": "3",
+    "q2a-カ": "2",
+    "q2b-キ": "2",
+    "q2b-ク": "4",
+    "q2b-ケ": "1",
+    "q2b-コ": "1",
+    "q2b-サ": "5",
+    "q2b-シ": "3",
+    "q2b-ス": "2",
+    "q3-ア": "4",
+    "q3-イ": "3",
+    "q3-ウ": "2",
+    "q3-エ": "4",
+    "q3-オ": "1",
+    "q3-カ": "2",
+    "q3-キ": "0",
+    "q3-ク": "1",
+    "q3-ケ": "3",
+    "q3-コ": "1",
+    "q3-サ": "3",
+    "q3-シ": "1",
+    "q4-ア": "1",
+    "q4-イ": "2",
+    "q4-ウ": "3",
+    "q4-エ": "1",
+    "q4-オ": "1",
+    "q4-カ": "2",
+    "q4-キ": "0",
+    "q4-ク": "3",
+    "q4-ケ": "1",
+    "q4-コ": "3",
+    "q4-サ": "1"
+  },
+  "expectedQuestions": {
+    "q1-ア": 1,
+    "q1-イ": 1,
+    "q1-ウ": 2,
+    "q1-エ": 2,
+    "q1-オ": 2,
+    "q1-カ": 3,
+    "q1-キ": 3,
+    "q1-ク": 4,
+    "q1-ケ": 4,
+    "q1-コ": 4,
+    "q2a-ア": 1,
+    "q2a-イ": 2,
+    "q2a-ウ": 2,
+    "q2a-エ": 3,
+    "q2a-オ": 3,
+    "q2a-カ": 4,
+    "q2b-キ": 1,
+    "q2b-ク": 2,
+    "q2b-ケ": 2,
+    "q2b-コ": 3,
+    "q2b-サ": 4,
+    "q2b-シ": 4,
+    "q2b-ス": 4,
+    "q3-ア": 1,
+    "q3-イ": 1,
+    "q3-ウ": 2,
+    "q3-エ": 2,
+    "q3-オ": 2,
+    "q3-カ": 3,
+    "q3-キ": 3,
+    "q3-ク": 3,
+    "q3-ケ": 4,
+    "q3-コ": 4,
+    "q3-サ": 4,
+    "q3-シ": 4,
+    "q4-ア": 1,
+    "q4-イ": 1,
+    "q4-ウ": 2,
+    "q4-エ": 2,
+    "q4-オ": 3,
+    "q4-カ": 3,
+    "q4-キ": 3,
+    "q4-ク": 4,
+    "q4-ケ": 4,
+    "q4-コ": 4,
+    "q4-サ": 4
+  },
+  "expectedTotal": 100,
+  "expectedSections": {
+    "q1": 20,
+    "q2a": 15,
+    "q2b": 15,
+    "q3": 25,
+    "q4": 25
+  },
+  "cases": [
+    {
+      "name": "q1-ア のみ正答",
+      "answers": {
+        "q1-ア": "2"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q1-イ のみ正答",
+      "answers": {
+        "q1-イ": "3"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q1-ウ のみ正答",
+      "answers": {
+        "q1-ウ": "2"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q1-エ のみ正答",
+      "answers": {
+        "q1-エ": "3"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q1-オ のみ正答",
+      "answers": {
+        "q1-オ": "2"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q1-カ のみ正答",
+      "answers": {
+        "q1-カ": "4"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q1-キ のみ正答",
+      "answers": {
+        "q1-キ": "2"
+      },
+      "expectedTotal": 3
+    },
+    {
+      "name": "q1-ク のみ正答",
+      "answers": {
+        "q1-ク": "1"
+      },
+      "expectedTotal": 0
+    },
+    {
+      "name": "q1-ケ のみ正答",
+      "answers": {
+        "q1-ケ": "3"
+      },
+      "expectedTotal": 0
+    },
+    {
+      "name": "q1-コ のみ正答",
+      "answers": {
+        "q1-コ": "1"
+      },
+      "expectedTotal": 3
+    },
+    {
+      "name": "q2a-ア のみ正答",
+      "answers": {
+        "q2a-ア": "2"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q2a-イ のみ正答",
+      "answers": {
+        "q2a-イ": "1"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q2a-ウ のみ正答",
+      "answers": {
+        "q2a-ウ": "0"
+      },
+      "expectedTotal": 3
+    },
+    {
+      "name": "q2a-エ のみ正答",
+      "answers": {
+        "q2a-エ": "0"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q2a-オ のみ正答",
+      "answers": {
+        "q2a-オ": "3"
+      },
+      "expectedTotal": 3
+    },
+    {
+      "name": "q2a-カ のみ正答",
+      "answers": {
+        "q2a-カ": "2"
+      },
+      "expectedTotal": 3
+    },
+    {
+      "name": "q2b-キ のみ正答",
+      "answers": {
+        "q2b-キ": "2"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q2b-ク のみ正答",
+      "answers": {
+        "q2b-ク": "4"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q2b-ケ のみ正答",
+      "answers": {
+        "q2b-ケ": "1"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q2b-コ のみ正答",
+      "answers": {
+        "q2b-コ": "1"
+      },
+      "expectedTotal": 3
+    },
+    {
+      "name": "q2b-サ のみ正答",
+      "answers": {
+        "q2b-サ": "5"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q2b-シ のみ正答",
+      "answers": {
+        "q2b-シ": "3"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q2b-ス のみ正答",
+      "answers": {
+        "q2b-ス": "2"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q3-ア のみ正答",
+      "answers": {
+        "q3-ア": "4"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q3-イ のみ正答",
+      "answers": {
+        "q3-イ": "3"
+      },
+      "expectedTotal": 3
+    },
+    {
+      "name": "q3-ウ のみ正答",
+      "answers": {
+        "q3-ウ": "2"
+      },
+      "expectedTotal": 3
+    },
+    {
+      "name": "q3-エ のみ正答",
+      "answers": {
+        "q3-エ": "4"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q3-オ のみ正答",
+      "answers": {
+        "q3-オ": "1"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q3-カ のみ正答",
+      "answers": {
+        "q3-カ": "2"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q3-キ のみ正答",
+      "answers": {
+        "q3-キ": "0"
+      },
+      "expectedTotal": 1
+    },
+    {
+      "name": "q3-ク のみ正答",
+      "answers": {
+        "q3-ク": "1"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q3-ケ のみ正答",
+      "answers": {
+        "q3-ケ": "3"
+      },
+      "expectedTotal": 1
+    },
+    {
+      "name": "q3-コ のみ正答",
+      "answers": {
+        "q3-コ": "1"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q3-サ のみ正答",
+      "answers": {
+        "q3-サ": "3"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q3-シ のみ正答",
+      "answers": {
+        "q3-シ": "1"
+      },
+      "expectedTotal": 3
+    },
+    {
+      "name": "q4-ア のみ正答",
+      "answers": {
+        "q4-ア": "1"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q4-イ のみ正答",
+      "answers": {
+        "q4-イ": "2"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q4-ウ のみ正答",
+      "answers": {
+        "q4-ウ": "3"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q4-エ のみ正答",
+      "answers": {
+        "q4-エ": "1"
+      },
+      "expectedTotal": 3
+    },
+    {
+      "name": "q4-オ のみ正答",
+      "answers": {
+        "q4-オ": "1"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q4-カ のみ正答",
+      "answers": {
+        "q4-カ": "2"
+      },
+      "expectedTotal": 3
+    },
+    {
+      "name": "q4-キ のみ正答",
+      "answers": {
+        "q4-キ": "0"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q4-ク のみ正答",
+      "answers": {
+        "q4-ク": "3"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q4-ケ のみ正答",
+      "answers": {
+        "q4-ケ": "1"
+      },
+      "expectedTotal": 3
+    },
+    {
+      "name": "q4-コ のみ正答",
+      "answers": {
+        "q4-コ": "3"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "q4-サ のみ正答",
+      "answers": {
+        "q4-サ": "1"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "問4a 両欄正答",
+      "answers": {
+        "q1-ク": "1",
+        "q1-ケ": "3"
+      },
+      "expectedTotal": 2
+    },
+    {
+      "name": "問4a 入れ替え",
+      "answers": {
+        "q1-ク": "3",
+        "q1-ケ": "1"
+      },
+      "expectedTotal": 0
+    }
+  ]
+}
