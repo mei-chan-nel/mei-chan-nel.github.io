@@ -133,9 +133,14 @@
   box-shadow: -4px -5px 19px -10px rgb(30 62 77 / 22%);
   border-radius: 2px;
   opacity: clamp(0, calc(1.31 - var(--reader-blend) * 2.45), .82);
+  transform: translate(1.5%, 1.5%) scale(.97);
   transform-origin: top left;
   pointer-events: none;
   mask-image: linear-gradient(#000 70%, transparent);
+}
+
+[data-reader-preview]:not([data-reader-animating]) .atlas-reader-sheet {
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
 }
 
 .atlas-reader-choice-type {
@@ -186,12 +191,14 @@
 .atlas-reader-preview b:empty { display: none; }
 
 [data-reader-preview] .atlas-reader-choices [data-reader-selected] {
-  z-index: 1;
+  z-index: 2;
   transform: translateY(var(--reader-lift));
 }
 
 [data-reader-preview] [data-reader-selected] .atlas-reader-sheet {
   opacity: clamp(0, calc(1.65 - var(--reader-blend) * 1.7), .95);
+  transform: translate(-2.5%, -2.5%) scale(1.05);
+  box-shadow: 0 12px 28px -10px rgb(17 57 75 / 34%), 0 0 0 2px rgb(46 96 129 / 34%);
 }
 
 [data-reader-preview] [data-reader-selected] .atlas-reader-sheet-copy {
@@ -304,7 +311,7 @@ html:has(.atlas-reader-lab[data-reader-lab-overlay]) { overflow: hidden; }
   [data-reader-preview][data-reader-count="3"] .atlas-reader-choices [data-reader-default] {
     grid-column: 1 / -1;
     grid-row: 1;
-    width: 70%;
+    width: 68%;
     justify-self: center;
   }
 
@@ -317,32 +324,6 @@ html:has(.atlas-reader-lab[data-reader-lab-overlay]) { overflow: hidden; }
     font-size: .74rem;
     line-height: 1.5;
   }
-}
-
-.atlas-reader-return {
-  margin: 0 0 12px;
-}
-
-.atlas-reader-return button {
-  min-height: 44px;
-  padding: 8px 16px;
-  border: 1px solid var(--atlas-line, #d5e0e8);
-  border-radius: 999px;
-  background: var(--atlas-soft, #edf3f9);
-  color: var(--atlas-ink, #18394b);
-  font-size: .875rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.atlas-reader-return button:hover {
-  background: var(--atlas-surface, #fff);
-  border-color: var(--atlas-accent, #326596);
-}
-
-.atlas-reader-return button:focus-visible {
-  outline: 3px solid var(--atlas-accent, #326596);
-  outline-offset: 2px;
 }
 
 .lecture-toc-trigger {
@@ -454,14 +435,36 @@ html:has(.atlas-reader-lab[data-reader-lab-overlay]) { overflow: hidden; }
 }
 
 .lecture-toc-dialog__body {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(50 101 150 / 45%) rgb(23 57 75 / 8%);
   padding: 12px 16px 18px;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
 }
 
+.lecture-toc-dialog__body::-webkit-scrollbar {
+  width: 7px;
+}
+
+.lecture-toc-dialog__body::-webkit-scrollbar-track {
+  background: rgb(23 57 75 / 8%);
+  border-radius: 999px;
+}
+
+.lecture-toc-dialog__body::-webkit-scrollbar-thumb {
+  background: rgb(50 101 150 / 45%);
+  border-radius: 999px;
+}
+
 .lecture-toc-field {
+  flex: 0 0 auto;
   border: 1px solid var(--atlas-line, #d5e0e8);
   border-radius: 12px;
   background: var(--atlas-bg, #f7f8f8);
@@ -507,7 +510,8 @@ html:has(.atlas-reader-lab[data-reader-lab-overlay]) { overflow: hidden; }
 
 .lecture-toc-dialog__links {
   padding: 6px;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 2px;
   background: var(--atlas-surface, #fff);
 }
@@ -538,13 +542,14 @@ html:has(.atlas-reader-lab[data-reader-lab-overlay]) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .atlas-reader-choices a { transition: none; }
+  .atlas-reader-choices a,
+  [data-reader-preview] .atlas-reader-sheet { transition: none; }
   .atlas-reader-edge .atlas-reader-choices a { transform: none; }
   .atlas-reader-edge[data-reader-preview] .atlas-reader-sheet { opacity: .82; }
   .atlas-reader-edge[data-reader-preview] [data-reader-selected] :is(.atlas-reader-sheet, .atlas-reader-sheet-copy, .atlas-reader-preview) { opacity: 1; }
 }
 
 @media print {
-  .atlas-reader-edge, .lecture-toc-trigger, .lecture-toc-dialog, .atlas-reader-return { display: none !important; }
+  .atlas-reader-edge, .lecture-toc-trigger, .lecture-toc-dialog { display: none !important; }
   .atlas-reader-stream > [data-reader-article="lecture"] { margin-inline-start: 0; }
 }
