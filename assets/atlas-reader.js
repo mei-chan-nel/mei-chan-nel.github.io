@@ -7,7 +7,7 @@ import { mountReaderLab } from "./reader-lab.js?v=2026120211";
 import { createTermTools } from "./term-reading.js?v=2026120210";
 
 const TERM_STYLE = "./term-page.css?v=2026120212";
-const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=44";
+const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=45";
 const TERM = "[data-term-article]";
 const LECTURE = "[data-lecture-unit]";
 const INDEX = {

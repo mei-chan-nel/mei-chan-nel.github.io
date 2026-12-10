@@ -1037,3 +1037,201 @@ test("lecture branch prioritizes unread and wrong-history terms", async () => {
     await context.close();
   }
 });
+
+test("non-link emphasis flows inline in bold while term links keep inline blue pill styling", async () => {
+  const desktopChecks = [
+    { section: "digital-adders", multiNodeTexts: ["C（上の桁へ送る繰り上がり）"], expectLinks: false, allowSoftWrap: true },
+    { section: "digital-bases-bits", multiNodeTexts: ["1バイト（byte）"], expectLinks: true },
+    { section: "network-addressing", multiNodeTexts: ["宛先IPアドレス"], expectLinks: true },
+    { section: "network-cryptography", multiNodeTexts: ["ハイブリッド暗号の一例"], expectLinks: true },
+    { section: "society-media", multiNodeTexts: ["伝送メディア"], expectLinks: true },
+    { section: "society-personal-data", multiNodeTexts: ["個人情報保護法"], expectLinks: true },
+  ];
+
+  const desktopContext = await createContext({ viewport: { width: 1280, height: 900 } });
+  try {
+    const page = await desktopContext.newPage();
+    for (const { section, multiNodeTexts, expectLinks, allowSoftWrap = false } of desktopChecks) {
+      await page.goto(base + lesson(section));
+      if (expectLinks) {
+        await page.locator(`${unit(section)} .section-body a.lecture-term-link`).first().waitFor();
+      } else {
+        await page.locator(`${unit(section)} + nav [data-reader-default]`).waitFor();
+      }
+
+      const audit = await page.evaluate(({ unitSelector, multiNodeTexts, allowSoftWrap }) => {
+        const container = document.querySelector(`${unitSelector} .section-body`);
+        const emphNodes = [...container.querySelectorAll(".lecture-emphasis")];
+        const linkNodes = [...container.querySelectorAll("a.lecture-term-link")];
+
+        const badDisplay = [...emphNodes, ...linkNodes]
+          .filter((el) => getComputedStyle(el).display !== "inline")
+          .map((el) => `${el.tagName}.${el.className}:${getComputedStyle(el).display}`);
+
+        const badNonLinkEmph = emphNodes
+          .filter((el) => !el.querySelector("a.lecture-term-link"))
+          .map((el) => {
+            const style = getComputedStyle(el);
+            return {
+              text: el.textContent.trim(),
+              bg: style.backgroundColor,
+              color: style.color,
+              weight: Number(style.fontWeight),
+            };
+          })
+          .filter((item) => item.bg !== "rgba(0, 0, 0, 0)" || item.color === "rgb(50, 101, 150)" || item.weight < 700);
+
+        const badLinks = linkNodes
+          .map((el) => {
+            const style = getComputedStyle(el);
+            return {
+              text: el.textContent.trim(),
+              bg: style.backgroundColor,
+              color: style.color,
+              decoration: style.textDecorationLine,
+            };
+          })
+          .filter((item) => item.color !== "rgb(50, 101, 150)" || item.bg === "rgba(0, 0, 0, 0)" || !item.decoration.includes("underline"));
+
+        const stacked = multiNodeTexts.map((targetText) => {
+          const match = emphNodes.find((el) => el.textContent.trim().replace(/\s+/g, " ") === targetText);
+          if (!match) return { targetText, missing: true };
+          const lineHeight = parseFloat(getComputedStyle(match).lineHeight);
+          const clientRects = [...match.getClientRects()];
+          const oversizedRects = clientRects.filter((r) => r.height >= lineHeight * 1.4).length;
+          if (!allowSoftWrap) {
+            const rect = match.getBoundingClientRect();
+            return {
+              targetText,
+              height: rect.height,
+              lineHeight,
+              oversizedRects,
+              ok: rect.height < lineHeight * 1.6 && oversizedRects === 0,
+            };
+          }
+          const carrySpan = match.querySelector("#keyword-digital-carry");
+          const closingNode = carrySpan?.nextSibling;
+          if (!carrySpan || !closingNode || closingNode.nodeType !== Node.TEXT_NODE) {
+            return { targetText, missingCarryParts: true };
+          }
+          const range = document.createRange();
+          range.selectNodeContents(closingNode);
+          const carryRect = carrySpan.getBoundingClientRect();
+          const closingRect = range.getBoundingClientRect();
+          const sameLine = Math.abs(carryRect.bottom - closingRect.bottom) < 6;
+          return {
+            targetText,
+            oversizedRects,
+            sameLine,
+            ok: oversizedRects === 0 && sameLine,
+          };
+        }).filter((item) => item.missing || item.missingCarryParts || !item.ok);
+
+        return {
+          emphCount: emphNodes.length,
+          linkCount: linkNodes.length,
+          badDisplay,
+          badNonLinkEmph,
+          badLinks,
+          stacked,
+        };
+      }, { unitSelector: unit(section), multiNodeTexts, allowSoftWrap });
+
+      assert.ok(audit.emphCount > 0, `${section}: expected .lecture-emphasis nodes`);
+      if (expectLinks) {
+        assert.ok(audit.linkCount > 0, `${section}: expected a.lecture-term-link nodes`);
+      } else {
+        assert.equal(audit.linkCount, 0, `${section}: expected 0 a.lecture-term-link nodes`);
+      }
+      assert.deepEqual(audit.badDisplay, [], `${section}: expected display: inline`);
+      assert.deepEqual(audit.badNonLinkEmph, [], `${section}: non-link emphasis should be bold without blue highlight`);
+      assert.deepEqual(audit.badLinks, [], `${section}: term links should keep blue pill underline`);
+      assert.deepEqual(audit.stacked, [], `${section}: multi-node emphasis should stay inline without vertical stacking`);
+    }
+  } finally {
+    await desktopContext.close();
+  }
+
+  const mobileContext = await createContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  try {
+    const page = await mobileContext.newPage();
+
+    await page.goto(base + lesson("digital-adders"));
+    await page.locator(`${unit("digital-adders")} + nav [data-reader-default]`).waitFor();
+    const addersMobile = await page.evaluate((unitSelector) => {
+      const container = document.querySelector(`${unitSelector} .section-body`);
+      const emphNodes = [...container.querySelectorAll(".lecture-emphasis")];
+      const findEmph = (text) => emphNodes.find((el) => el.textContent.trim() === text);
+      const inspect = (el) => {
+        const s = getComputedStyle(el);
+        return {
+          display: s.display,
+          bg: s.backgroundColor,
+          color: s.color,
+          weight: Number(s.fontWeight),
+          hasLink: Boolean(el.querySelector("a.lecture-term-link")),
+        };
+      };
+      return {
+        linkCount: container.querySelectorAll("a.lecture-term-link").length,
+        halfAdder: findEmph("半加算器") ? inspect(findEmph("半加算器")) : null,
+        carry: findEmph("C（上の桁へ送る繰り上がり）") ? inspect(findEmph("C（上の桁へ送る繰り上がり）")) : null,
+        sum: findEmph("S（いま計算している桁に書く数）") ? inspect(findEmph("S（いま計算している桁に書く数）")) : null,
+      };
+    }, unit("digital-adders"));
+
+    assert.equal(addersMobile.linkCount, 0);
+    for (const [label, stats] of [["halfAdder", addersMobile.halfAdder], ["carry", addersMobile.carry], ["sum", addersMobile.sum]]) {
+      assert.ok(stats, label);
+      assert.equal(stats.hasLink, false, label);
+      assert.equal(stats.display, "inline", label);
+      assert.equal(stats.bg, "rgba(0, 0, 0, 0)", label);
+      assert.notEqual(stats.color, "rgb(50, 101, 150)", label);
+      assert.ok(stats.weight >= 700, label);
+    }
+
+    await page.goto(base + lesson("network-addressing"));
+    await page.locator(`${unit("network-addressing")} .section-body a.lecture-term-link`).first().waitFor();
+    const networkMobile = await page.evaluate((unitSelector) => {
+      const container = document.querySelector(`${unitSelector} .section-body`);
+      const emphNodes = [...container.querySelectorAll(".lecture-emphasis")];
+      const linkNodes = [...container.querySelectorAll("a.lecture-term-link")];
+      const inspect = (el) => {
+        const s = getComputedStyle(el);
+        return {
+          display: s.display,
+          bg: s.backgroundColor,
+          color: s.color,
+          weight: Number(s.fontWeight),
+          decoration: s.textDecorationLine,
+          hasLink: Boolean(el.querySelector("a.lecture-term-link")),
+        };
+      };
+      const ipLink = linkNodes.find((el) => el.textContent.trim() === "宛先IPアドレス");
+      const bits32 = emphNodes.find((el) => el.textContent.trim() === "32ビット");
+      const nat = emphNodes.find((el) => el.textContent.trim() === "NAT");
+      return {
+        ipLink: ipLink ? inspect(ipLink) : null,
+        bits32: bits32 ? inspect(bits32) : null,
+        nat: nat ? inspect(nat) : null,
+      };
+    }, unit("network-addressing"));
+
+    assert.ok(networkMobile.ipLink);
+    assert.equal(networkMobile.ipLink.display, "inline");
+    assert.equal(networkMobile.ipLink.color, "rgb(50, 101, 150)");
+    assert.notEqual(networkMobile.ipLink.bg, "rgba(0, 0, 0, 0)");
+    assert.ok(networkMobile.ipLink.decoration.includes("underline"));
+
+    for (const [label, stats] of [["bits32", networkMobile.bits32], ["nat", networkMobile.nat]]) {
+      assert.ok(stats, label);
+      assert.equal(stats.hasLink, false, label);
+      assert.equal(stats.display, "inline", label);
+      assert.equal(stats.bg, "rgba(0, 0, 0, 0)", label);
+      assert.notEqual(stats.color, "rgb(50, 101, 150)", label);
+      assert.ok(stats.weight >= 700, label);
+    }
+  } finally {
+    await mobileContext.close();
+  }
+});
