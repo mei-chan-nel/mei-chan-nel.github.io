@@ -1,0 +1,58 @@
+<svg viewBox="0 0 820 390" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chain-title chain-desc">
+  <title id="chain-title">証明書チェーン（信頼の連鎖）の構造</title>
+  <desc id="chain-desc">ルート認証局が中間認証局に署名し、中間認証局がサーバ証明書に署名する階層構造と、ブラウザがサーバ証明書からルート認証局へ向かって順に検証する向きを示す図。</desc>
+
+  <defs>
+    <marker id="chain-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="chain-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
+    </marker>
+  </defs>
+
+  
+  <rect x="4" y="4" width="812" height="382" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  
+  <text x="410" y="36" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#0f172a">証明書チェーン（信頼の連鎖）</text>
+
+  
+  <rect x="235" y="60" width="350" height="78" rx="10" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="2" />
+  <text x="410" y="90" text-anchor="middle" font-family="sans-serif" font-size="15.5" font-weight="bold" fill="#ffffff">ルート認証局（Root CA）</text>
+  <text x="410" y="114" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#dbeafe">最上位の信頼の起点（OS・ブラウザに事前登録）</text>
+
+  
+  <line x1="410" y1="138" x2="410" y2="164" stroke="#2563eb" stroke-width="2.5" marker-end="url(#chain-down)" />
+  <text x="422" y="156" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#1d4ed8">署名</text>
+
+  
+  <rect x="235" y="170" width="350" height="78" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="410" y="200" text-anchor="middle" font-family="sans-serif" font-size="15.5" font-weight="bold" fill="#1e3a8a">中間認証局（Intermediate CA）</text>
+  <text x="410" y="224" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155">ルート認証局から信頼を受け、証明書を発行</text>
+
+  
+  <line x1="410" y1="248" x2="410" y2="274" stroke="#2563eb" stroke-width="2.5" marker-end="url(#chain-down)" />
+  <text x="422" y="266" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#1d4ed8">署名</text>
+
+  
+  <rect x="235" y="280" width="350" height="78" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" />
+  <text x="410" y="310" text-anchor="middle" font-family="sans-serif" font-size="15.5" font-weight="bold" fill="#134e4a">サーバ証明書（Webサイト）</text>
+  <text x="410" y="334" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155">Webサイトの公開鍵とドメイン名の対応を証明</text>
+
+  
+  <line x1="195" y1="86" x2="195" y2="332" stroke="#2563eb" stroke-width="3" marker-end="url(#chain-down)" />
+  <rect x="28" y="162" width="146" height="94" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+  <text x="101" y="188" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#1d4ed8">署名の向き</text>
+  <text x="101" y="212" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#334155">上位の認証局が</text>
+  <text x="101" y="229" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#334155">下位の正当性を</text>
+  <text x="101" y="246" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#334155">署名で保証する</text>
+
+  
+  <line x1="625" y1="336" x2="625" y2="90" stroke="#0d9488" stroke-width="3" marker-end="url(#chain-up)" />
+  <rect x="646" y="162" width="146" height="94" rx="8" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5" />
+  <text x="719" y="188" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#0f766e">検証の向き</text>
+  <text x="719" y="212" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#334155">ブラウザが上位へ</text>
+  <text x="719" y="229" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#334155">署名をたどって</text>
+  <text x="719" y="246" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#334155">ルートCAまで確認</text>
+</svg>

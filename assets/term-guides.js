@@ -243,6 +243,9 @@ window.StudyAtlasTermGuides = Object.freeze({
   "認証": {
     "url": "/terms/authentication/"
   },
+  "認証局": {
+    "url": "/terms/certificate-authority/"
+  },
   "論理演算": {
     "url": "/terms/logic-operation/"
   },

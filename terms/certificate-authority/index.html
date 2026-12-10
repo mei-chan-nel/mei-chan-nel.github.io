@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../assets/site-analytics.js?v=2026101201" defer></script>
+    <title>認証局とは｜用語解説｜情報Ⅰ Study Atlas</title>
+    <meta name="description" content="認証局（CA）の役割、電子証明書の構成と発行・検証のしくみ、証明書チェーン、HTTPS通信での位置づけと証明書警告への対応を高校「情報Ⅰ」向けに解説します。" />
+    <meta name="study-atlas-term-tag" content="認証局" />
+    <meta name="theme-color" content="#102f35" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
+    <meta property="og:title" content="認証局とは｜用語解説｜情報Ⅰ Study Atlas" />
+    <meta property="og:description" content="認証局（CA）の役割、電子証明書の構成と発行・検証のしくみ、証明書チェーン、HTTPS通信での位置づけと証明書警告への対応を高校「情報Ⅰ」向けに解説します。" />
+    <meta property="og:url" content="https://mei-chan-nel.com/terms/certificate-authority/" />
+    <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://mei-chan-nel.com/terms/certificate-authority/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../assets/site.css?v=2026110906" />
+    <link rel="stylesheet" href="../../assets/term-page.css?v=2026120212" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+    <script src="../../assets/manual-ads.js?v=2026080901" defer></script>
+    <link rel="stylesheet" href="../../info1-quiz-app/app/question-view.css?v=2026113002" />
+    <script src="../../assets/term-quiz.js?v=2026120202" type="module"></script>
+    <script src="../../assets/term-state.js?v=2026120204" defer></script>
+    <script src="../../assets/term-reader.js?v=2026121004" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../../" aria-label="情報Ⅰ Study Atlas トップ">
+          <span class="brand-mark" aria-hidden="true">I</span>
+          <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+        </a>
+        <nav class="global-nav" aria-label="メインナビゲーション">
+          <a href="../../">トップページ</a>
+          <a href="../../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../../mock-exams/">実戦演習</a>
+          <a href="../../lab/">ラボ</a>
+          <a href="../../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../" aria-current="page">用語一覧</a>
+          <a href="../../program-trace/">プログラムトレース</a>
+          <a href="../../archive/">解説動画</a>
+          <a href="../../LectureNote/">講義ノート</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="subpage term-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../">学習トップ</a><span aria-hidden="true">/</span><a href="../../terms/">用語一覧</a><span aria-hidden="true">/</span><span aria-current="page">認証局</span>
+      </nav>
+
+      <div data-term-article>
+      <section class="page-hero compact-hero term-hero" aria-labelledby="term-heading">
+        <p class="eyebrow">TERM GUIDE · SECURITY</p>
+        <h1 id="term-heading">認証局</h1>
+        <!-- term-learning:start -->
+        <a class="term-heading-link" href="../../terms/">用語一覧</a>
+        <div class="term-page-state" data-term-page-state hidden>
+          <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
+          <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
+        </div>
+        <p class="term-storage-message" data-term-storage-message role="status"></p>
+        <!-- term-learning:end -->
+      </section>
+
+      <div class="prose-content term-copy" id="term-explanation">
+        <section>
+          <h2>「認証局」とは</h2>
+          <p><strong>認証局（CA：Certificate Authority）</strong>とは、公開鍵暗号方式やデジタル署名を利用する仕組みにおいて、公開鍵が本人や特定の組織（ドメイン名など）のものであることを証明する電子証明書を発行・管理する、信頼できる第三者機関である。</p>
+          <p>インターネット上で安全に暗号化通信を行ったり、電子メールや文書の送信元が本人であることを確認したりするためには、通信相手の公開鍵を正しく入手する必要がある。認証局は、公開鍵と所有者の対応関係を客観的に確認し、電子証明書として証明することで、インターネット上の信頼の基盤を支えている。</p>
+        </section>
+
+        <section>
+          <h2>なぜ認証局が必要なのか</h2>
+          <p>公開鍵暗号方式やデジタル署名では、暗号化や署名検証に使う「公開鍵」を広く公開する。しかし、その公開鍵だけを見ても、それが本当に正規の相手のものかどうかを判断することができない。</p>
+
+          <h3>公開鍵のすり替え（なりすまし）の危険</h3>
+          <p>例えば、送信者Xが自分の秘密鍵でデジタル署名を付けた電子メールを送り、受信者がXの公開鍵で署名を検証する場面を考える。このとき、メール本文に添付された公開鍵をそのまま信用してしまうと、次のような危険が生じる。</p>
+          <ol>
+            <li>攻撃者が、Xになりすました偽のメールを作成し、攻撃者自身の秘密鍵でデジタル署名を付ける。</li>
+            <li>攻撃者は、攻撃者自身の公開鍵を「Xの公開鍵」と偽ってメールに添付し、受信者へ送る。</li>
+            <li>受信者がその公開鍵を使って署名を検証すると、攻撃者の秘密鍵と公開鍵のペアであるため、検証は「一致」と判定されてしまう。</li>
+          </ol>
+          <p>このように、未確認の経路で受け取った公開鍵をそのまま使うと、攻撃者の公開鍵をXのものだと誤認し、なりすましを見抜けなくなる。公開鍵の文字列にXの氏名が含まれていることや、署名値の長さが同じであることは、本人確認の根拠にはならない。</p>
+
+          <h3>自己署名証明書の限界</h3>
+          <p>送信者が自分で作成した電子証明書（自己署名証明書）を電子メールのデジタル署名に用いた場合も同様の問題がある。自分で自分の正当性を証明しているにすぎないため、受信者側では「メールが本当にその送信者から送られたものか」を確認できない。</p>
+          <p>こうしたなりすましや鍵のすり替えを防ぐためには、当事者以外の信頼できる第三者機関である認証局が、事前に本人や組織と公開鍵の対応を確認し、お墨付きを与える仕組みが必要になる。</p>
+        </section>
+
+        <section>
+          <h2>電子証明書の構成と発行・検証のしくみ</h2>
+          <p>電子証明書は、公開鍵とその所有者の情報を結び付け、認証局がその対応を証明するために発行する電子データである。Webサーバに対して発行されるものは、特に<strong>サーバ証明書（Webサーバ証明書）</strong>と呼ばれる。</p>
+
+          <h3>電子証明書に含まれる主な情報</h3>
+          <p>一般的な電子証明書には、主に次のような情報が記載されている。</p>
+          <div class="term-table-wrap">
+            <table>
+              <thead><tr><th scope="col">記載項目</th><th scope="col">内容</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">所有者情報</th><td>公開鍵の持ち主を示す情報（Webサイトの場合はドメイン名や組織名など）</td></tr>
+                <tr><th scope="row">所有者の公開鍵</th><td>暗号化通信やデジタル署名の検証に使用する、所有者自身の公開鍵</td></tr>
+                <tr><th scope="row">発行者情報</th><td>この電子証明書を発行した認証局の名称</td></tr>
+                <tr><th scope="row">有効期限</th><td>電子証明書が有効である期間（開始日時と終了日時）</td></tr>
+                <tr><th scope="row">認証局のデジタル署名</th><td>証明書の内容が正当であり、改ざんされていないことを示す認証局の署名</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>発行と検証における鍵の使い分け</h3>
+          <p>電子証明書の信頼性は、認証局が持つ秘密鍵と公開鍵のペアによって支えられている。</p>
+          <ol>
+            <li><strong>審査と発行（認証局）</strong>：認証局は、申請者の所有者情報と公開鍵の対応を所定の手続で確認する。確認が取れたら、電子証明書の内容からハッシュ値を計算し、認証局自身の秘密鍵でデジタル署名を付けて発行する。</li>
+            <li><strong>検証（ブラウザなどの利用者側）</strong>：WebブラウザやOSには、あらかじめ信頼できる認証局の公開鍵が組み込まれている。Webサーバからサーバ証明書を受け取ったブラウザは、認証局の公開鍵を使って証明書のデジタル署名を検証する。</li>
+          </ol>
+          <div class="term-table-wrap">
+            <table>
+              <thead><tr><th scope="col">場面</th><th scope="col">使用する鍵</th><th scope="col">目的</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">電子証明書の発行</th><td>認証局の秘密鍵</td><td>認証局が所有者情報と公開鍵の対応を確認し、証明書にデジタル署名する</td></tr>
+                <tr><th scope="row">電子証明書の検証</th><td>認証局の公開鍵</td><td>ブラウザなどが証明書の署名を検証し、信頼する認証局から発行され改ざんされていないことを確認する</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>認証局の秘密鍵は認証局だけが厳重に管理するため、Webサーバや利用者が認証局の秘密鍵を使って自分の証明書へ署名することはできない。また、利用者が証明書に含まれる公開鍵だけで証明書自身へ署名する仕組みでもない。</p>
+          <p>ここで特に重要なのは、認証局の公開鍵は「電子証明書の正当性を検証するため」に使うものだという点である。SSL/TLSでWebサーバに接続する際、ブラウザがサーバ証明書の正当性を確認するために使うのは認証局の公開鍵である。</p>
+          <figure class="term-note-figure">
+            <img src="assets/01_ca_issue_and_verify.svg" width="820" height="535" loading="lazy" decoding="async" alt="Webサーバが認証局へ申請し、認証局が認証局の秘密鍵で署名してサーバ証明書を発行する。ブラウザはサーバ証明書を受け取り、あらかじめ組み込まれた認証局の公開鍵を使って署名を検証する流れを示す図。" />
+          </figure>
+        </section>
+
+        <section>
+          <h2>証明書チェーン（信頼の連鎖）と管理</h2>
+          <p>インターネット上には非常に多くのWebサイトや利用者が存在するため、すべての電子証明書を少数の認証局だけで直接発行・管理するのは現実的ではない。そこで、認証局は階層構造をとっている。</p>
+
+          <h3>ルート認証局と中間認証局</h3>
+          <ul>
+            <li><strong>ルート認証局（Root CA）</strong>：信頼の起点となる最上位の認証局。ルート認証局自身の証明書（ルート証明書）と公開鍵は、あらかじめOSやWebブラウザに組み込まれている。</li>
+            <li><strong>中間認証局（Intermediate CA）</strong>：ルート認証局から信頼（署名）を受けて、実際のWebサーバや利用者へ電子証明書を発行する認証局。</li>
+          </ul>
+          <p>ブラウザは、Webサーバから受け取ったサーバ証明書が「中間認証局」によって署名されていることを確認し、さらにその中間認証局の証明書が「ルート認証局」によって署名されていることをたどって検証する。このような階層的な検証のつながりを<strong>証明書チェーン（信頼の連鎖）</strong>という。</p>
+          <figure class="term-note-figure">
+            <img src="assets/02_certificate_chain.svg" width="820" height="390" loading="lazy" decoding="async" alt="ルート認証局が中間認証局に署名し、中間認証局がサーバ証明書に署名する階層構造と、ブラウザがサーバ証明書からルート認証局へ向かって順に検証する向きを示す図。" />
+          </figure>
+
+          <h3>証明書の管理と失効</h3>
+          <p>認証局の役割は、電子証明書を発行することだけではない。秘密鍵が漏えいした場合や、ドメインの利用が終了した場合など、有効期限内であっても証明書を無効にする必要がある。</p>
+          <p>認証局は、無効になった証明書の情報（CRL：証明書失効リストなど）を管理・公開し、ブラウザなどが証明書の有効性を確認できるようにしている。こうした発行から失効までのライフサイクル全体を担うのが、認証局の「発行・管理」という役割である。</p>
+        </section>
+
+        <section>
+          <h2>HTTPS（SSL/TLS）通信における認証局の位置づけ</h2>
+          <p>WebサイトへHTTPS（SSL/TLS）で接続するとき、ブラウザはWebサーバからサーバ証明書を受け取り、主に次の項目を総合的に検証する。</p>
+          <ol>
+            <li><strong>認証局の署名と証明書チェーン</strong>：信頼できる認証局から発行され、発行後に改ざんされていないか。</li>
+            <li><strong>対象名（ドメイン名）</strong>：証明書に記載されたドメイン名と、実際に接続しようとしているURLのドメイン名が一致しているか。</li>
+            <li><strong>有効期限</strong>：現在の時刻が証明書の有効期限内にあるか。</li>
+            <li><strong>失効の有無</strong>：証明書が認証局によって失効されていないか。</li>
+          </ol>
+          <p>これらの検証に合格して初めて、ブラウザは「接続先のWebサーバが提示した公開鍵は、このドメイン名の正規の公開鍵である」と確認できる。そのうえで、Webサーバの公開鍵などを用いて通信に使う共通鍵を安全に共有し、以降の通信内容を共通鍵で暗号化してやり取りする。</p>
+          <p>つまり、認証局とサーバ証明書は「通信相手の公開鍵とドメイン名の対応を確認できるようにする」という入口の検証を担っており、実際の通信内容の暗号化そのものを認証局が行うわけではない。</p>
+        </section>
+
+        <section>
+          <h2>電子証明書が保証する範囲の限界</h2>
+          <p>電子証明書が正しく検証できたとしても、それが意味するのは「公開鍵とドメイン名（または組織）の対応が確認できた」ということである。</p>
+          <p>例えば、悪意のある者が正規の手続でドメインを取得し、認証局からサーバ証明書の発行を受けてフィッシングサイトを開設した場合、そのサイトもHTTPSで接続でき、証明書の検証自体は通ることがある。したがって、サーバ証明書があるからといって、サイトに書かれた内容がすべて真実であることや、Webサーバに安全上の問題が絶対にないことが保証されるわけではない。</p>
+          <p>なお、電子証明書には、ドメイン名の管理権限だけを確認するタイプ（DV）や、組織の実在性まで確認するタイプ（OV・EV）などがあり、秘密鍵を実際に所持していることや所有者の実在性をどの程度・どの方法で確認するかは、証明書の種類や認証局の発行手続・方針によって異なる。</p>
+        </section>
+
+        <section>
+          <h2>証明書警告が表示されたときの対応</h2>
+          <p>普段利用しているWebサービスへHTTPSで接続した際、ブラウザがサーバ証明書に関する警告を表示することがある。これは、証明書の検証において何らかの異常が検知されたことを意味する。</p>
+
+          <h3>警告が表示される主な原因</h3>
+          <ul>
+            <li><strong>URLの入力誤りや偽サイトへの誘導</strong>：接続先のドメイン名と証明書に記載された対象名が一致していない。</li>
+            <li><strong>証明書の有効期限切れ</strong>：サーバ側の設定ミスや更新漏れにより、証明書の期限が切れている。</li>
+            <li><strong>端末の時刻設定のずれ</strong>：利用しているパソコンやスマートフォンの日付・時刻が大きくずれており、有効期限の判定に失敗している。</li>
+            <li><strong>信頼できない発行者</strong>：自己署名証明書が使われている、またはブラウザが信頼していない認証局から発行されている。</li>
+            <li><strong>中間者攻撃などの疑い</strong>：通信経路上で第三者が証明書を差し替えようとしている。</li>
+          </ul>
+
+          <h3>取るべき対応</h3>
+          <p>証明書警告が表示されたときは、次のように慎重に対応する必要がある。</p>
+          <ol>
+            <li><strong>URLや証明書・端末の状態を確認する</strong>：URLにスペルミスがないか、自分の端末の日時が正しいか、証明書の対象名・有効期限・発行者に異常がないかを確認し、原因を切り分ける。</li>
+            <li><strong>原因が解決するまで認証情報を入力しない</strong>：接続先の正当性を検証できない状態のまま、パスワードやクレジットカード番号、個人情報などを送信してはならない。</li>
+            <li><strong>安易に警告を無視・例外登録しない</strong>：URLが<code>https://</code>で始まっていることだけを正規サイトの証拠にしたり、警告を通信速度だけの問題と誤解したりしてはならない。また、警告の理由を確認せずにブラウザへ証明書の例外を登録して次回から非表示にする操作は、原因を解決する操作とは別であり、危険を放置することにつながる。</li>
+          </ol>
+          <figure class="term-note-figure">
+            <img src="assets/03_https_check_and_warning.svg" width="820" height="400" loading="lazy" decoding="async" alt="ブラウザがサーバ証明書の署名と証明書チェーン、対象名、有効期限、失効の有無の4点を確認し、正常なら暗号化通信を開始し、異常があれば証明書警告を表示する。警告時はURLや端末時刻などを確認し、原因が解決するまで認証情報を入力せず、安易に例外登録しないことを示す図。" />
+          </figure>
+        </section>
+      </div>
+
+      <section class="term-practice-section" aria-labelledby="term-example-heading">
+        <div class="term-section-heading">
+          <h2 id="term-example-heading">確認テスト</h2>
+        </div>
+
+        <article class="question-card term-quiz-card" data-term-quiz data-answer-index="1" data-quiz-count="5">
+          <h3>公開鍵暗号を利用する通信で、認証局が果たす役割として最も適当なものはどれか。</h3>
+          <ol class="choice-list">
+            <li><span>0</span><p>利用者全員に同じ共通鍵を生成して配布する。</p></li>
+            <li><span>1</span><p>公開鍵が本人や組織のものだと示す電子証明書を発行・管理する。</p></li>
+            <li><span>2</span><p>通信内容を常に復号し、本文が正しいかを確認する。</p></li>
+            <li><span>3</span><p>Webページの文字サイズを利用者の好みに合わせて変更する。</p></li>
+          </ol>
+          <details class="answer-panel">
+            <summary><span>解答・解説を確認</span><span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="answer-content">
+              <p class="correct-answer"><span>正解</span><strong>1．公開鍵が本人や組織のものだと示す電子証明書を発行・管理する。</strong></p>
+              <div class="explanation">
+                <h3>解説</h3>
+                <p>認証局は、公開鍵と所有者の対応を示す電子証明書を発行・管理する。</p>
+              </div>
+              <dl class="term-question-source"><dt>出典</dt><dd>情報セキュリティマネジメントH28秋期午前 問26（改題）</dd></dl>
+              <p class="term-related-keywords">関連キーワード：認証局／電子証明書／公開鍵暗号方式</p>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      </div>
+      <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
+
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"認証局とは","description":"認証局（CA）の役割、電子証明書の構成と発行・検証のしくみ、証明書チェーン、HTTPS通信での位置づけと証明書警告への対応を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/certificate-authority/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"認証局","item":"https://mei-chan-nel.com/terms/certificate-authority/"}]}</script>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <a class="brand footer-brand" href="../../" aria-label="情報Ⅰ Study Atlas トップ"><span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span></a>
+        <nav aria-label="フッターナビゲーション">
+          <a href="../../">トップページ</a><a href="../../info1-quiz-app/app/">学習アプリ</a><a href="../../mock-exams/">実戦演習</a><a href="../../lab/">ラボ</a><a href="../../info1-quiz-app/questions/">問題を探す</a><a href="../">用語一覧</a><a href="../../program-trace/">プログラムトレース</a><a href="../../archive/">解説動画</a><a href="../../LectureNote/">講義ノート</a><a href="../../about.html">このサイトについて</a><a href="../../study-guide.html">使い方</a><a href="../../books/">書籍案内</a><a href="../../privacy.html">プライバシーポリシー</a><a href="../../sitemap.html">サイトマップ</a>
+        </nav>
+      </div>
+      <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+    </footer>
+    <script src="../../assets/site-header.js?v=20261101-nav-order"></script>
+  </body>
+</html>

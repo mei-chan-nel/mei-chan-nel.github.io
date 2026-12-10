@@ -1,0 +1,68 @@
+<svg viewBox="0 0 820 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="check-title check-desc">
+  <title id="check-title">HTTPS接続時の証明書チェックと警告への対応</title>
+  <desc id="check-desc">ブラウザがサーバ証明書の署名と証明書チェーン、対象名、有効期限、失効の有無の4点を確認し、正常なら暗号化通信を開始し、異常があれば証明書警告を表示する。警告時はURLや端末時刻などを確認し、原因が解決するまで認証情報を入力せず、安易に例外登録しないことを示す図。</desc>
+
+  <defs>
+    <marker id="ok-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
+    </marker>
+    <marker id="warn-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  
+  <rect x="4" y="4" width="812" height="392" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  
+  <text x="410" y="36" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#0f172a">HTTPS接続時の証明書チェックと警告への対応</text>
+
+  
+  <rect x="28" y="58" width="336" height="314" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <text x="196" y="86" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#0f172a">ブラウザによる4つの検証</text>
+
+  
+  <rect x="44" y="102" width="304" height="56" rx="7" fill="#f1f5f9" />
+  <text x="58" y="124" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e293b">① 認証局の署名・証明書チェーン</text>
+  <text x="58" y="145" font-family="sans-serif" font-size="11.5" fill="#475569">信頼できるCAが発行し、改ざんされていないか</text>
+
+  
+  <rect x="44" y="168" width="304" height="56" rx="7" fill="#f1f5f9" />
+  <text x="58" y="190" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e293b">② 対象名（ドメイン名）</text>
+  <text x="58" y="211" font-family="sans-serif" font-size="11.5" fill="#475569">証明書のドメイン名と接続先URLが一致するか</text>
+
+  
+  <rect x="44" y="234" width="304" height="56" rx="7" fill="#f1f5f9" />
+  <text x="58" y="256" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e293b">③ 有効期限</text>
+  <text x="58" y="277" font-family="sans-serif" font-size="11.5" fill="#475569">現在の日時が証明書の有効期限内にあるか</text>
+
+  
+  <rect x="44" y="300" width="304" height="56" rx="7" fill="#f1f5f9" />
+  <text x="58" y="322" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e293b">④ 失効の有無</text>
+  <text x="58" y="343" font-family="sans-serif" font-size="11.5" fill="#475569">認証局によって無効化（失効）されていないか</text>
+
+  
+  <path d="M 364 150 L 398 150 L 398 122 L 430 122" fill="none" stroke="#0d9488" stroke-width="2.5" marker-end="url(#ok-arrow)" />
+  <text x="398" y="108" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#0f766e">正常</text>
+
+  
+  <rect x="438" y="58" width="354" height="128" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" />
+  <text x="615" y="86" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#134e4a">検証成功 → HTTPS通信を開始</text>
+  <text x="456" y="114" font-family="sans-serif" font-size="12.5" fill="#1e293b">・公開鍵とドメイン名の対応を確認</text>
+  <text x="456" y="136" font-family="sans-serif" font-size="12.5" fill="#1e293b">・共通鍵を共有し、通信内容を暗号化</text>
+  <rect x="454" y="148" width="322" height="26" rx="5" fill="#ccfbf1" />
+  <text x="615" y="165" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#115e59">※サイト内容の真実性や脆弱性の有無は保証しない</text>
+
+  
+  <path d="M 364 260 L 398 260 L 398 286 L 430 286" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#warn-arrow)" />
+  <text x="398" y="248" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#dc2626">異常</text>
+
+  
+  <rect x="438" y="206" width="354" height="166" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+  <text x="615" y="234" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#991b1b">証明書警告を表示 → 慎重に対応</text>
+  <text x="456" y="262" font-family="sans-serif" font-size="12.5" fill="#1e293b">・URL、端末時刻、証明書の対象名・期限・</text>
+  <text x="468" y="280" font-family="sans-serif" font-size="12.5" fill="#1e293b">発行者を確認して原因を切り分ける</text>
+  <text x="456" y="306" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#991b1b">・解決するまでパスワード等を入力しない</text>
+  <text x="456" y="330" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#991b1b">・理由を確認せず安易に例外登録しない</text>
+  <text x="456" y="354" font-family="sans-serif" font-size="11.5" fill="#7f1d1d">※「https://」で始まるだけで安全と判断しない</text>
+</svg>
