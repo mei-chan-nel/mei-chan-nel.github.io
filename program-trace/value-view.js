@@ -40,7 +40,7 @@ export function renderValue(container, name, value, changes = [], reads = [], sh
   }
   if (Array.isArray(value)) {
     const array = element("div", "array-value");
-    const compact = !full && !!container.closest(".fullscreen-workspace");
+    const compact = !full && !!container.closest(".is-compact-layout");
     array.classList.toggle("is-compact", compact);
     array.classList.toggle("is-text-array", value.some((item) => typeof item === "string" && item.length >= 3));
     array.setAttribute("aria-label", `${name} の要素（番号は0から）`);

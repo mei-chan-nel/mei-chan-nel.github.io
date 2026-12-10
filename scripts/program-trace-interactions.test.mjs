@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { bindStepKeys } from "../program-trace/step-keys.js";
 import { resizedPanelHeight, MIN_PANEL_HEIGHT, MAX_PANEL_HEIGHT } from "../program-trace/result-panels.js";
+import { nextAutoplayCycle, autoplayButtonState, DEFAULT_INTERVAL_MS } from "../program-trace/autoplay.js";
+import { buildStepSummary } from "../program-trace/runner-ui.js";
 
 function keyboardHarness() {
   const status = { active: true, ready: true, modal: false, steps: 0 };
@@ -77,4 +79,87 @@ test("ドラッグとキーによる高さ変更は同じ上下限で止まり�
     const height = resizedPanelHeight(start, delta);
     assert.ok(height >= MIN_PANEL_HEIGHT && height <= MAX_PANEL_HEIGHT);
   }
+});
+
+test("自動実行のワンタップ循環は 500ms→100ms→10ms→停止＆500ms復元 で動作し、PC任意速度からも段階切替できる", () => {
+  assert.deepEqual(nextAutoplayCycle(false, 500), { action: "start", interval: 500 });
+  assert.deepEqual(nextAutoplayCycle(false, 300), { action: "start", interval: 300 });
+  assert.deepEqual(nextAutoplayCycle(true, 500), { action: "speed", interval: 100 });
+  assert.deepEqual(nextAutoplayCycle(true, 100), { action: "speed", interval: 10 });
+  assert.deepEqual(nextAutoplayCycle(true, 10), { action: "stop", nextInterval: DEFAULT_INTERVAL_MS });
+  assert.deepEqual(nextAutoplayCycle(true, 300), { action: "speed", interval: 100 });
+  assert.deepEqual(nextAutoplayCycle(true, 50), { action: "speed", interval: 10 });
+  assert.deepEqual(nextAutoplayCycle(true, 1), { action: "stop", nextInterval: DEFAULT_INTERVAL_MS });
+});
+
+test("autoplayButtonState はスマホとPCの表示と段階アイコンを正しく返す", () => {
+  const idleCompact = autoplayButtonState(false, 500, { compact: true });
+  assert.equal(idleCompact.icon, "▶");
+  assert.equal(idleCompact.label, "自動");
+  assert.equal(idleCompact.tier, 0);
+
+  const idlePcCompleted = autoplayButtonState(false, 300, { compact: false, completed: true });
+  assert.equal(idlePcCompleted.label, "自動実行");
+  assert.match(idlePcCompleted.title, /最初から再実行します/);
+
+  assert.deepEqual(
+    [500, 100, 10].map((ms) => {
+      const s = autoplayButtonState(true, ms, { compact: true });
+      return [s.icon, s.label, s.tier];
+    }),
+    [["▶", "普通", 1], ["▶▶", "速く", 2], ["▶▶▶", "超速", 3]],
+  );
+
+  const customPc = autoplayButtonState(true, 300, { compact: false });
+  assert.equal(customPc.icon, "▶");
+  assert.equal(customPc.label, "0.3秒");
+  assert.equal(customPc.tier, 1);
+
+  const ultraFastCustom = autoplayButtonState(true, 1, { compact: false });
+  assert.equal(ultraFastCustom.icon, "▶▶▶");
+  assert.equal(ultraFastCustom.label, "0.001秒");
+  assert.equal(ultraFastCustom.tier, 3);
+});
+
+test("buildStepSummary はエラー・入力・完了・条件真偽・出力・戻り値・通常ステップの優先順位で1行要約を返す", () => {
+  assert.deepEqual(buildStepSummary(), { badge: "準備完了", text: "「次へ」で1行目を実行", tone: "idle" });
+  assert.deepEqual(
+    buildStepSummary({ error: "停止しました", pendingInput: { name: "x" }, completed: true }),
+    { badge: "エラー", text: "停止しました", tone: "error" },
+  );
+  assert.deepEqual(
+    buildStepSummary({ pendingInput: { name: "Array" }, completed: true }),
+    { badge: "入力待ち", text: "Array の値を入力してください", tone: "input" },
+  );
+  assert.deepEqual(
+    buildStepSummary({ completed: true, steps: 12 }),
+    { badge: "完了", text: "実行が終わりました（12ステップ）", tone: "complete" },
+  );
+  assert.deepEqual(
+    buildStepSummary({
+      lineLabel: "（05）",
+      event: { title: "比較", condition: { resolved: "low <= high", result: true } },
+      latestOutput: "ignored",
+    }),
+    { badge: "真", text: "low ≤ high → 成り立つ", tone: "true" },
+  );
+  assert.deepEqual(
+    buildStepSummary({
+      lineLabel: "（05）",
+      event: { title: "比較", condition: { resolved: "i > 5", result: false } },
+    }),
+    { badge: "偽", text: "i > 5 → 成り立たない", tone: "false" },
+  );
+  assert.deepEqual(
+    buildStepSummary({ lineLabel: "（08）", event: { title: "表示する" }, latestOutput: "結果:\n42" }),
+    { badge: "出力", text: "結果: 42", tone: "output" },
+  );
+  assert.deepEqual(
+    buildStepSummary({ lineLabel: "（03）", event: { title: "返す", returnValue: 120 } }),
+    { badge: "返す", text: "返す値：120", tone: "step" },
+  );
+  assert.deepEqual(
+    buildStepSummary({ lineLabel: "（02）", event: { title: "sum に加算する", explanation: "詳しい説明" } }),
+    { badge: "（02）行", text: "sum に加算する", tone: "step" },
+  );
 });

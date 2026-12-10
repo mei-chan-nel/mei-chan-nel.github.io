@@ -1,14 +1,14 @@
-import { byId, button, element, showFormError, showMessage } from './dom.js?v=20261009-function-help3';
-import { validateDraft } from './documents.js?v=20261009-function-help3';
-import { commandEditor } from './command-editor.js?v=20261009-function-help3';
-import { assertReady, blankRow, builderLines, builderSource, modelFromDraft, newCommand, validateBuilder } from './builder-model.js?v=20261009-function-help3';
-import { tapControls } from './tap-controls.js?v=20261009-function-help3';
-import { colorCode } from './runner-view.js?v=20261009-function-help3';
-import { builderContext } from './builder-variables.js?v=20261009-function-help3';
-import { functionReferenceLines } from './builder-functions.js?v=20261009-function-help3';
+import { byId, button, element, showFormError, showMessage } from './dom.js?v=20261210-mobile';
+import { validateDraft } from './documents.js?v=20261210-mobile';
+import { commandEditor } from './command-editor.js?v=20261210-mobile';
+import { assertReady, blankRow, builderLines, builderSource, modelFromDraft, newCommand, validateBuilder } from './builder-model.js?v=20261210-mobile';
+import { tapControls } from './tap-controls.js?v=20261210-mobile';
+import { colorCode } from './runner-view.js?v=20261210-mobile';
+import { builderContext } from './builder-variables.js?v=20261210-mobile';
+import { functionReferenceLines } from './builder-functions.js?v=20261210-mobile';
 import { StudioError } from './errors.js';
-import { splitComment } from './lexer.js?v=20261009-function-help3';
-import { dropDestination, moveRow, rowLocations, rowMoveDestination } from './builder-moves.js?v=20261009-function-help3';
+import { splitComment } from './lexer.js?v=20261210-mobile';
+import { dropDestination, moveRow, rowLocations, rowMoveDestination } from './builder-moves.js?v=20261210-mobile';
 export class ProgramEditor {
     changed;
     title = byId('program-name');

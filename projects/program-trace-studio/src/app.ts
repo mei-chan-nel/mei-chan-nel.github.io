@@ -1,6 +1,7 @@
 import { ProgramEditor } from './editor.js';
 import { RunnerView } from './runner-view.js';
-import { createFullscreen } from './fullscreen.js';
+import { createRunnerUI, buildStepSummary } from './runner-ui.js';
+import { DEFAULT_INTERVAL_MS, intervalSeconds, nextAutoplayCycle, autoplayButtonState } from './autoplay.js';
 import { bindFlowchartConversion } from './flowchart-link.js';
 import { bindStepKeys } from './step-keys.js';
 import { ProgramStorage } from './storage.js';
@@ -34,10 +35,20 @@ function protectSharedPage(): void {
 // New shares use a statically noindex entry. Protect old editor#v1 links too.
 if (document.body.dataset.studioEntry === 'shared' || /^#v\d/u.test(location.hash)) protectSharedPage();
 const view = new RunnerView(pause);
-const fullscreen = createFullscreen({
-  runner: byId('runner-view'), surface: byId('fullscreen-surface'), mount: byId('fullscreen-workspace'), entryButton: byId<HTMLButtonElement>('fullscreen-button'),
-  controls: { previous: byId<HTMLButtonElement>('previous-button'), next: byId<HTMLButtonElement>('next-button'), reset: byId<HTMLButtonElement>('reset-button'), edit: byId<HTMLButtonElement>('edit-values-button'), play: byId<HTMLButtonElement>('play-button'), speed: byId<HTMLButtonElement>('speed-button') },
-  speedPanel: byId('speed-panel'), closeSpeed: closeSpeedPanel, onLayout: () => view.layout(),
+const runnerUI = createRunnerUI({
+  runner: byId('runner-view'),
+  workspace: byId('workspace'),
+  controlPanel: byId('runner-view').querySelector('.control-panel'),
+  summaryBar: byId('step-summary-bar'),
+  switcher: byId('panel-switcher'),
+  moreButton: byId<HTMLButtonElement>('more-button'),
+  moreDialog: byId<HTMLDialogElement>('more-dialog'),
+  moreBody: byId('more-menu-body'),
+  moreItems: [byId('edit-values-button'), byId('to-editor'), byId('document-tools'), byId('flowchart-button')],
+  onLayout: () => {
+    if (runnerVisible) view.layout();
+    controls();
+  },
 });
 const editor = new ProgramEditor(edited);
 setupDialogs();
@@ -112,24 +123,57 @@ byId('new-save').addEventListener('click', () => {
 });
 function controls(): void {
   const ended = !!state?.completed, finalDismissed = ended && state?.currentLine === null;
-  byId<HTMLButtonElement>('next-button').disabled = busy || !state || finalDismissed || !!state.error || running || !!inputRequest;
+  const compact = runnerUI.isCompact, compactStop = compact && running;
+  byId<HTMLButtonElement>('next-button').disabled = compactStop ? false : (busy || !state || finalDismissed || !!state.error || running || !!inputRequest);
+  byId('next-button').classList.toggle('is-stop-mode', compactStop);
+  byId('next-icon').textContent = compactStop ? '⏸' : '→';
+  byId('next-label').textContent = compactStop ? '停止' : '次へ';
+  byId('next-button').title = compactStop ? '自動実行を停止します' : '次の1行を実行します';
   byId<HTMLButtonElement>('previous-button').disabled = busy || !worker || !canGoBack || !!inputRequest;
   byId<HTMLButtonElement>('play-button').disabled = (!state || ended && !state.steps || !!state.error || busy || !!inputRequest) && !running;
+  byId<HTMLButtonElement>('stop-button').disabled = !running;
   byId<HTMLButtonElement>('reset-button').disabled = !state || preparing;
   byId<HTMLButtonElement>('edit-values-button').disabled = busy || !info?.editable.length;
   byId<HTMLButtonElement>('prepare-button').disabled = preparing;
-  byId('play-label').textContent = running ? '一時停止' : '自動実行'; byId('play-icon').textContent = running ? 'Ⅱ' : '▶';
+  const playUi = autoplayButtonState(running, Math.round(speed * 1000), { compact, completed: ended });
+  byId('play-label').textContent = playUi.label;
+  byId('play-icon').textContent = playUi.icon;
+  byId('play-button').dataset.speedTier = String(playUi.tier);
   byId('play-button').classList.toggle('is-running', running);
   byId('play-button').setAttribute('aria-pressed', String(running));
-  byId('play-button').title = running ? `${speed}秒ごとに実行中。クリックすると一時停止します。` : `${speed}秒ごとに1ステップ実行します。${ended ? '最初から再実行します。' : ''}`;
+  byId('play-button').title = playUi.title;
+  byId('play-button').setAttribute('aria-label', playUi.ariaLabel);
   byId('speed-button').title = `1ステップ${speed}秒。クリックで実行速度を調整します。`;
   byId<HTMLButtonElement>('speed-decrease').disabled = speed <= 0.001;
   byId<HTMLButtonElement>('speed-increase').disabled = speed >= 10;
-  fullscreen.sync();
+}
+function syncRunnerUI(append: string[] = [], reset = false): void {
+  if (!state) return;
+  const isError = !!state.error;
+  const displayedLine = inputRequest?.line ?? state.currentLine;
+  const isPrintEvent = !inputRequest && !isError && state.event?.title === '表示する';
+  const latestOutput = isPrintEvent ? (view.outputs.at(-1) ?? '') : '';
+  runnerUI.sync({
+    summary: buildStepSummary({
+      lineLabel: displayedLine === null ? '' : `（${displayedLine}）`,
+      event: isError ? null : state.event,
+      completed: state.completed,
+      steps: state.steps,
+      error: state.error?.message ?? '',
+      pendingInput: inputRequest ? { name: inputRequest.name, line: inputRequest.line } : null,
+      latestOutput,
+    }),
+    outputCount: view.outputs.length,
+    hasNewOutput: append.length > 0 && !reset && !inputRequest && !isError,
+    steps: state.steps,
+    currentLine: displayedLine,
+  });
 }
 function renderView(append: string[] = [], reset = false): void {
-  if (state && runnerVisible) view.render(state, append, reset, running, speed, { paused, input: inputRequest });
-  fullscreen.sync();
+  if (state && runnerVisible) {
+    view.render(state, append, reset, running, speed, { paused, input: inputRequest });
+    syncRunnerUI(append, reset);
+  }
 }
 function pause(): void { if (running) paused = true; running = false; window.clearTimeout(timer); controls(); renderView(); }
 function schedule(): void { window.clearTimeout(timer); if (running && !busy && !state?.completed && !state?.error) timer = window.setTimeout(next, speed * 1000); }
@@ -149,7 +193,7 @@ function send(action: WorkerRequest['action'], input?: Value): void {
 }
 function failWorker(message: string): void {
   worker?.terminate(); worker = undefined; busy = preparing = false; window.clearTimeout(watchdog); pause();
-  if (state) { state = { ...state, error: { message, line: state.currentLine ?? 1, column: 1 } }; view.render(state); }
+  if (state) { state = { ...state, error: { message, line: state.currentLine ?? 1, column: 1 } }; view.render(state); syncRunnerUI(); }
   showMessage(message, true); controls();
 }
 function prepare(fromShare = false): void {
@@ -160,12 +204,16 @@ function prepare(fromShare = false): void {
 function showRunner(): void {
   runnerVisible = true; byId('editor-view').hidden = true; byId('runner-view').hidden = false; byId('to-editor').hidden = false;
   byId('runner-document-tools').append(byId('document-tools'));
-  byId('fullscreen-button').before(byId('flowchart-button'));
+  byId('more-button').before(byId('flowchart-button'));
   document.body.classList.add('is-tracing'); byId('studio-title').textContent = activeDraft.title;
+  runnerUI.enterRunner();
+  runnerUI.resetMobilePanel();
   byId('studio-title').focus({ preventScroll: true });
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 function showEditor(): void {
-  fullscreen.leave({ restoreHistory: false }); closeSpeedPanel();
+  runnerUI.leaveRunner();
+  closeSpeedPanel();
   pause(); worker?.terminate(); worker = undefined; generation++; busy = preparing = false; window.clearTimeout(watchdog);
   runnerVisible = false; byId('editor-view').hidden = false; byId('runner-view').hidden = true; byId('to-editor').hidden = true;
   byId('editor-document-tools').append(byId('document-tools'));
@@ -184,7 +232,7 @@ function receive(message: WorkerResponse): void {
       preparing = false; showEditor(); byId('editor-error').textContent = diagnosticText(error); byId('editor-error').hidden = false; editor.focusLine(error.line);
     } else {
       if (message.state) state = { ...message.state, error };
-      if (state) view.render(state);
+      if (state) { view.render(state); syncRunnerUI(); }
       byId('run-error').textContent = diagnosticText(error); byId('run-error').hidden = false;
     }
     controls(); return;
@@ -205,35 +253,54 @@ function receive(message: WorkerResponse): void {
 }
 byId('prepare-button').addEventListener('click', () => prepare());
 byId('to-editor').addEventListener('click', () => showEditor());
-byId('next-button').addEventListener('click', next);
+byId('next-button').addEventListener('click', () => {
+  if (running && runnerUI.isCompact) {
+    pause();
+    setSpeed(DEFAULT_INTERVAL_MS / 1000);
+    return;
+  }
+  next();
+});
 byId('previous-button').addEventListener('click', () => { if (busy || !worker || !canGoBack || inputRequest) return; pause(); paused = false; send('previous'); });
 byId('reset-button').addEventListener('click', () => { pause(); paused = false; closeSpeedPanel(); byId('run-error').hidden = true; if (worker) send('reset'); else prepare(); });
 byId('play-button').addEventListener('click', () => {
-  if (running) { pause(); return; } if (!state || state.error || busy || inputRequest || state.completed && !state.steps) return;
+  if (!state || state.error || inputRequest) return;
+  const decision = nextAutoplayCycle(running, Math.round(speed * 1000));
+  if (decision.action === 'stop') {
+    pause();
+    setSpeed(decision.nextInterval / 1000);
+    return;
+  }
+  if (decision.action === 'speed') {
+    setSpeed(decision.interval / 1000);
+    return;
+  }
+  if (busy || (state.completed && !state.steps)) return;
   running = true; paused = false; controls(); renderView();
   if (state.completed) send('reset'); else next();
 });
+byId('stop-button').addEventListener('click', pause);
 bindStepKeys({
   isActive: () => runnerVisible,
-  canAdvance: () => !byId<HTMLButtonElement>('next-button').disabled,
-  advance: () => byId<HTMLButtonElement>('next-button').click(),
+  canAdvance: () => !running && !busy && !!state && !(state.completed && state.currentLine === null) && !state.error && !inputRequest,
+  advance: next,
   nextButton: () => byId<HTMLButtonElement>('next-button'),
 });
 function closeSpeedPanel(): void {
   byId('speed-panel').hidden = true; byId('speed-button').setAttribute('aria-expanded', 'false');
-  byId<HTMLInputElement>('speed-input').value = String(speed); byId('speed-error').hidden = true; byId('speed-input').removeAttribute('aria-invalid');
+  byId<HTMLInputElement>('speed-input').value = intervalSeconds(Math.round(speed * 1000)); byId('speed-error').hidden = true; byId('speed-input').removeAttribute('aria-invalid');
 }
 byId('speed-button').addEventListener('click', () => {
   const panel = byId('speed-panel'); if (!panel.hidden) closeSpeedPanel();
   else { panel.hidden = false; byId('speed-button').setAttribute('aria-expanded', 'true'); }
-  // Keep mobile keyboards closed until the learner taps the input explicitly.
-  fullscreen.sync();
 });
 function setSpeed(value: number): void {
   const error = byId('speed-error');
   if (!Number.isFinite(value) || value < 0.001 || value > 10) { error.textContent = '0.001～10秒で指定してください。'; error.hidden = false; byId('speed-input').setAttribute('aria-invalid', 'true'); return; }
-  speed = Math.round(value * 1000) / 1000; byId<HTMLInputElement>('speed-input').value = String(speed);
-  byId('speed-value').textContent = `${speed}秒`; error.hidden = true; byId('speed-input').removeAttribute('aria-invalid'); controls(); schedule();
+  speed = Math.round(value * 1000) / 1000;
+  const formatted = intervalSeconds(Math.round(speed * 1000));
+  if (document.activeElement !== byId('speed-input')) byId<HTMLInputElement>('speed-input').value = formatted;
+  byId('speed-value').textContent = `${formatted}秒`; error.hidden = true; byId('speed-input').removeAttribute('aria-invalid'); controls(); schedule();
   renderView();
 }
 byId('speed-decrease').addEventListener('click', () => setSpeed(speed > 0.1 ? Math.max(0.1, speed - 0.1) : speed > 0.01 ? 0.01 : 0.001));
@@ -241,14 +308,14 @@ byId('speed-increase').addEventListener('click', () => setSpeed(speed < 0.01 ? 0
 byId('speed-input').addEventListener('input', () => setSpeed(Number(byId<HTMLInputElement>('speed-input').value)));
 byId('speed-input').addEventListener('change', () => setSpeed(Number(byId<HTMLInputElement>('speed-input').value)));
 document.addEventListener('click', event => {
-  if (!(event.target as Element).closest('.speed-control') && !fullscreen.containsSpeedControl(event.target as Node)) { closeSpeedPanel(); fullscreen.sync(); }
+  if (!(event.target as Element).closest('.speed-control')) closeSpeedPanel();
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !byId('speed-panel').hidden) { event.preventDefault(); closeSpeedPanel(); fullscreen.sync(); fullscreen.control('speed').focus(); }
+  if (event.key === 'Escape' && !byId('speed-panel').hidden) { event.preventDefault(); closeSpeedPanel(); byId('speed-button').focus(); }
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 window.addEventListener('pagehide', pause);
-window.addEventListener('resize', () => { if (!fullscreen.active) view.layout(); });
+window.addEventListener('resize', () => { if (runnerVisible) view.layout(); });
 byId('variables-full').addEventListener('click', event => { event.stopPropagation(); pause(); view.inspect(); });
 byId('output-full').addEventListener('click', event => { event.stopPropagation(); pause(); view.inspect(undefined, 'output'); });
 byId('explanation-full').addEventListener('click', event => { event.stopPropagation(); pause(); view.inspect(undefined, 'explanation'); });
@@ -257,6 +324,7 @@ byId('edit-values-button').addEventListener('click', () => guarded(() => {
   pause(); valueFields.clear(); const container = byId('value-fields'); container.replaceChildren();
   for (const item of info?.editable ?? []) { const field = valueEditor(item.value, item.label, { base: activeDraft.settings.indexBase }); valueFields.set(item.key, field); container.append(field.node); }
   showFormError(form('values-form'), ''); dialog('values-dialog').showModal();
+  byId('values-heading').focus({ preventScroll: true });
 }));
 form('values-form').addEventListener('submit', event => {
   event.preventDefault();
@@ -281,7 +349,7 @@ form('input-form').addEventListener('submit', event => {
 });
 dialog('input-dialog').addEventListener('close', () => {
   const cancelled = !!inputRequest; resumeAfterInput = false; inputRequest = undefined; inputField = undefined;
-  if (cancelled) { controls(); renderView(); fullscreen.control('next').focus(); }
+  if (cancelled) { controls(); renderView(); byId('next-button').focus({ preventScroll: true }); }
 });
 function confirmLoad(draft: Draft, id?: string): void {
   const checked = editor.validateIncoming(draft);

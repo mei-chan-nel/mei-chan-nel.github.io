@@ -5,9 +5,9 @@ export function resizedPanelHeight(height, delta) {
   return Math.round(Math.max(MIN_PANEL_HEIGHT, Math.min(MAX_PANEL_HEIGHT, height + delta)));
 }
 
-/** PCの配置を保持しながら、スマホの全画面では独立した折りたたみ状態を使う。 */
-export function createResultPanels(workspace, { onLayout, isFullscreen }) {
-  const desktop = window.matchMedia("(min-width: 801px)");
+/** PC・タブレットの2ペイン時に解説・変数・出力の開閉と高さ調整を提供する。 */
+export function createResultPanels(workspace, { onLayout = () => {} } = {}) {
+  const desktop = window.matchMedia("(min-width: 768px) and (min-height: 521px)");
   const records = [...workspace.querySelectorAll(".result-column > .panel")].map((panel) => {
     const toggle = panel.querySelector(".panel-toggle");
     const title = toggle.textContent.replace("▾", "").trim();
@@ -21,17 +21,17 @@ export function createResultPanels(workspace, { onLayout, isFullscreen }) {
     handle.setAttribute("aria-valuemax", String(MAX_PANEL_HEIGHT));
     handle.title = "上下にドラッグして高さを変更。矢印キーでも調整できます。";
     panel.append(handle);
-    return { panel, toggle, handle, title, collapsed: false, fullscreenCollapsed: false };
+    return { panel, toggle, handle, title, collapsed: false };
   });
   let drag = null;
 
   function apply() {
-    const fullscreen = isFullscreen(), adjustable = desktop.matches && !fullscreen;
+    const adjustable = desktop.matches;
     workspace.classList.toggle("has-adjustable-panels", adjustable);
     for (const record of records) {
-      const collapsed = fullscreen ? record.fullscreenCollapsed : adjustable && record.collapsed;
+      const collapsed = adjustable && record.collapsed;
       record.panel.classList.toggle("is-collapsed", collapsed);
-      record.toggle.disabled = !fullscreen && !adjustable;
+      record.toggle.disabled = !adjustable;
       record.toggle.setAttribute("aria-expanded", String(!collapsed));
       record.toggle.title = collapsed ? `${record.title}を開く` : `${record.title}を折りたたむ`;
       record.handle.hidden = !adjustable || collapsed;
@@ -57,8 +57,7 @@ export function createResultPanels(workspace, { onLayout, isFullscreen }) {
       if (record.toggle.disabled) return;
       const control = event.target.closest("button, a, input, select");
       if (control && control !== record.toggle) return;
-      if (isFullscreen()) record.fullscreenCollapsed = !record.fullscreenCollapsed;
-      else record.collapsed = !record.collapsed;
+      record.collapsed = !record.collapsed;
       apply(); onLayout();
     });
     record.handle.addEventListener("pointerdown", (event) => {
@@ -86,11 +85,16 @@ export function createResultPanels(workspace, { onLayout, isFullscreen }) {
   apply();
   return {
     refresh: apply,
-    enterFullscreen() {
-      finishDrag();
-      for (const record of records) record.fullscreenCollapsed = !record.panel.classList.contains("variables-panel");
+    openPanel(selector) {
+      const record = records.find((item) => item.panel.matches(selector));
+      if (!record || !record.collapsed) return;
+      record.collapsed = false;
       apply();
+      onLayout();
     },
-    leaveFullscreen() { finishDrag(); apply(); },
+    isCollapsed(selector) {
+      const record = records.find((item) => item.panel.matches(selector));
+      return Boolean(desktop.matches && record?.collapsed);
+    },
   };
 }

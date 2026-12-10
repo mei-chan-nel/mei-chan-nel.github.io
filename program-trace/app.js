@@ -1,42 +1,50 @@
 import { bindFlowchartConversion } from './flowchart-link.js?v=20261009-flowchart2';
 import { findProgram, defaultParameters, parameterText, sourceLines, lineLabel, validateParameters } from "./examples.js?v=20261003-perf";
 import { compileProgram, createState, step, inputRequest } from "./interpreter.js?v=20261023-range";
-import { createAutoplay, MIN_INTERVAL_MS, MAX_INTERVAL_MS, intervalSeconds, adjustInterval } from "./autoplay.js?v=20261003-video";
+import { createAutoplay, MIN_INTERVAL_MS, MAX_INTERVAL_MS, DEFAULT_INTERVAL_MS, intervalSeconds, adjustInterval, nextAutoplayCycle, autoplayButtonState } from "./autoplay.js?v=20261210-mobile";
 import { cloneValue, formatValue, validateField } from "./values.js?v=20261003-video";
 import { createFieldEditor } from "./field-editor.js?v=20261003-video";
-import { renderValue, renderChange } from "./value-view.js?v=20261004-mobile";
+import { renderValue, renderChange } from "./value-view.js?v=20261210-mobile";
 import { planWorkspace, sizeWorkspace } from "./workspace.js?v=20261023-range";
 import { finishTrace } from "./trace-completion.js?v=20261003-video";
 import { videoGroup, inputCandidate, navigationForProgram } from "./video-programs.js?v=20261003-perf";
 import { outputRow, outputWindow } from "./output-view.js?v=20261003-video";
 import { traceRedirect } from "./routing.js?v=20261003-seo";
 import { createAssignmentFlow } from "./assignment-flow.js?v=20261004-fullscreen";
-import { createFullscreen } from "./fullscreen.js?v=20261009-functions";
+import { createRunnerUI, buildStepSummary } from "./runner-ui.js?v=20261210-mobile";
 import { createVariableScroll } from "./variable-scroll.js?v=20261004-scroll";
 import { bindStepKeys } from "./step-keys.js?v=20261009-functions";
 
 const $ = (id) => document.getElementById(id);
 const ui = Object.fromEntries([
   "library-view", "runner-view", "example-grid", "runner-title", "runner-focus", "example-label",
-  "previous-button", "next-button", "play-button", "play-label", "play-icon", "reset-button", "edit-button",
+  "previous-button", "next-button", "next-icon", "next-label", "play-button", "play-label", "play-icon",
+  "stop-button", "reset-button", "edit-button", "more-button", "more-dialog", "more-menu-body", "more-focus",
   "speed-control", "speed-button", "speed-value", "speed-panel", "speed-input", "speed-decrease", "speed-increase", "speed-error",
-  "status-text", "status-dot", "current-line-label", "step-count", "program-lines", "variable-table", "variable-rows", "variables-body",
+  "status-text", "status-dot", "current-line-label", "step-count", "program-lines", "step-summary-bar", "panel-switcher",
+  "variable-table", "variable-rows", "variables-body",
   "detail-label", "detail-title", "detail-explanation", "condition-result", "output-lines", "output-placeholder", "output-count",
   "completion-message", "error-message", "screen-reader-status", "values-dialog", "values-form", "parameter-fields",
   "values-preview", "form-error",
   "input-dialog", "input-form", "input-fields", "input-description", "call-stack", "call-stack-frames", "call-stack-note", "return-value", "variable-scope",
   "example-navigation", "program-variants", "trace-breadcrumb", "value-inspector", "inspector-title", "inspector-content",
-  "output-history-button",
-  "fullscreen-button", "fullscreen-surface", "fullscreen-workspace", "studio-button",
+  "output-history-button", "studio-button", "flowchart-button",
 ].map((id) => [id, $(id)]));
 
 const settings = new Map();
 const assignmentFlow = createAssignmentFlow(ui["variable-table"], ui["variable-rows"]);
 const variableScroll = createVariableScroll(ui["variables-body"], ui["variable-rows"]);
-const fullscreen = createFullscreen({
-  runner: ui["runner-view"], surface: ui["fullscreen-surface"], mount: ui["fullscreen-workspace"], entryButton: ui["fullscreen-button"],
-  controls: { previous: ui["previous-button"], next: ui["next-button"], reset: ui["reset-button"], edit: ui["edit-button"], play: ui["play-button"], speed: ui["speed-button"] },
-  speedPanel: ui["speed-panel"], closeSpeed: closeSpeedPanel, onLayout: layoutWorkspace,
+const runnerUI = createRunnerUI({
+  runner: ui["runner-view"],
+  workspace: ui["runner-view"].querySelector(".workspace-grid"),
+  controlPanel: ui["runner-view"].querySelector(".control-panel"),
+  summaryBar: ui["step-summary-bar"],
+  switcher: ui["panel-switcher"],
+  moreButton: ui["more-button"],
+  moreDialog: ui["more-dialog"],
+  moreBody: ui["more-menu-body"],
+  moreItems: [ui["edit-button"], ui["studio-button"], ui["flowchart-button"]],
+  onLayout: layoutWorkspace,
 });
 let example = null;
 let parameters = null;
@@ -121,6 +129,19 @@ function stop() {
   autoplay.stop();
 }
 
+function stopFromCompact() {
+  stop();
+  paused = true;
+  autoplay.setInterval(DEFAULT_INTERVAL_MS);
+  render();
+}
+
+function stopFromPC() {
+  stop();
+  paused = true;
+  render();
+}
+
 function clearOutputs() {
   ui["output-lines"].replaceChildren();
   ui["screen-reader-status"].textContent = "";
@@ -139,14 +160,14 @@ function reset() {
   workspacePlan = planWorkspace(example, compiled, parameters);
   ui["output-lines"].style.setProperty("--output-columns", workspacePlan.outputColumns);
   render();
-  sizeWorkspace(ui["runner-view"], workspacePlan);
+  if (!runnerUI.isCompact) sizeWorkspace(ui["runner-view"], workspacePlan);
 }
 
 function showExample(entry) {
-  fullscreen.leave({ restoreHistory: false });
   stop();
   closeInput();
   closeInspector();
+  runnerUI.closeMore();
   if (ui["values-dialog"].open) ui["values-dialog"].close();
   example = entry;
   parameters = settings.get(example.id) ?? defaultParameters(example);
@@ -158,15 +179,17 @@ function showExample(entry) {
   ui["runner-title"].textContent = example.title;
   document.title = `${example.collection === "video" ? "Q" : "例"}${example.number} ${example.title}｜プログラムトレース｜情報Ⅰ Study Atlas`;
   buildNavigation();
+  runnerUI.enterRunner();
+  runnerUI.resetMobilePanel();
   buildProgram();
   buildVariables();
   reset();
   ui["runner-title"].focus({ preventScroll: true });
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 }
 
 function showLibrary() {
-  fullscreen.leave({ restoreHistory: false });
+  runnerUI.leaveRunner();
   stop();
   closeInput();
   closeInspector();
@@ -178,7 +201,7 @@ function showLibrary() {
   document.title = "プログラムトレース｜情報Ⅰ Study Atlas";
   buildBreadcrumb();
   $("library-title").focus({ preventScroll: true });
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 }
 
 function compileExample() {
@@ -242,23 +265,35 @@ function route() {
 
 function render(animate = false) {
   const running = autoplay.running;
+  const compact = runnerUI.isCompact;
+  const compactStop = compact && running;
   const seconds = intervalSeconds(autoplay.interval);
-  ui["runner-focus"].textContent = parameterText(example.focus, parameters);
+  const focusText = parameterText(example.focus, parameters);
+  ui["runner-focus"].textContent = focusText;
+  ui["more-focus"].textContent = focusText;
+  ui["more-focus"].hidden = !focusText;
   const defaults = defaultParameters(example);
   const modified = example.parameters.some((field) => JSON.stringify(parameters[field.key]) !== JSON.stringify(defaults[field.key]));
   ui["example-label"].textContent = `${example.collection === "video" ? `動画解説問題 Q${example.number}` : `例${example.number}`}${example.variantLabel ? ` · ${example.variantLabel}` : ""}${modified ? " · 値を変更済み" : ""}`;
   ui["edit-button"].disabled = !example.parameters.length || !!pendingInput;
-  ui["next-button"].disabled = running || !!pendingInput || (state.completed && state.currentLine === null) || !!executionError;
+  ui["next-button"].disabled = compactStop ? false : (running || !!pendingInput || (state.completed && state.currentLine === null) || !!executionError);
+  ui["next-button"].classList.toggle("is-stop-mode", compactStop);
+  ui["next-icon"].textContent = compactStop ? "⏸" : "→";
+  ui["next-label"].textContent = compactStop ? "停止" : "次へ";
+  ui["next-button"].title = compactStop ? "自動実行を停止します" : "次の1行を実行します";
   ui["previous-button"].disabled = !executionHistory.length || !!pendingInput;
   ui["play-button"].disabled = !!executionError || !!pendingInput;
-  ui["play-label"].textContent = running ? "一時停止" : "自動実行";
-  ui["play-icon"].setAttribute("d", running ? "M5 3h3v14H5zm7 0h3v14h-3z" : "m6 3 10 7-10 7Z");
+  ui["stop-button"].disabled = !running;
+  const playUi = autoplayButtonState(running, autoplay.interval, { compact, completed: state.completed });
+  ui["play-icon"].textContent = playUi.icon;
+  ui["play-label"].textContent = playUi.label;
+  ui["play-button"].dataset.speedTier = String(playUi.tier);
   ui["play-button"].setAttribute("aria-pressed", String(running));
   ui["play-button"].classList.toggle("is-running", running);
-  ui["play-button"].title = running
-    ? `${seconds}秒ごとに実行中。クリックすると一時停止します。`
-    : `${seconds}秒ごとに1ステップ実行します。${state.completed ? "最初から再実行します。" : ""}`;
+  ui["play-button"].title = playUi.title;
+  ui["play-button"].setAttribute("aria-label", playUi.ariaLabel);
   ui["speed-value"].textContent = `${seconds}秒`;
+  if (document.activeElement !== ui["speed-input"]) ui["speed-input"].value = seconds;
   ui["speed-button"].title = `1ステップ${seconds}秒。クリックで実行速度を調整します。`;
   ui["speed-decrease"].disabled = autoplay.interval === MIN_INTERVAL_MS;
   ui["speed-increase"].disabled = autoplay.interval === MAX_INTERVAL_MS;
@@ -340,7 +375,8 @@ function render(animate = false) {
     row.title = `${lineLabel(example, output.line)}行 · ステップ ${output.step}`;
     outputList.append(row);
   }
-  if (["print", "plot"].includes(state.event?.kind)) outputList.lastElementChild?.classList.add("is-new");
+  const hasOutputEvent = !pendingInput && !executionError && ["print", "plot"].includes(state.event?.kind);
+  if (hasOutputEvent) outputList.lastElementChild?.classList.add("is-new");
   ui["output-placeholder"].hidden = state.output.length > 0;
   ui["output-count"].textContent = `${state.output.length} 件`;
   ui["output-history-button"].hidden = state.output.length <= (workspacePlan?.outputLimit ?? 30);
@@ -351,9 +387,33 @@ function render(animate = false) {
   if (animate && state.event) {
     ui["screen-reader-status"].textContent = `${lineLabel(example, event.line)}行。${event.explanation}${state.completed ? "実行が終わりました。" : ""}`;
   }
+  const latestOutputItem = hasOutputEvent ? state.output.at(-1) : null;
+  const latestOutput = latestOutputItem
+    ? (typeof latestOutputItem === "string" ? latestOutputItem
+      : latestOutputItem.kind === "plot" ? (latestOutputItem.text || "グラフを描画しました")
+        : latestOutputItem.text ?? "")
+    : "";
+  const summaryEvent = pendingInput || executionError || !state.event ? state.event : {
+    ...state.event,
+    returnValue: state.event.returnValue === undefined ? undefined : formatValue(state.event.returnValue),
+  };
+  runnerUI.sync({
+    summary: buildStepSummary({
+      lineLabel: displayedLine === null ? "" : lineLabel(example, displayedLine),
+      event: summaryEvent,
+      completed: state.completed,
+      steps: state.steps,
+      error: executionError,
+      pendingInput,
+      latestOutput,
+    }),
+    outputCount: state.output.length,
+    hasNewOutput: animate && hasOutputEvent,
+    steps: state.steps,
+    currentLine: displayedLine,
+  });
   assignmentFlow.update(pendingInput || executionError ? null : state.event);
   variableScroll.update(pendingInput || executionError ? null : state.event);
-  fullscreen.sync();
 }
 
 function runOne(options = {}) {
@@ -383,7 +443,14 @@ function runOne(options = {}) {
   return !executionError;
 }
 
-ui["next-button"].addEventListener("click", () => { paused = false; runOne(); });
+ui["next-button"].addEventListener("click", () => {
+  if (autoplay.running && runnerUI.isCompact) {
+    stopFromCompact();
+    return;
+  }
+  paused = false;
+  runOne();
+});
 ui["previous-button"].addEventListener("click", () => {
   if (!executionHistory.length || pendingInput) return;
   stop();
@@ -395,17 +462,25 @@ ui["previous-button"].addEventListener("click", () => {
   ui["screen-reader-status"].textContent = state.currentLine === null ? "実行前に戻りました。" : `${lineLabel(example, state.currentLine)}行の実行後に戻りました。`;
 });
 ui["play-button"].addEventListener("click", () => {
-  if (executionError) return;
-  if (autoplay.running) {
+  if (executionError || pendingInput) return;
+  const decision = nextAutoplayCycle(autoplay.running, autoplay.interval);
+  if (decision.action === "stop") {
     stop();
     paused = true;
+    autoplay.setInterval(decision.nextInterval);
     render();
-  } else {
-    paused = false;
-    if (state.completed) reset();
-    autoplay.start();
+    return;
   }
+  if (decision.action === "speed") {
+    autoplay.setInterval(decision.interval);
+    render();
+    return;
+  }
+  paused = false;
+  if (state.completed) reset();
+  autoplay.start();
 });
+ui["stop-button"].addEventListener("click", stopFromPC);
 ui["reset-button"].addEventListener("click", reset);
 
 function closeSpeedPanel(focusButton = false) {
@@ -414,8 +489,7 @@ function closeSpeedPanel(focusButton = false) {
   ui["speed-input"].value = intervalSeconds(autoplay.interval);
   ui["speed-input"].setAttribute("aria-invalid", "false");
   ui["speed-error"].hidden = true;
-  if (focusButton) fullscreen.control("speed").focus();
-  fullscreen.sync();
+  if (focusButton) ui["speed-button"].focus();
 }
 
 function applySpeedInput(showError = false) {
@@ -435,7 +509,6 @@ ui["speed-button"].addEventListener("click", () => {
   ui["speed-panel"].hidden = false;
   ui["speed-button"].setAttribute("aria-expanded", "true");
   ui["speed-input"].value = intervalSeconds(autoplay.interval);
-  fullscreen.sync();
 });
 ui["speed-input"].addEventListener("input", () => applySpeedInput());
 ui["speed-input"].addEventListener("keydown", (event) => {
@@ -455,7 +528,7 @@ for (const [id, direction] of [["speed-decrease", -1], ["speed-increase", 1]]) {
   });
 }
 document.addEventListener("click", (event) => {
-  if (!ui["speed-panel"].hidden && !ui["speed-control"].contains(event.target) && !fullscreen.containsSpeedControl(event.target)) closeSpeedPanel();
+  if (!ui["speed-panel"].hidden && !ui["speed-control"].contains(event.target)) closeSpeedPanel();
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !ui["speed-panel"].hidden) {
@@ -493,7 +566,8 @@ ui["edit-button"].addEventListener("click", () => {
   $("values-description").textContent = `初期値や条件を変えて、動きを比べてみましょう。適用すると、出力と変数をリセットして最初から実行できます。${example.inputs.length ? "外部入力の設定は、実行時のダイアログに入力候補として反映されます。" : ""}`;
   updatePreview();
   ui["values-dialog"].showModal();
-  parameterEditors.values().next().value?.focus();
+  // 入力欄への自動フォーカスでスマホのキーボードを開かない。
+  $("values-title").focus({ preventScroll: true });
 });
 ui["values-form"].addEventListener("submit", (event) => {
   event.preventDefault();
@@ -510,7 +584,7 @@ ui["values-form"].addEventListener("submit", (event) => {
   buildVariables();
   reset();
   ui["values-dialog"].close();
-  fullscreen.control("next").focus();
+  ui["next-button"].focus({ preventScroll: true });
 });
 $("default-values").addEventListener("click", () => {
   const defaults = defaultParameters(example);
@@ -557,7 +631,7 @@ function cancelInput() {
   closeInput();
   paused = !!wasAutomatic || paused;
   render();
-  fullscreen.control("next").focus();
+  ui["next-button"].focus({ preventScroll: true });
 }
 
 ui["input-form"].addEventListener("submit", (event) => {
@@ -571,7 +645,7 @@ ui["input-form"].addEventListener("submit", (event) => {
   runOne({ input: result.value });
   if (resume && !executionError && !document.hidden) autoplay.start({ immediate: false });
   render();
-  fullscreen.control(autoplay.running ? "play" : "next").focus();
+  (autoplay.running ? ui["play-button"] : ui["next-button"]).focus({ preventScroll: true });
 });
 for (const id of ["close-input", "cancel-input"]) $(id).addEventListener("click", cancelInput);
 ui["input-dialog"].addEventListener("cancel", (event) => { event.preventDefault(); cancelInput(); });
@@ -603,19 +677,20 @@ document.addEventListener("visibilitychange", () => {
 });
 bindStepKeys({
   isActive: () => !ui["runner-view"].hidden,
-  canAdvance: () => !ui["next-button"].disabled,
-  advance: () => ui["next-button"].click(),
+  canAdvance: () => !autoplay.running && !pendingInput && !(state?.completed && state?.currentLine === null) && !executionError,
+  advance: () => { paused = false; runOne(); },
   nextButton: () => ui["next-button"],
 });
 function layoutWorkspace() {
   if (workspacePlan && !ui["runner-view"].hidden) {
-    sizeWorkspace(ui["runner-view"], workspacePlan);
+    if (!runnerUI.isCompact) sizeWorkspace(ui["runner-view"], workspacePlan);
     render();
     assignmentFlow.redraw();
     variableScroll.reveal();
+    runnerUI.revealLine();
   }
 }
-window.addEventListener("resize", () => { if (!fullscreen.active) layoutWorkspace(); });
+window.addEventListener("resize", layoutWorkspace);
 route();
 
 ui["studio-button"].addEventListener("click", async () => {

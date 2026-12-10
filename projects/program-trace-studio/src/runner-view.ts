@@ -175,7 +175,7 @@ export class RunnerView {
     }
     const grid = element('div', 'array-value'); grid.setAttribute('aria-label', `${name} の要素（番号は${base}から）`);
     if (!value.length) { grid.textContent = '[]'; return grid; }
-    const compact = !full && byId('workspace').parentElement?.classList.contains('fullscreen-workspace');
+    const compact = !full && byId('runner-view').classList.contains('is-compact-layout');
     grid.classList.toggle('is-compact', !!compact); grid.classList.toggle('is-text-array', value.some(item => typeof item === 'string' && item.length >= 3));
     const width = byId('variable-rows').clientWidth;
     const indices = indicesFor(value.length, compact ? Math.floor((width - 36) / 48) : 40, 0); let previous = -1;

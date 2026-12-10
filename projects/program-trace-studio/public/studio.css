@@ -162,7 +162,7 @@
 .is-tracing .studio-heading h1 { font-size: 1.7rem; }
 .studio-editor-layout, .studio-workspace { grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); }
 .studio-workspace .program-panel { position: static; }
-@media (min-width: 801px) { .studio-workspace .program-panel { position: sticky; } }
+@media (min-width: 768px) and (min-height: 521px) { .studio-workspace .program-panel { position: sticky; } }
 .studio-workspace .program-line.is-error { border-color: #dca99a; background: var(--coral-pale); border-left-color: var(--coral-strong); }
 .studio-workspace .explanation-panel { height: 230px; }
 .studio-workspace .variables-panel { display: flex; flex-direction: column; height: var(--studio-variable-height, 376px); }
@@ -225,29 +225,61 @@
 .column-removers button { font-size: .64rem; }
 .helper-fields { margin-block: 20px; }
 .studio-page .completion-message > .completion-copy { width: auto; height: auto; display: inline; border-radius: 0; background: transparent; color: var(--ink-soft); }
-/* The fullscreen shell is shared with the published runner. Only Studio's
-   document toolbar and its arbitrary-program preview limits need overrides. */
-html.trace-fullscreen .studio-heading, html.trace-fullscreen .studio-notice,
-html.trace-fullscreen #runner-document-tools, html.trace-fullscreen .recovery-button { display: none !important; }
-.fullscreen-surface .studio-workspace { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
-.fullscreen-surface .studio-workspace .panel { height: auto; }
-.fullscreen-surface .studio-workspace .program-panel { position: static; height: 100%; }
-.fullscreen-surface .studio-workspace .step-detail { overflow: visible; }
-.fullscreen-surface .studio-workspace #detail-explanation { display: block; overflow: visible; }
-.fullscreen-surface .studio-workspace #detail-title { white-space: normal; overflow: visible; }
-.fullscreen-surface .studio-workspace .condition-result { max-height: none; overflow: visible; }
-.fullscreen-surface .studio-variable-rows .variable-row { min-height: 38px; }
-.fullscreen-surface .studio-variable-rows .variable-row.is-array { min-height: 60px; }
-.fullscreen-surface .studio-workspace .output-line { max-height: none; overflow: visible; }
-.fullscreen-surface .studio-workspace .output-content { display: block; overflow: visible; }
+/* Studio の実行画面・スマホ共有レイアウト */
+#runner-document-tools:empty { display: none; }
+html.trace-compact .studio-notice,
+html.trace-compact .recovery-button { display: none !important; }
+html.trace-compact .studio-heading {
+  flex-direction: row; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 4px 2px 2px;
+}
+html.trace-compact .studio-heading > div { min-width: 0; flex: 1; }
+html.trace-compact .studio-heading .eyebrow { margin: 0 0 1px; font-size: .6rem; line-height: 1.3; }
+html.trace-compact .studio-heading h1 {
+  font-size: .96rem; line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+body.studio-page #runner-view.is-compact-layout:not([hidden]) {
+  height: calc(100dvh - var(--site-header-height, 45px) - 40px);
+  min-height: 410px;
+}
+@media (max-height: 520px) and (min-width: 520px) {
+  html.trace-compact .studio-heading > div { display: flex; align-items: baseline; gap: 7px; overflow: hidden; }
+  html.trace-compact .studio-heading .eyebrow { margin: 0; flex: 0 0 auto; }
+  body.studio-page #runner-view.is-compact-layout:not([hidden]) {
+    height: calc(100dvh - var(--site-header-height, 45px) - 27px);
+    min-height: 245px;
+  }
+}
+#runner-view.is-compact-layout .studio-workspace { height: auto; }
+#runner-view.is-compact-layout .studio-workspace .panel { height: auto; }
+#runner-view.is-compact-layout .studio-workspace .program-panel { position: static; }
+#runner-view.is-compact-layout .studio-workspace .step-detail { overflow: visible; }
+#runner-view.is-compact-layout .studio-workspace #detail-explanation { display: block; -webkit-line-clamp: unset; overflow: visible; }
+#runner-view.is-compact-layout .studio-workspace #detail-title { white-space: normal; overflow: visible; }
+#runner-view.is-compact-layout .studio-workspace .condition-result { max-height: none; overflow: visible; }
+#runner-view.is-compact-layout .studio-workspace .output-line { max-height: none; overflow: visible; }
+#runner-view.is-compact-layout .studio-workspace .output-content { display: block; -webkit-line-clamp: unset; overflow: visible; }
+#runner-view.is-compact-layout .studio-variable-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#runner-view.is-compact-layout .studio-variable-rows .variable-row { min-height: 40px; }
+#runner-view.is-compact-layout .studio-variable-rows .variable-row.is-array { min-height: 60px; }
+.more-menu-body .document-toolbar {
+  display: grid; gap: 8px; padding: 10px 0 0; border-top: 1px solid var(--line);
+}
+.more-menu-body .document-actions {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%;
+}
+.more-menu-body .document-actions .button {
+  justify-content: center; padding: 8px 6px; font-size: .74rem;
+}
 #input-heading:focus { outline: none; }
-@media (max-width: 800px) {
+@media (max-width: 767px) {
   .studio-editor-layout, .studio-workspace { grid-template-columns: minmax(0, 1fr); }
   .editor-sidebar .document-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .studio-heading { padding-block: 12px 20px; align-items: flex-start; flex-direction: column; gap: 12px; }
-  .studio-heading h1 { font-size: 1.75rem; }
+  body:not(.is-tracing) .studio-heading { padding-block: 12px 20px; align-items: flex-start; flex-direction: column; gap: 12px; }
+  body:not(.is-tracing) .studio-heading h1 { font-size: 1.75rem; }
   .document-toolbar { align-items: flex-start; } .document-actions { gap: 6px; } .document-actions .button { min-height: 36px; font-size: .63rem; padding-inline: 8px; }
   .editor-title-field { padding: 13px; gap: 10px; } .editor-title-field input { font-size: 1rem; }
   .editor-document-panel, .editor-edit-panel { padding: 14px; }
@@ -279,8 +311,6 @@ html.trace-fullscreen #runner-document-tools, html.trace-fullscreen .recovery-bu
   .text-pad { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .row-dialog .dialog-actions, .tap-dialog .dialog-actions { bottom: 0; }
   .dialog-content { padding: 22px 18px; } .saved-item { align-items: flex-start; flex-direction: column; }
-  .studio-workspace .explanation-panel { height: 240px; } .studio-workspace .output-panel { height: 217px; }
-  .action-buttons #edit-values-button { flex: 1 1 40%; } .is-tracing .studio-heading h1 { font-size: 1.55rem; }
 }
 @media (prefers-reduced-motion: reduce) { .is-changed, .is-new, .status-dot { animation: none !important; } }
 

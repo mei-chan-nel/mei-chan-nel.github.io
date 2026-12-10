@@ -25,8 +25,8 @@
     <meta name="theme-color" content="#102f35" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../assets/site.css?v=2026110906" />
-    <link rel="stylesheet" href="./styles.css?v=2026110905" />
-    <script src="./library.js?v=20261023-range" type="module"></script>
+    <link rel="stylesheet" href="./styles.css?v=20261210-mobile" />
+    <script src="./library.js?v=20261210-mobile" type="module"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
     <script src="../assets/manual-ads.js?v=2026080901" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"プログラムトレース","url":"https://mei-chan-nel.com/program-trace/","description":"共通テスト「情報Ⅰ」のプログラムを1行ずつ実行して、変数・配列・出力の変化を確かめる学習ツール。","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
@@ -115,11 +115,12 @@
 
         <section class="control-panel" aria-label="実行の操作">
           <div class="action-buttons">
-            <button id="previous-button" class="button" type="button" disabled><span class="button-icon" aria-hidden="true">←</span> 前へ</button>
-            <button id="next-button" class="button button-primary" type="button"><span class="button-icon" aria-hidden="true">→</span> 次へ</button>
-            <button id="reset-button" class="button" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6a7 7 0 1 1-1 7M4 2v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>最初から</button>
+            <button id="previous-button" class="button" type="button" disabled aria-label="前へ" title="前のステップへ戻ります"><span class="button-icon" aria-hidden="true">←</span><span class="button-short-label">前</span><span class="button-full-label">前へ</span></button>
+            <button id="next-button" class="button button-primary" type="button"><span id="next-icon" class="button-icon" aria-hidden="true">→</span><span id="next-label">次へ</span></button>
+            <button id="reset-button" class="button" type="button" aria-label="最初から" title="最初から実行し直します"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6a7 7 0 1 1-1 7M4 2v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="button-text">最初から</span></button>
             <button id="edit-button" class="button button-edit" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 3 5 5-9 9H3v-5ZM10 5l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>値を変更する</button>
-            <button id="play-button" class="button button-auto" type="button" aria-pressed="false" title="0.5秒ごとに1ステップ実行します"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="play-icon" d="m6 3 10 7-10 7Z"/></svg><span id="play-label">自動実行</span></button>
+            <button id="play-button" class="button button-auto" type="button" aria-pressed="false" title="0.5秒ごとに1ステップ実行します"><span id="play-icon" class="play-icon" aria-hidden="true">▶</span><span id="play-label">自動実行</span></button>
+            <button id="stop-button" class="button button-stop" type="button" disabled aria-label="自動実行を停止" title="自動実行を停止します"><span class="button-icon" aria-hidden="true">⏸</span>停止</button>
             <div id="speed-control" class="speed-control">
               <button id="speed-button" class="button speed-button" type="button" aria-expanded="false" aria-controls="speed-panel">実行速度 <span id="speed-value">0.5秒</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <div id="speed-panel" class="speed-panel" role="group" aria-label="実行速度の設定" hidden>
@@ -133,7 +134,7 @@
               </div>
             </div>
             <button id="flowchart-button" class="button" type="button">フローチャートに変換</button>
-            <button id="fullscreen-button" class="button fullscreen-button" type="button" aria-expanded="false" aria-controls="fullscreen-surface"><span aria-hidden="true">⛶</span> 全画面</button>
+            <button id="more-button" class="button more-button" type="button" aria-label="その他の操作" title="その他の操作" aria-haspopup="dialog" aria-controls="more-dialog"><span aria-hidden="true">⋯</span></button>
           </div>
         </section>
 
@@ -148,9 +149,20 @@
               <h2 id="program-title">プログラム</h2>
             </div>
             <ol id="program-lines" class="program-lines" aria-label="行番号付きプログラム"></ol>
+            <button id="step-summary-bar" class="step-summary-bar" type="button" data-tone="idle" aria-label="このステップの要点。タップして解説を切り替え">
+              <span class="step-summary-badge">準備完了</span>
+              <span class="step-summary-text">「次へ」で1行目を実行</span>
+              <span class="step-summary-steps" aria-hidden="true">0歩</span>
+            </button>
           </section>
 
           <div class="result-column">
+            <div id="panel-switcher" class="panel-switcher" role="group" aria-label="表示する情報の切り替え">
+              <button type="button" class="panel-tab" data-mobile-panel-tab="explanation" aria-pressed="false">解説</button>
+              <button type="button" class="panel-tab" data-mobile-panel-tab="variables" aria-pressed="true">変数の値</button>
+              <button type="button" class="panel-tab" data-mobile-panel-tab="output" aria-pressed="false">出力<span id="output-tab-badge" class="panel-tab-badge" hidden>0</span></button>
+            </div>
+
           <section class="explanation-panel panel" aria-labelledby="explanation-title">
             <div class="panel-heading">
               <h2 id="explanation-title"><button class="panel-toggle" type="button" aria-expanded="true" aria-controls="explanation-body" disabled>解説<span class="panel-chevron" aria-hidden="true">▾</span></button></h2>
@@ -194,18 +206,6 @@
             </section>
           </div>
         </div>
-        <section id="fullscreen-surface" class="fullscreen-surface" aria-label="全画面でプログラムを実行" hidden>
-          <nav class="fullscreen-sidebar" aria-label="全画面の操作">
-            <button class="fullscreen-action fullscreen-exit" type="button" data-fullscreen-exit aria-label="全画面を終了して元の画面へ" title="全画面を終了して元の画面へ">×</button>
-            <button class="fullscreen-action" type="button" data-control="previous" aria-label="前へ" title="前へ">←</button>
-            <button class="fullscreen-action fullscreen-next" type="button" data-control="next" aria-label="次へ" title="次へ">→</button>
-            <button class="fullscreen-action" type="button" data-control="reset" aria-label="最初から" title="最初から">↻</button>
-            <button class="fullscreen-action" type="button" data-control="edit" aria-label="値を変更する" title="値を変更する">✎</button>
-            <button class="fullscreen-action" type="button" data-control="play" aria-label="自動実行" aria-pressed="false" title="自動実行">▶</button>
-            <button class="fullscreen-action" type="button" data-control="speed" aria-label="実行速度" aria-expanded="false" aria-controls="speed-panel" title="実行速度">⚙</button>
-          </nav>
-          <div id="fullscreen-workspace" class="fullscreen-workspace"></div>
-        </section>
         <p id="completion-message" class="completion-message" hidden><span aria-hidden="true">✓</span><strong>実行が終わりました。</strong>「最初から」で見直したり、値を変えて試してみましょう。</p>
         <p id="error-message" class="error-message" role="alert" hidden></p>
         <p id="screen-reader-status" class="visually-hidden" role="status" aria-live="polite"></p>
@@ -240,9 +240,16 @@
     </footer>
     <script src="../assets/site-header.js?v=20261101-nav-order"></script>
 
+    <dialog id="more-dialog" class="more-dialog" aria-labelledby="more-title">
+      <div class="more-dialog-content">
+        <div class="dialog-heading"><h2 id="more-title">その他の操作</h2><button id="close-more" class="close-button" type="button" aria-label="閉じる">×</button></div>
+        <p id="more-focus" class="more-focus" hidden></p>
+        <div id="more-menu-body" class="more-menu-body"></div>
+      </div>
+    </dialog>
     <dialog id="values-dialog" aria-labelledby="values-title" aria-describedby="values-description">
       <form id="values-form" novalidate>
-        <div class="dialog-heading"><h2 id="values-title">値を変更する</h2><button id="close-dialog" class="close-button" type="button" aria-label="設定を閉じる">×</button></div>
+        <div class="dialog-heading"><h2 id="values-title" tabindex="-1">値を変更する</h2><button id="close-dialog" class="close-button" type="button" aria-label="設定を閉じる">×</button></div>
         <p id="values-description" class="dialog-description">初期値や条件を変えて、動きを比べてみましょう。<br />適用すると、出力と変数をリセットして最初から実行できます。</p>
         <div id="parameter-fields" class="parameter-fields"></div>
         <p id="form-error" class="form-error" role="alert" hidden></p>

@@ -1,17 +1,18 @@
-import { ProgramEditor } from './editor.js?v=20261009-function-help3';
-import { RunnerView } from './runner-view.js?v=20261009-function-help3';
-import { createFullscreen } from './fullscreen.js?v=20261009-function-help3';
-import { bindFlowchartConversion } from './flowchart-link.js?v=20261009-flowchart2';
-import { bindStepKeys } from './step-keys.js?v=20261009-function-help3';
-import { ProgramStorage } from './storage.js?v=20261009-function-help3';
-import { documentJSON, parseDocument, validateInput } from './documents.js?v=20261009-function-help3';
-import { encodeShare, decodeShare } from './sharing.js?v=20261009-function-help3';
-import { replaceInitialValues } from './edit-values.js?v=20261009-function-help3';
-import { valueEditor, inputInitial } from './value-editor.js?v=20261009-function-help3';
+import { ProgramEditor } from './editor.js?v=20261210-mobile';
+import { RunnerView } from './runner-view.js?v=20261210-mobile';
+import { createRunnerUI, buildStepSummary } from './runner-ui.js?v=20261210-mobile';
+import { DEFAULT_INTERVAL_MS, intervalSeconds, nextAutoplayCycle, autoplayButtonState } from './autoplay.js?v=20261210-mobile';
+import { bindFlowchartConversion } from './flowchart-link.js?v=20261210-mobile';
+import { bindStepKeys } from './step-keys.js?v=20261210-mobile';
+import { ProgramStorage } from './storage.js?v=20261210-mobile';
+import { documentJSON, parseDocument, validateInput } from './documents.js?v=20261210-mobile';
+import { encodeShare, decodeShare } from './sharing.js?v=20261210-mobile';
+import { replaceInitialValues } from './edit-values.js?v=20261210-mobile';
+import { valueEditor, inputInitial } from './value-editor.js?v=20261210-mobile';
 import { LIMITS, diagnostic, StudioError } from './errors.js';
-import { draftFingerprint, emptyDraft, exportFilename } from './document-actions.js?v=20261009-function-help3';
-import { tapControls } from './tap-controls.js?v=20261009-function-help3';
-import { byId, element, button, showMessage, showFormError, download, setupDialogs, diagnosticText } from './dom.js?v=20261009-function-help3';
+import { draftFingerprint, emptyDraft, exportFilename } from './document-actions.js?v=20261210-mobile';
+import { tapControls } from './tap-controls.js?v=20261210-mobile';
+import { byId, element, button, showMessage, showFormError, download, setupDialogs, diagnosticText } from './dom.js?v=20261210-mobile';
 let worker, generation = 0, busy = false, preparing = false, watchdog = 0;
 let info, state, activeDraft = emptyDraft();
 let storage, savedId, storageError = '';
@@ -33,10 +34,21 @@ function protectSharedPage() {
 if (document.body.dataset.studioEntry === 'shared' || /^#v\d/u.test(location.hash))
     protectSharedPage();
 const view = new RunnerView(pause);
-const fullscreen = createFullscreen({
-    runner: byId('runner-view'), surface: byId('fullscreen-surface'), mount: byId('fullscreen-workspace'), entryButton: byId('fullscreen-button'),
-    controls: { previous: byId('previous-button'), next: byId('next-button'), reset: byId('reset-button'), edit: byId('edit-values-button'), play: byId('play-button'), speed: byId('speed-button') },
-    speedPanel: byId('speed-panel'), closeSpeed: closeSpeedPanel, onLayout: () => view.layout(),
+const runnerUI = createRunnerUI({
+    runner: byId('runner-view'),
+    workspace: byId('workspace'),
+    controlPanel: byId('runner-view').querySelector('.control-panel'),
+    summaryBar: byId('step-summary-bar'),
+    switcher: byId('panel-switcher'),
+    moreButton: byId('more-button'),
+    moreDialog: byId('more-dialog'),
+    moreBody: byId('more-menu-body'),
+    moreItems: [byId('edit-values-button'), byId('to-editor'), byId('document-tools'), byId('flowchart-button')],
+    onLayout: () => {
+        if (runnerVisible)
+            view.layout();
+        controls();
+    },
 });
 const editor = new ProgramEditor(edited);
 setupDialogs();
@@ -164,26 +176,58 @@ byId('new-save').addEventListener('click', () => {
 });
 function controls() {
     const ended = !!state?.completed, finalDismissed = ended && state?.currentLine === null;
-    byId('next-button').disabled = busy || !state || finalDismissed || !!state.error || running || !!inputRequest;
+    const compact = runnerUI.isCompact, compactStop = compact && running;
+    byId('next-button').disabled = compactStop ? false : (busy || !state || finalDismissed || !!state.error || running || !!inputRequest);
+    byId('next-button').classList.toggle('is-stop-mode', compactStop);
+    byId('next-icon').textContent = compactStop ? '⏸' : '→';
+    byId('next-label').textContent = compactStop ? '停止' : '次へ';
+    byId('next-button').title = compactStop ? '自動実行を停止します' : '次の1行を実行します';
     byId('previous-button').disabled = busy || !worker || !canGoBack || !!inputRequest;
     byId('play-button').disabled = (!state || ended && !state.steps || !!state.error || busy || !!inputRequest) && !running;
+    byId('stop-button').disabled = !running;
     byId('reset-button').disabled = !state || preparing;
     byId('edit-values-button').disabled = busy || !info?.editable.length;
     byId('prepare-button').disabled = preparing;
-    byId('play-label').textContent = running ? '一時停止' : '自動実行';
-    byId('play-icon').textContent = running ? 'Ⅱ' : '▶';
+    const playUi = autoplayButtonState(running, Math.round(speed * 1000), { compact, completed: ended });
+    byId('play-label').textContent = playUi.label;
+    byId('play-icon').textContent = playUi.icon;
+    byId('play-button').dataset.speedTier = String(playUi.tier);
     byId('play-button').classList.toggle('is-running', running);
     byId('play-button').setAttribute('aria-pressed', String(running));
-    byId('play-button').title = running ? `${speed}秒ごとに実行中。クリックすると一時停止します。` : `${speed}秒ごとに1ステップ実行します。${ended ? '最初から再実行します。' : ''}`;
+    byId('play-button').title = playUi.title;
+    byId('play-button').setAttribute('aria-label', playUi.ariaLabel);
     byId('speed-button').title = `1ステップ${speed}秒。クリックで実行速度を調整します。`;
     byId('speed-decrease').disabled = speed <= 0.001;
     byId('speed-increase').disabled = speed >= 10;
-    fullscreen.sync();
+}
+function syncRunnerUI(append = [], reset = false) {
+    if (!state)
+        return;
+    const isError = !!state.error;
+    const displayedLine = inputRequest?.line ?? state.currentLine;
+    const isPrintEvent = !inputRequest && !isError && state.event?.title === '表示する';
+    const latestOutput = isPrintEvent ? (view.outputs.at(-1) ?? '') : '';
+    runnerUI.sync({
+        summary: buildStepSummary({
+            lineLabel: displayedLine === null ? '' : `（${displayedLine}）`,
+            event: isError ? null : state.event,
+            completed: state.completed,
+            steps: state.steps,
+            error: state.error?.message ?? '',
+            pendingInput: inputRequest ? { name: inputRequest.name, line: inputRequest.line } : null,
+            latestOutput,
+        }),
+        outputCount: view.outputs.length,
+        hasNewOutput: append.length > 0 && !reset && !inputRequest && !isError,
+        steps: state.steps,
+        currentLine: displayedLine,
+    });
 }
 function renderView(append = [], reset = false) {
-    if (state && runnerVisible)
+    if (state && runnerVisible) {
         view.render(state, append, reset, running, speed, { paused, input: inputRequest });
-    fullscreen.sync();
+        syncRunnerUI(append, reset);
+    }
 }
 function pause() { if (running)
     paused = true; running = false; window.clearTimeout(timer); controls(); renderView(); }
@@ -217,6 +261,7 @@ function failWorker(message) {
     if (state) {
         state = { ...state, error: { message, line: state.currentLine ?? 1, column: 1 } };
         view.render(state);
+        syncRunnerUI();
     }
     showMessage(message, true);
     controls();
@@ -253,13 +298,16 @@ function showRunner() {
     byId('runner-view').hidden = false;
     byId('to-editor').hidden = false;
     byId('runner-document-tools').append(byId('document-tools'));
-    byId('fullscreen-button').before(byId('flowchart-button'));
+    byId('more-button').before(byId('flowchart-button'));
     document.body.classList.add('is-tracing');
     byId('studio-title').textContent = activeDraft.title;
+    runnerUI.enterRunner();
+    runnerUI.resetMobilePanel();
     byId('studio-title').focus({ preventScroll: true });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 function showEditor() {
-    fullscreen.leave({ restoreHistory: false });
+    runnerUI.leaveRunner();
     closeSpeedPanel();
     pause();
     worker?.terminate();
@@ -298,8 +346,10 @@ function receive(message) {
         else {
             if (message.state)
                 state = { ...message.state, error };
-            if (state)
+            if (state) {
                 view.render(state);
+                syncRunnerUI();
+            }
             byId('run-error').textContent = diagnosticText(error);
             byId('run-error').hidden = false;
         }
@@ -341,7 +391,14 @@ function receive(message) {
 }
 byId('prepare-button').addEventListener('click', () => prepare());
 byId('to-editor').addEventListener('click', () => showEditor());
-byId('next-button').addEventListener('click', next);
+byId('next-button').addEventListener('click', () => {
+    if (running && runnerUI.isCompact) {
+        pause();
+        setSpeed(DEFAULT_INTERVAL_MS / 1000);
+        return;
+    }
+    next();
+});
 byId('previous-button').addEventListener('click', () => { if (busy || !worker || !canGoBack || inputRequest)
     return; pause(); paused = false; send('previous'); });
 byId('reset-button').addEventListener('click', () => { pause(); paused = false; closeSpeedPanel(); byId('run-error').hidden = true; if (worker)
@@ -349,11 +406,19 @@ byId('reset-button').addEventListener('click', () => { pause(); paused = false; 
 else
     prepare(); });
 byId('play-button').addEventListener('click', () => {
-    if (running) {
+    if (!state || state.error || inputRequest)
+        return;
+    const decision = nextAutoplayCycle(running, Math.round(speed * 1000));
+    if (decision.action === 'stop') {
         pause();
+        setSpeed(decision.nextInterval / 1000);
         return;
     }
-    if (!state || state.error || busy || inputRequest || state.completed && !state.steps)
+    if (decision.action === 'speed') {
+        setSpeed(decision.interval / 1000);
+        return;
+    }
+    if (busy || (state.completed && !state.steps))
         return;
     running = true;
     paused = false;
@@ -364,16 +429,17 @@ byId('play-button').addEventListener('click', () => {
     else
         next();
 });
+byId('stop-button').addEventListener('click', pause);
 bindStepKeys({
     isActive: () => runnerVisible,
-    canAdvance: () => !byId('next-button').disabled,
-    advance: () => byId('next-button').click(),
+    canAdvance: () => !running && !busy && !!state && !(state.completed && state.currentLine === null) && !state.error && !inputRequest,
+    advance: next,
     nextButton: () => byId('next-button'),
 });
 function closeSpeedPanel() {
     byId('speed-panel').hidden = true;
     byId('speed-button').setAttribute('aria-expanded', 'false');
-    byId('speed-input').value = String(speed);
+    byId('speed-input').value = intervalSeconds(Math.round(speed * 1000));
     byId('speed-error').hidden = true;
     byId('speed-input').removeAttribute('aria-invalid');
 }
@@ -385,8 +451,6 @@ byId('speed-button').addEventListener('click', () => {
         panel.hidden = false;
         byId('speed-button').setAttribute('aria-expanded', 'true');
     }
-    // Keep mobile keyboards closed until the learner taps the input explicitly.
-    fullscreen.sync();
 });
 function setSpeed(value) {
     const error = byId('speed-error');
@@ -397,8 +461,10 @@ function setSpeed(value) {
         return;
     }
     speed = Math.round(value * 1000) / 1000;
-    byId('speed-input').value = String(speed);
-    byId('speed-value').textContent = `${speed}秒`;
+    const formatted = intervalSeconds(Math.round(speed * 1000));
+    if (document.activeElement !== byId('speed-input'))
+        byId('speed-input').value = formatted;
+    byId('speed-value').textContent = `${formatted}秒`;
     error.hidden = true;
     byId('speed-input').removeAttribute('aria-invalid');
     controls();
@@ -410,23 +476,20 @@ byId('speed-increase').addEventListener('click', () => setSpeed(speed < 0.01 ? 0
 byId('speed-input').addEventListener('input', () => setSpeed(Number(byId('speed-input').value)));
 byId('speed-input').addEventListener('change', () => setSpeed(Number(byId('speed-input').value)));
 document.addEventListener('click', event => {
-    if (!event.target.closest('.speed-control') && !fullscreen.containsSpeedControl(event.target)) {
+    if (!event.target.closest('.speed-control'))
         closeSpeedPanel();
-        fullscreen.sync();
-    }
 });
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !byId('speed-panel').hidden) {
         event.preventDefault();
         closeSpeedPanel();
-        fullscreen.sync();
-        fullscreen.control('speed').focus();
+        byId('speed-button').focus();
     }
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden)
     pause(); });
 window.addEventListener('pagehide', pause);
-window.addEventListener('resize', () => { if (!fullscreen.active)
+window.addEventListener('resize', () => { if (runnerVisible)
     view.layout(); });
 byId('variables-full').addEventListener('click', event => { event.stopPropagation(); pause(); view.inspect(); });
 byId('output-full').addEventListener('click', event => { event.stopPropagation(); pause(); view.inspect(undefined, 'output'); });
@@ -444,6 +507,7 @@ byId('edit-values-button').addEventListener('click', () => guarded(() => {
     }
     showFormError(form('values-form'), '');
     dialog('values-dialog').showModal();
+    byId('values-heading').focus({ preventScroll: true });
 }));
 form('values-form').addEventListener('submit', event => {
     event.preventDefault();
@@ -502,7 +566,7 @@ dialog('input-dialog').addEventListener('close', () => {
     if (cancelled) {
         controls();
         renderView();
-        fullscreen.control('next').focus();
+        byId('next-button').focus({ preventScroll: true });
     }
 });
 function confirmLoad(draft, id) {

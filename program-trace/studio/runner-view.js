@@ -1,10 +1,10 @@
-import { element, byId, button } from './dom.js?v=20261009-function-help3';
-import { tokenize } from './lexer.js?v=20261009-function-help3';
+import { element, byId, button } from './dom.js?v=20261210-mobile';
+import { tokenize } from './lexer.js?v=20261210-mobile';
 import { formatValue, isMatrix } from './values.js';
-import { branchMarkers } from './builder-model.js?v=20261009-function-help3';
-import { createAssignmentFlow } from './assignment-flow.js?v=20261009-function-help3';
-import { createVariableScroll } from './variable-scroll.js?v=20261009-function-help3';
-import { matchesReference, previewIndices } from './runner-model.js?v=20261009-function-help3';
+import { branchMarkers } from './builder-model.js?v=20261210-mobile';
+import { createAssignmentFlow } from './assignment-flow.js?v=20261210-mobile';
+import { createVariableScroll } from './variable-scroll.js?v=20261210-mobile';
+import { matchesReference, previewIndices } from './runner-model.js?v=20261210-mobile';
 const keywords = /^(?:定義する|返す|もし|ならば|そうでなければ|そうでなくもし|繰り返す|増やしながら|減らしながら|の間繰り返す|表示する|要素数|乱数|and|or|not|真|偽)$/u;
 export function colorCode(source) {
     const result = element('span', 'source-code');
@@ -278,7 +278,7 @@ export class RunnerView {
             grid.textContent = '[]';
             return grid;
         }
-        const compact = !full && byId('workspace').parentElement?.classList.contains('fullscreen-workspace');
+        const compact = !full && byId('runner-view').classList.contains('is-compact-layout');
         grid.classList.toggle('is-compact', !!compact);
         grid.classList.toggle('is-text-array', value.some(item => typeof item === 'string' && item.length >= 3));
         const width = byId('variable-rows').clientWidth;
