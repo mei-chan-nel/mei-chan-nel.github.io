@@ -1,7 +1,7 @@
 // Each node represents one occurrence. A URL can appear anywhere on the route.
 export function createReadingRoute({ defaultNext, related, previous }) {
-  function node(candidate, before = null, origin = null) {
-    return { candidate, before, origin, next: null, children: new Map() };
+  function node(candidate, before = null, origin = null, returnToOrigin = false) {
+    return { candidate, before, origin, returnToOrigin, next: null, children: new Map() };
   }
 
   function standardNext(point) {
@@ -15,7 +15,7 @@ export function createReadingRoute({ defaultNext, related, previous }) {
   function choices(point) {
     return point.choices ??= (async () => {
       const own = await standardNext(point);
-      const fromOrigin = point.origin && await standardNext(point.origin);
+      const fromOrigin = point.origin && (point.returnToOrigin ? point.origin.candidate : await standardNext(point.origin));
       // A nested choice can already be its source's standard continuation.
       const primary = fromOrigin && fromOrigin.url !== point.candidate.url ? fromOrigin : own;
       const options = primary ? [primary] : [];
@@ -28,12 +28,15 @@ export function createReadingRoute({ defaultNext, related, previous }) {
     })();
   }
 
-  function child(point, candidate, primary) {
-    if (point.next?.candidate.url === candidate.url) return point.next;
-    let result = point.children.get(candidate.url);
+  function child(point, candidate, primary, { returnToOrigin = false } = {}) {
+    if (point.next?.candidate.url === candidate.url && Boolean(point.next.returnToOrigin) === returnToOrigin) {
+      return point.next;
+    }
+    const cacheKey = `${returnToOrigin ? "return:" : ""}${candidate.url}`;
+    let result = point.children.get(cacheKey);
     if (!result) {
-      result = node(candidate, point, candidate === primary ? null : point);
-      point.children.set(candidate.url, result);
+      result = node(candidate, point, candidate === primary && !returnToOrigin ? null : point, returnToOrigin);
+      point.children.set(cacheKey, result);
     }
     return result;
   }

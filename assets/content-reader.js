@@ -1,5 +1,5 @@
-import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026121002";
-import { createReadingRoute } from "./reading-route.js?v=2026120209";
+import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026121004";
+import { createReadingRoute } from "./reading-route.js?v=2026121004";
 
 const LOAD_AHEAD_PX = 450;
 const ACTIVE_MARGIN_PX = 20;
@@ -54,6 +54,8 @@ export function startContentReader({
   let staged;
   let switching;
   let autoScrollFrame = 0;
+  let preparingElement = null;
+  let scrollToken = 0;
   let stopAutoScrollListeners = null;
   const historySession = performance.timeOrigin;
   const historyPoints = new Map([[0, initial]]);
@@ -126,19 +128,26 @@ export function startContentReader({
     first.element.before(start.nav);
   }
 
-  function stopAutoScroll() {
+  function stopAutoScroll(reschedule = false) {
+    scrollToken += 1;
     if (autoScrollFrame) {
       cancelAnimationFrame(autoScrollFrame);
       autoScrollFrame = 0;
     }
+    if (preparingElement) {
+      preparingElement.removeAttribute("data-reader-preparing");
+      preparingElement = null;
+    }
     stopAutoScrollListeners?.abort();
     stopAutoScrollListeners = null;
+    if (reschedule) schedule();
   }
 
-  function scrollAcrossEdge(point, { revealCards = false } = {}) {
+  async function scrollAcrossEdge(point, { revealCards = false } = {}) {
     const nextElement = point.next?.article?.element;
     if (!nextElement) return;
     stopAutoScroll();
+    const token = scrollToken;
 
     const targetTop = () => Math.max(0, window.scrollY + layoutBox(nextElement).top - 12);
     if (motion.matches) {
@@ -158,11 +167,28 @@ export function startContentReader({
       return;
     }
 
+    const interrupt = new AbortController();
+    stopAutoScrollListeners = interrupt;
+    const cancelByUser = () => stopAutoScroll(true);
+    for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      window.addEventListener(type, cancelByUser, { passive: true, capture: true, signal: interrupt.signal });
+    }
+
+    preparingElement = nextElement;
+    nextElement.dataset.readerPreparing = "";
+    const stylesReady = point.next.article.stylesReady;
+    if (stylesReady) {
+      await Promise.race([stylesReady, new Promise((resolve) => setTimeout(resolve, 250))]);
+    }
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    if (token !== scrollToken || disposed || point.next?.article?.element !== nextElement) return;
+
     const startY = window.scrollY;
     let expectedY = startY;
     const initialGoal = targetTop();
     const distance = initialGoal - startY;
     if (distance <= 2) {
+      stopAutoScroll();
       update();
       return;
     }
@@ -173,31 +199,29 @@ export function startContentReader({
     const initialReveal = revealCards ? revealTop() : startY;
     const needApproach = revealCards && initialReveal > startY + 24;
     const approachDuration = needApproach ? Math.min(560, Math.max(260, (initialReveal - startY) * 0.28)) : 0;
-    const pauseDuration = needApproach ? 140 : 0;
+    const pauseDuration = needApproach ? 120 : 0;
     const morphDuration = needApproach
       ? Math.min(860, Math.max(580, Math.max(1, initialGoal - initialReveal) * 0.85))
       : Math.min(860, Math.max(520, distance * 0.78));
     const totalDuration = approachDuration + pauseDuration + morphDuration;
-    const startTime = performance.now();
     const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
     const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
-    const interrupt = new AbortController();
-    stopAutoScrollListeners = interrupt;
-    for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
-      window.addEventListener(type, stopAutoScroll, { passive: true, capture: true, signal: interrupt.signal });
-    }
+    let prevTime = null;
+    let elapsed = 0;
 
     const step = (now) => {
-      if (disposed || !point.next?.article?.element || point.next.article.element !== nextElement) {
+      if (token !== scrollToken || disposed || point.next?.article?.element !== nextElement) {
         stopAutoScroll();
         return;
       }
       if (Math.abs(window.scrollY - expectedY) > 4) {
-        stopAutoScroll();
+        stopAutoScroll(true);
         return;
       }
-      const elapsed = now - startTime;
+      if (prevTime === null) prevTime = now;
+      elapsed += Math.min(32, Math.max(0, now - prevTime));
+      prevTime = now;
+
       const goal = targetTop();
       let currentY;
       if (needApproach) {
@@ -226,14 +250,23 @@ export function startContentReader({
         cancelAnimationFrame(frame);
         frame = 0;
       }
-      update();
-      const stillExpanding = (nextElement.hasAttribute("aria-busy") || point.next?.pending)
+      paintBoundary();
+      const stillExpanding = elapsed >= totalDuration
+        && (nextElement.hasAttribute("aria-busy") || point.next?.pending)
         && layoutBox(nextElement).top > window.innerHeight * 0.35
         && elapsed < 2500;
       if (elapsed < totalDuration || stillExpanding) {
         autoScrollFrame = requestAnimationFrame(step);
       } else {
         stopAutoScroll();
+        window.scrollTo({ top: targetTop(), behavior: "instant" });
+        lastScrollY = window.scrollY;
+        upward = false;
+        if (frame) {
+          cancelAnimationFrame(frame);
+          frame = 0;
+        }
+        update();
         const heading = nextElement.querySelector("h1, h2") ?? nextElement;
         heading.tabIndex = -1;
         heading.focus({ preventScroll: true });
@@ -252,7 +285,8 @@ export function startContentReader({
     if (selected?.url !== candidate.url) {
       stopAutoScroll();
       if (staged?.point !== point || switching) cancelChoice();
-      const mounted = point.next?.candidate ?? point.plan?.primary;
+      const reusable = point.next && !point.next.returnToOrigin ? point.next.candidate : null;
+      const mounted = reusable ?? (point.next ? null : point.plan?.primary);
       staged = mounted?.url === candidate.url ? null : { point, candidate, y: window.scrollY };
       point.down.select(candidate);
       point.down.nav.toggleAttribute("data-reader-awaiting", Boolean(staged));
@@ -267,7 +301,7 @@ export function startContentReader({
     }
     stopAutoScroll();
     point.returnOffset = null;
-    if (point.next?.candidate.url === candidate.url) {
+    if (point.next?.candidate.url === candidate.url && !point.next.returnToOrigin) {
       staged = null;
       cancelChoice();
       point.down.select(candidate);
@@ -460,12 +494,15 @@ export function startContentReader({
     const pending = {};
     point.pending = pending;
     point.failed = false;
+    const returnToOrigin = Boolean(chosen?.returnToOrigin);
     const stillCurrent = () => !disposed && point.article && point.pending === pending
       && (!chosen || switching === chosen);
     let timer;
     try {
       const { primary } = await route.choices(point);
-      if (!stillCurrent() || point.next?.candidate.url === candidate.url) return false;
+      if (!stillCurrent() || (point.next?.candidate.url === candidate.url && Boolean(point.next.returnToOrigin) === returnToOrigin)) {
+        return false;
+      }
       timer = setTimeout(() => {
         if (stillCurrent()) control.setStatus("loading");
       }, 250);
@@ -473,7 +510,7 @@ export function startContentReader({
       const source = await resource.source;
       if (!stillCurrent()) return false;
       const added = resource.take(source);
-      const next = route.child(point, candidate, primary);
+      const next = route.child(point, candidate, primary, { returnToOrigin });
       withoutScrollAnchor(() => {
         if (chosen) sheets.reset();
         const after = points.indexOf(point) + 1;
@@ -497,10 +534,13 @@ export function startContentReader({
       if (!stillCurrent()) return false;
       point.failed = true;
       control.setStatus("error", () => {
-        const retryChoice = chosen ? { point, candidate, y: window.scrollY, autoScroll: Boolean(chosen.autoScroll) } : null;
+        const retryChoice = chosen
+          ? { point, candidate, y: window.scrollY, autoScroll: Boolean(chosen.autoScroll), returnToOrigin }
+          : null;
         if (retryChoice) switching = retryChoice;
         void extend(point, candidate, retryChoice, true).then((mounted) => {
-          if (mounted && retryChoice?.autoScroll && !disposed && point.next?.candidate.url === candidate.url) {
+          if (mounted && retryChoice?.autoScroll && !disposed
+            && point.next?.candidate.url === candidate.url && Boolean(point.next.returnToOrigin) === returnToOrigin) {
             scrollAcrossEdge(point);
           }
         });
@@ -554,21 +594,21 @@ export function startContentReader({
     point.plan = { ...plan, options };
     point.down.nav.toggleAttribute("data-reader-preview", options.length > 0);
 
-    if (point.next?.candidate.url !== candidate.url) {
+    if (point.next?.candidate.url !== candidate.url || !point.next.returnToOrigin) {
       point.down.select(candidate);
       point.down.nav.setAttribute("data-reader-awaiting", "");
-      const choice = { point, candidate, y: window.scrollY, autoScroll: true };
+      const choice = { point, candidate, y: window.scrollY, autoScroll: true, returnToOrigin: true };
       switching = choice;
       renderChoices(point);
       const mounted = await extend(point, candidate, choice);
-      if (!mounted || disposed || point.next?.candidate.url !== candidate.url) return false;
+      if (!mounted || disposed || point.next?.candidate.url !== candidate.url || !point.next.returnToOrigin) return false;
     } else {
       point.down.nav.removeAttribute("data-reader-awaiting");
       renderChoices(point);
       point.down.select(candidate);
     }
 
-    scrollAcrossEdge(point, { revealCards: true });
+    void scrollAcrossEdge(point, { revealCards: true });
     return true;
   }
 
@@ -710,7 +750,7 @@ export function startContentReader({
       upward = window.scrollY < lastScrollY;
       lastScrollY = window.scrollY;
     }
-    schedule();
+    if (!autoScrollFrame) schedule();
   }
 
   function onWheel(event) {
