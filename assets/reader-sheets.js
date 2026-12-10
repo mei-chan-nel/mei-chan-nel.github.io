@@ -2,6 +2,7 @@ const TYPES = { term: "用語解説", lecture: "講義ノート", lab: "ラボ" 
 const ORDER = Object.keys(TYPES);
 const clamp = (value) => Math.max(0, Math.min(1, value));
 const ease = (value) => value * value * (3 - 2 * value);
+const land = (value) => value * (1 + value - value * value);
 
 function plainText(node) {
   return node?.textContent.trim().replace(/\s+/g, " ") ?? "";
@@ -152,9 +153,9 @@ export function createSheetMotion(reducedMotion) {
   function paint(edge, element, top, bottom) {
     if (reducedMotion.matches || !edge || bottom <= top) { reset(); return; }
     const approach = innerHeight - top;
-    const release = .20;
-    const travel = Math.max(innerHeight * .44, (bottom - top + 64) / (1 - release));
-    const blend = element ? clamp((approach - innerHeight * .86 + travel) / travel) : 0;
+    const release = .08;
+    const travel = Math.max(innerHeight * .52, (bottom - top + 64) / (1 - release));
+    const blend = element ? clamp((approach - innerHeight * .96 + travel) / travel) : 0;
     const progress = clamp((approach / innerHeight - .12) / .77);
     const lift = -3 - progress * 35;
     const link = edge.sheets.querySelector("[data-reader-selected]");
@@ -168,6 +169,7 @@ export function createSheetMotion(reducedMotion) {
     const cardTop = animate && edge.sheets.getBoundingClientRect().top + link.offsetTop + lift;
     edge.nav.style.setProperty("--reader-lift", `${lift}px`);
     edge.nav.style.setProperty("--reader-blend", blend.toFixed(4));
+    edge.nav.toggleAttribute("data-reader-settled", blend >= 1);
     if (!animate || !page.width || !card.width) { reset(); return; }
 
     activeEdge = edge.nav;
@@ -179,20 +181,23 @@ export function createSheetMotion(reducedMotion) {
     const expansion = ease(blend);
     const left = startLeft + (page.left - startLeft) * expansion;
     const width = startWidth + (page.width - startWidth) * expansion;
-    const vertical = clamp((blend - release) / (1 - release));
+    const vertical = land(clamp((blend - release) / (1 - release)));
     const topEdge = startTop + (page.top - startTop) * vertical;
     const previewScale = width / card.width;
     surface = preview;
     surface.style.transform = `translate(${left - card.left}px, ${topEdge - cardTop}px) scale(${previewScale})`;
 
     const scale = width / page.width;
-    const crop = Math.max(0, page.height - innerHeight * 1.6);
+    const isNewMoving = moving !== element;
     moving = element;
-    moving.dataset.readerMoving = "";
+    if (isNewMoving) {
+      const crop = Math.max(0, page.height - innerHeight * 1.6);
+      moving.dataset.readerMoving = "";
+      moving.style.clipPath = `inset(0 0 ${crop}px)`;
+    }
     const pose = { x: left - page.left, y: topEdge - page.top, scale };
     poses.set(moving, pose);
     moving.style.transform = `translate(${pose.x}px, ${pose.y}px) scale(${scale})`;
-    moving.style.clipPath = `inset(0 0 ${crop}px)`;
     moving.style.opacity = ease(clamp((blend - .35) / .23)).toFixed(3);
   }
 

@@ -61,6 +61,10 @@
   contain-intrinsic-size: auto 900px;
 }
 
+.atlas-reader-stream .atlas-reader-article[data-reader-preparing] {
+  content-visibility: visible;
+}
+
 .atlas-reader-stream .atlas-reader-article[data-reader-moving] {
   position: relative;
   z-index: 2;
@@ -68,6 +72,8 @@
   transform-origin: top left;
   overflow-anchor: none;
   pointer-events: none;
+  content-visibility: visible;
+  will-change: transform, opacity;
 }
 
 .atlas-reader-edge[data-reader-awaiting] + .atlas-reader-article { visibility: hidden; }
@@ -139,8 +145,12 @@
   mask-image: linear-gradient(#000 70%, transparent);
 }
 
-[data-reader-preview]:not([data-reader-animating]) .atlas-reader-sheet {
+[data-reader-preview]:not([data-reader-animating]):not([data-reader-settled]) .atlas-reader-sheet {
   transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+
+[data-reader-preview][data-reader-animating] [data-reader-selected] .atlas-reader-sheet {
+  will-change: transform, opacity;
 }
 
 .atlas-reader-choice-type {

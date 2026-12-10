@@ -798,13 +798,14 @@ for (const width of [390, 1280]) {
             window.__sawMorph = true;
           }
         });
-        obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["data-reader-moving"] });
+        obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["data-reader-moving", "style"] });
       });
 
       if (width === 390) await primary.tap();
       else await primary.click();
 
       await page.waitForURL(base + lesson("digital-signed-float-text"));
+      await page.waitForFunction(() => !document.querySelector('[data-lecture-unit="digital-signed-float-text"][data-reader-moving]'));
       assert.equal(await page.evaluate(() => window.__sawMorph), true);
     } finally {
       await context.close();
@@ -837,6 +838,7 @@ test("inline term links open inside the stream and return to the exact reading p
     await page.evaluate(() => {
       window.__sawMorph = false;
       window.__scrollFrames = [];
+      window.__transitionSamples = [];
       const obs = new MutationObserver(() => {
         if (document.querySelector('[data-reader-article="term"][data-reader-moving]')) {
           window.__sawMorph = true;
@@ -844,6 +846,20 @@ test("inline term links open inside the stream and return to the exact reading p
       });
       obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["data-reader-moving"] });
       window.addEventListener("scroll", () => window.__scrollFrames.push(Math.round(scrollY)), { passive: true });
+      const sampleMorph = (t) => {
+        const edge = document.querySelector('[data-lecture-unit="digital-image"] + nav');
+        const term = document.querySelector('[data-reader-article="term"]');
+        if (edge && term) {
+          const blend = Number(edge.style.getPropertyValue("--reader-blend") || 0);
+          const rect = term.getBoundingClientRect();
+          if (blend > 0 || window.__transitionSamples.length > 0) {
+            window.__transitionSamples.push({ t, blend, termTop: rect.top, moving: term.hasAttribute("data-reader-moving") });
+          }
+        }
+        if (performance.now() - window.__morphStart < 2600) requestAnimationFrame(sampleMorph);
+      };
+      window.__morphStart = performance.now();
+      requestAnimationFrame(sampleMorph);
     });
 
     await targetLink.tap();
@@ -854,16 +870,28 @@ test("inline term links open inside the stream and return to the exact reading p
     });
     assert.equal(await page.locator(".atlas-reader-return").count(), 0);
     assert.equal(await page.evaluate(() => window.__sawMorph), true);
-    const scrollFrames = await page.evaluate(() => ({
-      finalY: Math.round(scrollY),
-      frames: window.__scrollFrames,
+    const { scrollFrames, morphSamples } = await page.evaluate(() => ({
+      scrollFrames: {
+        finalY: Math.round(scrollY),
+        frames: window.__scrollFrames,
+      },
+      morphSamples: window.__transitionSamples,
     }));
     const midFrames = scrollFrames.frames.filter((y) => y > savedScrollY + 40 && y < scrollFrames.finalY - 40);
     assert.ok(midFrames.length >= 2, `expected smooth multi-frame approach scroll, got ${JSON.stringify(scrollFrames)}`);
+    const morphMoves = morphSamples.slice(1).map((cur, i) => ({
+      dt: cur.t - morphSamples[i].t,
+      dTop: cur.termTop - morphSamples[i].termTop,
+      prevMoving: morphSamples[i].moving,
+      curMoving: cur.moving,
+    }));
+    const settleHandoff = morphMoves.find((m) => m.prevMoving && !m.curMoving);
+    assert.ok(settleHandoff, `expected morph to finish settling smoothly, got ${JSON.stringify(morphMoves.slice(-8))}`);
+    assert.ok(Math.abs(settleHandoff.dTop) < 70, `expected smooth handoff delta (< 70px), got ${JSON.stringify(settleHandoff)}`);
 
-    // Continuing downward past the inline term merges back into the next lecture section.
+    // Continuing downward past an inline term returns to the originating lecture page.
     const termEdge = page.locator('[data-reader-article="term"] + nav');
-    assert.equal(await termEdge.locator('[data-reader-default]').getAttribute("href"), new URL(lesson("digital-computer"), base).href);
+    assert.equal(await termEdge.locator('[data-reader-default]').getAttribute("href"), new URL(lesson("digital-image"), base).href);
 
     // Using browser Back restores the exact reading position and highlights the trigger link.
     await page.goBack();
@@ -871,6 +899,17 @@ test("inline term links open inside the stream and return to the exact reading p
     const restoredY = await page.evaluate(() => scrollY);
     assert.ok(Math.abs(restoredY - savedScrollY) <= 3, `expected goBack to ${savedScrollY}, got ${restoredY}`);
     assert.equal(await targetLink.evaluate((el) => el.classList.contains("is-return-highlight")), true);
+
+    // Following the term's return card brings back digital-image, which continues to the next lecture section.
+    await page.goForward();
+    await page.waitForURL(new URL(termHref, base).href);
+    const returnCard = termEdge.locator('[data-reader-default]');
+    await returnCard.evaluate((el) => scrollTo({ top: scrollY + el.getBoundingClientRect().top - 420, behavior: "instant" }));
+    await returnCard.tap();
+    await page.waitForFunction(() => new URL(location.href).pathname === "/LectureNote/digital-image.html"
+      && document.querySelectorAll('[data-lecture-unit="digital-image"]').length === 2);
+    const returnedEdge = page.locator(unit("digital-image") + " + nav").nth(1);
+    assert.equal(await returnedEdge.locator('[data-reader-default]').getAttribute("href"), new URL(lesson("digital-computer"), base).href);
   } finally {
     await context.close();
   }
@@ -1233,5 +1272,49 @@ test("non-link emphasis flows inline in bold while term links keep inline blue p
     }
   } finally {
     await mobileContext.close();
+  }
+});
+
+test("bottom branch card to term continues to the next lecture section, even after inline link access", async () => {
+  const context = await createContext({
+    viewport: { width: 390, height: 850 },
+    isMobile: true,
+    hasTouch: true,
+    reducedMotion: "no-preference",
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(base + lesson("digital-image"));
+    const links = page.locator(unit("digital-image") + " .section-body a.lecture-term-link");
+    await links.first().waitFor();
+
+    const targetLink = links.nth(1);
+    const termHref = await targetLink.getAttribute("href");
+    const termPath = new URL(termHref, base).pathname;
+    await targetLink.evaluate((el) => scrollTo({ top: scrollY + el.getBoundingClientRect().top - 220, behavior: "instant" }));
+    await targetLink.tap();
+    await page.waitForURL(new URL(termHref, base).href);
+    const termEdge = page.locator('[data-reader-article="term"] + nav');
+    assert.equal(await termEdge.locator('[data-reader-default]').getAttribute("href"), new URL(lesson("digital-image"), base).href);
+
+    await page.goBack();
+    await page.waitForURL(base + lesson("digital-image"));
+
+    const stage = page.locator(unit("digital-image") + ' + [data-reader-direction="down"]');
+    await stage.evaluate((node) => scrollTo({ top: scrollY + node.getBoundingClientRect().top - 520, behavior: "instant" }));
+    const primaryCard = stage.locator('[data-reader-kind="lecture"]');
+    const termCard = stage.locator(`a[data-reader-kind="term"][href$="${termPath}"]`);
+    await primaryCard.tap();
+    assert.equal(await primaryCard.getAttribute("data-reader-selected"), "");
+    await termCard.tap();
+    assert.equal(await termCard.getAttribute("data-reader-selected"), "");
+    assert.equal(new URL(page.url()).pathname, lesson("digital-image"));
+
+    await termCard.tap();
+    await page.waitForURL(new URL(termHref, base).href);
+    const bottomTermEdge = page.locator('[data-reader-article="term"] + nav');
+    assert.equal(await bottomTermEdge.locator('[data-reader-default]').getAttribute("href"), new URL(lesson("digital-computer"), base).href);
+  } finally {
+    await context.close();
   }
 });

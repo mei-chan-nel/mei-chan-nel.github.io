@@ -1,6 +1,6 @@
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026121002";
-import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121002";
+import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121004";
 import { createReadingSelection } from "./reading-selection.js?v=2026121002";
 import { createReaderCourse } from "./reader-course.js?v=2026121002";
 import { mountReaderLab } from "./reader-lab.js?v=2026120211";
@@ -15,22 +15,47 @@ const INDEX = {
   lecture: { path: "/LectureNote/", label: "講義ノート" },
   lab: { path: "/lab/", label: "ラボ" },
 };
+const styleLoads = new Map();
 
 function loadStyle(path, before, preload = false) {
   const url = new URL(path, import.meta.url);
+  if (!preload && styleLoads.has(url.pathname)) return styleLoads.get(url.pathname);
   const links = document.head.querySelectorAll('link[rel="stylesheet"], link[rel="preload"][as="style"]');
   let link;
   for (const existing of links) {
     if (new URL(existing.href).pathname !== url.pathname) continue;
-    if (existing.rel === "stylesheet" || preload) return;
+    if (existing.rel === "stylesheet") {
+      const ready = existing.sheet ? Promise.resolve() : new Promise((resolve) => {
+        existing.addEventListener("load", () => resolve(), { once: true });
+        existing.addEventListener("error", () => resolve(), { once: true });
+      });
+      styleLoads.set(url.pathname, ready);
+      return ready;
+    }
+    if (preload) return Promise.resolve();
     link = existing;
   }
   link ??= document.createElement("link");
-  if (preload) link.as = "style";
-  link.rel = preload ? "preload" : "stylesheet";
+  let ready = Promise.resolve();
+  if (preload) {
+    link.as = "style";
+    link.rel = "preload";
+  } else {
+    ready = new Promise((resolve) => {
+      link.addEventListener("load", () => resolve(), { once: true });
+      link.addEventListener("error", () => resolve(), { once: true });
+    });
+    styleLoads.set(url.pathname, ready);
+    link.rel = "stylesheet";
+  }
   link.href = url.href;
   if (before) before.before(link);
-  else document.head.append(link);
+  else if (!link.isConnected) document.head.append(link);
+  if (!preload && link.sheet) {
+    ready = Promise.resolve();
+    styleLoads.set(url.pathname, ready);
+  }
+  return ready;
 }
 
 function prepare(source, candidate, namespace) {
@@ -90,7 +115,7 @@ export async function startAtlasReading({
   const registry = window.StudyAtlasTermGuides;
   if (!stream || !registry) return false;
 
-  loadStyle("./atlas-reader.css?v=2026121002");
+  loadStyle("./atlas-reader.css?v=2026121004");
   const entryUrl = new URL(location.href);
   if (!fields) {
     fields = await fetchReadingResource(new URL("../LectureNote/sections.json", import.meta.url), {
@@ -174,11 +199,12 @@ export async function startAtlasReading({
 
   function mount(article) {
     if (article.kind === "term") {
-      loadStyle(TERM_STYLE);
+      const styleTasks = [loadStyle(TERM_STYLE)];
       if (article.element.querySelector("[data-term-quiz]")) {
-        loadStyle("../info1-quiz-app/app/question-view.css?v=2026113002");
+        styleTasks.push(loadStyle("../info1-quiz-app/app/question-view.css?v=2026113002"));
       }
-      for (const style of article.styles ?? []) loadStyle(style);
+      for (const style of article.styles ?? []) styleTasks.push(loadStyle(style));
+      article.stylesReady = Promise.all(styleTasks);
       termTools ??= createTermTools({
         stream, registry, model, store, storage,
         initialElement: type === "term" ? element : null,
@@ -186,7 +212,7 @@ export async function startAtlasReading({
       });
       termTools.mount(article);
     } else if (article.kind === "lecture") {
-      loadStyle(LECTURE_STYLE);
+      article.stylesReady = loadStyle(LECTURE_STYLE);
       lectureTools ??= createLectureTools();
       lectureTools.mount(article.element);
       for (const slot of article.element.querySelectorAll("[data-manual-ad]")) {
