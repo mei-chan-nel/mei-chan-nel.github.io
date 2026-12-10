@@ -1,4 +1,4 @@
-import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026120210";
+import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026121001";
 import { createReadingRoute } from "./reading-route.js?v=2026120209";
 
 const LOAD_AHEAD_PX = 450;
@@ -51,20 +51,23 @@ export function startContentReader({
   let touchY = null;
   let prependPending = false;
   let prependFailed = false;
-  let staged;
   let switching;
+  let autoScrollFrame = 0;
+  let stopAutoScrollListeners = null;
   const historySession = performance.timeOrigin;
   const historyPoints = new Map([[0, initial]]);
   initial.historyId = 0;
 
-  function writeHistory(point, back = null, method = "replaceState") {
+  function writeHistory(point, back = null, method = "replaceState", offset = null) {
     if (point.historyId === undefined) {
       point.historyId = historyPoints.size;
       historyPoints.set(point.historyId, point);
     }
+    const readerState = { session: historySession, point: point.historyId, back };
+    if (typeof offset === "number" && Number.isFinite(offset)) readerState.offset = offset;
     history[method]({
       ...history.state,
-      atlasReader: { session: historySession, point: point.historyId, back },
+      atlasReader: readerState,
     }, "", point.article.url);
   }
 
@@ -122,22 +125,146 @@ export function startContentReader({
     first.element.before(start.nav);
   }
 
-  function stageChoice(point, candidate) {
-    if (staged?.point !== point || switching) cancelChoice();
-    const selected = point.next?.candidate ?? point.plan.primary;
-    staged = selected?.url === candidate.url ? null : { point, candidate, y: window.scrollY };
+  function stopAutoScroll() {
+    if (autoScrollFrame) {
+      cancelAnimationFrame(autoScrollFrame);
+      autoScrollFrame = 0;
+    }
+    stopAutoScrollListeners?.abort();
+    stopAutoScrollListeners = null;
+  }
+
+  function clearInlineReturn(point) {
+    point.next?.article?.element?.querySelector(".atlas-reader-return")?.remove();
+  }
+
+  function scrollAcrossEdge(point, { approachFirst = false } = {}) {
+    const nextElement = point.next?.article?.element;
+    if (!nextElement) return;
+    stopAutoScroll();
+
+    if (approachFirst && point.down?.nav) {
+      const edgeTop = point.down.nav.getBoundingClientRect().top;
+      if (edgeTop > window.innerHeight * 0.95) {
+        const approachTop = Math.max(0, window.scrollY + edgeTop - window.innerHeight * 0.72);
+        window.scrollTo({ top: approachTop, behavior: "instant" });
+        lastScrollY = window.scrollY;
+        upward = false;
+        if (frame) {
+          cancelAnimationFrame(frame);
+          frame = 0;
+        }
+        update();
+      }
+    }
+
+    const targetTop = () => Math.max(0, window.scrollY + layoutBox(nextElement).top - 12);
+    if (motion.matches) {
+      if (targetTop() > window.scrollY + 2 || approachFirst) {
+        window.scrollTo({ top: targetTop(), behavior: "instant" });
+        lastScrollY = window.scrollY;
+        upward = false;
+      }
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      update();
+      const heading = nextElement.querySelector("h1, h2") ?? nextElement;
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      return;
+    }
+
+    const startY = window.scrollY;
+    let expectedY = startY;
+    const initialGoal = targetTop();
+    const distance = initialGoal - startY;
+    if (distance <= 2) {
+      update();
+      return;
+    }
+    const duration = Math.min(820, Math.max(460, distance * 0.65));
+    const startTime = performance.now();
+    const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    const interrupt = new AbortController();
+    stopAutoScrollListeners = interrupt;
+    for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      window.addEventListener(type, stopAutoScroll, { passive: true, capture: true, signal: interrupt.signal });
+    }
+
+    const step = (now) => {
+      if (disposed || !point.next?.article?.element || point.next.article.element !== nextElement) {
+        stopAutoScroll();
+        return;
+      }
+      if (Math.abs(window.scrollY - expectedY) > 4) {
+        stopAutoScroll();
+        return;
+      }
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const goal = targetTop();
+      const currentY = startY + (goal - startY) * easeInOutCubic(progress);
+      window.scrollTo({ top: currentY, behavior: "instant" });
+      expectedY = window.scrollY;
+      lastScrollY = expectedY;
+      upward = false;
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      update();
+      const stillExpanding = (nextElement.hasAttribute("aria-busy") || point.next?.pending)
+        && layoutBox(nextElement).top > window.innerHeight * 0.35
+        && elapsed < 2500;
+      if (progress < 1 || stillExpanding) {
+        autoScrollFrame = requestAnimationFrame(step);
+      } else {
+        stopAutoScroll();
+        const heading = nextElement.querySelector("h1, h2") ?? nextElement;
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+    };
+    autoScrollFrame = requestAnimationFrame(step);
+  }
+
+  function activateChoice(point, candidate) {
+    if (!point.article || disposed) return;
+    if (switching?.point === point && switching?.candidate.url === candidate.url) {
+      switching.autoScroll = true;
+      return;
+    }
+    stopAutoScroll();
+    point.returnOffset = null;
+    if (point.next?.candidate.url === candidate.url) {
+      cancelChoice();
+      clearInlineReturn(point);
+      point.down.select(candidate);
+      scrollAcrossEdge(point);
+      return;
+    }
+    cancelChoice();
     point.down.select(candidate);
-    point.down.nav.toggleAttribute("data-reader-awaiting", Boolean(staged));
-    paintBoundary();
-    schedule();
+    point.down.nav.setAttribute("data-reader-awaiting", "");
+    const choice = { point, candidate, y: window.scrollY, autoScroll: true };
+    switching = choice;
+    void extend(point, candidate, choice).then((mounted) => {
+      if (mounted && !disposed && point.next?.candidate.url === candidate.url) {
+        clearInlineReturn(point);
+        scrollAcrossEdge(point);
+      }
+    });
   }
 
   function renderChoices(point) {
     const edge = point.down;
     const { options, primary } = point.plan;
-    edge.nav.toggleAttribute("data-reader-awaiting", staged?.point === point);
-    edge.render(options, primary, (candidate) => stageChoice(point, candidate));
-    edge.select(staged?.point === point ? staged.candidate : point.next?.candidate ?? primary);
+    edge.nav.toggleAttribute("data-reader-awaiting", Boolean(switching?.point === point));
+    edge.render(options, primary, (candidate) => activateChoice(point, candidate));
+    edge.select(switching?.point === point ? switching.candidate : point.next?.candidate ?? primary);
   }
 
   function updateStart() {
@@ -188,7 +315,6 @@ export function startContentReader({
     point.article = point.down = null;
     point.next = null;
     point.pending = null;
-    if (staged?.point === point) staged = null;
   }
 
   function withoutScrollAnchor(change) {
@@ -208,18 +334,50 @@ export function startContentReader({
     // Keep the source on its own history entry when the stream takes a branch.
     const source = point.origin ?? (current?.back == null && point !== initial ? initial : null);
     if (!fromHistory && source?.article && current?.back !== source.historyId && points.indexOf(active) <= points.indexOf(source)) {
-      writeHistory(source, current?.back);
+      const sourceOffset = source.returnOffset ?? (source === active && current?.point === source.historyId && typeof current?.offset === "number"
+        ? current.offset
+        : null);
+      source.returnOffset = null;
+      writeHistory(source, current?.back, "replaceState", sourceOffset);
       writeHistory(point, source.historyId, "pushState");
     } else {
-      writeHistory(point, current?.back);
+      const offset = fromHistory ? current?.offset ?? null : null;
+      writeHistory(point, current?.back, "replaceState", offset);
     }
     active = point;
     document.title = point.article.title;
     onActive?.(point.article);
   }
 
+  function highlightReturnTrigger(trigger) {
+    if (!trigger?.isConnected) return;
+    trigger.classList.remove("is-return-highlight");
+    void trigger.offsetWidth;
+    trigger.classList.add("is-return-highlight");
+    setTimeout(() => trigger.classList.remove("is-return-highlight"), 1600);
+  }
+
+  function scrollToPointOffset(point, offset, trigger = null, fromHistory = false) {
+    if (!point?.article) return;
+    stopAutoScroll();
+    sheets.reset();
+    const { element } = point.article;
+    const targetY = Math.max(0, window.scrollY + layoutBox(element).top + offset);
+    window.scrollTo({ top: targetY, behavior: "instant" });
+    lastScrollY = window.scrollY;
+    upward = false;
+    preservedY = window.scrollY;
+    activate(point, fromHistory);
+    if (trigger?.isConnected) {
+      trigger.focus({ preventScroll: true });
+      highlightReturnTrigger(trigger);
+    }
+    schedule();
+  }
+
   function goTo(point, behavior, fromHistory) {
     if (!point.article) return;
+    stopAutoScroll();
     sheets.reset();
     const { element } = point.article;
     const heading = element.querySelector("h1, h2") ?? element;
@@ -235,8 +393,7 @@ export function startContentReader({
   }
 
   function cancelChoice() {
-    const pending = staged ?? switching;
-    staged = null;
+    const pending = switching;
     switching = null;
     if (pending?.point.article) {
       const point = pending.point;
@@ -252,11 +409,21 @@ export function startContentReader({
     while (point && !point.article) point = point.before;
     if (!point) return;
     cancelChoice();
+    const override = point.overrideRestore;
+    point.overrideRestore = null;
+    if (override && typeof override.offset === "number") {
+      scrollToPointOffset(point, override.offset, override.trigger, true);
+      return;
+    }
+    if (typeof saved.offset === "number" && Number.isFinite(saved.offset)) {
+      scrollToPointOffset(point, saved.offset, point.lastReturnTrigger, true);
+      return;
+    }
     goTo(point, "instant", true);
   }
 
   async function extend(point, candidate, chosen = null, retry = false) {
-    if (!point.article || (!chosen && (point.next || point.pending || (point.failed && !retry)))) return;
+    if (!point.article || (!chosen && (point.next || point.pending || (point.failed && !retry)))) return false;
     const control = point.down;
     const pending = {};
     point.pending = pending;
@@ -266,13 +433,13 @@ export function startContentReader({
     let timer;
     try {
       const { primary } = await route.choices(point);
-      if (!stillCurrent() || point.next?.candidate.url === candidate.url) return;
+      if (!stillCurrent() || point.next?.candidate.url === candidate.url) return false;
       timer = setTimeout(() => {
         if (stillCurrent()) control.setStatus("loading");
       }, 250);
       const resource = load(candidate, retry, "auto");
       const source = await resource.source;
-      if (!stillCurrent()) return;
+      if (!stillCurrent()) return false;
       const added = resource.take(source);
       const next = route.child(point, candidate, primary);
       withoutScrollAnchor(() => {
@@ -285,26 +452,34 @@ export function startContentReader({
         mount(next, added);
         updateBoundary();
         if (retry) renderChoices(point);
-        point.down.select(staged?.point === point ? staged.candidate : candidate);
+        point.down.select(candidate);
         if (!active.article) activate(next);
         // A fling can reach beyond the shorter replacement before its layout is available.
-        if (chosen
+        if (chosen && !chosen.autoScroll
           && layoutBox(added.element).bottom <= window.innerHeight * .35 + ACTIVE_MARGIN_PX) {
           goTo(next, "instant");
         }
       });
+      return true;
     } catch {
-      if (!stillCurrent()) return;
+      if (!stillCurrent()) return false;
       point.failed = true;
       control.setStatus("error", () => {
-        if (chosen) switching = chosen;
-        void extend(point, candidate, chosen, true);
+        const retryChoice = chosen ? { point, candidate, y: window.scrollY, autoScroll: Boolean(chosen.autoScroll) } : null;
+        if (retryChoice) switching = retryChoice;
+        void extend(point, candidate, retryChoice, true).then((mounted) => {
+          if (mounted && retryChoice?.autoScroll && !disposed && point.next?.candidate.url === candidate.url) {
+            clearInlineReturn(point);
+            scrollAcrossEdge(point);
+          }
+        });
       });
+      return false;
     } finally {
       clearTimeout(timer);
       if (switching && switching === chosen) switching = null;
       if (point.pending === pending) {
-        if (staged?.point !== point) control.nav.removeAttribute("data-reader-awaiting");
+        control.nav.removeAttribute("data-reader-awaiting");
         point.pending = null;
         if (!point.failed) control.setStatus(null);
       }
@@ -313,14 +488,62 @@ export function startContentReader({
     }
   }
 
-  function commitChoice() {
-    if (!staged) return;
-    const { point, y, candidate } = staged;
-    const { top } = point.down.nav.getBoundingClientRect();
-    if (window.scrollY <= y || top > innerHeight * .74) return;
-    switching = staged;
-    staged = null;
-    void extend(point, candidate, switching);
+  function attachInlineReturn(termElement, point, returnOffset, triggerElement) {
+    termElement.querySelector(".atlas-reader-return")?.remove();
+    const bar = document.createElement("div");
+    bar.className = "atlas-reader-return";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "← 講義の読んでいた箇所へ戻る";
+    button.addEventListener("click", () => {
+      if (history.state?.atlasReader?.back === point.historyId && point.article) {
+        point.overrideRestore = { offset: returnOffset, trigger: triggerElement };
+        history.back();
+      } else if (point.article) {
+        scrollToPointOffset(point, returnOffset, triggerElement);
+      }
+    });
+    bar.append(button);
+    const hero = termElement.querySelector(".term-hero");
+    if (hero) hero.before(bar);
+    else termElement.prepend(bar);
+  }
+
+  async function openInlineTerm(articleElement, candidate, triggerElement = null) {
+    const point = points.find((item) => item.article?.element === articleElement);
+    if (!point || !candidate || disposed) return false;
+    stopAutoScroll();
+    cancelChoice();
+    const returnOffset = Math.round(-layoutBox(point.article.element).top);
+    point.returnOffset = returnOffset;
+    point.lastReturnTrigger = triggerElement;
+    if (active === point && history.state?.atlasReader?.point === point.historyId) {
+      writeHistory(point, history.state?.atlasReader?.back ?? null, "replaceState", returnOffset);
+    }
+
+    const plan = point.plan ?? await route.choices(point);
+    if (disposed || !point.article) return false;
+    const options = plan.options.filter((option) => option.kind !== "term");
+    options.push(candidate);
+    point.plan = { ...plan, options };
+
+    if (point.next?.candidate.url !== candidate.url) {
+      point.down.select(candidate);
+      point.down.nav.setAttribute("data-reader-awaiting", "");
+      const choice = { point, candidate, y: window.scrollY, autoScroll: true };
+      switching = choice;
+      renderChoices(point);
+      const mounted = await extend(point, candidate, choice);
+      if (!mounted || disposed || point.next?.candidate.url !== candidate.url) return false;
+    } else {
+      renderChoices(point);
+    }
+
+    if (point.next?.article) {
+      attachInlineReturn(point.next.article.element, point, returnOffset, triggerElement);
+    }
+    scrollAcrossEdge(point, { approachFirst: true });
+    return true;
   }
 
   async function prepend(retry = false) {
@@ -390,7 +613,6 @@ export function startContentReader({
   function update() {
     frame = 0;
     if (document.hidden) return;
-    commitChoice();
     const readingLine = window.innerHeight * .35;
     const activeTop = layoutBox(active.article.element).top;
     const line = activeTop > readingLine + ACTIVE_MARGIN_PX
@@ -414,7 +636,7 @@ export function startContentReader({
     const bounds = last.down.nav.hidden ? layoutBox(last.article.element) : last.down.nav.getBoundingClientRect();
     const edgeTop = last.down.nav.hidden ? bounds.bottom : bounds.top;
     if (edgeTop <= window.innerHeight + LOAD_AHEAD_PX) {
-      if (last.plan?.primary && staged?.point !== last && switching?.point !== last) void extend(last, last.plan.primary);
+      if (last.plan?.primary && switching?.point !== last) void extend(last, last.plan.primary);
       else if (!last.plan) last.down.setStatus("loading");
     }
     if (start && upward) {
@@ -459,7 +681,6 @@ export function startContentReader({
     if (window.scrollY !== lastScrollY) {
       upward = window.scrollY < lastScrollY;
       lastScrollY = window.scrollY;
-      if (staged && upward) staged.y = Math.min(staged.y, lastScrollY);
     }
     schedule();
   }
@@ -519,6 +740,7 @@ export function startContentReader({
   window.addEventListener("pagehide", (event) => {
     if (event.persisted) return;
     disposed = true;
+    stopAutoScroll();
     events.abort();
     cache.clear();
     cancelAnimationFrame(frame);
@@ -535,7 +757,7 @@ export function startContentReader({
   updateBoundary();
   onActive?.(first);
   schedule();
-  return { visibleArticles, followMounted };
+  return { visibleArticles, followMounted, openInlineTerm };
 }
 
 const ID_REFERENCES = [

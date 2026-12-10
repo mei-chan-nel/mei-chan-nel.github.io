@@ -58,7 +58,7 @@ export function createSheetEdge(direction, load) {
     for (const link of sheets.children) {
       const selected = candidate ? link.href === candidate.url : link.hasAttribute("data-reader-default");
       link.toggleAttribute("data-reader-selected", selected);
-      if (selected) link.setAttribute("aria-description", "スクロールで表示");
+      if (selected) link.setAttribute("aria-description", "クリックまたはスクロールで表示");
       else link.removeAttribute("aria-description");
     }
   }

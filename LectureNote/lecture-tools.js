@@ -25,16 +25,11 @@ export function addTermLinks(section, registry) {
     const link = document.createElement("a");
     link.className = "lecture-term-link";
     link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener";
+    link.dataset.lectureTermTag = tag;
     const description = text === tag ? "用語解説" : `関連する用語解説「${tag}」`;
-    link.setAttribute("aria-label", `${text}（${description}、新しいタブ）`);
+    link.setAttribute("aria-label", `${text}（${description}）`);
 
-    const marker = document.createElement("span");
-    marker.className = "lecture-term-link__marker";
-    marker.setAttribute("aria-hidden", "true");
-    marker.textContent = "➚";
-    link.append(...term.childNodes, marker);
+    link.append(...term.childNodes);
     term.append(link);
   }
 }
@@ -89,6 +84,14 @@ export function createLectureTools() {
         mountFigure ??= createFigureLightbox();
         mountFigure(figure);
       });
+      if (window.StudyAtlasScrollHints?.init) {
+        element.querySelectorAll(".table-wrap, .formula").forEach((node) => {
+          window.StudyAtlasScrollHints.init(node, { variant: "content" });
+        });
+        element.querySelectorAll(".code-block").forEach((node) => {
+          window.StudyAtlasScrollHints.init(node, { variant: "code" });
+        });
+      }
     },
     unmount(element) {
       element.querySelectorAll("video.lecture-animation").forEach((video) => {
@@ -114,7 +117,15 @@ function createFigureLightbox() {
   lightbox.setAttribute("aria-label", "図版を拡大表示。マウスホイールまたはピンチ操作で拡大縮小できます");
   lightbox.innerHTML = `
     <div class="figure-lightbox__inner">
-      <div class="figure-lightbox__toolbar"><button class="figure-lightbox__close" type="button">閉じる</button></div>
+      <div class="figure-lightbox__toolbar">
+        <div class="figure-lightbox__zoom-controls" role="group" aria-label="表示倍率の操作">
+          <button class="figure-lightbox__zoom-out" type="button" aria-label="縮小">−</button>
+          <span class="figure-lightbox__zoom-level" aria-live="polite">100%</span>
+          <button class="figure-lightbox__zoom-in" type="button" aria-label="拡大">+</button>
+          <button class="figure-lightbox__zoom-reset" type="button">リセット</button>
+        </div>
+        <button class="figure-lightbox__close" type="button">閉じる</button>
+      </div>
       <div class="figure-lightbox__viewport" tabindex="0" role="group" aria-label="図版表示領域">
         <div class="figure-lightbox__canvas"><img class="figure-lightbox__image" alt=""></div>
       </div>
@@ -126,6 +137,10 @@ function createFigureLightbox() {
   const canvas = lightbox.querySelector(".figure-lightbox__canvas");
   const lightboxImage = lightbox.querySelector(".figure-lightbox__image");
   const lightboxCaption = lightbox.querySelector(".figure-lightbox__caption");
+  const zoomOutButton = lightbox.querySelector(".figure-lightbox__zoom-out");
+  const zoomLevel = lightbox.querySelector(".figure-lightbox__zoom-level");
+  const zoomInButton = lightbox.querySelector(".figure-lightbox__zoom-in");
+  const zoomResetButton = lightbox.querySelector(".figure-lightbox__zoom-reset");
   const closeButton = lightbox.querySelector(".figure-lightbox__close");
   const minZoom = () => fitScale;
   const maxZoom = () => Math.max(fitScale * 4, fitScale + 0.5);
@@ -159,6 +174,13 @@ function createFigureLightbox() {
     canvas.style.left = `calc(50% + ${offsetX}px)`;
     canvas.style.top = `calc(50% + ${offsetY}px)`;
     viewport.classList.toggle("is-zoomed", zoomScale > fitScale + 0.001);
+    const ratio = fitScale > 0 ? Math.round((zoomScale / fitScale) * 100) : 100;
+    zoomLevel.textContent = `${ratio}%`;
+    const atMin = zoomScale <= minZoom() + 0.001;
+    const atMax = zoomScale >= maxZoom() - 0.001;
+    zoomOutButton.disabled = atMin;
+    zoomInButton.disabled = atMax;
+    zoomResetButton.disabled = atMin && Math.abs(offsetX) < 1 && Math.abs(offsetY) < 1;
   };
 
   const fitImage = () => {
@@ -193,6 +215,14 @@ function createFigureLightbox() {
     clampOffsets();
     renderImage();
   };
+
+  const zoomFromCenter = (factor) => {
+    const rect = viewport.getBoundingClientRect();
+    zoomAt(rect.left + rect.width / 2, rect.top + rect.height / 2, zoomScale * factor);
+  };
+  zoomOutButton.addEventListener("click", () => zoomFromCenter(1 / 1.25));
+  zoomInButton.addEventListener("click", () => zoomFromCenter(1.25));
+  zoomResetButton.addEventListener("click", resetImageView);
 
   const pointerDistance = (first, second) => Math.hypot(second.x - first.x, second.y - first.y);
   const pointerMidpoint = (first, second) => ({ x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 });
@@ -258,6 +288,10 @@ function createFigureLightbox() {
     imageReady = false;
     lastTap = null;
     pinchInProgress = false;
+    zoomLevel.textContent = "100%";
+    zoomOutButton.disabled = true;
+    zoomInButton.disabled = true;
+    zoomResetButton.disabled = true;
     lightboxImage.classList.remove("is-ready");
     lightboxImage.style.width = "";
     lightboxImage.style.height = "";

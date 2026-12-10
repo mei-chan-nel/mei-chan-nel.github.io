@@ -70,9 +70,10 @@ function render(fieldId, field, pageId, options) {
     const current = id === fieldId;
     const link = `<a class="course-field-link" href="${href(id)}"${current ? ` aria-current="${section ? "true" : "page"}"` : ""}>${escape(item.label)}</a>`;
     if (!section) return link;
+    const toggle = `<button class="course-field-toggle" type="button" aria-expanded="${current}" aria-label="${escape(item.label)}の節一覧を${current ? "閉じる" : "開く"}"><span aria-hidden="true">${current ? "−" : "+"}</span></button>`;
     const toc = `<div class="section-nav"${current ? ' id="section-nav"' : ""}>${item.sections.map((entry, index) =>
       `<a href="${href(entry.id)}" data-section-id="${entry.id}"${entry === section ? ' class="is-active" aria-current="page"' : ""}><span>${number(index)}</span> ${escape(entry.title)}</a>`).join("")}</div>`;
-    return `<div class="course-field-group${current ? " is-current" : ""}" data-lecture-field="${id}">${link}<div class="lecture-field-toc"${current ? "" : " hidden"}>${toc}</div></div>`;
+    return `<div class="course-field-group${current ? " is-current" : ""}" data-lecture-field="${id}"><div class="course-field-row">${link}${toggle}</div><div class="lecture-field-toc"${current ? "" : " hidden"}>${toc}</div></div>`;
   }).join("");
   const tokens = {
     field: fieldId, label: escape(field.label), canonical, title: escape(title),
@@ -127,7 +128,7 @@ ${edge("previous", orderedSections[(position - 1 + orderedSections.length) % ord
               <header class="section-heading">
                 <span class="section-number">${number(index)}</span>
                 <div>
-                  <a class="lecture-heading-link" href="./">講義ノートトップ</a>
+                  <div class="lecture-heading-links"><a class="lecture-heading-link" href="./">講義ノート</a><span aria-hidden="true">/</span><a class="lecture-heading-field" href="${href(fieldId)}">${escape(field.label)}</a></div>
                   <h2 id="${id}-title">${escape(title)}</h2>
                 </div>
               </header>
@@ -138,14 +139,17 @@ ${supplement ? supplement + "\n" : ""}          </div>
 ${edge("next", orderedSections[(position + 1) % orderedSections.length], fieldId)}
         </article>`;
     save(id, render(fieldId, field, id, { section, content,
-      scripts: '  <script src="../assets/term-guides.js"></script>\n  <script type="module" src="./lecture.js?v=49"></script>',
+      scripts: '  <script src="../assets/term-guides.js"></script>\n  <script type="module" src="./lecture.js?v=50"></script>',
     }));
   }
   const toc = field.sections.map(({ id, title }, index) =>
     `            <li id="${id}"><a href="${href(id)}"><span>${number(index)}</span> ${escape(title)}</a></li>`).join("\n");
   const content = `<article class="lecture-content lecture-contents" id="lecture-content">
           <section class="lecture-section" aria-labelledby="lecture-contents-title">
-            <h2 id="lecture-contents-title">目次</h2>
+            <div class="lecture-contents-header">
+              <a class="lecture-heading-link" href="./">講義ノートトップ</a>
+              <h2 id="lecture-contents-title">${escape(field.label)}の目次</h2>
+            </div>
             <ol class="lecture-toc">
 ${toc}
             </ol>
