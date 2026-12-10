@@ -78,6 +78,7 @@ function buildTocDialog(fields, follow) {
   body.className = "lecture-toc-dialog__body";
   body.setAttribute("aria-label", "全分野の目次");
 
+  let initializing = false;
   for (const [id, { label, sections }] of Object.entries(fields)) {
     const field = document.createElement("details");
     field.className = "lecture-toc-field";
@@ -101,6 +102,19 @@ function buildTocDialog(fields, follow) {
       list.append(link);
     }
     field.append(summary, list);
+    field.addEventListener("toggle", () => {
+      if (initializing || !field.open) return;
+      initializing = true;
+      for (const other of body.querySelectorAll("[data-dialog-field]")) {
+        if (other !== field) other.open = false;
+      }
+      initializing = false;
+      requestAnimationFrame(() => {
+        const bodyRect = body.getBoundingClientRect();
+        const fieldRect = field.getBoundingClientRect();
+        body.scrollTop = Math.max(0, body.scrollTop + fieldRect.top - bodyRect.top - 8);
+      });
+    });
     body.append(field);
   }
 
@@ -151,9 +165,11 @@ function buildTocDialog(fields, follow) {
     open(trigger, activeField, activeKey) {
       lastTrigger = trigger;
       restoreFocus = true;
+      initializing = true;
       for (const field of body.querySelectorAll("[data-dialog-field]")) {
         field.open = field.dataset.dialogField === activeField;
       }
+      initializing = false;
       let activeLink = null;
       for (const link of body.querySelectorAll("[data-dialog-section]")) {
         const current = link.dataset.dialogSection === activeKey;

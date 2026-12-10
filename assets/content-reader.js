@@ -1,4 +1,4 @@
-import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026121001";
+import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026121002";
 import { createReadingRoute } from "./reading-route.js?v=2026120209";
 
 const LOAD_AHEAD_PX = 450;
@@ -51,6 +51,7 @@ export function startContentReader({
   let touchY = null;
   let prependPending = false;
   let prependFailed = false;
+  let staged;
   let switching;
   let autoScrollFrame = 0;
   let stopAutoScrollListeners = null;
@@ -134,33 +135,14 @@ export function startContentReader({
     stopAutoScrollListeners = null;
   }
 
-  function clearInlineReturn(point) {
-    point.next?.article?.element?.querySelector(".atlas-reader-return")?.remove();
-  }
-
-  function scrollAcrossEdge(point, { approachFirst = false } = {}) {
+  function scrollAcrossEdge(point, { revealCards = false } = {}) {
     const nextElement = point.next?.article?.element;
     if (!nextElement) return;
     stopAutoScroll();
 
-    if (approachFirst && point.down?.nav) {
-      const edgeTop = point.down.nav.getBoundingClientRect().top;
-      if (edgeTop > window.innerHeight * 0.95) {
-        const approachTop = Math.max(0, window.scrollY + edgeTop - window.innerHeight * 0.72);
-        window.scrollTo({ top: approachTop, behavior: "instant" });
-        lastScrollY = window.scrollY;
-        upward = false;
-        if (frame) {
-          cancelAnimationFrame(frame);
-          frame = 0;
-        }
-        update();
-      }
-    }
-
     const targetTop = () => Math.max(0, window.scrollY + layoutBox(nextElement).top - 12);
     if (motion.matches) {
-      if (targetTop() > window.scrollY + 2 || approachFirst) {
+      if (targetTop() > window.scrollY + 2 || revealCards) {
         window.scrollTo({ top: targetTop(), behavior: "instant" });
         lastScrollY = window.scrollY;
         upward = false;
@@ -184,8 +166,20 @@ export function startContentReader({
       update();
       return;
     }
-    const duration = Math.min(820, Math.max(460, distance * 0.65));
+
+    const revealTop = () => point.down?.nav
+      ? Math.max(startY, window.scrollY + point.down.nav.getBoundingClientRect().top - window.innerHeight * 0.58)
+      : startY;
+    const initialReveal = revealCards ? revealTop() : startY;
+    const needApproach = revealCards && initialReveal > startY + 24;
+    const approachDuration = needApproach ? Math.min(560, Math.max(260, (initialReveal - startY) * 0.28)) : 0;
+    const pauseDuration = needApproach ? 140 : 0;
+    const morphDuration = needApproach
+      ? Math.min(860, Math.max(580, Math.max(1, initialGoal - initialReveal) * 0.85))
+      : Math.min(860, Math.max(520, distance * 0.78));
+    const totalDuration = approachDuration + pauseDuration + morphDuration;
     const startTime = performance.now();
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
     const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
     const interrupt = new AbortController();
@@ -204,9 +198,26 @@ export function startContentReader({
         return;
       }
       const elapsed = now - startTime;
-      const progress = Math.min(1, elapsed / duration);
       const goal = targetTop();
-      const currentY = startY + (goal - startY) * easeInOutCubic(progress);
+      let currentY;
+      if (needApproach) {
+        const currentReveal = Math.min(goal, revealTop());
+        const beat = Math.min(14, Math.max(0, (goal - currentReveal) * 0.04));
+        if (elapsed < approachDuration) {
+          const p = Math.min(1, elapsed / approachDuration);
+          currentY = startY + (currentReveal - startY) * easeOutCubic(p);
+        } else if (elapsed < approachDuration + pauseDuration) {
+          const p = Math.min(1, (elapsed - approachDuration) / pauseDuration);
+          currentY = currentReveal + beat * p;
+        } else {
+          const morphStart = currentReveal + beat;
+          const p = Math.min(1, (elapsed - approachDuration - pauseDuration) / morphDuration);
+          currentY = morphStart + (goal - morphStart) * easeInOutCubic(p);
+        }
+      } else {
+        const p = Math.min(1, elapsed / morphDuration);
+        currentY = startY + (goal - startY) * easeInOutCubic(p);
+      }
       window.scrollTo({ top: currentY, behavior: "instant" });
       expectedY = window.scrollY;
       lastScrollY = expectedY;
@@ -219,7 +230,7 @@ export function startContentReader({
       const stillExpanding = (nextElement.hasAttribute("aria-busy") || point.next?.pending)
         && layoutBox(nextElement).top > window.innerHeight * 0.35
         && elapsed < 2500;
-      if (progress < 1 || stillExpanding) {
+      if (elapsed < totalDuration || stillExpanding) {
         autoScrollFrame = requestAnimationFrame(step);
       } else {
         stopAutoScroll();
@@ -231,8 +242,25 @@ export function startContentReader({
     autoScrollFrame = requestAnimationFrame(step);
   }
 
-  function activateChoice(point, candidate) {
+  function handleChoice(point, candidate) {
     if (!point.article || disposed) return;
+    const selected = staged?.point === point
+      ? staged.candidate
+      : switching?.point === point
+        ? switching.candidate
+        : (point.next?.candidate ?? point.plan?.primary);
+    if (selected?.url !== candidate.url) {
+      stopAutoScroll();
+      if (staged?.point !== point || switching) cancelChoice();
+      const mounted = point.next?.candidate ?? point.plan?.primary;
+      staged = mounted?.url === candidate.url ? null : { point, candidate, y: window.scrollY };
+      point.down.select(candidate);
+      point.down.nav.toggleAttribute("data-reader-awaiting", Boolean(staged));
+      paintBoundary();
+      schedule();
+      return;
+    }
+
     if (switching?.point === point && switching?.candidate.url === candidate.url) {
       switching.autoScroll = true;
       return;
@@ -240,20 +268,20 @@ export function startContentReader({
     stopAutoScroll();
     point.returnOffset = null;
     if (point.next?.candidate.url === candidate.url) {
+      staged = null;
       cancelChoice();
-      clearInlineReturn(point);
       point.down.select(candidate);
       scrollAcrossEdge(point);
       return;
     }
+    staged = null;
     cancelChoice();
     point.down.select(candidate);
     point.down.nav.setAttribute("data-reader-awaiting", "");
     const choice = { point, candidate, y: window.scrollY, autoScroll: true };
     switching = choice;
     void extend(point, candidate, choice).then((mounted) => {
-      if (mounted && !disposed && point.next?.candidate.url === candidate.url) {
-        clearInlineReturn(point);
+      if (mounted && choice.autoScroll && !disposed && point.next?.candidate.url === candidate.url) {
         scrollAcrossEdge(point);
       }
     });
@@ -262,9 +290,9 @@ export function startContentReader({
   function renderChoices(point) {
     const edge = point.down;
     const { options, primary } = point.plan;
-    edge.nav.toggleAttribute("data-reader-awaiting", Boolean(switching?.point === point));
-    edge.render(options, primary, (candidate) => activateChoice(point, candidate));
-    edge.select(switching?.point === point ? switching.candidate : point.next?.candidate ?? primary);
+    edge.nav.toggleAttribute("data-reader-awaiting", staged?.point === point || switching?.point === point);
+    edge.render(options, primary, (candidate) => handleChoice(point, candidate));
+    edge.select(staged?.point === point ? staged.candidate : switching?.point === point ? switching.candidate : (point.next?.candidate ?? primary));
   }
 
   function updateStart() {
@@ -315,6 +343,7 @@ export function startContentReader({
     point.article = point.down = null;
     point.next = null;
     point.pending = null;
+    if (staged?.point === point) staged = null;
   }
 
   function withoutScrollAnchor(change) {
@@ -393,12 +422,15 @@ export function startContentReader({
   }
 
   function cancelChoice() {
+    const waiting = staged;
+    staged = null;
     const pending = switching;
     switching = null;
-    if (pending?.point.article) {
-      const point = pending.point;
-      point.down.nav.removeAttribute("data-reader-awaiting");
-      point.down.select(point.next?.candidate ?? point.plan.primary);
+    for (const point of new Set([waiting?.point, pending?.point])) {
+      if (point?.article) {
+        point.down.nav.removeAttribute("data-reader-awaiting");
+        point.down.select(point.next?.candidate ?? point.plan.primary);
+      }
     }
   }
 
@@ -452,7 +484,7 @@ export function startContentReader({
         mount(next, added);
         updateBoundary();
         if (retry) renderChoices(point);
-        point.down.select(candidate);
+        point.down.select(staged?.point === point ? staged.candidate : candidate);
         if (!active.article) activate(next);
         // A fling can reach beyond the shorter replacement before its layout is available.
         if (chosen && !chosen.autoScroll
@@ -469,7 +501,6 @@ export function startContentReader({
         if (retryChoice) switching = retryChoice;
         void extend(point, candidate, retryChoice, true).then((mounted) => {
           if (mounted && retryChoice?.autoScroll && !disposed && point.next?.candidate.url === candidate.url) {
-            clearInlineReturn(point);
             scrollAcrossEdge(point);
           }
         });
@@ -479,7 +510,7 @@ export function startContentReader({
       clearTimeout(timer);
       if (switching && switching === chosen) switching = null;
       if (point.pending === pending) {
-        control.nav.removeAttribute("data-reader-awaiting");
+        if (staged?.point !== point) control.nav.removeAttribute("data-reader-awaiting");
         point.pending = null;
         if (!point.failed) control.setStatus(null);
       }
@@ -488,31 +519,26 @@ export function startContentReader({
     }
   }
 
-  function attachInlineReturn(termElement, point, returnOffset, triggerElement) {
-    termElement.querySelector(".atlas-reader-return")?.remove();
-    const bar = document.createElement("div");
-    bar.className = "atlas-reader-return";
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = "← 講義の読んでいた箇所へ戻る";
-    button.addEventListener("click", () => {
-      if (history.state?.atlasReader?.back === point.historyId && point.article) {
-        point.overrideRestore = { offset: returnOffset, trigger: triggerElement };
-        history.back();
-      } else if (point.article) {
-        scrollToPointOffset(point, returnOffset, triggerElement);
+  function commitChoice() {
+    if (!staged) return;
+    const { point, y, candidate } = staged;
+    const { top } = point.down.nav.getBoundingClientRect();
+    if (window.scrollY <= y || top > innerHeight * .74) return;
+    const choice = { point, y, candidate, autoScroll: false };
+    switching = choice;
+    staged = null;
+    void extend(point, candidate, choice).then((mounted) => {
+      if (mounted && choice.autoScroll && !disposed && point.next?.candidate.url === candidate.url) {
+        scrollAcrossEdge(point);
       }
     });
-    bar.append(button);
-    const hero = termElement.querySelector(".term-hero");
-    if (hero) hero.before(bar);
-    else termElement.prepend(bar);
   }
 
   async function openInlineTerm(articleElement, candidate, triggerElement = null) {
     const point = points.find((item) => item.article?.element === articleElement);
     if (!point || !candidate || disposed) return false;
     stopAutoScroll();
+    staged = null;
     cancelChoice();
     const returnOffset = Math.round(-layoutBox(point.article.element).top);
     point.returnOffset = returnOffset;
@@ -526,6 +552,7 @@ export function startContentReader({
     const options = plan.options.filter((option) => option.kind !== "term");
     options.push(candidate);
     point.plan = { ...plan, options };
+    point.down.nav.toggleAttribute("data-reader-preview", options.length > 0);
 
     if (point.next?.candidate.url !== candidate.url) {
       point.down.select(candidate);
@@ -536,13 +563,12 @@ export function startContentReader({
       const mounted = await extend(point, candidate, choice);
       if (!mounted || disposed || point.next?.candidate.url !== candidate.url) return false;
     } else {
+      point.down.nav.removeAttribute("data-reader-awaiting");
       renderChoices(point);
+      point.down.select(candidate);
     }
 
-    if (point.next?.article) {
-      attachInlineReturn(point.next.article.element, point, returnOffset, triggerElement);
-    }
-    scrollAcrossEdge(point, { approachFirst: true });
+    scrollAcrossEdge(point, { revealCards: true });
     return true;
   }
 
@@ -604,7 +630,8 @@ export function startContentReader({
     }
     if (nearest) {
       const { point, top, bottom } = nearest;
-      sheets.paint(point.down, point.next?.article.element, top, bottom);
+      const awaiting = point.down.nav.hasAttribute("data-reader-awaiting");
+      sheets.paint(point.down, awaiting ? null : point.next?.article.element, top, bottom);
     } else {
       sheets.paint(null);
     }
@@ -613,6 +640,7 @@ export function startContentReader({
   function update() {
     frame = 0;
     if (document.hidden) return;
+    commitChoice();
     const readingLine = window.innerHeight * .35;
     const activeTop = layoutBox(active.article.element).top;
     const line = activeTop > readingLine + ACTIVE_MARGIN_PX
@@ -636,7 +664,7 @@ export function startContentReader({
     const bounds = last.down.nav.hidden ? layoutBox(last.article.element) : last.down.nav.getBoundingClientRect();
     const edgeTop = last.down.nav.hidden ? bounds.bottom : bounds.top;
     if (edgeTop <= window.innerHeight + LOAD_AHEAD_PX) {
-      if (last.plan?.primary && switching?.point !== last) void extend(last, last.plan.primary);
+      if (last.plan?.primary && staged?.point !== last && switching?.point !== last) void extend(last, last.plan.primary);
       else if (!last.plan) last.down.setStatus("loading");
     }
     if (start && upward) {

@@ -58,8 +58,9 @@ export function createSheetEdge(direction, load) {
     for (const link of sheets.children) {
       const selected = candidate ? link.href === candidate.url : link.hasAttribute("data-reader-default");
       link.toggleAttribute("data-reader-selected", selected);
-      if (selected) link.setAttribute("aria-description", "クリックまたはスクロールで表示");
-      else link.removeAttribute("aria-description");
+      link.setAttribute("aria-description", selected
+        ? "選択中・もう一度クリックまたはスクロールで表示"
+        : "クリックで選択");
     }
   }
 
@@ -126,6 +127,8 @@ export function layoutBox(element) {
 }
 
 export function createSheetMotion(reducedMotion) {
+  const SELECT_SCALE = 1.05;
+  let activeEdge;
   let moving;
   let surface;
 
@@ -139,6 +142,10 @@ export function createSheetMotion(reducedMotion) {
     if (surface) {
       surface.style.removeProperty("transform");
       surface = null;
+    }
+    if (activeEdge) {
+      activeEdge.removeAttribute("data-reader-animating");
+      activeEdge = null;
     }
   }
 
@@ -163,11 +170,17 @@ export function createSheetMotion(reducedMotion) {
     edge.nav.style.setProperty("--reader-blend", blend.toFixed(4));
     if (!animate || !page.width || !card.width) { reset(); return; }
 
+    activeEdge = edge.nav;
+    activeEdge.setAttribute("data-reader-animating", "");
+    const startWidth = Math.min(page.width, card.width * SELECT_SCALE);
+    const startScale = startWidth / card.width;
+    const startLeft = card.left - (startWidth - card.width) / 2;
+    const startTop = cardTop - (card.height * (startScale - 1)) / 2;
     const expansion = ease(blend);
-    const left = card.left + (page.left - card.left) * expansion;
-    const width = card.width + (page.width - card.width) * expansion;
+    const left = startLeft + (page.left - startLeft) * expansion;
+    const width = startWidth + (page.width - startWidth) * expansion;
     const vertical = clamp((blend - release) / (1 - release));
-    const topEdge = cardTop + (page.top - cardTop) * vertical;
+    const topEdge = startTop + (page.top - startTop) * vertical;
     const previewScale = width / card.width;
     surface = preview;
     surface.style.transform = `translate(${left - card.left}px, ${topEdge - cardTop}px) scale(${previewScale})`;

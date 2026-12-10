@@ -1,8 +1,8 @@
 import "./term-guides.js";
-import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026121001";
-import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121001";
-import { createReadingSelection } from "./reading-selection.js?v=2026121001";
-import { createReaderCourse } from "./reader-course.js?v=2026121001";
+import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026121002";
+import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121002";
+import { createReadingSelection } from "./reading-selection.js?v=2026121002";
+import { createReaderCourse } from "./reader-course.js?v=2026121002";
 import { mountReaderLab } from "./reader-lab.js?v=2026120211";
 import { createTermTools } from "./term-reading.js?v=2026120210";
 
@@ -90,7 +90,7 @@ export async function startAtlasReading({
   const registry = window.StudyAtlasTermGuides;
   if (!stream || !registry) return false;
 
-  loadStyle("./atlas-reader.css?v=2026121001");
+  loadStyle("./atlas-reader.css?v=2026121002");
   const entryUrl = new URL(location.href);
   if (!fields) {
     fields = await fetchReadingResource(new URL("../LectureNote/sections.json", import.meta.url), {
