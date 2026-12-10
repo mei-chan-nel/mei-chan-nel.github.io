@@ -1,18 +1,18 @@
-import { ProgramEditor } from './editor.js?v=20261210-mobile2';
-import { RunnerView } from './runner-view.js?v=20261210-mobile2';
-import { createRunnerUI, buildStepSummary } from './runner-ui.js?v=20261210-mobile2';
-import { DEFAULT_INTERVAL_MS, intervalSeconds, nextAutoplayCycle, autoplayButtonState } from './autoplay.js?v=20261210-mobile2';
-import { bindFlowchartConversion } from './flowchart-link.js?v=20261210-mobile2';
-import { bindStepKeys } from './step-keys.js?v=20261210-mobile2';
-import { ProgramStorage } from './storage.js?v=20261210-mobile2';
-import { documentJSON, parseDocument, validateInput } from './documents.js?v=20261210-mobile2';
-import { encodeShare, decodeShare } from './sharing.js?v=20261210-mobile2';
-import { replaceInitialValues } from './edit-values.js?v=20261210-mobile2';
-import { valueEditor, inputInitial } from './value-editor.js?v=20261210-mobile2';
+import { ProgramEditor } from './editor.js?v=20261210-lecture';
+import { RunnerView } from './runner-view.js?v=20261210-lecture';
+import { createRunnerUI, buildStepSummary } from './runner-ui.js?v=20261210-lecture';
+import { DEFAULT_INTERVAL_MS, intervalSeconds, nextAutoplayCycle, autoplayButtonState } from './autoplay.js?v=20261210-lecture';
+import { bindFlowchartConversion } from './flowchart-link.js?v=20261210-lecture';
+import { bindStepKeys } from './step-keys.js?v=20261210-lecture';
+import { ProgramStorage } from './storage.js?v=20261210-lecture';
+import { documentJSON, parseDocument, validateInput } from './documents.js?v=20261210-lecture';
+import { encodeShare, decodeShare } from './sharing.js?v=20261210-lecture';
+import { replaceInitialValues } from './edit-values.js?v=20261210-lecture';
+import { valueEditor, inputInitial } from './value-editor.js?v=20261210-lecture';
 import { LIMITS, diagnostic, StudioError } from './errors.js';
-import { draftFingerprint, emptyDraft, exportFilename } from './document-actions.js?v=20261210-mobile2';
-import { tapControls } from './tap-controls.js?v=20261210-mobile2';
-import { byId, element, button, showMessage, showFormError, download, setupDialogs, diagnosticText } from './dom.js?v=20261210-mobile2';
+import { draftFingerprint, emptyDraft, exportFilename } from './document-actions.js?v=20261210-lecture';
+import { tapControls } from './tap-controls.js?v=20261210-lecture';
+import { byId, element, button, showMessage, showFormError, download, setupDialogs, diagnosticText } from './dom.js?v=20261210-lecture';
 let worker, generation = 0, busy = false, preparing = false, watchdog = 0;
 let info, state, activeDraft = emptyDraft();
 let storage, savedId, storageError = '';
@@ -33,6 +33,9 @@ function protectSharedPage() {
 // New shares use a statically noindex entry. Protect old editor#v1 links too.
 if (document.body.dataset.studioEntry === 'shared' || /^#v\d/u.test(location.hash))
     protectSharedPage();
+const isEmbedded = new URLSearchParams(location.search).get('embed') === '1';
+if (isEmbedded)
+    document.documentElement.classList.add('is-embedded-runner');
 const view = new RunnerView(pause);
 const runnerUI = createRunnerUI({
     runner: byId('runner-view'),
@@ -199,6 +202,8 @@ function controls() {
     byId('speed-button').title = `1ステップ${speed}秒。クリックで実行速度を調整します。`;
     byId('speed-decrease').disabled = speed <= 0.001;
     byId('speed-increase').disabled = speed >= 10;
+    if (isEmbedded)
+        byId('more-button').hidden = !info?.editable.length;
 }
 function syncRunnerUI(append = [], reset = false) {
     if (!state)
@@ -289,6 +294,8 @@ function prepare(fromShare = false) {
         byId('editor-error').hidden = false;
         editor.focusLine(detail.line);
         controls();
+        if (isEmbedded && window.parent !== window)
+            window.parent.postMessage({ type: 'study-atlas-embed-ready' }, location.origin);
     }
 }
 function showRunner() {
@@ -302,8 +309,11 @@ function showRunner() {
     byId('studio-title').textContent = activeDraft.title;
     runnerUI.enterRunner();
     runnerUI.resetMobilePanel();
-    byId('studio-title').focus({ preventScroll: true });
+    if (!isEmbedded)
+        byId('studio-title').focus({ preventScroll: true });
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (isEmbedded && window.parent !== window)
+        window.parent.postMessage({ type: 'study-atlas-embed-ready' }, location.origin);
 }
 function showEditor() {
     runnerUI.leaveRunner();
@@ -341,6 +351,8 @@ function receive(message) {
             byId('editor-error').textContent = diagnosticText(error);
             byId('editor-error').hidden = false;
             editor.focusLine(error.line);
+            if (isEmbedded && window.parent !== window)
+                window.parent.postMessage({ type: 'study-atlas-embed-ready' }, location.origin);
         }
         else {
             if (message.state)
@@ -479,10 +491,16 @@ document.addEventListener('click', event => {
         closeSpeedPanel();
 });
 document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !byId('speed-panel').hidden) {
+    if (event.key !== 'Escape')
+        return;
+    if (!byId('speed-panel').hidden) {
         event.preventDefault();
         closeSpeedPanel();
         byId('speed-button').focus();
+    }
+    else if (isEmbedded && !document.querySelector('dialog[open]') && window.parent !== window) {
+        event.preventDefault();
+        window.parent.postMessage({ type: 'study-atlas-close-embed' }, location.origin);
     }
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden)
@@ -818,10 +836,14 @@ async function start() {
     }
     if (sharedSource)
         openSharedProgram();
-    else if (error)
-        showMessage(error, true);
-    else
-        byId('draft-status').textContent = '下書きはこのブラウザに自動保存されます';
+    else {
+        if (error)
+            showMessage(error, true);
+        else
+            byId('draft-status').textContent = '下書きはこのブラウザに自動保存されます';
+        if (isEmbedded && window.parent !== window)
+            window.parent.postMessage({ type: 'study-atlas-embed-ready' }, location.origin);
+    }
 }
 bindFlowchartConversion({ read: currentDraft, pause });
 void start();

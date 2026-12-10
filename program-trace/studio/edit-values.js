@@ -1,5 +1,5 @@
-import { parseProgram } from './parser.js?v=20261210-mobile2';
-import { valueExpression, expressionText } from './expressions.js?v=20261210-mobile2';
+import { parseProgram } from './parser.js?v=20261210-lecture';
+import { valueExpression, expressionText } from './expressions.js?v=20261210-lecture';
 import { StudioError } from './errors.js';
 import { validateValue } from './values.js';
 export function replaceInitialValues(source, values) {

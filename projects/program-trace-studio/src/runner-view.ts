@@ -6,7 +6,7 @@ import { createAssignmentFlow } from './assignment-flow.js';
 import { createVariableScroll } from './variable-scroll.js';
 import { matchesReference, previewIndices } from './runner-model.js';
 import type { ProgramInfo, ViewState, Draft, Value, TraceEvent } from './types.js';
-const keywords = /^(?:定義する|返す|もし|ならば|そうでなければ|そうでなくもし|繰り返す|増やしながら|減らしながら|の間繰り返す|表示する|要素数|乱数|and|or|not|真|偽)$/u;
+const keywords = /^(?:定義する|返す|もし|ならば|そうでなければ|そうでなくもし|繰り返す|増やしながら|減らしながら|の間繰り返す|表示する|要素数|乱数|整数|and|or|not|真|偽)$/u;
 export function colorCode(source: string): HTMLElement {
   const result = element('span', 'source-code');
   // Tokenization is for display only. Invalid text is displayed verbatim.

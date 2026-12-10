@@ -1,4 +1,4 @@
-import { element, button } from './dom.js?v=20261210-mobile2';
+import { element, button } from './dom.js?v=20261210-lecture';
 import { cloneValue, isMatrix, validateValue } from './values.js';
 import { StudioError, LIMITS } from './errors.js';
 let serial = 0;

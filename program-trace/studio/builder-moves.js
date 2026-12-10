@@ -1,4 +1,4 @@
-import { validateBuilder } from './builder-model.js?v=20261210-mobile2';
+import { validateBuilder } from './builder-model.js?v=20261210-lecture';
 import { StudioError, LIMITS } from './errors.js';
 export function rowLocations(model) {
     const result = new Map();

@@ -23,7 +23,7 @@
   <title>アルゴリズムと基本構造：プログラミング｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/programming-algorithm.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=45">
+  <link rel="stylesheet" href="./lecture-note.css?v=46">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
   <script src="../assets/manual-ads.js?v=2026120101" defer></script>
@@ -77,10 +77,8 @@
 <!-- lecture-body:start -->
           <div class="section-body">
             <p><span class="lecture-emphasis"><span id="keyword-programming-algorithm">アルゴリズム</span></span>は問題を解くための明確で有限な手順です。アルゴリズムを共通テスト用プログラム表記などで記述し、コンピュータが実行できる形にしたものが<span class="lecture-emphasis">プログラム</span>です。</p>
-            <pre class="code-block common-test-code">（1）width = 【外部からの入力】
-（2）height = 【外部からの入力】
-（3）area = width * height
-（4）表示する(area)</pre>
+            <p>例えば、長方形の縦と横の長さから面積を求める手順は次のように表せます。</p>
+            <figure class="lecture-program" data-lecture-program="alg-area"><div class="lecture-program__bar"><figcaption class="lecture-program__title">長方形の面積を求める</figcaption><a class="lecture-program__run" href="../program-trace/studio/share.html#v2.d.eJyLVno5dfuzaTuf7l30uHHdy7mLnq_sfdw06dnGpsdNjY-bupV0lMozU0oyFGwVHjdMeLpk2svmFY8bux83dT5uXPe0denTrtmPGybG5GWkZqZnlBBSlViUmqhgqwAxUUsBoikm78XCFc-X7HrcOPNxU7cGSI2mko6BTnS0EkSBko6hkY6hjqGBQaxONMQ5SEKxsQDT8V9C" data-program-run data-program-title="長方形の面積を求める"><span aria-hidden="true">▶</span> 実行する</a></div><ol class="lecture-program__lines" aria-label="長方形の面積を求めるのプログラム"><li class="lecture-program__line"><span class="lecture-program__number">（1）</span><code class="lecture-program__code"><span class="token-variable">width</span> = 【<span class="token-keyword">外部からの入力</span>】</code></li><li class="lecture-program__line"><span class="lecture-program__number">（2）</span><code class="lecture-program__code"><span class="token-variable">height</span> = 【<span class="token-keyword">外部からの入力</span>】</code></li><li class="lecture-program__line"><span class="lecture-program__number">（3）</span><code class="lecture-program__code"><span class="token-variable">area</span> = <span class="token-variable">width</span> * <span class="token-variable">height</span></code></li><li class="lecture-program__line"><span class="lecture-program__number">（4）</span><code class="lecture-program__code"><span class="token-keyword">表示する</span>(<span class="token-variable">area</span>)</code></li></ol></figure>
             <div class="step-flow" style="--steps:4"><article class="step-item"><b>入力</b><p>外部から値を受け取る。</p></article><article class="step-item"><b>保存</b><p>値を変数へ代入。</p></article><article class="step-item"><b>処理</b><p>式や制御構造で計算。</p></article><article class="step-item"><b>出力</b><p>表示する(...)で結果を示す。</p></article></div>
             <p>複雑なプログラムも、文を上から実行する<span class="lecture-emphasis" data-term-tags="アルゴリズム"><span id="keyword-programming-sequence">順次</span></span>、条件によって処理を選ぶ<span class="lecture-emphasis" data-term-tags="アルゴリズム"><span id="keyword-programming-branching">分岐</span></span>、同じ範囲を繰り返す<span class="lecture-emphasis" data-term-tags="アルゴリズム"><span id="keyword-programming-repetition">反復</span></span>を組み合わせて作ります。</p>
             <figure class="raster-figure"><picture><source srcset="../assets/lecture-v2/programming/basic-structures.webp" type="image/webp"><img src="../assets/lecture-v2/programming/basic-structures.png" alt="開始と終了を含む順次・分岐・反復のフローチャートを、処理・入出力・判断・繰返し始端と終端の正しい記号で表した図" width="1800" height="1080" loading="lazy" decoding="async"></picture><figcaption>反復は繰返し始端と繰返し終端を対にして範囲を示し、分岐の線には条件の結果を書きます。</figcaption></figure>
@@ -111,6 +109,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/LectureNote/programming.html"},{"@type":"ListItem","position":4,"name":"アルゴリズムと基本構造","item":"https://mei-chan-nel.com/LectureNote/programming-algorithm.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=53"></script>
+  <script type="module" src="./lecture.js?v=54"></script>
 </body>
 </html>

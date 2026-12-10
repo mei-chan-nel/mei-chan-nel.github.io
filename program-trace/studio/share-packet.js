@@ -1,5 +1,5 @@
-import { validateDraft, validateInputSpec } from './documents.js?v=20261210-mobile2';
-import { assertReady, builderSource, modelFromDraft, modelFromSource, rowId, validateBuilder } from './builder-model.js?v=20261210-mobile2';
+import { validateDraft, validateInputSpec } from './documents.js?v=20261210-lecture';
+import { assertReady, builderSource, modelFromDraft, modelFromSource, rowId, validateBuilder } from './builder-model.js?v=20261210-lecture';
 import { LIMITS, StudioError, validName } from './errors.js';
 // These tables are part of share v2. Append in a future format; never reorder.
 const unary = ['+', '-', 'not'];

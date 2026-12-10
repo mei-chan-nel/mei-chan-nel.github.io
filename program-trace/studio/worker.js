@@ -1,5 +1,5 @@
-import { compile, initialState, step, finish } from './runtime.js?v=20261210-mobile2';
-import { defaultInput, validateDraft, validateInput } from './documents.js?v=20261210-mobile2';
+import { compile, initialState, step, finish } from './runtime.js?v=20261210-lecture';
+import { defaultInput, validateDraft, validateInput } from './documents.js?v=20261210-lecture';
 import { diagnostic, StudioError } from './errors.js';
 let compiled, state, draft;
 let generation = -1, seed = 1;

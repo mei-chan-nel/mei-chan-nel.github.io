@@ -328,3 +328,43 @@ body.studio-page #runner-view.is-compact-layout:not([hidden]) {
 .function-call-name { margin: 0; font-weight: 700; }
 .builder-function-block .builder-rows { padding: 8px 0; }
 .function-scope { margin: 0; padding: 8px 14px; font-size: .8rem; color: var(--atlas-muted); background: var(--paper); }
+
+/* 講義ノートなどからの埋め込み実行モード（?embed=1） */
+html.is-embedded-runner {
+  --site-header-height: 0px !important;
+  scroll-padding-top: 12px;
+}
+html.is-embedded-runner .site-header,
+html.is-embedded-runner .site-footer,
+html.is-embedded-runner .skip-link,
+html.is-embedded-runner .breadcrumb,
+html.is-embedded-runner .manual-ad-slot,
+html.is-embedded-runner .studio-heading,
+html.is-embedded-runner #runner-document-tools,
+html.is-embedded-runner #to-editor,
+html.is-embedded-runner #flowchart-button,
+html.is-embedded-runner #document-tools {
+  display: none !important;
+}
+html.is-embedded-runner .trace-shell {
+  width: min(1140px, calc(100% - 28px));
+  padding: 12px 0 24px;
+}
+html.is-embedded-runner .control-panel {
+  padding: 10px 14px;
+  gap: 12px;
+}
+@media (min-width: 768px) and (min-height: 521px) {
+  html.is-embedded-runner .studio-workspace .program-panel {
+    top: 12px;
+    max-height: calc(100dvh - 24px);
+  }
+}
+html.is-embedded-runner.trace-compact .trace-shell {
+  width: 100%;
+  padding: 0;
+}
+html.is-embedded-runner body.studio-page #runner-view.is-compact-layout:not([hidden]) {
+  height: 100dvh;
+  min-height: 0;
+}

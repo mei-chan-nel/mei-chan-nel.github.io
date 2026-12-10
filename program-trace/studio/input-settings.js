@@ -1,6 +1,6 @@
-import { defaultInput, validateInputSpec } from './documents.js?v=20261210-mobile2';
-import { element } from './dom.js?v=20261210-mobile2';
-import { normalizeSymbols, splitComment } from './lexer.js?v=20261210-mobile2';
+import { defaultInput, validateInputSpec } from './documents.js?v=20261210-lecture';
+import { element } from './dom.js?v=20261210-lecture';
+import { normalizeSymbols, splitComment } from './lexer.js?v=20261210-lecture';
 let serial = 0;
 export function inputNames(source) {
     const names = new Set();

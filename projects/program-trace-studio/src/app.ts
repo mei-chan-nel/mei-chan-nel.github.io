@@ -34,6 +34,8 @@ function protectSharedPage(): void {
 }
 // New shares use a statically noindex entry. Protect old editor#v1 links too.
 if (document.body.dataset.studioEntry === 'shared' || /^#v\d/u.test(location.hash)) protectSharedPage();
+const isEmbedded = new URLSearchParams(location.search).get('embed') === '1';
+if (isEmbedded) document.documentElement.classList.add('is-embedded-runner');
 const view = new RunnerView(pause);
 const runnerUI = createRunnerUI({
   runner: byId('runner-view'),
@@ -146,6 +148,7 @@ function controls(): void {
   byId('speed-button').title = `1ステップ${speed}秒。クリックで実行速度を調整します。`;
   byId<HTMLButtonElement>('speed-decrease').disabled = speed <= 0.001;
   byId<HTMLButtonElement>('speed-increase').disabled = speed >= 10;
+  if (isEmbedded) byId('more-button').hidden = !info?.editable.length;
 }
 function syncRunnerUI(append: string[] = [], reset = false): void {
   if (!state) return;
@@ -198,7 +201,10 @@ function failWorker(message: string): void {
 function prepare(fromShare = false): void {
   pause(); paused = false; closeSpeedPanel(); showMessage(''); byId('editor-error').hidden = true;
   try { editor.ready(); activeDraft = currentDraft(); generation++; preparing = true; state = undefined; createWorker(); send('prepare'); if (fromShare) sharedSource = true; }
-  catch (error) { preparing = busy = false; const detail = diagnostic(error); byId('editor-error').textContent = diagnosticText(detail); byId('editor-error').hidden = false; editor.focusLine(detail.line); controls(); }
+  catch (error) {
+    preparing = busy = false; const detail = diagnostic(error); byId('editor-error').textContent = diagnosticText(detail); byId('editor-error').hidden = false; editor.focusLine(detail.line); controls();
+    if (isEmbedded && window.parent !== window) window.parent.postMessage({ type: 'study-atlas-embed-ready' }, location.origin);
+  }
 }
 function showRunner(): void {
   runnerVisible = true; byId('editor-view').hidden = true; byId('runner-view').hidden = false; byId('to-editor').hidden = false;
@@ -207,8 +213,9 @@ function showRunner(): void {
   document.body.classList.add('is-tracing'); byId('studio-title').textContent = activeDraft.title;
   runnerUI.enterRunner();
   runnerUI.resetMobilePanel();
-  byId('studio-title').focus({ preventScroll: true });
+  if (!isEmbedded) byId('studio-title').focus({ preventScroll: true });
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  if (isEmbedded && window.parent !== window) window.parent.postMessage({ type: 'study-atlas-embed-ready' }, location.origin);
 }
 function showEditor(): void {
   runnerUI.leaveRunner();
@@ -229,6 +236,7 @@ function receive(message: WorkerResponse): void {
     pause();
     if (preparing) {
       preparing = false; showEditor(); byId('editor-error').textContent = diagnosticText(error); byId('editor-error').hidden = false; editor.focusLine(error.line);
+      if (isEmbedded && window.parent !== window) window.parent.postMessage({ type: 'study-atlas-embed-ready' }, location.origin);
     } else {
       if (message.state) state = { ...message.state, error };
       if (state) { view.render(state); syncRunnerUI(); }
@@ -310,7 +318,12 @@ document.addEventListener('click', event => {
   if (!(event.target as Element).closest('.speed-control')) closeSpeedPanel();
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !byId('speed-panel').hidden) { event.preventDefault(); closeSpeedPanel(); byId('speed-button').focus(); }
+  if (event.key !== 'Escape') return;
+  if (!byId('speed-panel').hidden) { event.preventDefault(); closeSpeedPanel(); byId('speed-button').focus(); }
+  else if (isEmbedded && !document.querySelector('dialog[open]') && window.parent !== window) {
+    event.preventDefault();
+    window.parent.postMessage({ type: 'study-atlas-close-embed' }, location.origin);
+  }
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 window.addEventListener('pagehide', pause);
@@ -463,8 +476,11 @@ async function start(): Promise<void> {
     } catch { /* An unreadable named-save list must not discard the recovered draft. */ }
   }
   if (sharedSource) openSharedProgram();
-  else if (error) showMessage(error, true);
-  else byId('draft-status').textContent = '下書きはこのブラウザに自動保存されます';
+  else {
+    if (error) showMessage(error, true);
+    else byId('draft-status').textContent = '下書きはこのブラウザに自動保存されます';
+    if (isEmbedded && window.parent !== window) window.parent.postMessage({ type: 'study-atlas-embed-ready' }, location.origin);
+  }
 }
 bindFlowchartConversion({read: currentDraft, pause});
 void start();

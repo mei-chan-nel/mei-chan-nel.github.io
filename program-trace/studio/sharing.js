@@ -1,6 +1,6 @@
 import { LIMITS, StudioError } from './errors.js';
-import { validateDraft } from './documents.js?v=20261210-mobile2';
-import { readSharePacket, sharePackets } from './share-packet.js?v=20261210-mobile2';
+import { validateDraft } from './documents.js?v=20261210-lecture';
+import { readSharePacket, sharePackets } from './share-packet.js?v=20261210-lecture';
 async function collect(stream, limit) {
     const reader = stream.getReader(), chunks = [];
     let size = 0;

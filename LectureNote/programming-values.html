@@ -23,7 +23,7 @@
   <title>値・変数・演算：プログラミング｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/programming-values.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=45">
+  <link rel="stylesheet" href="./lecture-note.css?v=46">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
   <script src="../assets/manual-ads.js?v=2026120101" defer></script>
@@ -76,14 +76,12 @@
               </header>
 <!-- lecture-body:start -->
           <div class="section-body">
-            <pre class="code-block common-test-code">（1）x = 2
-（2）y = x + 3
-（3）x = y * 2</pre>
-            <p><code>x</code>、<code>y</code>などが<span class="lecture-emphasis"><span id="keyword-programming-variable">変数</span></span>です。<code>=</code>は右辺を先に計算し、その結果を左辺へ<span class="lecture-emphasis">代入</span>します。</p>
-            <div class="table-wrap"><table class="lecture-table"><thead><tr><th>種類</th><th>表記</th><th>読み方</th></tr></thead><tbody><tr><td>代入</td><td><code>kosu = 3</code></td><td>右辺の値を左辺へ入れる</td></tr><tr><td>算術演算</td><td><code>+　-　*　/　÷　％　**</code></td><td>加減乗除、商、余り、べき乗</td></tr><tr><td>比較演算</td><td><code>==　!=　&gt;　&lt;　&gt;=　&lt;=</code></td><td>条件が成り立つかを調べる</td></tr><tr><td>論理演算</td><td><code>and　or　not</code></td><td>条件を組み合わせる、否定する</td></tr></tbody></table></div>
-            <p>代入の<code>=</code>と、等しいか比較する<code>==</code>を区別します。<code>÷</code>は整数の商、<code>％</code>は余りを表します。</p>
-            <h3>式は、右辺を計算してから左辺を更新する</h3><p><code>x = x + 1</code>では、更新前の<code>x</code>へ1を加え、その結果を左辺の<code>x</code>へ入れ直します。</p>
-            <details class="deep-dive"><summary><span class="deep-dive-label">さらに詳しく：</span>トレース表で代入後の値を追う</summary><div class="deep-dive-body"><div class="table-wrap"><table class="lecture-table"><thead><tr><th>実行した文</th><th>x</th><th>y</th></tr></thead><tbody><tr><td><code>x = 2</code></td><td>2</td><td>—</td></tr><tr><td><code>y = x + 3</code></td><td>2</td><td>5</td></tr><tr><td><code>x = y * 2</code></td><td>10</td><td>5</td></tr></tbody></table></div></div></details>
+            <p>プログラムでは、数値や文字列などの値を名前付きの箱に保存して扱います。<code>x</code>、<code>y</code>などが<span class="lecture-emphasis"><span id="keyword-programming-variable">変数</span></span>で、<code>=</code>は右辺を先に計算し、その結果を左辺の変数へ<span class="lecture-emphasis">代入</span>します。</p>
+            <figure class="lecture-program" data-lecture-program="val-assign"><div class="lecture-program__bar"><figcaption class="lecture-program__title">変数への代入と上書き</figcaption><a class="lecture-program__run" href="../program-trace/studio/share.html#v2.j.WyLlpInmlbDjgbjjga7ku6PlhaXjgajkuIrmm7jjgY0iLCJ4ID0gMlxueSA9IHggKyAzXG54ID0geSAqIDIiXQ" data-program-run data-program-title="変数への代入と上書き"><span aria-hidden="true">▶</span> 実行する</a></div><ol class="lecture-program__lines" aria-label="変数への代入と上書きのプログラム"><li class="lecture-program__line"><span class="lecture-program__number">（1）</span><code class="lecture-program__code"><span class="token-variable">x</span> = <span class="token-number">2</span></code></li><li class="lecture-program__line"><span class="lecture-program__number">（2）</span><code class="lecture-program__code"><span class="token-variable">y</span> = <span class="token-variable">x</span> + <span class="token-number">3</span></code></li><li class="lecture-program__line"><span class="lecture-program__number">（3）</span><code class="lecture-program__code"><span class="token-variable">x</span> = <span class="token-variable">y</span> * <span class="token-number">2</span></code></li></ol></figure>
+            <details class="deep-dive"><summary><span class="deep-dive-label">さらに詳しく：</span>トレース表で代入後の値を追う</summary><div class="deep-dive-body"><div class="table-wrap"><table class="lecture-table"><thead><tr><th>実行した文</th><th><code>x</code></th><th><code>y</code></th></tr></thead><tbody><tr><td><code>（1）x = 2</code></td><td>2</td><td>—</td></tr><tr><td><code>（2）y = x + 3</code></td><td>2</td><td>5</td></tr><tr><td><code>（3）x = y * 2</code></td><td>10</td><td>5</td></tr></tbody></table></div></div></details>
+            <div class="table-wrap"><table class="lecture-table"><thead><tr><th>種類</th><th>表記</th><th>読み方</th></tr></thead><tbody><tr><td>代入</td><td><code>kosu = 3</code></td><td>右辺の値を左辺へ入れる</td></tr><tr><td>算術演算</td><td><code>+　-　*　/　÷　%　**</code></td><td>加減乗除、商、余り、べき乗</td></tr><tr><td>比較演算</td><td><code>==　!=　&gt;　&lt;　&gt;=　&lt;=</code></td><td>条件が成り立つかを調べる</td></tr><tr><td>論理演算</td><td><code>and　or　not</code></td><td>条件を組み合わせる、否定する</td></tr></tbody></table></div>
+            <p>代入の<code>=</code>と、等しいか比較する<code>==</code>を区別します。<code>÷</code>は整数の商、<code>%</code>は余りを表します。</p>
+            <h3>式は、右辺を計算してから左辺を更新する</h3><p><code>x = x + 1</code>では、更新前の<code>x</code>へ1を加え、その結果を左辺の<code>x</code>へ入れ直します。数学の等式ではなく「値を更新する命令」として読みます。</p>
           </div>
 <!-- lecture-body:end -->
               <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
@@ -108,6 +106,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/LectureNote/programming.html"},{"@type":"ListItem","position":4,"name":"値・変数・演算","item":"https://mei-chan-nel.com/LectureNote/programming-values.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=53"></script>
+  <script type="module" src="./lecture.js?v=54"></script>
 </body>
 </html>

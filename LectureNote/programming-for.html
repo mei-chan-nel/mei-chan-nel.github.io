@@ -23,7 +23,7 @@
   <title>回数を決めた反復：プログラミング｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/programming-for.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=45">
+  <link rel="stylesheet" href="./lecture-note.css?v=46">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
   <script src="../assets/manual-ads.js?v=2026120101" defer></script>
@@ -76,25 +76,19 @@
               </header>
 <!-- lecture-body:start -->
           <div class="section-body">
-            <pre class="code-block common-test-code">（1）goukei = 0
-（2）n を 1 から 5 まで 1 ずつ増やしながら繰り返す：
-（3）⎿ goukei = goukei + n
-（4）表示する(goukei)</pre>
+            <figure class="lecture-program" data-lecture-program="for-sum"><div class="lecture-program__bar"><figcaption class="lecture-program__title">1から5までの合計</figcaption><a class="lecture-program__run" href="../program-trace/studio/share.html#v2.d.eJyLVjJ83Nj9uKnT9HHjvseNyx83rns6oePFig4lHaX0_NLs1EwFWwWDmLw8hcdNkxQMFSCKFUwVIMrBIrMeNy55umj646aWx43THzeuetzY87ip8_nODY-bul7sn_K4ceb7PbNi8hQU4AZCGdoKeTF5LxaueL5k1-PGmY-bujUgEppKsQCbz03_" data-program-run data-program-title="1から5までの合計"><span aria-hidden="true">▶</span> 実行する</a></div><ol class="lecture-program__lines" aria-label="1から5までの合計のプログラム"><li class="lecture-program__line"><span class="lecture-program__number">（1）</span><code class="lecture-program__code"><span class="token-variable">goukei</span> = <span class="token-number">0</span></code></li><li class="lecture-program__line"><span class="lecture-program__number">（2）</span><code class="lecture-program__code"><span class="token-variable">n</span> を <span class="token-number">1</span> から <span class="token-number">5</span> まで <span class="token-number">1</span> <span class="token-keyword">ずつ増やしながら</span><span class="token-keyword">繰り返す</span>：</code></li><li class="lecture-program__line"><span class="lecture-program__number">（3）</span><code class="lecture-program__code"><span class="token-branch">⎿ </span><span class="token-variable">goukei</span> = <span class="token-variable">goukei</span> + <span class="token-variable">n</span></code></li><li class="lecture-program__line"><span class="lecture-program__number">（4）</span><code class="lecture-program__code"><span class="token-keyword">表示する</span>(<span class="token-variable">goukei</span>)</code></li></ol></figure>
             <p><span class="keyword"><span id="keyword-programming-for">回数指定反復</span></span>では、指定された値を順番に取り出して同じまとまりを実行します。<code>n</code>は1、2、3、4、5と変わり、合計は15です。</p>
             <p>「1から5まで」のような範囲は通常、両端を含みます。開始値・終了値・増減値を先に書き出します。</p>
             <h3>値の変化を表で確かめる</h3>
-            <figure class="html-figure"><div class="trace-grid single-trace"><section><div class="trace-row trace-head"><span>n</span><span>開始前</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><div class="trace-row"><b>goukei</b><span>0</span><span>1</span><span>3</span><span>6</span><span>10</span><span>15</span></div></section></div><figcaption>どの文が値を変えるかを確認してから追跡します。</figcaption></figure>
+            <figure class="html-figure"><div class="table-wrap trace-table-wrap"><table class="lecture-table trace-table"><thead><tr><th scope="row"><code>n</code></th><th scope="col">開始前</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead><tbody><tr><th scope="row"><code>goukei</code></th><td>0</td><td>1</td><td>3</td><td>6</td><td>10</td><td>15</td></tr></tbody></table></div><figcaption>どの文が値を変えるかを確認してから追跡します。</figcaption></figure>
             <details class="deep-dive">
               <summary><span class="deep-dive-label">さらに詳しく：</span>二重の反復を具体例で追う</summary>
               <div class="deep-dive-body">
-                <p>QUESTION 015あたりの例のように、外側の<code>i</code>を行、内側の<code>j</code>を列に対応させて、二重の反復で表を作ります。この例では問題文の指定により、配列<code>Kuku</code>の添字は1から始まるものとします。まず<code>i</code>を一つの値に固定し、その間に<code>j</code>を最初から最後まで動かします。</p>
-                <pre class="code-block common-test-code">（1）i を 1 から 5 まで 1 ずつ増やしながら繰り返す：
-（2）｜ j を 1 から 3 まで 1 ずつ増やしながら繰り返す：
-（3）⎿ ⎿ Kuku[i, j] = i * j
-（4）表示する(Kuku)</pre>
-                <div class="table-wrap"><table class="lecture-table"><thead><tr><th>外側 <code>i</code></th><th>内側 <code>j</code></th><th>（3）の処理</th></tr></thead><tbody><tr><td>1</td><td>1 → 2 → 3</td><td><code>Kuku[1,1] = 1</code>、<code>Kuku[1,2] = 2</code>、<code>Kuku[1,3] = 3</code></td></tr><tr><td>2</td><td>1 → 2 → 3</td><td><code>Kuku[2,1] = 2</code>、<code>Kuku[2,2] = 4</code>、<code>Kuku[2,3] = 6</code></td></tr><tr><td>3〜4</td><td>それぞれ1 → 2 → 3</td><td>同じ順序で各行へ積を代入</td></tr><tr><td>5</td><td>1 → 2 → 3</td><td><code>Kuku[5,1] = 5</code>、<code>Kuku[5,2] = 10</code>、<code>Kuku[5,3] = 15</code></td></tr></tbody></table></div>
-                <p><code>i = 1</code>のときは、まず<code>j = 1</code>、次に2、最後に3を実行します。内側の反復が終わると<code>i</code>を2に増やし、<code>j</code>を再び1から始めます。これを<code>i = 5</code>まで続けるので、（3）の処理は5×3＝15回です。外側が行、内側が列に対応するため、最後に表示される表は次のようになります。</p>
-                <div class="table-wrap"><table class="lecture-table"><tbody><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>2</td><td>4</td><td>6</td></tr><tr><td>3</td><td>6</td><td>9</td></tr><tr><td>4</td><td>8</td><td>12</td></tr><tr><td>5</td><td>10</td><td>15</td></tr></tbody></table></div>
+                <p>反復の中に別の反復を入れると、外側の変数を1つ固定したまま、内側の変数を最初から最後まで動かすことができます。九九の一部を表示する例で順番を確認しましょう。</p>
+                <figure class="lecture-program" data-lecture-program="for-nested"><div class="lecture-program__bar"><figcaption class="lecture-program__title">二重の反復（九九の一部を表示）</figcaption><a class="lecture-program__run" href="../program-trace/studio/share.html#v2.d.eJydjrEKglAYRl_l504VLlFrT5I9gA49Q_8tKFMJJBAFh0LIGqQxRWzoUb4r6uQrhDW1th3OcDhzoXKn3brgtDq4VXntip3KIpVF4FQ9Vu06gfSaU1LHeVdYQhMGQXo0JrANadGEwCX48jEhOK7OPuQG7INvYAfSqrM75L55HsFBV4T6ksj8jUz_ihB9v8ABpD0wNNLFy9eFRmaPs54MGpE5FIs3G6SAdA" data-program-run data-program-title="二重の反復（九九の一部を表示）"><span aria-hidden="true">▶</span> 実行する</a></div><ol class="lecture-program__lines" aria-label="二重の反復（九九の一部を表示）のプログラム"><li class="lecture-program__line"><span class="lecture-program__number">（1）</span><code class="lecture-program__code"><span class="token-variable">i</span> を <span class="token-number">1</span> から <span class="token-number">3</span> まで <span class="token-number">1</span> <span class="token-keyword">ずつ増やしながら</span><span class="token-keyword">繰り返す</span>：</code></li><li class="lecture-program__line"><span class="lecture-program__number">（2）</span><code class="lecture-program__code"><span class="token-branch">｜ </span><span class="token-variable">j</span> を <span class="token-number">1</span> から <span class="token-number">4</span> まで <span class="token-number">1</span> <span class="token-keyword">ずつ増やしながら</span><span class="token-keyword">繰り返す</span>：</code></li><li class="lecture-program__line"><span class="lecture-program__number">（3）</span><code class="lecture-program__code"><span class="token-branch">⎿ ⎿ </span><span class="token-keyword">表示する</span>(<span class="token-variable">i</span>, <span class="token-string">&quot;×&quot;</span>, <span class="token-variable">j</span>, <span class="token-string">&quot;=&quot;</span>, <span class="token-variable">i</span> * <span class="token-variable">j</span>)</code></li></ol></figure>
+                <div class="table-wrap"><table class="lecture-table"><thead><tr><th>外側 <code>i</code></th><th>内側 <code>j</code></th><th>（3）の表示</th></tr></thead><tbody><tr><td>1</td><td>1 → 2 → 3 → 4</td><td><code>1×1=1</code>、<code>1×2=2</code>、<code>1×3=3</code>、<code>1×4=4</code></td></tr><tr><td>2</td><td>1 → 2 → 3 → 4</td><td><code>2×1=2</code>、<code>2×2=4</code>、<code>2×3=6</code>、<code>2×4=8</code></td></tr><tr><td>3</td><td>1 → 2 → 3 → 4</td><td><code>3×1=3</code>、<code>3×2=6</code>、<code>3×3=9</code>、<code>3×4=12</code></td></tr></tbody></table></div>
+                <p><code>i = 1</code>のときは、まず<code>j = 1</code>、次に2、3、4を実行します。内側の反復が終わると<code>i</code>を2に増やし、<code>j</code>を再び1から始めます。これを<code>i = 3</code>まで続けるので、（3）の処理は3×4＝12回実行され、積を表にすると次のようになります。</p>
+                <div class="table-wrap trace-table-wrap"><table class="lecture-table trace-table"><thead><tr><th scope="col"><code>i</code>＼<code>j</code></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><th scope="row">1</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th scope="row">2</th><td>2</td><td>4</td><td>6</td><td>8</td></tr><tr><th scope="row">3</th><td>3</td><td>6</td><td>9</td><td>12</td></tr></tbody></table></div>
               </div>
             </details>
           </div>
@@ -121,6 +115,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/LectureNote/programming.html"},{"@type":"ListItem","position":4,"name":"回数を決めた反復","item":"https://mei-chan-nel.com/LectureNote/programming-for.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=53"></script>
+  <script type="module" src="./lecture.js?v=54"></script>
 </body>
 </html>

@@ -77,12 +77,17 @@ export function createLectureTools() {
   };
   reduceMotion.addEventListener?.("change", onMotionChange);
   let mountFigure;
+  let programRunner;
   return {
     mount(element) {
       element.querySelectorAll("video.lecture-animation").forEach(mountAnimation);
       element.querySelectorAll(".raster-figure:has(img):not(:has(video))").forEach((figure) => {
         mountFigure ??= createFigureLightbox();
         mountFigure(figure);
+      });
+      element.querySelectorAll("[data-program-run]").forEach((link) => {
+        programRunner ??= createProgramTraceDialog();
+        programRunner.bind(link);
       });
       if (window.StudyAtlasScrollHints?.init) {
         element.querySelectorAll(".table-wrap, .formula").forEach((node) => {
@@ -105,6 +110,7 @@ export function createLectureTools() {
       mediaObserver?.disconnect();
       pauseAnimations();
       animations.clear();
+      programRunner?.dispose();
     },
   };
 
@@ -438,5 +444,120 @@ function createFigureLightbox() {
     media.replaceWith(trigger);
     trigger.appendChild(media);
     trigger.addEventListener("click", () => openLightbox(trigger, image, caption ? caption.textContent.trim() : image.alt));
+  };
+}
+
+function createProgramTraceDialog() {
+  const dialog = document.createElement("dialog");
+  dialog.className = "lecture-trace-dialog";
+  dialog.setAttribute("aria-labelledby", "lecture-trace-dialog-title");
+  dialog.innerHTML = `
+    <div class="lecture-trace-dialog__header">
+      <h2 id="lecture-trace-dialog-title" class="lecture-trace-dialog__title"></h2>
+      <div class="lecture-trace-dialog__actions">
+        <a class="lecture-trace-dialog__edit" href="../program-trace/studio/" target="_top">Studioで編集 <span aria-hidden="true">↗</span></a>
+        <button class="lecture-trace-dialog__close" type="button" aria-label="閉じる">× 閉じる</button>
+      </div>
+    </div>
+    <div class="lecture-trace-dialog__body">
+      <p class="lecture-trace-dialog__loading" role="status">実行画面を読み込んでいます…</p>
+      <iframe class="lecture-trace-dialog__frame" title="プログラムトレース実行画面"></iframe>
+    </div>`;
+  document.body.appendChild(dialog);
+
+  const titleNode = dialog.querySelector(".lecture-trace-dialog__title");
+  const editLink = dialog.querySelector(".lecture-trace-dialog__edit");
+  const closeButton = dialog.querySelector(".lecture-trace-dialog__close");
+  const loading = dialog.querySelector(".lecture-trace-dialog__loading");
+  const frame = dialog.querySelector(".lecture-trace-dialog__frame");
+
+  let lastTrigger = null;
+  let loadFallbackTimer = null;
+
+  function clearLoadingTimer() {
+    if (loadFallbackTimer !== null) {
+      window.clearTimeout(loadFallbackTimer);
+      loadFallbackTimer = null;
+    }
+  }
+
+  function closeDialog() {
+    clearLoadingTimer();
+    if (frame.getAttribute("src") !== "about:blank") frame.src = "about:blank";
+    loading.hidden = false;
+    if (dialog.open) dialog.close();
+  }
+
+  function openDialog(link) {
+    const rawUrl = new URL(link.href, location.href);
+    const embedUrl = new URL(rawUrl.href);
+    embedUrl.searchParams.set("embed", "1");
+    const editUrl = new URL(rawUrl.href);
+    editUrl.searchParams.set("edit", "1");
+
+    const title =
+      link.dataset.programTitle ||
+      link.closest(".lecture-program")?.querySelector(".lecture-program__title")?.textContent?.trim() ||
+      "プログラムを実行";
+
+    clearLoadingTimer();
+    loading.hidden = false;
+    titleNode.textContent = title;
+    editLink.href = editUrl.href;
+    frame.src = embedUrl.href;
+    lastTrigger = link;
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function onMessage(event) {
+    if (event.origin !== location.origin || event.source !== frame.contentWindow || !dialog.open) return;
+    if (event.data?.type === "study-atlas-embed-ready") {
+      clearLoadingTimer();
+      loading.hidden = true;
+    } else if (event.data?.type === "study-atlas-close-embed") {
+      closeDialog();
+    }
+  }
+
+  window.addEventListener("message", onMessage);
+
+  frame.addEventListener("load", () => {
+    if (!dialog.open || frame.getAttribute("src") === "about:blank") return;
+    clearLoadingTimer();
+    loadFallbackTimer = window.setTimeout(() => {
+      loading.hidden = true;
+    }, 600);
+  });
+
+  closeButton.addEventListener("click", closeDialog);
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) closeDialog();
+  });
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeDialog();
+  });
+  dialog.addEventListener("close", () => {
+    clearLoadingTimer();
+    if (frame.getAttribute("src") !== "about:blank") frame.src = "about:blank";
+    loading.hidden = false;
+    lastTrigger?.focus({ preventScroll: true });
+  });
+
+  return {
+    bind(link) {
+      if (link.dataset.traceBound) return;
+      link.dataset.traceBound = "1";
+      link.addEventListener("click", (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openDialog(link);
+      });
+    },
+    dispose() {
+      closeDialog();
+      window.removeEventListener("message", onMessage);
+      dialog.remove();
+    },
   };
 }

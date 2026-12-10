@@ -23,7 +23,7 @@
   <title>配列：プログラミング｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/programming-data-structures.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=45">
+  <link rel="stylesheet" href="./lecture-note.css?v=46">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
   <script src="../assets/manual-ads.js?v=2026120101" defer></script>
@@ -76,21 +76,17 @@
               </header>
 <!-- lecture-body:start -->
           <div class="section-body">
-            <pre class="code-block common-test-code">（1）Scores = [72, 85, 91, 68]
-（2）表示する(Scores[0])
-（3）Scores[3] = 70</pre>
+            <figure class="lecture-program" data-lecture-program="array-scores"><div class="lecture-program__bar"><figcaption class="lecture-program__title">一次元配列の参照と更新</figcaption><a class="lecture-program__run" href="../program-trace/studio/share.html#v2.d.eJyLVnqyo-HZmoVPW5tftvY-7Zj-uHHd0_6m563LHzeueDZ7y7NpG5R0oqMNdZSCk_OLUouVdKINdcyNdCxMdSwNdcwsYmN1oo3AyACuJFbHACRsqBMN12Qcq2NuEIuuLjY2FgCSfjEB" data-program-run data-program-title="一次元配列の参照と更新"><span aria-hidden="true">▶</span> 実行する</a></div><ol class="lecture-program__lines" aria-label="一次元配列の参照と更新のプログラム"><li class="lecture-program__line"><span class="lecture-program__number">（1）</span><code class="lecture-program__code"><span class="token-variable">Scores</span> = [<span class="token-number">72</span>, <span class="token-number">85</span>, <span class="token-number">91</span>, <span class="token-number">68</span>]</code></li><li class="lecture-program__line"><span class="lecture-program__number">（2）</span><code class="lecture-program__code"><span class="token-keyword">表示する</span>(<span class="token-variable">Scores</span>[<span class="token-number">0</span>])</code></li><li class="lecture-program__line"><span class="lecture-program__number">（3）</span><code class="lecture-program__code"><span class="token-variable">Scores</span>[<span class="token-number">3</span>] = <span class="token-number">70</span></code></li><li class="lecture-program__line"><span class="lecture-program__number">（4）</span><code class="lecture-program__code"><span class="token-keyword">表示する</span>(<span class="token-variable">Scores</span>)</code></li></ol></figure>
             <p><span class="lecture-emphasis" data-term-tags="配列・リスト"><span id="keyword-programming-array">配列</span></span>は複数の値を順番にまとめたものです。配列の先頭の要素の<span id="keyword-programming-index">添字</span>は、特に説明がなければ0です。4個の要素の添字は0、1、2、3です。</p>
-            <div class="table-wrap"><table class="lecture-table"><thead><tr><th>表し方</th><th>例</th><th>読み方</th></tr></thead><tbody><tr><td>一次元配列</td><td><code>Scores[2]</code></td><td>添字2、つまり3番目の要素</td></tr><tr><td>二次元配列</td><td><code>Data[1,3]</code></td><td>二つの添字で位置を指定</td></tr></tbody></table></div>
+            <div class="table-wrap"><table class="lecture-table"><thead><tr><th>表し方</th><th>例</th><th>読み方</th></tr></thead><tbody><tr><td>一次元配列</td><td><code>Scores[2]</code></td><td>添字2、つまり3番目の要素</td></tr><tr><td>二次元配列</td><td><code>Data[1, 3]</code></td><td>二つの添字で位置を指定</td></tr></tbody></table></div>
             <div class="key-point"><strong>要素と添字を混同しない</strong><p><code>Scores[2]</code>の2は位置を表す添字で、この例では要素91です。</p></div>
             <details class="deep-dive">
               <summary><span class="deep-dive-label">さらに詳しく：</span>二次元配列は行と列の順番</summary>
               <div class="deep-dive-body">
-                <p>「プログラミング・変数・配列」のQUESTION 020のように、二次元配列を表として読む問題では、添字を<code>[行, 列]</code>の順に確認します。</p>
+                <p>二次元配列を表として読む問題では、添字を<code>[行, 列]</code>の順に確認します。</p>
                 <div class="table-wrap"><table class="lecture-table"><thead><tr><th>行＼列</th><th>0（名前）</th><th>1（年齢）</th><th>2（性別）</th></tr></thead><tbody><tr><th>0</th><td>田中</td><td>25</td><td>男性</td></tr><tr><th>1</th><td>山田</td><td>30</td><td>女性</td></tr><tr><th>2</th><td>鈴木</td><td>23</td><td>女性</td></tr><tr><th>3</th><td>佐藤</td><td>44</td><td>男性</td></tr></tbody></table></div>
-                <pre class="code-block common-test-code">（1）表示する(Kaiin[0, 0], "さんは", Kaiin[0, 1], "歳の", Kaiin[0, 2], "です。")
-（2）表示する(Kaiin[1, 0], "さんは", Kaiin[1, 1], "歳の", Kaiin[1, 2], "です。")
-（3）表示する(Kaiin[2, 0], "さんは", Kaiin[2, 1], "歳の", Kaiin[2, 2], "です。")</pre>
-                <p>最初の添字が行、次の添字が列です。<code>Kaiin[1, 0]</code>は2行目・名前列なので「山田」、<code>Kaiin[0, 1]</code>は1行目・年齢列なので25を表します。行と列を逆にすると別のデータを参照するため、問題文の表と添字の順番を対応させます。</p>
+                <figure class="lecture-program" data-lecture-program="array-kaiin"><div class="lecture-program__bar"><figcaption class="lecture-program__title">二次元配列から行と列を指定して表示する</figcaption><a class="lecture-program__run" href="../program-trace/studio/share.html#v2.d.eJxlj81Kw0AUhV_lMisLEdIflz6BjzCThcts8gy9o8XWRpCaEhpcGIlNEFtTWlCLPw9zM5N05SvIpCIt7u7h45x7DmfF2tdPseqdbXpXqh8SDkkOqtgnzIyUI-1fqHlEGBJOqzgrkzXhhOSQWezk1HU9OAbOBSuDvHidCWZB68gCo190NxXMsYALphaLMsgNbduGqoflDt30V_o2q73t_7T4uK7CxNBOZy_ZEZ4LJEdgw7Y2VFMsV3d6nB_U1RpwCE0g_CRM6yMiTNR9SPK83vNI6JMclG85ycvqKyCcfL9HwgPYHbrN4q4FtmP-E45J3hA-m0p_rFkzPVsSzvdA69eUmrSuFKzBnB8x57ce" data-program-run data-program-title="二次元配列から行と列を指定して表示する"><span aria-hidden="true">▶</span> 実行する</a></div><ol class="lecture-program__lines" aria-label="二次元配列から行と列を指定して表示するのプログラム"><li class="lecture-program__line"><span class="lecture-program__number">（1）</span><code class="lecture-program__code"><span class="token-variable">Kaiin</span> = [[<span class="token-string">&quot;田中&quot;</span>, <span class="token-number">25</span>, <span class="token-string">&quot;男性&quot;</span>], [<span class="token-string">&quot;山田&quot;</span>, <span class="token-number">30</span>, <span class="token-string">&quot;女性&quot;</span>], [<span class="token-string">&quot;鈴木&quot;</span>, <span class="token-number">23</span>, <span class="token-string">&quot;女性&quot;</span>], [<span class="token-string">&quot;佐藤&quot;</span>, <span class="token-number">44</span>, <span class="token-string">&quot;男性&quot;</span>]]</code></li><li class="lecture-program__line"><span class="lecture-program__number">（2）</span><code class="lecture-program__code"><span class="token-variable">i</span> を <span class="token-number">0</span> から <span class="token-keyword">要素数</span>(<span class="token-variable">Kaiin</span>) - <span class="token-number">1</span> まで <span class="token-number">1</span> <span class="token-keyword">ずつ増やしながら</span><span class="token-keyword">繰り返す</span>：</code></li><li class="lecture-program__line"><span class="lecture-program__number">（3）</span><code class="lecture-program__code"><span class="token-branch">⎿ </span><span class="token-keyword">表示する</span>(<span class="token-variable">Kaiin</span>[<span class="token-variable">i</span>, <span class="token-number">0</span>], <span class="token-string">&quot;さんは&quot;</span>, <span class="token-variable">Kaiin</span>[<span class="token-variable">i</span>, <span class="token-number">1</span>], <span class="token-string">&quot;歳の&quot;</span>, <span class="token-variable">Kaiin</span>[<span class="token-variable">i</span>, <span class="token-number">2</span>], <span class="token-string">&quot;です。&quot;</span>)</code></li></ol></figure>
+                <p>最初の添字が行、次の添字が列です。<code>要素数(Kaiin)</code>は行数4を返すため、反復では<code>i</code>が0から3まで動き、4人分を順に表示します。例えば<code>Kaiin[1, 0]</code>は2行目・名前列なので「山田」、<code>Kaiin[0, 1]</code>は1行目・年齢列なので25を表します。行と列を逆にすると別のデータを参照するため、表と添字の順番を対応させます。</p>
               </div>
             </details>
           </div>
@@ -117,6 +113,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/LectureNote/programming.html"},{"@type":"ListItem","position":4,"name":"配列","item":"https://mei-chan-nel.com/LectureNote/programming-data-structures.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=53"></script>
+  <script type="module" src="./lecture.js?v=54"></script>
 </body>
 </html>
