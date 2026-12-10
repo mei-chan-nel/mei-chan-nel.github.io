@@ -1,7 +1,7 @@
 import { contents as labs } from "../lab/catalog.mjs";
 import { lectureLabs, statisticsLabTitles, termLabs, termLectures } from "./reading-links.js";
 
-export function createReadingSelection({ registry, fields, nextTerm, linkTerms }) {
+export function createReadingSelection({ registry, fields, nextTerm, linkTerms, selectLectureTerm }) {
   const terms = new Map(Object.entries(registry).map(([key, { url }]) =>
     [key, { kind: "term", key, label: key, url: new URL(url, location.origin).href }]));
   const pathKey = (url) => url.pathname.replace(/\/index\.html$/, "/");
@@ -52,7 +52,7 @@ export function createReadingSelection({ registry, fields, nextTerm, linkTerms }
         if (term) links.add(term);
       }
       const guides = [...links];
-      const guide = guides[Math.floor(Math.random() * guides.length)];
+      const guide = selectLectureTerm ? selectLectureTerm(guides) : guides[Math.floor(Math.random() * guides.length)];
       const relatedLab = lab(lectureLabs[candidate.key]);
       return { lab: relatedLab, alternatives: [guide, relatedLab] };
     },

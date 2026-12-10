@@ -1,13 +1,13 @@
 import "./term-guides.js";
-import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js";
-import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026120301";
-import { createReadingSelection } from "./reading-selection.js?v=2026120204";
-import { createReaderCourse } from "./reader-course.js?v=2026120212";
+import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026121001";
+import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121001";
+import { createReadingSelection } from "./reading-selection.js?v=2026121001";
+import { createReaderCourse } from "./reader-course.js?v=2026121001";
 import { mountReaderLab } from "./reader-lab.js?v=2026120211";
 import { createTermTools } from "./term-reading.js?v=2026120210";
 
 const TERM_STYLE = "./term-page.css?v=2026120212";
-const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=43";
+const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=44";
 const TERM = "[data-term-article]";
 const LECTURE = "[data-lecture-unit]";
 const INDEX = {
@@ -90,25 +90,13 @@ export async function startAtlasReading({
   const registry = window.StudyAtlasTermGuides;
   if (!stream || !registry) return false;
 
-  loadStyle("./atlas-reader.css?v=2026120212");
+  loadStyle("./atlas-reader.css?v=2026121001");
   const entryUrl = new URL(location.href);
   if (!fields) {
     fields = await fetchReadingResource(new URL("../LectureNote/sections.json", import.meta.url), {
       format: "json", timeout: 2500,
     }).catch(() => ({}));
   }
-  let termTools;
-  let lectureTools;
-  let reader;
-  const mountedLabs = new Map();
-  const selection = createReadingSelection({
-    registry, fields: fields ?? {},
-    nextTerm: (point, byTag, activeTag) => termTools.next(point, byTag, activeTag),
-    linkTerms: addTermLinks,
-  });
-  const first = type === "term" ? selection.terms.get(tag) : selection.lectures.get(element.dataset.lectureUnit);
-  if (!first) return false;
-
   if (!model) {
     model = window.StudyAtlasTerms;
     storage = {
@@ -117,6 +105,41 @@ export async function startAtlasReading({
     };
     store = model.createStore(storage);
   }
+
+  let termScores = null;
+  if (model && storage && model.hasWrongHistory?.(model.loadLearning?.(storage))) {
+    void fetchReadingResource(new URL("../data/term-question-tags.json", import.meta.url), {
+      format: "json", timeout: 2500,
+    }).then((questionTags) => {
+      if (questionTags && typeof questionTags === "object") {
+        termScores = model.recommendationScores(model.loadLearning(storage), questionTags);
+      }
+    }).catch(() => {});
+  }
+
+  let termTools;
+  let lectureTools;
+  let reader;
+  const mountedLabs = new Map();
+  const selection = createReadingSelection({
+    registry, fields: fields ?? {},
+    nextTerm: (point, byTag, activeTag) => termTools.next(point, byTag, activeTag),
+    linkTerms: addTermLinks,
+    selectLectureTerm(guides) {
+      if (!guides.length) return undefined;
+      const states = store?.read?.() ?? {};
+      const unread = guides.filter((item) => !states[item.key]?.read);
+      let pool = unread.length ? unread : guides;
+      if (termScores) {
+        let best = 0;
+        for (const item of pool) best = Math.max(best, termScores.get(item.key) || 0);
+        if (best > 0) pool = pool.filter((item) => (termScores.get(item.key) || 0) >= best - 1e-9);
+      }
+      return pool[Math.floor(Math.random() * pool.length)];
+    },
+  });
+  const first = type === "term" ? selection.terms.get(tag) : selection.lectures.get(element.dataset.lectureUnit);
+  if (!first) return false;
 
   preserveDocumentLinks(entryUrl);
   const firstArticle = { ...first, canonicalUrl: first.url, url: entryUrl.href, title: document.title, element };
@@ -136,6 +159,18 @@ export async function startAtlasReading({
     stream, fields, sidebar,
     follow: (key) => reader?.followMounted("lecture", key),
   }) : null;
+
+  const streamEvents = new AbortController();
+  stream.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest("a.lecture-term-link[data-lecture-term-tag]");
+    const unit = link?.closest(LECTURE);
+    if (!link || !unit) return;
+    const candidate = selection.terms.get(link.dataset.lectureTermTag);
+    if (!candidate) return;
+    event.preventDefault();
+    void reader?.openInlineTerm(unit, candidate, link);
+  }, { signal: streamEvents.signal });
 
   function mount(article) {
     if (article.kind === "term") {
@@ -186,6 +221,7 @@ export async function startAtlasReading({
       onScroll?.();
     },
     onDispose() {
+      streamEvents.abort();
       course?.dispose();
       for (const dispose of mountedLabs.values()) dispose();
       mountedLabs.clear();
