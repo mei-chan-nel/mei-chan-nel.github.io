@@ -102,6 +102,29 @@ test("all 19 lecture programs execute cleanly to expected outputs and variable s
   }
 });
 
+test("branch-logic covers both-positive, either-negative, and zero-with-nonnegative branches", () => {
+  const base = LECTURE_PROGRAMS_BY_ID.get("branch-logic");
+  assert.ok(base);
+  const cases = [
+    [8, 3, "xもyも正"],
+    [-2, 3, "xまたはyが負"],
+    [0, -3, "xまたはyが負"],
+    [-1, -5, "xまたはyが負"],
+    [0, 3, "どちらも0以上で、xまたはyが0"],
+    [5, 0, "どちらも0以上で、xまたはyが0"],
+    [0, 0, "どちらも0以上で、xまたはyが0"],
+  ];
+  for (const [x, y, expectedOutput] of cases) {
+    const variant = {
+      ...base,
+      source: base.source.replace("x = 8", `x = ${x}`).replace("y = 3", `y = ${y}`),
+    };
+    const { state, finalized } = executeProgram(variant);
+    assert.equal(finalized.error, undefined);
+    assert.deepEqual(state.output, [expectedOutput], `x=${x}, y=${y}`);
+  }
+});
+
 test("LectureNote/programming-*.html cards stay synchronized with build_lecture_programs.mjs and audit fixes", async () => {
   const result = await runBuild({ checkOnly: true });
   assert.equal(result.checkedCount, 19);

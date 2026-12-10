@@ -34,10 +34,11 @@ export const LECTURE_PROGRAMS = [
       "x = 2",
       "y = x + 3",
       "x = y * 2",
+      '表示する("xは", x, "、yは", y)',
     ].join("\n"),
     settings: { indexBase: 0, inputs: {} },
     cases: [
-      { inputs: [], outputs: [], variables: { x: 10, y: 5 } },
+      { inputs: [], outputs: ["xは10、yは5"], variables: { x: 10, y: 5 } },
     ],
   },
   {
@@ -104,10 +105,10 @@ export const LECTURE_PROGRAMS = [
       "y = 3",
       "もし x > 0 and y > 0 ならば：",
       '  表示する("xもyも正")',
-      "そうでなくもし x == 0 or y == 0 ならば：",
-      '  表示する("xまたはyが0")',
+      "そうでなくもし x < 0 or y < 0 ならば：",
+      '  表示する("xまたはyが負")',
       "そうでなければ：",
-      '  表示する("少なくとも一方が負（0は含まない）")',
+      '  表示する("どちらも0以上で、xまたはyが0")',
     ].join("\n"),
     settings: { indexBase: 0, inputs: {} },
     cases: [

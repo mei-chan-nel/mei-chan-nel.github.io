@@ -76,10 +76,10 @@
               </header>
 <!-- lecture-body:start -->
           <div class="section-body">
-            <p>大学入学共通テスト「情報Ⅰ」では、学校ごとに学ぶプログラミング言語が異なることを踏まえ、問題中で<span class="lecture-emphasis"><span id="keyword-programming-common-test-notation">共通テスト用プログラム表記</span></span>を使います。特定の実装言語に依存せず処理の考え方を示す<span class="lecture-emphasis">擬似言語（擬似コード）</span>であり、問題文の説明と照らしながら処理を読むための共通表記です。</p>
+            <p>大学入学共通テスト「情報Ⅰ」では、学校によって学ぶプログラミング言語が異なるため、問題の中で<span class="lecture-emphasis"><span id="keyword-programming-common-test-notation">共通テスト用プログラム表記</span></span>を使います。特定の言語にとらわれずに処理の流れを表す<span class="lecture-emphasis">擬似言語（擬似コード）</span>で、問題文の説明と合わせて読み進めます。</p>
             <div class="table-wrap"><table class="lecture-table common-notation-table"><thead><tr><th>項目</th><th>表記と例</th><th>読むときの要点</th></tr></thead><tbody><tr><td>変数</td><td><code>kosu</code>、<code>kingaku_goukei</code></td><td>英字で始まる英数字と「_」の並び</td></tr><tr><td>配列変数</td><td><code>Tokuten[3]</code>、<code>Data[2, 4]</code></td><td>配列名の先頭は大文字。特に説明がなければ添字は0から始まる</td></tr><tr><td>文字列</td><td><code>moji = "情報Ⅰ"</code><br><code>message = "情報" + "Ⅰ"</code></td><td>ダブルクォーテーションで囲み、<code>+</code>で連結</td></tr><tr><td>代入</td><td><code>kosu = 3</code><br><code>nyuryoku = 【外部からの入力】</code></td><td>右辺の値を左辺の変数に代入する</td></tr><tr><td>算術演算</td><td><code>+　-　*　/　÷　%　**</code></td><td><code>÷</code>は整数の商、<code>%</code>は余り、<code>**</code>はべき乗</td></tr><tr><td>比較演算</td><td><code>==　!=　&gt;　&lt;　&gt;=　&lt;=</code></td><td><code>==</code>は等しいとき真、<code>!=</code>は等しくないとき真、<code>&gt;=</code>は≧、<code>&lt;=</code>は≦</td></tr><tr><td>論理演算</td><td><code>and　or　not</code></td><td>条件を組み合わせる／否定する</td></tr><tr><td>関数</td><td><code>kazu = 要素数(Data)</code><br><code>表示する("データの要素数は", kazu, "です")</code></td><td>「表示する」以外は、基本的に問題文中で働きが説明される</td></tr><tr><td>コメント</td><td><code>atai = 乱数() # 0以上1未満</code></td><td>1行内の<code>#</code>以降は処理の対象にならない</td></tr></tbody></table></div>
-            <div class="warning"><strong>問題文の説明を優先する</strong><p>配列の添字、関数の働き、繰返しの端などは、問題文の指定に沿って読みます。特に、添字は1から始まることがあるので注意します。</p></div>
-            <div class="key-point"><strong>縦線の記号は、処理の範囲を示す</strong><p><code>｜</code>は次の行も同じ分岐・反復の中、<code>⎿</code>はそのまとまりの最後の行であることを示します。行頭の（1）（2）などは参照用の行番号です。</p></div>
+            <div class="warning"><strong>問題文の説明を優先する</strong><p>配列の添字の始まりや関数の働き、繰り返しの範囲などは、問題文の指定を優先して読みます。特に、配列の添字は0ではなく1から始まる問題もあるので注意しましょう。</p></div>
+            <div class="key-point"><strong>縦線の記号は、処理の範囲を示す</strong><p><code>｜</code>は次の行も同じ分岐・反復の中、<code>⎿</code>はそのまとまりの最後の行であることを示します。行頭の（1）（2）などは行番号です。</p></div>
           </div>
 <!-- lecture-body:end -->
               <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
