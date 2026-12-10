@@ -258,8 +258,8 @@ dialog form { padding: 30px; }
 .plot-end { fill: var(--coral); }
 .workspace-probe { position: absolute; top: 0; left: 0; z-index: -1; visibility: hidden; pointer-events: none; }
 .button-short-label, .more-button, .step-summary-bar, .panel-switcher { display: none; }
-.button-stop:not(:disabled) { color: var(--coral-strong); border-color: #d7a899; background: var(--coral-pale); }
-.button-stop:not(:disabled):hover { border-color: var(--coral-strong); background: #f8ddd3; }
+.button-stop:not(:disabled) { color: var(--ink); border-color: #8ca3ad; background: #edf2f4; }
+.button-stop:not(:disabled):hover { color: var(--ink); border-color: #6b8590; background: #e2ebee; }
 .button-auto .play-icon { font-size: .82rem; line-height: 1; letter-spacing: -.08em; }
 .button-auto.is-running[data-speed-tier="2"] { background: #dcece0; border-color: var(--mint); }
 .button-auto.is-running[data-speed-tier="3"] { background: #cce4d3; border-color: #1a584a; color: #124036; }
@@ -573,7 +573,8 @@ html.trace-compact .trace-shell { width: calc(100% - 12px); padding-bottom: 16px
 #runner-view.is-compact-layout .button-short-label { display: inline; }
 #runner-view.is-compact-layout #previous-button { order: 1; flex: 0 0 52px; min-height: 44px; padding: 0 4px; font-size: .74rem; gap: 3px; }
 #runner-view.is-compact-layout #next-button { order: 2; flex: 1 1 0; min-height: 44px; padding: 0 10px; font-size: .86rem; gap: 5px; }
-#runner-view.is-compact-layout #next-button.is-stop-mode { background: var(--coral-strong); border-color: var(--coral-strong); color: var(--white); }
+#runner-view.is-compact-layout #next-button.is-stop-mode { background: #edf2f4; border-color: #8ca3ad; color: var(--ink); }
+#runner-view.is-compact-layout #next-button.is-stop-mode:hover:not(:disabled) { background: #e2ebee; border-color: #6b8590; color: var(--ink); }
 #runner-view.is-compact-layout #play-button { order: 3; flex: 0 0 88px; min-height: 44px; padding: 0 6px; font-size: .74rem; gap: 4px; }
 #runner-view.is-compact-layout #reset-button { order: 4; flex: 0 0 44px; min-height: 44px; padding: 0; }
 #runner-view.is-compact-layout #more-button { order: 5; display: inline-flex; flex: 0 0 44px; min-height: 44px; padding: 0; font-size: 1.2rem; }
