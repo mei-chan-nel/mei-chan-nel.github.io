@@ -15,7 +15,7 @@ async function loadVideos() {
   try {
     const [{ VIDEO_PROGRAMS, defaultParameters, sourceLines }, { cardMarkup }] = await Promise.all([
       import("./examples.js?v=20261003-perf"),
-      import("./card-renderer.js?v=20261003-perf"),
+      import("./card-renderer.js?v=20261210-mobile2"),
     ]);
     grid.innerHTML = VIDEO_PROGRAMS.map(entry => cardMarkup(entry, sourceLines(entry, defaultParameters(entry)))).join("");
     loaded = true;

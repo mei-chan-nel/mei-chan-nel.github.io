@@ -35,8 +35,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="../../assets/site.css?v=2026110906">
-  <link rel="stylesheet" href="./trace-base.css?v=20261210-mobile">
-  <link rel="stylesheet" href="./studio.css?v=20261210-mobile">
+  <link rel="stylesheet" href="./trace-base.css?v=20261210-mobile2">
+  <link rel="stylesheet" href="./studio.css?v=20261210-mobile2">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
   <script src="../../assets/manual-ads.js?v=2026080901" defer></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"プログラムトレース Studio","url":"https://mei-chan-nel.com/program-trace/studio/guide.html","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"情報Ⅰ Study Atlas","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"プログラムトレース","item":"https://mei-chan-nel.com/program-trace/"},{"@type":"ListItem","position":3,"name":"Studio","item":"https://mei-chan-nel.com/program-trace/studio/guide.html"}]}]</script>
@@ -77,7 +77,7 @@
     <h2>再帰を試す</h2><p>「返す値」の式で自分自身の関数を呼び出すこともできます。必ず、呼び出しを止めて値を返す条件を用意してください。引数と変数は呼び出しごとに独立します。再帰は32段まで、実行全体は10,000ステップまでです。「←前へ」では関数の呼び出し状態も戻ります。</p><p><a href="./examples/fibonacci.studio.json" download="fibonacci.studio.json">フィボナッチ数列のJSON</a>を保存し、Studioの「ファイルから読込」で開くと、再帰で最初の10項を求めるプログラムを試せます。メインの下の関数ブロックで、条件分岐と2か所の再帰呼び出しを確認できます。</p>
     <h2>1ステップ戻る</h2><p>実行の「←前へ」で、直前のステップへ戻ります。変数・配列・出力・繰り返し・関数の呼び出し状態も戻ります。自動実行中に押すと停止して戻り、実行前まで戻るとボタンは無効になります。外部入力の行を戻して再実行すると、入力をやり直せます。</p>
     <h2>外部入力と乱数</h2><p>代入の右辺で「外部からの入力」を選び、形式・範囲などを設定します。数値・文字列・一次元配列・二次元配列に対応します。その行を実行すると入力ダイアログが開きます。</p><p>右辺の「乱数()」で範囲と整数／実数を指定できます。整数は範囲の両端を含み、実数は最大値を含みません。「式に入れる」で確定します。「最初から」では同じ乱数の流れを再現します。「前へ」で戻った場合も、同じ乱数を再現します。</p>
-    <h2>1行ずつ実行する</h2><p>右側の「実行画面へ」で実行画面に切り替わります。「次へ」で実行した行が緑になり、その結果が変数と出力に反映されます。「プログラムを編集」で編集画面へ戻れます。変数を使う前に値を設定してください。内側が空の分岐や繰り返しは、処理を追加してから実行します。</p>
+    <h2>実行する</h2><p>右側の「実行画面へ」で実行画面に切り替わります。「次へ」で実行した行が緑になり、その結果が変数と出力に反映されます。「プログラムを編集」で編集画面へ戻れます。変数を使う前に値を設定してください。内側が空の分岐や繰り返しは、処理を追加してから実行します。</p>
     <h2>保存と共有</h2><p>下書きはこのブラウザに自動保存します。「ブラウザ内に保存」で名前をつけて残し、「ブラウザ内から読込」で選べます。「ファイルに書出」ではファイル名を指定してJSONファイルを保存し、「ファイルから読込」で開けます。「新規作成」の前に未保存の変更がある場合は、保存するか選びます。自作関数・引数・「返す」も同じJSON形式に保存し、以前のファイルも読み込めます。読み込むと関数は専用ブロックに戻ります。保存の途中でキャンセルしても元のプログラムを保持します。ブラウザのデータを削除するとブラウザ内の保存は消えます。作成途中のプログラムも保存できます。実行途中の値や「前へ」で戻る履歴はファイルに含みません。画面下の「ファイルの仕様」に、読み込めるJSONと本文の表記を掲載しています。</p><p>「URLで共有」はプログラムと設定をURLにまとめます。受け取った人が編集しても、あなたの保存には影響しません。長いURLがうまく送れない場合は書き出したファイルを共有できます。読み込んだプログラムは自動実行されません。</p>
     <h2>上限とエラー</h2><p>500行・50KB、1回の実行は10,000ステップまでです。配列は1つあたり1,000要素（セル）・全体で5,000要素、出力は1,000回までです。範囲外の添字・未代入の変数・0での除算などは該当する行を示して停止します。設定を変更して実行し直せます。</p>
   </article>

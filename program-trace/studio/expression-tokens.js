@@ -1,4 +1,4 @@
-import { expressionText, parseExpression } from './expressions.js?v=20261210-mobile';
+import { expressionText, parseExpression } from './expressions.js?v=20261210-mobile2';
 import { StudioError } from './errors.js';
 export const valueToken = (expr) => ({ text: expressionText(expr), expr: structuredClone(expr) });
 export function expressionTokens(expr) {

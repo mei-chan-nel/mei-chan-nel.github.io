@@ -268,7 +268,7 @@ def video_controls(number: int, videos: list[dict[str, str]], section_id: str) -
         trace = ''
         if index == 1 and number in trace_programs():
             href = f"../program-trace/run.html?from={section_id}#{trace_programs()[number]}"
-            trace = f'<a class="program-trace-link" href="{e(href)}">1行ずつ実行する</a>'
+            trace = f'<a class="program-trace-link" href="{e(href)}">実行する</a>'
             flow_href = f"../lab/flowchart/?from={section_id}&question={trace_programs()[number]}#run"
             trace += f'\n              <a class="program-flowchart-link program-trace-link" href="{e(flow_href)}">フローチャートで表示する</a>'
         controls.append(

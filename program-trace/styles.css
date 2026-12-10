@@ -390,6 +390,8 @@ dialog form { padding: 30px; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+.workspace-splitter { display: none; }
+
 /* 要点ミニ帯の共通見た目（コンパクト時は常時、PCでは解説折りたたみ時のみ表示） */
 .step-summary-badge {
   flex: 0 0 auto; padding: 1px 7px; border-radius: 99px;
@@ -404,7 +406,6 @@ dialog form { padding: 30px; }
 .step-summary-bar[data-tone="input"] .step-summary-badge { background: #f6eedf; color: var(--amber); }
 .step-summary-bar[data-tone="step"] .step-summary-badge { background: var(--mint-pale); color: var(--mint); }
 .step-summary-text { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
-.step-summary-steps { flex: 0 0 auto; color: var(--muted); font-size: .62rem; font-variant-numeric: tabular-nums; }
 .step-summary-bar:hover { background: var(--atlas-soft); }
 
 /* コンパクトモード（スマホ縦・横）：通常画面のまま1画面に収め、強制回転を行わない。 */
@@ -441,7 +442,7 @@ html.trace-compact .trace-shell { width: calc(100% - 12px); padding-bottom: 16px
 }
 #runner-view.is-compact-layout .program-variants .button { min-height: 32px; padding: 4px 10px; font-size: .68rem; }
 #runner-view.is-compact-layout .workspace-grid {
-  flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+  flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0;
 }
 #runner-view.is-compact-layout .program-panel {
   flex: 1 1 0; min-height: 108px; position: static;
@@ -463,10 +464,32 @@ html.trace-compact .trace-shell { width: calc(100% - 12px); padding-bottom: 16px
   padding: 4px 9px; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 9px 9px;
   background: var(--paper); text-align: left; font-size: .7rem;
 }
+#runner-view.is-compact-layout .workspace-splitter {
+  display: flex; flex: 0 0 18px; align-items: center; justify-content: center;
+  cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+#runner-view.is-compact-layout .workspace-splitter::after {
+  content: ""; width: 44px; height: 4px; border-radius: 99px;
+  background: #b8c6cc; transition: background .15s ease, width .15s ease;
+}
+#runner-view.is-compact-layout .workspace-splitter:hover::after,
+#runner-view.is-compact-layout .workspace-splitter:focus-visible::after,
+#runner-view.is-compact-layout .workspace-splitter.is-dragging::after {
+  background: var(--mint); width: 56px;
+}
+#runner-view.is-compact-layout .workspace-splitter:focus-visible {
+  outline: 2px solid var(--mint); outline-offset: -2px; border-radius: 6px;
+}
+#runner-view.is-compact-layout .workspace-splitter[hidden],
+#runner-view.is-compact-layout .workspace-grid[data-mobile-panel="none"] .workspace-splitter { display: none; }
 #runner-view.is-compact-layout .result-column {
-  flex: 0 1 auto; min-height: 0; max-height: 48%;
+  flex: 0 0 var(--mobile-result-height, 44%); height: var(--mobile-result-height, 44%);
+  min-height: 110px; max-height: calc(100% - 126px);
   display: flex; flex-direction: column; gap: 0;
   border: 1px solid var(--line); border-radius: 10px; background: var(--white); overflow: hidden;
+}
+#runner-view.is-compact-layout .workspace-grid[data-mobile-panel="none"] .result-column {
+  flex: 0 0 auto; height: auto; min-height: 0; max-height: none; margin-top: 6px;
 }
 #runner-view.is-compact-layout .panel-switcher {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex: 0 0 auto;
@@ -489,7 +512,7 @@ html.trace-compact .trace-shell { width: calc(100% - 12px); padding-bottom: 16px
 #runner-view.is-compact-layout .panel-tab.has-update .panel-tab-badge { background: var(--coral-strong); }
 #runner-view.is-compact-layout .result-column > .panel {
   display: none; border: 0; border-radius: 0; height: auto !important;
-  flex: 1 1 auto; min-height: 0; overflow: hidden;
+  flex: 1 1 0; min-height: 0; overflow: hidden;
 }
 #runner-view.is-compact-layout .workspace-grid[data-mobile-panel="explanation"] .explanation-panel,
 #runner-view.is-compact-layout .workspace-grid[data-mobile-panel="variables"] .variables-panel,
@@ -497,7 +520,7 @@ html.trace-compact .trace-shell { width: calc(100% - 12px); padding-bottom: 16px
   display: flex; flex-direction: column;
 }
 #runner-view.is-compact-layout .result-column > .panel > .panel-body {
-  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
 }
 #runner-view.is-compact-layout .result-column > .panel > .panel-heading { display: none; }
 #runner-view.is-compact-layout .result-column > .panel > .panel-heading:has(.text-button:not([hidden])) {
@@ -565,8 +588,12 @@ html.trace-compact .trace-shell { width: calc(100% - 12px); padding-bottom: 16px
   #runner-view.is-compact-layout .workspace-grid {
     display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: stretch; gap: 8px; flex: 1 1 0; min-height: 0;
   }
+  #runner-view.is-compact-layout .workspace-splitter { display: none !important; }
   #runner-view.is-compact-layout .program-panel { height: 100%; min-height: 0; }
-  #runner-view.is-compact-layout .result-column { height: 100%; max-height: none; min-height: 0; }
+  #runner-view.is-compact-layout .result-column,
+  #runner-view.is-compact-layout .workspace-grid[data-mobile-panel="none"] .result-column {
+    flex: none; height: 100%; max-height: none; min-height: 0; margin-top: 0;
+  }
   #runner-view.is-compact-layout .control-panel { padding-block: 4px max(4px, env(safe-area-inset-bottom)); }
   #runner-view.is-compact-layout .action-buttons > .button { min-height: 40px; }
 }
@@ -579,4 +606,3 @@ dialog.more-dialog { width: min(520px, calc(100% - 16px)); margin: auto auto 8px
   display: inline-flex; width: 100%; min-height: 44px; justify-content: flex-start;
   padding: 10px 14px; font-size: .84rem; margin: 0;
 }
-

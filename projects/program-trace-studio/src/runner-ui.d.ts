@@ -1,3 +1,18 @@
+export declare const MIN_MOBILE_PROGRAM_HEIGHT: number;
+export declare const MIN_MOBILE_RESULT_HEIGHT: number;
+export declare const MOBILE_SPLITTER_HEIGHT: number;
+
+export declare function resizedSplitHeight(
+  workspaceHeight: number,
+  resultHeight: number,
+  delta: number,
+  options?: {
+    minProgram?: number;
+    minResult?: number;
+    splitter?: number;
+  },
+): number;
+
 export interface StepSummary {
   badge: string;
   text: string;
@@ -41,7 +56,6 @@ export declare function createRunnerUI(options: {
     summary?: StepSummary;
     outputCount?: number;
     hasNewOutput?: boolean;
-    steps?: number;
     currentLine?: number | null;
   }): void;
 };

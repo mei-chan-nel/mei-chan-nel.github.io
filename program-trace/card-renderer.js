@@ -18,10 +18,10 @@ function highlightedHTML(text) {
 
 export function cardMarkup(entry, lines) {
   const video = entry.collection === "video";
-  const label = `${video ? "動画解説問題" : `例${entry.number}`} ${entry.title}：1行ずつ実行`;
+  const label = `${video ? "動画解説問題" : `例${entry.number}`} ${entry.title}：実行する`;
   const code = lines.map(({ line, text }) => {
     const label = entry.lineLabels?.[line - 1] ?? `（${String(line).padStart(entry.lineNumberDigits ?? 1, "0")}）`;
     return `<div class="preview-line"><span class="line-number">${escapeHTML(label)}</span><code class="source-code">${highlightedHTML(text)}</code></div>`;
   }).join("");
-  return `<a class="example-card" href="${escapeHTML(executionHref(entry.id, video ? "examples" : ""))}" data-accent="${escapeHTML(entry.accent)}" aria-label="${escapeHTML(label)}"><div class="card-heading"><span class="example-number">${escapeHTML(String(entry.number).padStart(2, "0"))}</span><span class="category">${escapeHTML(entry.category)}</span></div><h3>${escapeHTML(entry.title)}</h3><p class="card-description">${escapeHTML(entry.description)}</p><div class="preview-code">${code}</div><div class="card-bottom"><strong>1行ずつ実行</strong></div></a>`;
+  return `<a class="example-card" href="${escapeHTML(executionHref(entry.id, video ? "examples" : ""))}" data-accent="${escapeHTML(entry.accent)}" aria-label="${escapeHTML(label)}"><div class="card-heading"><span class="example-number">${escapeHTML(String(entry.number).padStart(2, "0"))}</span><span class="category">${escapeHTML(entry.category)}</span></div><h3>${escapeHTML(entry.title)}</h3><p class="card-description">${escapeHTML(entry.description)}</p><div class="preview-code">${code}</div><div class="card-bottom"><strong>実行する</strong></div></a>`;
 }

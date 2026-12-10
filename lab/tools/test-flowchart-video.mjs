@@ -41,7 +41,7 @@ async function origin(p, page, width) {
   await p.goto(`${base}/archive/${page}.html#q-231`);
   const card = p.locator("#q-231"),
     links = card.locator(".video-action-row a");
-  assert.equal(await links.nth(0).textContent(), "1行ずつ実行する");
+  assert.equal(await links.nth(0).textContent(), "実行する");
   assert.equal(await links.nth(1).textContent(), "フローチャートで表示する");
   if (width < 400) await links.nth(1).tap();
   else await links.nth(1).click();

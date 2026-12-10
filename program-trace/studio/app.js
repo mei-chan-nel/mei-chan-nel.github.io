@@ -1,18 +1,18 @@
-import { ProgramEditor } from './editor.js?v=20261210-mobile';
-import { RunnerView } from './runner-view.js?v=20261210-mobile';
-import { createRunnerUI, buildStepSummary } from './runner-ui.js?v=20261210-mobile';
-import { DEFAULT_INTERVAL_MS, intervalSeconds, nextAutoplayCycle, autoplayButtonState } from './autoplay.js?v=20261210-mobile';
-import { bindFlowchartConversion } from './flowchart-link.js?v=20261210-mobile';
-import { bindStepKeys } from './step-keys.js?v=20261210-mobile';
-import { ProgramStorage } from './storage.js?v=20261210-mobile';
-import { documentJSON, parseDocument, validateInput } from './documents.js?v=20261210-mobile';
-import { encodeShare, decodeShare } from './sharing.js?v=20261210-mobile';
-import { replaceInitialValues } from './edit-values.js?v=20261210-mobile';
-import { valueEditor, inputInitial } from './value-editor.js?v=20261210-mobile';
+import { ProgramEditor } from './editor.js?v=20261210-mobile2';
+import { RunnerView } from './runner-view.js?v=20261210-mobile2';
+import { createRunnerUI, buildStepSummary } from './runner-ui.js?v=20261210-mobile2';
+import { DEFAULT_INTERVAL_MS, intervalSeconds, nextAutoplayCycle, autoplayButtonState } from './autoplay.js?v=20261210-mobile2';
+import { bindFlowchartConversion } from './flowchart-link.js?v=20261210-mobile2';
+import { bindStepKeys } from './step-keys.js?v=20261210-mobile2';
+import { ProgramStorage } from './storage.js?v=20261210-mobile2';
+import { documentJSON, parseDocument, validateInput } from './documents.js?v=20261210-mobile2';
+import { encodeShare, decodeShare } from './sharing.js?v=20261210-mobile2';
+import { replaceInitialValues } from './edit-values.js?v=20261210-mobile2';
+import { valueEditor, inputInitial } from './value-editor.js?v=20261210-mobile2';
 import { LIMITS, diagnostic, StudioError } from './errors.js';
-import { draftFingerprint, emptyDraft, exportFilename } from './document-actions.js?v=20261210-mobile';
-import { tapControls } from './tap-controls.js?v=20261210-mobile';
-import { byId, element, button, showMessage, showFormError, download, setupDialogs, diagnosticText } from './dom.js?v=20261210-mobile';
+import { draftFingerprint, emptyDraft, exportFilename } from './document-actions.js?v=20261210-mobile2';
+import { tapControls } from './tap-controls.js?v=20261210-mobile2';
+import { byId, element, button, showMessage, showFormError, download, setupDialogs, diagnosticText } from './dom.js?v=20261210-mobile2';
 let worker, generation = 0, busy = false, preparing = false, watchdog = 0;
 let info, state, activeDraft = emptyDraft();
 let storage, savedId, storageError = '';
@@ -219,7 +219,6 @@ function syncRunnerUI(append = [], reset = false) {
         }),
         outputCount: view.outputs.length,
         hasNewOutput: append.length > 0 && !reset && !inputRequest && !isError,
-        steps: state.steps,
         currentLine: displayedLine,
     });
 }

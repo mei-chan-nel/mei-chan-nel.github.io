@@ -3,7 +3,13 @@ import assert from "node:assert/strict";
 import { bindStepKeys } from "../program-trace/step-keys.js";
 import { resizedPanelHeight, MIN_PANEL_HEIGHT, MAX_PANEL_HEIGHT } from "../program-trace/result-panels.js";
 import { nextAutoplayCycle, autoplayButtonState, DEFAULT_INTERVAL_MS } from "../program-trace/autoplay.js";
-import { buildStepSummary } from "../program-trace/runner-ui.js";
+import {
+  buildStepSummary,
+  resizedSplitHeight,
+  MIN_MOBILE_PROGRAM_HEIGHT,
+  MIN_MOBILE_RESULT_HEIGHT,
+  MOBILE_SPLITTER_HEIGHT,
+} from "../program-trace/runner-ui.js";
 
 function keyboardHarness() {
   const status = { active: true, ready: true, modal: false, steps: 0 };
@@ -162,4 +168,14 @@ test("buildStepSummary はエラー・入力・完了・条件真偽・出力・
     buildStepSummary({ lineLabel: "（02）", event: { title: "sum に加算する", explanation: "詳しい説明" } }),
     { badge: "（02）行", text: "sum に加算する", tone: "step" },
   );
+});
+
+test("resizedSplitHeight は境界の上下移動方向と最小高さを守り、整数に丸める", () => {
+  const maxFor600 = 600 - MIN_MOBILE_PROGRAM_HEIGHT - MOBILE_SPLITTER_HEIGHT;
+  assert.equal(resizedSplitHeight(600, 260, -60), 320);
+  assert.equal(resizedSplitHeight(600, 260, 60), 200);
+  assert.equal(resizedSplitHeight(600, 260, -1000), maxFor600);
+  assert.equal(resizedSplitHeight(600, 260, 1000), MIN_MOBILE_RESULT_HEIGHT);
+  assert.equal(resizedSplitHeight(600, 260, -19.6), 280);
+  assert.equal(resizedSplitHeight(150, 120, -20), MIN_MOBILE_RESULT_HEIGHT);
 });

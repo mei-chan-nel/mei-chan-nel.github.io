@@ -165,7 +165,6 @@ function syncRunnerUI(append: string[] = [], reset = false): void {
     }),
     outputCount: view.outputs.length,
     hasNewOutput: append.length > 0 && !reset && !inputRequest && !isError,
-    steps: state.steps,
     currentLine: displayedLine,
   });
 }

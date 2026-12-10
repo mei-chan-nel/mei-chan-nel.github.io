@@ -6,7 +6,7 @@ import { compile, initialState, step } from '../../../program-trace/studio/runti
 const portal = new URL('../../../', import.meta.url);
 test('library has the three requested collections, original 15 cards, closed videos and a small Studio link', async () => {
   const page = await readFile(new URL('program-trace/index.html', portal), 'utf8');
-  const studio = page.indexOf('自分でプログラムを書いて実行する。'), examples = page.indexOf('代表的なプログラムを1行ずつ実行する。'), videos = page.indexOf('id="video-collection"');
+  const studio = page.indexOf('自分でプログラムを書いて実行する。'), examples = page.indexOf('代表的なプログラムを実行する。'), videos = page.indexOf('id="video-collection"');
   assert.ok(studio > 0 && studio < examples && examples < videos); assert.ok(page.includes('href="./studio/"'));
   assert.equal((page.match(/<a class="example-card"/gu) ?? []).length, 15);
   assert.match(page, /<details id="video-collection"[^>]*>/u); assert.doesNotMatch(page.match(/<details id="video-collection"[^>]*>/u)[0], /\bopen\b/u);

@@ -304,7 +304,7 @@ def main() -> int:
         nonlocal trace_link_count, flowchart_link_count
         for raw_number, card in re.findall(r'<article class="video-question-card" id="q-(\d+)">([\s\S]*?)</article>', text):
             number = int(raw_number)
-            links = re.findall(r'<a class="program-trace-link" href="([^"]+)">1行ずつ実行する</a>', card)
+            links = re.findall(r'<a class="program-trace-link" href="([^"]+)">実行する</a>', card)
             expected = [f'../program-trace/run.html?from={page_id}#video-q-{number}'] if number >= 231 else []
             if links != expected:
                 errors.append(f'archive/{page_id}.html Q{number}: trace link is missing or incorrect')
@@ -315,7 +315,7 @@ def main() -> int:
             flow_expected = [f'../lab/flowchart/?from={page_id}&amp;question=video-q-{number}#run'] if expected else []
             if flow_links != flow_expected:
                 errors.append(f'archive/{page_id}.html Q{number}: flowchart link is missing or incorrect')
-            if expected and not re.search(r'>1行ずつ実行する</a>\s*<a class="program-flowchart-link program-trace-link"', card):
+            if expected and not re.search(r'>実行する</a>\s*<a class="program-flowchart-link program-trace-link"', card):
                 errors.append(f'archive/{page_id}.html Q{number}: flowchart link must follow the trace link')
             flowchart_link_count += len(flow_links)
 

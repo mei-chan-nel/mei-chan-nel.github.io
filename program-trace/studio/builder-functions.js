@@ -1,4 +1,4 @@
-import { builderLines } from './builder-model.js?v=20261210-mobile';
+import { builderLines } from './builder-model.js?v=20261210-mobile2';
 export function hasValueReturn(nodes) {
     return nodes.some(node => node.kind === 'return' && !!node.expression
         || node.kind !== 'define' && 'body' in node && hasValueReturn(node.body)

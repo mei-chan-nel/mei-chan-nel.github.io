@@ -1,6 +1,25 @@
-import { createResultPanels } from "./result-panels.js?v=20261210-mobile";
+import { createResultPanels } from "./result-panels.js?v=20261210-mobile2";
 
 export const COMPACT_MEDIA_QUERY = "(max-width: 767px), (max-height: 520px)";
+export const LANDSCAPE_COMPACT_MEDIA_QUERY = "(max-height: 520px) and (min-width: 520px)";
+export const MIN_MOBILE_PROGRAM_HEIGHT = 108;
+export const MIN_MOBILE_RESULT_HEIGHT = 110;
+export const MOBILE_SPLITTER_HEIGHT = 18;
+
+/** コンパクト表示の上下領域の境界ドラッグ／キー移動に対する下段パネルの高さを計算する。 */
+export function resizedSplitHeight(
+  workspaceHeight,
+  resultHeight,
+  delta,
+  {
+    minProgram = MIN_MOBILE_PROGRAM_HEIGHT,
+    minResult = MIN_MOBILE_RESULT_HEIGHT,
+    splitter = MOBILE_SPLITTER_HEIGHT,
+  } = {},
+) {
+  const maxResult = Math.max(minResult, workspaceHeight - minProgram - splitter);
+  return Math.round(Math.max(minResult, Math.min(maxResult, resultHeight - delta)));
+}
 
 /** プログラム枠の下端に置く1行要約の内容を優先順で組み立てる。 */
 export function buildStepSummary({
@@ -71,12 +90,23 @@ export function createRunnerUI({
   onLayout = () => {},
 }) {
   const compactMedia = window.matchMedia(COMPACT_MEDIA_QUERY);
+  const landscapeCompactMedia = window.matchMedia(LANDSCAPE_COMPACT_MEDIA_QUERY);
   const panels = createResultPanels(workspace, { onLayout });
   const anchors = new Map();
+  const resultColumn = workspace.querySelector(".result-column");
+  const splitter = document.createElement("div");
+  splitter.className = "workspace-splitter";
+  splitter.tabIndex = 0;
+  splitter.setAttribute("role", "separator");
+  splitter.setAttribute("aria-orientation", "horizontal");
+  splitter.setAttribute("aria-label", "プログラムと下の表示領域の大きさを変更");
+  splitter.setAttribute("aria-valuemin", "20");
+  splitter.setAttribute("aria-valuemax", "80");
+  splitter.title = "上下にドラッグして高さを変更。矢印キーでも調整できます。";
+  if (resultColumn) resultColumn.before(splitter);
   const tabs = switcher ? [...switcher.querySelectorAll("[data-mobile-panel-tab]")] : [];
   const summaryBadge = summaryBar?.querySelector(".step-summary-badge") ?? null;
   const summaryText = summaryBar?.querySelector(".step-summary-text") ?? null;
-  const summarySteps = summaryBar?.querySelector(".step-summary-steps") ?? null;
   const outputBadge = switcher?.querySelector("#output-tab-badge") ?? null;
   const outputTab = tabs.find((tab) => tab.dataset.mobilePanelTab === "output") ?? null;
 
@@ -86,6 +116,7 @@ export function createRunnerUI({
   let unseenOutput = false;
   let lastLine = null;
   let revealFrame = null;
+  let splitDrag = null;
 
   function updateControlPanelHeight() {
     if (!runner || !controlPanel) return;
@@ -129,6 +160,29 @@ export function createRunnerUI({
     if (moreDialog?.open) moreDialog.close();
   }
 
+  function isStackedCompact() {
+    return compactMedia.matches && !landscapeCompactMedia.matches;
+  }
+
+  function applySplitHeight(nextHeight, workspaceHeight) {
+    if (workspaceHeight <= 0) return;
+    const clamped = resizedSplitHeight(workspaceHeight, nextHeight, 0);
+    const pct = (clamped / workspaceHeight) * 100;
+    workspace.style.setProperty("--mobile-result-height", `${pct.toFixed(2)}%`);
+    splitter.setAttribute("aria-valuenow", String(Math.round(pct)));
+  }
+
+  function finishSplitDrag() {
+    if (!splitDrag) return;
+    const { pointerId } = splitDrag;
+    splitDrag = null;
+    if (splitter.hasPointerCapture?.(pointerId)) splitter.releasePointerCapture(pointerId);
+    splitter.classList.remove("is-dragging");
+    document.documentElement.classList.remove("is-resizing-panel");
+    onLayout();
+    revealLine();
+  }
+
   function syncTabs() {
     for (const tab of tabs) {
       const selected = tab.dataset.mobilePanelTab === mobilePanel;
@@ -139,9 +193,14 @@ export function createRunnerUI({
 
   function applyMode() {
     const compact = compactMedia.matches;
+    const stacked = isStackedCompact();
     runner.classList.toggle("is-compact-layout", compact);
     document.documentElement.classList.toggle("trace-compact", active && compact);
     workspace.dataset.mobilePanel = mobilePanel ?? "none";
+    splitter.hidden = !active || !stacked || mobilePanel === null;
+    if (!splitter.hidden && resultColumn && workspace.clientHeight > 0) {
+      splitter.setAttribute("aria-valuenow", String(Math.round((resultColumn.offsetHeight / workspace.clientHeight) * 100)));
+    }
     if (active && compact) {
       moveMoreItemsToDialog();
     } else {
@@ -170,6 +229,44 @@ export function createRunnerUI({
       }
     });
   }
+
+  splitter.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || splitter.hidden || !resultColumn) return;
+    event.preventDefault();
+    splitter.focus({ preventScroll: true });
+    splitDrag = {
+      pointerId: event.pointerId,
+      startY: event.clientY,
+      startHeight: resultColumn.offsetHeight,
+      workspaceHeight: workspace.clientHeight,
+    };
+    splitter.setPointerCapture(event.pointerId);
+    splitter.classList.add("is-dragging");
+    document.documentElement.classList.add("is-resizing-panel");
+  });
+  splitter.addEventListener("pointermove", (event) => {
+    if (!splitDrag || splitDrag.pointerId !== event.pointerId) return;
+    const next = resizedSplitHeight(splitDrag.workspaceHeight, splitDrag.startHeight, event.clientY - splitDrag.startY);
+    applySplitHeight(next, splitDrag.workspaceHeight);
+  });
+  for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    splitter.addEventListener(name, finishSplitDrag);
+  }
+  splitter.addEventListener("keydown", (event) => {
+    if (splitter.hidden || !resultColumn || !["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const wsHeight = workspace.clientHeight;
+    if (wsHeight <= 0) return;
+    const step = event.shiftKey ? 80 : 24;
+    const next = event.key === "Home"
+      ? resizedSplitHeight(wsHeight, wsHeight, 0)
+      : event.key === "End"
+        ? resizedSplitHeight(wsHeight, 0, 0)
+        : resizedSplitHeight(wsHeight, resultColumn.offsetHeight, event.key === "ArrowUp" ? -step : step);
+    applySplitHeight(next, wsHeight);
+    onLayout();
+    revealLine();
+  });
 
   switcher?.addEventListener("click", (event) => {
     const tab = event.target.closest("[data-mobile-panel-tab]");
@@ -216,11 +313,14 @@ export function createRunnerUI({
     if (event.target.closest("button:not([disabled]), a[href]")) closeMore();
   }, { capture: true });
 
-  compactMedia.addEventListener("change", () => {
+  function handleViewportChange() {
+    finishSplitDrag();
     applyMode();
     onLayout();
     revealLine();
-  });
+  }
+  compactMedia.addEventListener("change", handleViewportChange);
+  landscapeCompactMedia.addEventListener("change", handleViewportChange);
 
   applyMode();
 
@@ -236,6 +336,7 @@ export function createRunnerUI({
     },
     leaveRunner() {
       active = false;
+      finishSplitDrag();
       closeMore();
       releaseAnchors();
       document.documentElement.classList.remove("trace-compact");
@@ -253,7 +354,6 @@ export function createRunnerUI({
       summary = buildStepSummary(),
       outputCount = 0,
       hasNewOutput = false,
-      steps = 0,
       currentLine = null,
     } = {}) {
       panels.refresh();
@@ -261,7 +361,6 @@ export function createRunnerUI({
         summaryBar.dataset.tone = summary.tone;
         summaryBadge.textContent = summary.badge;
         summaryText.textContent = summary.text;
-        if (summarySteps) summarySteps.textContent = `${steps}歩`;
         const hint = compactMedia.matches ? "タップして解説を切り替え" : "タップして解説を開く";
         summaryBar.setAttribute("aria-label", `${summary.badge}：${summary.text}。${hint}`);
       }
