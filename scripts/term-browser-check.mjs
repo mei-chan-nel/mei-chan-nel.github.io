@@ -533,7 +533,9 @@ test('search title and excerpt entries still continue when paint and ranking not
       const tag = await next.locator("[data-term-page-state]").getAttribute("data-term-page-state");
       const target = await page.evaluate(key => window.StudyAtlasTermGuides[key].url, tag);
       await next.evaluate(article => {
-        scrollTo({ top: scrollY + article.getBoundingClientRect().top - 75, behavior: "instant" });
+        // The preview can still be translated and scaled. Scroll to the full article's layout position.
+        const top = article.offsetParent.getBoundingClientRect().top + article.offsetTop;
+        scrollBy({ top: top - 75, behavior: "instant" });
       });
       await page.waitForURL(base + target);
       assert.equal(await page.evaluate(() => window.searchReaderTest), documentId);
