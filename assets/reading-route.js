@@ -20,12 +20,19 @@ export function createReadingRoute({ defaultNext, related, previous }) {
       const primary = fromOrigin && fromOrigin.url !== point.candidate.url ? fromOrigin : own;
       const options = primary ? [primary] : [];
       const others = point.candidate.kind === "lab" ? []
-        : point.origin ? [own, relations(point).lab] : relations(point).alternatives;
+        : point.origin ? [own, ...relations(point).alternatives] : relations(point).alternatives;
       for (const option of others) {
         if (option && !options.some((item) => item.kind === option.kind)) options.push(option);
       }
       return { primary, options };
     })();
+  }
+
+  // Recompute only the alternatives. Keep the same default continuation and history.
+  function refresh(point) {
+    point.relations = null;
+    point.choices = null;
+    return choices(point);
   }
 
   function child(point, candidate, primary, { returnToOrigin = false } = {}) {
@@ -50,5 +57,5 @@ export function createReadingRoute({ defaultNext, related, previous }) {
     return result;
   }
 
-  return { node, choices, child, predecessor, relations };
+  return { node, choices, refresh, child, predecessor, relations };
 }

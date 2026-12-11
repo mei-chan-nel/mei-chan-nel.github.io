@@ -1,5 +1,5 @@
 import { contents as labs } from "../lab/catalog.mjs";
-import { lectureLabs, statisticsLabTitles, termLabs, termLectures, videoLectures, videoTerms } from "./reading-links.js?v=2026121101";
+import { lectureLabs, statisticsLabTitles, termLabs, termLectures, videoLectures, videoTerms, videoLabs, lectureVideos, termVideos } from "./reading-links.js?v=2026121102";
 
 export function createReadingSelection({ registry, fields, videoCurriculum, nextTerm, linkTerms, selectLectureTerm }) {
   const terms = new Map(Object.entries(registry).map(([key, { url }]) =>
@@ -21,6 +21,7 @@ export function createReadingSelection({ registry, fields, videoCurriculum, next
       fieldLabel,
       label,
       description,
+      numbers,
       count: numbers?.length ?? 0,
       url: new URL(`/archive/${id}.html`, location.origin).href,
     })));
@@ -33,11 +34,45 @@ export function createReadingSelection({ registry, fields, videoCurriculum, next
       fieldLabel: "プログラミング",
       label: course.label,
       description: course.description,
+      numbers: course.numbers,
       count: course.numbers?.length ?? 0,
       url: new URL(`/archive/${course.id}.html`, location.origin).href,
       isCourse: true,
     });
   }
+  // Only the regular curriculum owns question numbers. The short course reuses 27.
+  const byQuestion = new Map();
+  for (const genre of videoOrder) {
+    for (const number of genre.numbers) byQuestion.set(number, genre);
+  }
+  function videoFor(target) {
+    if (typeof target === "string") return videos.get(target);
+    const genre = byQuestion.get(target);
+    if (!genre) return null;
+    return { ...genre, question: target, url: genre.url + "#q-" + target };
+  }
+
+  const guidesByQuestion = new Map();
+  for (const [slug, number] of Object.entries(termVideos)) {
+    const term = termsBySlug.get(slug);
+    if (!term) continue;
+    if (!guidesByQuestion.has(number)) guidesByQuestion.set(number, []);
+    guidesByQuestion.get(number).push(term);
+  }
+
+  function videoGuide(key, opened = []) {
+    const termsFor = (number) => guidesByQuestion.get(number) ?? [];
+    const page = new Set([
+      ...(videos.get(key)?.numbers ?? []).flatMap(termsFor),
+      ...(videoTerms[key] ?? []).map((slug) => termsBySlug.get(slug)).filter(Boolean),
+    ]);
+    const recent = termsFor(opened.at(-1));
+    const seen = [...new Set(opened.flatMap(termsFor))];
+    if (selectLectureTerm) return selectLectureTerm([...page], [recent, seen]);
+    const pool = [recent, seen, [...page]].find((group) => group.length);
+    return pool?.[Math.floor(Math.random() * pool.length)];
+  }
+
   const labDetails = new Map([
     ...Object.entries(statisticsLabTitles).map(([key, label]) => [key, { label }]),
     ...labs.map(({ id, name, description }) => [id, { label: name, description }]),
@@ -78,13 +113,11 @@ export function createReadingSelection({ registry, fields, videoCurriculum, next
       if (candidate.kind === "term") {
         const slug = new URL(candidate.url).pathname.split("/")[2];
         const relatedLab = lab(termLabs[slug]);
-        return { lab: relatedLab, alternatives: [lectures.get(termLectures[slug]), relatedLab] };
+        return { alternatives: [lectures.get(termLectures[slug]), videoFor(termVideos[slug]), relatedLab] };
       }
       if (candidate.kind === "video") {
         const relatedLecture = lectures.get(videoLectures[candidate.key]) ?? null;
-        const guides = (videoTerms[candidate.key] ?? []).map((slug) => termsBySlug.get(slug)).filter(Boolean);
-        const guide = selectLectureTerm ? selectLectureTerm(guides) : guides[Math.floor(Math.random() * guides.length)];
-        return { lab: null, alternatives: [relatedLecture, guide] };
+        return { alternatives: [relatedLecture, videoGuide(candidate.key, article?.openedQuestions), lab(videoLabs[candidate.key])] };
       }
       if (candidate.kind !== "lecture") return { lab: null, alternatives: [] };
       linkTerms(article.element, registry);
@@ -97,7 +130,7 @@ export function createReadingSelection({ registry, fields, videoCurriculum, next
       const guides = [...links];
       const guide = selectLectureTerm ? selectLectureTerm(guides) : guides[Math.floor(Math.random() * guides.length)];
       const relatedLab = lab(lectureLabs[candidate.key]);
-      return { lab: relatedLab, alternatives: [guide, relatedLab] };
+      return { alternatives: [guide, videoFor(lectureVideos[candidate.key]), relatedLab] };
     },
   };
 }

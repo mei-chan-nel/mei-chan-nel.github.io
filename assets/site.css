@@ -396,3 +396,25 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
 @media (max-width: 767px) {
   html:has(.site-header.has-compact-nav) { scroll-padding-top: 56px; }
 }
+
+.archive-jumps { margin-block: 18px 30px; }
+.archive-jumps a, .video-theme-group .video-genre-links a { padding: 8px 12px; font-size: .8rem; }
+.archive-field-card h4 { margin: 0; font-size: 1.05rem; }
+.archive-group-heading, .video-topic-heading {
+  grid-column: 1 / -1;
+  margin: 1rem 0 0;
+  padding-block: .5rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: .92rem;
+}
+.archive-group-heading:first-child, .video-topic-heading:first-child { margin-top: 0; }
+.video-theme-group summary, .video-earlier > summary {
+  cursor: pointer;
+  padding-block: 10px;
+  color: var(--ink);
+  font-size: .88rem;
+  font-weight: 700;
+}
+.video-theme-group[open] { padding-bottom: 12px; }
+.video-theme-group + .video-theme-group { border-top: 1px solid var(--line); }

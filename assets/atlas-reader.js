@@ -1,7 +1,8 @@
+import "./video-embeds.js?v=2026121102";
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026121005";
-import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121101";
-import { createReadingSelection } from "./reading-selection.js?v=2026121101";
+import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121102";
+import { createReadingSelection } from "./reading-selection.js?v=2026121102";
 import { createReaderCourse } from "./reader-course.js?v=2026121002";
 import { mountReaderLab } from "./reader-lab.js?v=2026120211";
 import { createTermTools } from "./term-reading.js?v=2026120210";
@@ -77,6 +78,33 @@ function prepare(source, candidate, namespace) {
   if (candidate.kind === "video") {
     const { element, title } = extractArticle(source, { selector: VIDEO, url, namespace });
     if (element.dataset.videoArticle !== candidate.key) throw new Error("Video markup does not match");
+    if (candidate.question) {
+      // A branch begins at the requested card even on a slow manual scroll.
+      // Keep earlier questions accessible without reordering or duplicating them.
+      const target = element.querySelector("#" + namespace + "q-" + candidate.question);
+      if (!target) throw new Error("Video question does not match");
+      const list = target.parentElement;
+      const children = [...list.children];
+      const previous = children.slice(0, children.indexOf(target));
+      const count = previous.filter((item) => item.matches(".video-question-card")).length;
+      if (count) {
+        if (previous.at(-1).matches(".video-topic-heading")) previous.pop();
+        const earlier = document.createElement("details");
+        earlier.className = "video-earlier";
+        const summary = document.createElement("summary");
+        summary.textContent = "前の" + count + "問を表示";
+        earlier.append(summary, ...previous);
+        list.prepend(earlier);
+      }
+      const nav = element.querySelector(".video-genre-navigation");
+      for (const group of nav.querySelectorAll("details")) group.open = false;
+      const themes = document.createElement("details");
+      themes.className = "video-earlier";
+      const summary = document.createElement("summary");
+      summary.textContent = candidate.label + "のテーマ一覧";
+      nav.replaceWith(themes);
+      themes.append(summary, nav);
+    }
     return { ...candidate, title, element, namespace };
   }
 
@@ -145,20 +173,28 @@ export async function startAtlasReading({
   const registry = window.StudyAtlasTermGuides;
   if (!stream || !registry) return false;
 
-  loadStyle("./atlas-reader.css?v=2026121101");
+  loadStyle("./atlas-reader.css?v=2026121102");
   const entryUrl = new URL(location.href);
   const [loadedFields, loadedVideoCurriculum] = await Promise.all([
     fields ?? fetchReadingResource(new URL("../LectureNote/sections.json", import.meta.url), {
       format: "json", timeout: 2500,
     }).catch(() => ({})),
-    type === "video"
-      ? (videoCurriculum ?? fetchReadingResource(new URL("../data/video-curriculum.json", import.meta.url), {
-        format: "json", timeout: 2500,
-      }).catch(() => null))
-      : Promise.resolve(videoCurriculum ?? null),
+    videoCurriculum ?? fetchReadingResource(new URL("../data/video-curriculum.json?v=2026121102", import.meta.url), {
+      format: "json", timeout: 2500,
+    }).catch(() => null),
   ]);
   fields = loadedFields;
   videoCurriculum = loadedVideoCurriculum;
+  // Bookmarks from before the split retain their original question anchor.
+  const oldQuestion = type === "video" && /^#q-(\d+)$/.exec(entryUrl.hash);
+  if (oldQuestion && !element.querySelector(entryUrl.hash)) {
+    const owner = videoCurriculum?.fields.flatMap((field) => field.genres)
+      .find((genre) => genre.numbers.includes(Number(oldQuestion[1])));
+    if (owner && owner.id !== element.dataset.videoArticle) {
+      location.replace(new URL(owner.id + ".html" + entryUrl.search + entryUrl.hash, entryUrl));
+      return false;
+    }
+  }
   if (!model) {
     model = window.StudyAtlasTerms;
     storage = {
@@ -187,11 +223,17 @@ export async function startAtlasReading({
     registry, fields: fields ?? {}, videoCurriculum,
     nextTerm: (point, byTag, activeTag) => termTools.next(point, byTag, activeTag),
     linkTerms: addTermLinks,
-    selectLectureTerm(guides) {
+    selectLectureTerm(guides, priority = []) {
       if (!guides.length) return undefined;
       const states = store?.read?.() ?? {};
-      const unread = guides.filter((item) => !states[item.key]?.read);
-      let pool = unread.length ? unread : guides;
+      let pool = guides;
+      for (const group of [...priority, guides]) {
+        const unread = group.filter((item) => !states[item.key]?.read);
+        if (unread.length) {
+          pool = unread;
+          break;
+        }
+      }
       if (termScores) {
         let best = 0;
         for (const item of pool) best = Math.max(best, termScores.get(item.key) || 0);
@@ -218,7 +260,7 @@ export async function startAtlasReading({
     // Site styles supply the shared term presentation. Keep the lecture rules later in the cascade.
     const lectureStyle = [...document.head.querySelectorAll('link[rel="stylesheet"]')]
       .find((link) => new URL(link.href).pathname === "/LectureNote/lecture-note.css");
-    loadStyle("./site.css?v=2026121101", lectureStyle);
+    loadStyle("./site.css?v=2026121102", lectureStyle);
   }
 
   const course = selection.lectures.size ? createReaderCourse({

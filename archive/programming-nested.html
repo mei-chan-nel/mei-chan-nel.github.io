@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+    <title>繰り返しと分岐・二重ループ｜解説動画｜情報Ⅰ Study Atlas</title>
+    <meta name="description" content="情報Ⅰ「プログラミング・繰り返しと分岐・二重ループ」の一問一答8問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
+    <meta name="theme-color" content="#102f35" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
+    <meta property="og:title" content="繰り返しと分岐・二重ループ｜解説動画｜情報Ⅰ Study Atlas" />
+    <meta property="og:description" content="情報Ⅰ「プログラミング・繰り返しと分岐・二重ループ」の一問一答8問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
+    <meta property="og:url" content="https://mei-chan-nel.com/archive/programming-nested.html" />
+    <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1734" />
+    <meta property="og:image:height" content="907" />
+    <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
+    <link rel="canonical" href="https://mei-chan-nel.com/archive/programming-nested.html" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css?v=2026121102" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+    <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../assets/video-embeds.js?v=2026121102" defer></script>
+    <script type="module" src="../assets/video-reader.js?v=2026121102"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../">
+          <span class="brand-mark" aria-hidden="true">I</span>
+          <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+        </a>
+        <nav class="global-nav" aria-label="メインナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="./" aria-current="page">解説動画</a><a href="../LectureNote/">講義ノート</a></nav>
+      </div>
+    </header>
+    <main id="main-content" class="subpage archive-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../">学習トップ</a><span aria-hidden="true">/</span><a href="./">解説動画</a><span aria-hidden="true">/</span><a href="./#programming">プログラミング</a><span aria-hidden="true">/</span><span aria-current="page">繰り返しと分岐・二重ループ</span></nav>
+      <div data-video-article="programming-nested">
+        <h1 class="visually-hidden">繰り返しと分岐・二重ループ</h1>
+        <section class="video-genre-navigation" aria-labelledby="genre-navigation-top-heading">
+        <h2 id="genre-navigation-top-heading">テーマ</h2>
+        <details class="video-theme-group"><summary>変数・配列・条件分岐</summary><div class="video-genre-links"><a href="programming-variables-arrays.html" data-video-nav="programming-variables-arrays">変数と代入</a><a href="programming-types.html" data-video-nav="programming-types">変数の更新とデータ型</a><a href="programming-arrays.html" data-video-nav="programming-arrays">配列の基本操作</a><a href="programming-matrices.html" data-video-nav="programming-matrices">2次元配列</a><a href="programming-branches.html" data-video-nav="programming-branches">条件分岐の基本</a><a href="programming-conditions.html" data-video-nav="programming-conditions">複雑な条件分岐と論理演算</a></div></details><details class="video-theme-group" open><summary>繰り返しと応用</summary><div class="video-genre-links"><a href="programming-loops.html" data-video-nav="programming-loops">回数を指定する繰り返し（for）</a><a href="programming-nested.html" data-video-nav="programming-nested" aria-current="page">繰り返しと分岐・二重ループ</a><a href="programming-while.html" data-video-nav="programming-while">条件による繰り返し（while）</a><a href="programming-aggregation.html" data-video-nav="programming-aggregation">配列の操作と集計</a><a href="programming-integers.html" data-video-nav="programming-integers">商と余りを使うプログラム</a><a href="programming-radix.html" data-video-nav="programming-radix">基数変換プログラム</a></div></details><details class="video-theme-group"><summary>アルゴリズムと応用</summary><div class="video-genre-links"><a href="programming-search-sort.html" data-video-nav="programming-search-sort">探索と整列</a><a href="programming-functions.html" data-video-nav="programming-functions">関数と再帰呼び出し</a><a href="programming-simulation.html" data-video-nav="programming-simulation">モデル化とシミュレーション</a></div></details>
+        <p class="video-genre-course-link"><a href="programming-shortest-course.html" data-video-nav="programming-shortest-course">最短学習</a></p>
+        <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
+      </section>
+        <section class="video-question-list" aria-label="繰り返しと分岐・二重ループの問題">        <article class="video-question-card" id="q-277">
+          <div class="video-question-meta"><span>プログラミング · 繰り返しと分岐・二重ループ · 1/8 · Q277</span></div>
+          <h2>次のプログラムの実行した際の表示結果を答えよ。</h2><pre class="question-code" tabindex="0" aria-label="Q277のプログラム"><code>（1）i を 1 から 10 まで 1 ずつ増やしながら繰り返す：
+（2）｜ もし i % 3 == 0 ならば：
+（3）⎿ ⎿ 表示する(i, &quot;は3の倍数&quot;)
+（4）表示する(&quot;繰り返し終了&quot;)</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>3は3の倍数
+6は3の倍数
+9は3の倍数
+繰り返し終了</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">iは1から10まで変化し、そのうち3で割った余りが0になる3、6、9で条件が成立します。<br />
+            その3行を表示した後、繰り返しの外にある「繰り返し終了」を1回表示します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-277-1" data-video-id="6kieadSA4CI" data-video-title="277 繰り返しの中にある条件分岐：3の倍数を表示するプログラム #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-nested#video-q-277">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-nested&amp;question=video-q-277#run">フローチャートで表示する</a></div></div>
+        </article>
+        <article class="video-question-card" id="q-278">
+          <div class="video-question-meta"><span>プログラミング · 繰り返しと分岐・二重ループ · 2/8 · Q278</span></div>
+          <h2>次のプログラムの実行した際の表示結果を答えよ。</h2><pre class="question-code" tabindex="0" aria-label="Q278のプログラム"><code>（1）count = 0
+（2）i を 1 から 10 まで 1 ずつ増やしながら繰り返す：
+（3）｜ もし i % 3 == 0 ならば：
+（4）⎿ ⎿ count = count + 1
+（5）表示する(&quot;3の倍数の個数は&quot;, count)</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>3の倍数の個数は3</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">1から10までにある3の倍数は3、6、9の三つです。<br />
+            条件が成り立つたびにcountを1増やすため、最後は「3の倍数の個数は3」と表示します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-278-1" data-video-id="fHWzqgDKt3I" data-video-title="278 繰り返しと条件分岐の合せ技：3の倍数の個数を数えるプログラム #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-nested#video-q-278">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-nested&amp;question=video-q-278#run">フローチャートで表示する</a></div></div>
+        </article>
+        <article class="video-question-card" id="q-279">
+          <div class="video-question-meta"><span>プログラミング · 繰り返しと分岐・二重ループ · 3/8 · Q279</span></div>
+          <h2>次のプログラムの実行した際の表示結果を答えよ。</h2><pre class="question-code" tabindex="0" aria-label="Q279のプログラム"><code>（1）count = 0
+（2）i を 1 から 10 まで 1 ずつ増やしながら繰り返す：
+（3）｜ もし i % 2 == 0 ならば：
+（4）｜ ｜ count = count + 1
+（5）｜ そうでなくもし i % 3 == 0 ならば：
+（6）⎿ ⎿ count = count + 1
+（7）表示する(&quot;2または3の倍数の個数は&quot;, count)</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>2または3の倍数の個数は7</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">1から10までで該当するのは2、3、4、6、8、9、10の七つです。<br />
+            6は2と3の両方の倍数ですが、ifが成立するとelse ifは調べないため二重に数えず、countは7になります。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-279-1" data-video-id="5LPQSHJ-ZgY" data-video-title="279 複数の条件を組み合わせたプログラム：2または3の倍数の個数を数える #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-nested#video-q-279">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-nested&amp;question=video-q-279#run">フローチャートで表示する</a></div></div>
+        </article>
+        <article class="video-question-card" id="q-280">
+          <div class="video-question-meta"><span>プログラミング · 繰り返しと分岐・二重ループ · 4/8 · Q280</span></div>
+          <h2>次のプログラムの実行した際の表示結果を答えよ。</h2><pre class="question-code" tabindex="0" aria-label="Q280のプログラム"><code>（1）sum = 0
+（2）i を 1 から 5 まで 1 ずつ増やしながら繰り返す：
+（3）｜ もし i % 2 == 0 ならば：
+（4）｜ ｜ sum = sum + i
+（5）⎿ ⎿ 表示する(&quot;現在の合計は&quot;, sum)
+（6）表示する(&quot;最終的な合計は&quot;, sum)</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>現在の合計は2
+現在の合計は6
+最終的な合計は6</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">iは1から5まで変化し、偶数の2と4だけをsumへ加えます。<br />
+            i＝2で合計2、i＝4で合計6を表示し、繰り返し後に「最終的な合計は6」と表示します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-280-1" data-video-id="Lgo5JHxAxcA" data-video-title="280 条件を満たすものだけを足し合わせるプログラム：繰り返しと条件分岐を組み合わせる #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-nested#video-q-280">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-nested&amp;question=video-q-280#run">フローチャートで表示する</a></div></div>
+        </article>
+        <article class="video-question-card" id="q-281">
+          <div class="video-question-meta"><span>プログラミング · 繰り返しと分岐・二重ループ · 5/8 · Q281</span></div>
+          <h2>次のプログラムでnumberに5→8→3→9→2と入力したときの実行した際の表示結果を答えよ。</h2><pre class="question-code" tabindex="0" aria-label="Q281のプログラム"><code>（1）max_value = 0
+（2）i を 1 から 5 まで 1 ずつ増やしながら繰り返す：
+（3）｜ number = 【外部からの入力】
+（4）｜ もし number &gt; max_value ならば：
+（5）⎿ ⎿ max_value = number
+（6）表示する(&quot;最大値は&quot;, max_value)</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>最大値は9</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">max_valueは0から始まります。<br />
+            5で5、8で8へ更新され、3では変わらず、9で9へ更新され、最後の2でも変わらないため、「最大値は9」と表示されます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-281-1" data-video-id="anYAZw4OJfA" data-video-title="281 最大値を見つけるプログラム：繰り返しと条件分岐を使って値を更新する #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-nested#video-q-281">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-nested&amp;question=video-q-281#run">フローチャートで表示する</a></div></div>
+        </article>
+        <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-after-question="5" hidden></div>
+        <article class="video-question-card" id="q-282">
+          <div class="video-question-meta"><span>プログラミング · 繰り返しと分岐・二重ループ · 6/8 · Q282</span></div>
+          <h2>次のプログラムの実行した際の表示結果を答えよ。</h2><pre class="question-code" tabindex="0" aria-label="Q282のプログラム"><code>（1）i を 1 から 9 まで 1 ずつ増やしながら繰り返す：
+（2）｜ j を 1 から 9 まで 1 ずつ増やしながら繰り返す：
+（3）⎿ ⎿ 表示する(i, &quot;×&quot;, j, &quot;=&quot;, i * j)</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>1×1=1
+1×2=2
+︙
+1×9=9
+2×1=2
+2×2=4
+︙
+9×8=72
+9×9=81</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">二重ループでは、外側の値を固定したまま内側を一周します。<br />
+            行と列の組合せを作るので、九九のような表を生成できます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-282-1" data-video-id="ESyuI_8iWuQ" data-video-title="282 2重の繰り返しを使って九九を全部計算する：for文の中にfor文があるときの処理の順番は？ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-nested#video-q-282">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-nested&amp;question=video-q-282#run">フローチャートで表示する</a></div></div>
+        </article>
+        <article class="video-question-card" id="q-283">
+          <div class="video-question-meta"><span>プログラミング · 繰り返しと分岐・二重ループ · 7/8 · Q283</span></div>
+          <h2>次のプログラムの実行した際の表示結果を答えよ。<br />
+            ただし、2次元配列Kukuの添字は1から始まる。</h2><pre class="question-code" tabindex="0" aria-label="Q283のプログラム"><code>（1）i を 1 から 5 まで 1 ずつ増やしながら繰り返す：
+（2）｜ j を 1 から 3 まで 1 ずつ増やしながら繰り返す：
+（3）⎿ ⎿ Kuku[i, j] = i * j
+（4）表示する(Kuku)</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>1 2 3
+2 4 6
+3 6 9
+4 8 12
+5 10 15</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">二重ループの各組合せについて、行番号と列番号に応じた値を行列へ代入します。<br />
+            外側のループが行、内側が列を担当します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-283-1" data-video-id="pPzVoJpdQL8" data-video-title="283 2次元配列で九九の表を作る：2重の繰り返しを使って値を効率的に代入する #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-nested#video-q-283">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-nested&amp;question=video-q-283#run">フローチャートで表示する</a></div></div>
+        </article>
+        <article class="video-question-card" id="q-284">
+          <div class="video-question-meta"><span>プログラミング · 繰り返しと分岐・二重ループ · 8/8 · Q284</span></div>
+          <h2>次のプログラムの実行した際の表示結果を答えよ。</h2><pre class="question-code" tabindex="0" aria-label="Q284のプログラム"><code>（1）count = 0
+（2）i を 1 から 5 まで 1 ずつ増やしながら繰り返す：
+（3）｜ j を i から 5 まで 1 ずつ増やしながら繰り返す：
+（4）｜ ｜ もし i + j &gt; 5 ならば：
+（5）｜ ｜ ｜ 表示する(&quot;i=&quot;, i, &quot;, j=&quot;, j)
+（6）⎿ ⎿ ⎿ count = count + 1
+（7）表示する(&quot;条件を満たす組の数は&quot;, count)</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>i=1, j=5
+i=2, j=4
+i=2, j=5
+i=3, j=3
+i=3, j=4
+i=3, j=5
+i=4, j=4
+i=4, j=5
+i=5, j=5
+条件を満たす組の数は9</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">内側のループをj=iから始めると、同じ組合せを重複して調べずに済みます。<br />
+            i+j&gt;5を満たす組を数えると9個です。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-284-1" data-video-id="HuyM0yIF4Ts" data-video-title="284 数学の組み合わせの問題もプログラムで簡単解決！：i+j＞5を満たす整数の組を数える #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-nested#video-q-284">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-nested&amp;question=video-q-284#run">フローチャートで表示する</a></div></div>
+        </article></section>
+      </div>
+      <section class="video-genre-navigation" aria-labelledby="genre-navigation-bottom-heading" data-video-static-only>
+        <h2 id="genre-navigation-bottom-heading">分野</h2>
+        <details class="video-theme-group"><summary>変数・配列・条件分岐</summary><div class="video-genre-links"><a href="programming-variables-arrays.html" data-video-nav="programming-variables-arrays">変数と代入</a><a href="programming-types.html" data-video-nav="programming-types">変数の更新とデータ型</a><a href="programming-arrays.html" data-video-nav="programming-arrays">配列の基本操作</a><a href="programming-matrices.html" data-video-nav="programming-matrices">2次元配列</a><a href="programming-branches.html" data-video-nav="programming-branches">条件分岐の基本</a><a href="programming-conditions.html" data-video-nav="programming-conditions">複雑な条件分岐と論理演算</a></div></details><details class="video-theme-group" open><summary>繰り返しと応用</summary><div class="video-genre-links"><a href="programming-loops.html" data-video-nav="programming-loops">回数を指定する繰り返し（for）</a><a href="programming-nested.html" data-video-nav="programming-nested" aria-current="page">繰り返しと分岐・二重ループ</a><a href="programming-while.html" data-video-nav="programming-while">条件による繰り返し（while）</a><a href="programming-aggregation.html" data-video-nav="programming-aggregation">配列の操作と集計</a><a href="programming-integers.html" data-video-nav="programming-integers">商と余りを使うプログラム</a><a href="programming-radix.html" data-video-nav="programming-radix">基数変換プログラム</a></div></details><details class="video-theme-group"><summary>アルゴリズムと応用</summary><div class="video-genre-links"><a href="programming-search-sort.html" data-video-nav="programming-search-sort">探索と整列</a><a href="programming-functions.html" data-video-nav="programming-functions">関数と再帰呼び出し</a><a href="programming-simulation.html" data-video-nav="programming-simulation">モデル化とシミュレーション</a></div></details>
+
+        <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
+      </section>
+      <aside class="content-note archive-policy" data-video-static-only><h2>学び方</h2><p>まず問題を自分で考え、「答えと解説を見る」を開いて文章の解説と解説動画で確認しましょう。</p></aside>
+    </main>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"繰り返しと分岐・二重ループ｜解説動画｜情報Ⅰ Study Atlas","description":"情報Ⅰ「プログラミング・繰り返しと分岐・二重ループ」の一問一答8問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。","url":"https://mei-chan-nel.com/archive/programming-nested.html","inLanguage":"ja","about":["情報Ⅰ","大学入学共通テスト","プログラミング","繰り返しと分岐・二重ループ"],"numberOfItems":8,"isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"解説動画","item":"https://mei-chan-nel.com/archive/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/archive/#programming"},{"@type":"ListItem","position":4,"name":"繰り返しと分岐・二重ループ","item":"https://mei-chan-nel.com/archive/programming-nested.html"}]}</script>
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+        <nav aria-label="フッターナビゲーション">
+          <a href="../">トップページ</a>
+          <a href="../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../mock-exams/">実戦演習</a>
+          <a href="../lab/">ラボ</a>
+          <a href="../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../terms/">用語一覧</a>
+          <a href="../program-trace/">プログラムトレース</a>
+          <a href="./">解説動画</a>
+          <a href="../LectureNote/">講義ノート</a>
+          <a href="../about.html">このサイトについて</a>
+          <a href="../study-guide.html">使い方</a>
+          <a href="../books/">書籍案内</a>
+          <a href="../privacy.html">プライバシーポリシー</a>
+          <a href="../sitemap.html">サイトマップ</a>
+        </nav>
+      </div>
+      <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+    </footer>
+    <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  </body>
+</html>

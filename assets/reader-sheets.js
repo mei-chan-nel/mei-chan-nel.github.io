@@ -9,11 +9,11 @@ function plainText(node) {
 }
 
 // Copy only text from the inert document. Previewing a lab never creates a frame or form.
-function readOpening(root, { kind, description, fieldLabel, count }) {
+function readOpening(root, { kind, description, fieldLabel, count, question }) {
   if (kind === "video") {
-    const firstQuestion = plainText(root.querySelector(".video-question-card h2"));
+    const firstQuestion = plainText(root.querySelector(question ? "#q-" + question + " h2" : ".video-question-card h2"));
     const meta = [fieldLabel, count ? `全${count}問` : ""].filter(Boolean).join("・");
-    const excerpt = [description, firstQuestion].filter(Boolean).join(" ")
+    const excerpt = [question ? "" : description, firstQuestion].filter(Boolean).join(" ")
       || root.querySelector('meta[name="description"]')?.content
       || "";
     return {
@@ -86,10 +86,10 @@ export function createSheetEdge(direction, load) {
       link.dataset.readerKind = option.kind;
       link.dataset.readerCandidate = "";
       link.toggleAttribute("data-reader-default", option === primary);
-      link.setAttribute("aria-label", `${TYPES[option.kind]}、${option.label}`);
+      link.setAttribute("aria-label", `${TYPES[option.kind]}、${option.label}` + (option.question ? "、Q" + option.question : ""));
       const type = document.createElement("span");
       type.className = "atlas-reader-choice-type";
-      type.textContent = TYPES[option.kind];
+      type.textContent = TYPES[option.kind] + (option.question ? " · Q" + option.question : "");
       const title = document.createElement("strong");
       title.className = "atlas-reader-sheet-title";
       title.textContent = option.label;

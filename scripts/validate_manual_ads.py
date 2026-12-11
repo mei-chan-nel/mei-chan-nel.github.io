@@ -76,8 +76,8 @@ def main() -> int:
     target_paths: set[Path] = set()
 
     video_paths = sorted(path for path in (ROOT / "archive").glob("*.html") if path.name != "index.html")
-    if len(video_paths) != 22:
-        errors.append(f"archive/: expected 22 individual video pages, found {len(video_paths)}")
+    if len(video_paths) != 50:
+        errors.append(f"archive/: expected 50 individual video pages, found {len(video_paths)}")
     for path in video_paths:
         text = path.read_text(encoding="utf-8")
         target_paths.add(path.resolve())

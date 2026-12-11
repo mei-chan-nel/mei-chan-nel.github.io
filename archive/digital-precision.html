@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+    <title>浮動小数点数と誤差｜解説動画｜情報Ⅰ Study Atlas</title>
+    <meta name="description" content="情報Ⅰ「デジタル・浮動小数点数と誤差」の一問一答9問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
+    <meta name="theme-color" content="#102f35" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
+    <meta property="og:title" content="浮動小数点数と誤差｜解説動画｜情報Ⅰ Study Atlas" />
+    <meta property="og:description" content="情報Ⅰ「デジタル・浮動小数点数と誤差」の一問一答9問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
+    <meta property="og:url" content="https://mei-chan-nel.com/archive/digital-precision.html" />
+    <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1734" />
+    <meta property="og:image:height" content="907" />
+    <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
+    <link rel="canonical" href="https://mei-chan-nel.com/archive/digital-precision.html" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css?v=2026121102" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+    <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../assets/video-embeds.js?v=2026121102" defer></script>
+    <script type="module" src="../assets/video-reader.js?v=2026121102"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../">
+          <span class="brand-mark" aria-hidden="true">I</span>
+          <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+        </a>
+        <nav class="global-nav" aria-label="メインナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="./" aria-current="page">解説動画</a><a href="../LectureNote/">講義ノート</a></nav>
+      </div>
+    </header>
+    <main id="main-content" class="subpage archive-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../">学習トップ</a><span aria-hidden="true">/</span><a href="./">解説動画</a><span aria-hidden="true">/</span><a href="./#digital">デジタル</a><span aria-hidden="true">/</span><span aria-current="page">浮動小数点数と誤差</span></nav>
+      <div data-video-article="digital-precision">
+        <h1 class="visually-hidden">浮動小数点数と誤差</h1>
+        <section class="video-genre-navigation" aria-labelledby="genre-navigation-top-heading">
+        <h2 id="genre-navigation-top-heading">テーマ</h2>
+        <details class="video-theme-group" open><summary>情報量と数値表現</summary><div class="video-genre-links"><a href="digital-information-amount.html" data-video-nav="digital-information-amount">ビット・バイトと情報量</a><a href="digital-calculation.html" data-video-nav="digital-calculation">整数の基数変換</a><a href="digital-binary-arithmetic.html" data-video-nav="digital-binary-arithmetic">小数の基数変換・加算・補数</a><a href="digital-precision.html" data-video-nav="digital-precision" aria-current="page">浮動小数点数と誤差</a></div></details><details class="video-theme-group"><summary>論理回路とデジタル化</summary><div class="video-genre-links"><a href="digital-logic-circuits.html" data-video-nav="digital-logic-circuits">論理演算と論理回路</a><a href="digital-data.html" data-video-nav="digital-data">音と画像のデジタル化</a><a href="digital-compression.html" data-video-nav="digital-compression">動画のデータ量と圧縮</a></div></details><details class="video-theme-group"><summary>コンピュータ</summary><div class="video-genre-links"><a href="digital-computers.html" data-video-nav="digital-computers">コンピュータの構成と記憶装置</a><a href="digital-cpu.html" data-video-nav="digital-cpu">CPUと処理性能</a><a href="digital-software.html" data-video-nav="digital-software">OSとソフトウェア</a></div></details>
+
+        <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
+      </section>
+        <section class="video-question-list" aria-label="浮動小数点数と誤差の問題">        <h2 class="video-topic-heading">浮動小数点数の表現と計算</h2>
+        <article class="video-question-card" id="q-83">
+          <div class="video-question-meta"><span>デジタル · 浮動小数点数と誤差 · 1/9 · Q83</span></div>
+          <h2>－132.5を10進数の浮動小数点数で表せ。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>－1.325×10²</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">浮動小数点の正規化では、符号を分けたうえで小数点の左に有効な1桁だけを残し、指数を調整します。<br />
+            -132.5なら-1.325×10の2乗です。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-83-1" data-video-id="UZP3T1CftN8" data-video-title="083 －132.5を10進数の浮動小数点数に：数を分解して理解しよう！#shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <article class="video-question-card" id="q-84">
+          <div class="video-question-meta"><span>デジタル · 浮動小数点数と誤差 · 2/9 · Q84</span></div>
+          <h2>Excelで「1.23457E+17」と表示された。<br />
+            この表記が示す数値を10進数で表現せよ。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>123457000000000000</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">E+17は「10の17乗を掛ける」という意味です。<br />
+            したがって1.23457E+17＝1.23457×10の17乗で、小数点を17桁右へ移すと123457000000000000になります。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-84-1" data-video-id="-oVNk7DXKSY" data-video-title="084 Excelは大きな数が正しく表示できない？：Excelの数の表現方法と注意点 #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <article class="video-question-card" id="q-85">
+          <div class="video-question-meta"><span>デジタル · 浮動小数点数と誤差 · 3/9 · Q85</span></div>
+          <h2>10進数で－46.625を2進数の浮動小数点数（IEEEアイトリプルイー方式、単精度32ビット）で表せ。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>1100 0010 0011 1010 1000 0000 0000 0000</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">−46.625は2進数で−101110.101、正規化すると−1.01110101×2の5乗です。<br />
+            符号部は1、指数部は5＋127＝132＝10000100、仮数部は01110101000000000000000です。<br />
+            これらを順に並べると、32ビット全体は1100 0010 0011 1010 1000 0000 0000 0000になります。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-85-1" data-video-id="8DwJUQLJnnE" data-video-title="085 －46.625を32ビット浮動小数点数：符号部・指数部・仮数部の求め方を詳しく解説！#shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <article class="video-question-card" id="q-86">
+          <div class="video-question-meta"><span>デジタル · 浮動小数点数と誤差 · 4/9 · Q86</span></div>
+          <h2>16ビット（符号部1ビット、指数部5ビット、仮数部10ビット）の浮動小数点数0 10001 1100100000を2進数で表せ。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>111.00100000(2)</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">この形式では、指数部10001からバイアスを引いて実際の指数を求めます。<br />
+            仮数部の先頭に暗黙の1を補い、指数を2にすると、1.11001₂×2²、つまり111.001₂になります。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-86-1" data-video-id="kSOPrtQgCEQ" data-video-title="086浮動小数点数を2進数小数に変換する方法：符号部・指数部・仮数部を詳しく解説！ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <article class="video-question-card" id="q-87">
+          <div class="video-question-meta"><span>デジタル · 浮動小数点数と誤差 · 5/9 · Q87</span></div>
+          <h2>16ビット（符号部1ビット、指数部5ビット、仮数部10ビット）の浮動小数点数同士の足し算<br />
+            0 10001 1100100000<br />
+            + 0 10101 1001010000<br />
+            を計算せよ。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>0 10101 1011000010</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">指数部10101と10001には4の差があるため、指数の小さい数の仮数を4ビット右へずらしてから加算します。<br />
+            結果を正規化して符号部・指数部・仮数部へ戻すと、0 10101 1011000010になります。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-87-1" data-video-id="jsQ7VhAMZr8" data-video-title="087 浮動小数点数同士の足し算の手順とポイント：2進数小数に変換して納得理解！#shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-after-question="5" hidden></div>
+        <h2 class="video-topic-heading">有限桁と誤差</h2>
+        <article class="video-question-card" id="q-88">
+          <div class="video-question-meta"><span>デジタル · 浮動小数点数と誤差 · 6/9 · Q88</span></div>
+          <h2>pythonで「0.1 + 0.2 ＝＝ 0.3」という式の評価は、True or False?</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>False</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">0.1や0.2のように2進数で有限桁にならない小数は、近い値として保存されます。<br />
+            そのため、計算結果を完全一致で比較すると誤差が表面化します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-88-1" data-video-id="ZHZc0nytmbc" data-video-title="088 0.1＋0.2≠0.3！？：Python内の数の表現と浮動小数点数の丸め誤差#shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <article class="video-question-card" id="q-123">
+          <div class="video-question-meta"><span>デジタル · 浮動小数点数と誤差 · 7/9 · Q123</span></div>
+          <h2>コンピュータの計算は正確なので誤差は出ない。<br />
+            ○か✕か。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>✕</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">有限の桁数で計算するコンピュータでは、すべての実数を正確に表せるとは限りません。<br />
+            表現できない部分は近似されます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-123-1" data-video-id="2Ev_kJ_ADkY" data-video-title="123 コンピュータも計算を間違える！？：誤差の種類と仕組みを知って納得！ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <article class="video-question-card" id="q-124">
+          <div class="video-question-meta"><span>デジタル · 浮動小数点数と誤差 · 8/9 · Q124</span></div>
+          <h2>絶対値の大きな値と絶対値の小さな値の和や差を計算したとき、小さな値の桁情報が無視される演算誤差を桁落ちという。<br />
+            ○か✕か。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>✕</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">絶対値が大きく異なる数を加減したとき、小さい数の有効な桁が計算結果に反映されなくなる現象は「情報落ち」です。<br />
+            「桁落ち」は、ほぼ等しい数同士の差を求めたときに有効桁が失われる現象なので、設問は✕です。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-124-1" data-video-id="Y66I4nHOOYw" data-video-title="124 コンピュータで足し算ができない！？：その演算誤差は桁落ち？情報落ち？ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <article class="video-question-card" id="q-125">
+          <div class="video-question-meta"><span>デジタル · 浮動小数点数と誤差 · 9/9 · Q125</span></div>
+          <h2>無限小数を扱う際、指定された桁数で四捨五入などをし、有限桁にすることによって発生する誤差を桁あふれという。<br />
+            ○か✕か。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>✕</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">丸め誤差は計算結果を近い値に置き換えたことによるずれです。<br />
+            扱える範囲を超えて値が表せなくなるオーバーフローとは原因が異なります。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-125-1" data-video-id="qdga75AJLpA" data-video-title="125 コンピュータは無限小数を扱えない！：桁あふれと丸め誤差を解説 #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article></section>
+      </div>
+      <section class="video-genre-navigation" aria-labelledby="genre-navigation-bottom-heading" data-video-static-only>
+        <h2 id="genre-navigation-bottom-heading">分野</h2>
+        <details class="video-theme-group" open><summary>情報量と数値表現</summary><div class="video-genre-links"><a href="digital-information-amount.html" data-video-nav="digital-information-amount">ビット・バイトと情報量</a><a href="digital-calculation.html" data-video-nav="digital-calculation">整数の基数変換</a><a href="digital-binary-arithmetic.html" data-video-nav="digital-binary-arithmetic">小数の基数変換・加算・補数</a><a href="digital-precision.html" data-video-nav="digital-precision" aria-current="page">浮動小数点数と誤差</a></div></details><details class="video-theme-group"><summary>論理回路とデジタル化</summary><div class="video-genre-links"><a href="digital-logic-circuits.html" data-video-nav="digital-logic-circuits">論理演算と論理回路</a><a href="digital-data.html" data-video-nav="digital-data">音と画像のデジタル化</a><a href="digital-compression.html" data-video-nav="digital-compression">動画のデータ量と圧縮</a></div></details><details class="video-theme-group"><summary>コンピュータ</summary><div class="video-genre-links"><a href="digital-computers.html" data-video-nav="digital-computers">コンピュータの構成と記憶装置</a><a href="digital-cpu.html" data-video-nav="digital-cpu">CPUと処理性能</a><a href="digital-software.html" data-video-nav="digital-software">OSとソフトウェア</a></div></details>
+
+        <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
+      </section>
+      <aside class="content-note archive-policy" data-video-static-only><h2>学び方</h2><p>まず問題を自分で考え、「答えと解説を見る」を開いて文章の解説と解説動画で確認しましょう。</p></aside>
+    </main>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"浮動小数点数と誤差｜解説動画｜情報Ⅰ Study Atlas","description":"情報Ⅰ「デジタル・浮動小数点数と誤差」の一問一答9問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。","url":"https://mei-chan-nel.com/archive/digital-precision.html","inLanguage":"ja","about":["情報Ⅰ","大学入学共通テスト","デジタル","浮動小数点数と誤差"],"numberOfItems":9,"isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"解説動画","item":"https://mei-chan-nel.com/archive/"},{"@type":"ListItem","position":3,"name":"デジタル","item":"https://mei-chan-nel.com/archive/#digital"},{"@type":"ListItem","position":4,"name":"浮動小数点数と誤差","item":"https://mei-chan-nel.com/archive/digital-precision.html"}]}</script>
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+        <nav aria-label="フッターナビゲーション">
+          <a href="../">トップページ</a>
+          <a href="../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../mock-exams/">実戦演習</a>
+          <a href="../lab/">ラボ</a>
+          <a href="../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../terms/">用語一覧</a>
+          <a href="../program-trace/">プログラムトレース</a>
+          <a href="./">解説動画</a>
+          <a href="../LectureNote/">講義ノート</a>
+          <a href="../about.html">このサイトについて</a>
+          <a href="../study-guide.html">使い方</a>
+          <a href="../books/">書籍案内</a>
+          <a href="../privacy.html">プライバシーポリシー</a>
+          <a href="../sitemap.html">サイトマップ</a>
+        </nav>
+      </div>
+      <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+    </footer>
+    <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  </body>
+</html>

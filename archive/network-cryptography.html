@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+    <title>暗号・認証とデジタル署名｜解説動画｜情報Ⅰ Study Atlas</title>
+    <meta name="description" content="情報Ⅰ「ネットワーク・暗号・認証とデジタル署名」の一問一答9問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
+    <meta name="theme-color" content="#102f35" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
+    <meta property="og:title" content="暗号・認証とデジタル署名｜解説動画｜情報Ⅰ Study Atlas" />
+    <meta property="og:description" content="情報Ⅰ「ネットワーク・暗号・認証とデジタル署名」の一問一答9問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
+    <meta property="og:url" content="https://mei-chan-nel.com/archive/network-cryptography.html" />
+    <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1734" />
+    <meta property="og:image:height" content="907" />
+    <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
+    <link rel="canonical" href="https://mei-chan-nel.com/archive/network-cryptography.html" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css?v=2026121102" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+    <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../assets/video-embeds.js?v=2026121102" defer></script>
+    <script type="module" src="../assets/video-reader.js?v=2026121102"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../">
+          <span class="brand-mark" aria-hidden="true">I</span>
+          <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+        </a>
+        <nav class="global-nav" aria-label="メインナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="./" aria-current="page">解説動画</a><a href="../LectureNote/">講義ノート</a></nav>
+      </div>
+    </header>
+    <main id="main-content" class="subpage archive-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../">学習トップ</a><span aria-hidden="true">/</span><a href="./">解説動画</a><span aria-hidden="true">/</span><a href="./#network">ネットワーク</a><span aria-hidden="true">/</span><span aria-current="page">暗号・認証とデジタル署名</span></nav>
+      <div data-video-article="network-cryptography">
+        <h1 class="visually-hidden">暗号・認証とデジタル署名</h1>
+        <section class="video-genre-navigation" aria-labelledby="genre-navigation-top-heading">
+        <h2 id="genre-navigation-top-heading">テーマ</h2>
+        <details class="video-theme-group"><summary>通信の仕組み</summary><div class="video-genre-links"><a href="network-fundamentals.html" data-video-nav="network-fundamentals">LAN・WANと無線通信</a><a href="network-processing.html" data-video-nav="network-processing">ネットワークの処理モデル</a><a href="network-routing.html" data-video-nav="network-routing">インターネットとパケット交換</a><a href="network-protocols.html" data-video-nav="network-protocols">通信プロトコルとTCP・UDP</a><a href="network-ip-dns.html" data-video-nav="network-ip-dns">IPアドレスとDNS</a><a href="network-web-mail.html" data-video-nav="network-web-mail">Webと電子メールの基本</a><a href="network-http.html" data-video-nav="network-http">HTTP・HTTPSとWebの仕組み</a></div></details><details class="video-theme-group"><summary>情報システムとデータ活用</summary><div class="video-genre-links"><a href="network-information-systems.html" data-video-nav="network-information-systems">POSシステムと電子商取引</a><a href="network-search.html" data-video-nav="network-search">検索エンジンと情報検索</a><a href="network-databases.html" data-video-nav="network-databases">データベース</a><a href="network-emerging.html" data-video-nav="network-emerging">データ活用と先端技術</a></div></details><details class="video-theme-group" open><summary>情報セキュリティと安全対策</summary><div class="video-genre-links"><a href="network-security.html" data-video-nav="network-security">情報セキュリティと防御技術</a><a href="network-safe-use.html" data-video-nav="network-safe-use">ネット上の詐欺と安全な利用</a><a href="network-cryptography.html" data-video-nav="network-cryptography" aria-current="page">暗号・認証とデジタル署名</a><a href="network-safety.html" data-video-nav="network-safety">安全設計と誤り検出・訂正</a></div></details>
+
+        <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
+      </section>
+        <section class="video-question-list" aria-label="暗号・認証とデジタル署名の問題">        <h2 class="video-topic-heading">共通鍵暗号と公開鍵暗号</h2>
+        <article class="video-question-card" id="q-222">
+          <div class="video-question-meta"><span>ネットワーク · 暗号・認証とデジタル署名 · 1/9 · Q222</span></div>
+          <h2>共通鍵暗号方式では、暗号化と復号で同じ鍵を使うため、鍵を第三者に知られてはならない。<br />
+            ◯か✕か。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>◯</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">共通鍵暗号では、暗号化と復号に同じ秘密の鍵を使います。<br />
+            相手に安全に鍵を渡す方法が課題になります。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-222-1" data-video-id="C-xnfg7OHk0" data-video-title="222 共通鍵暗号方式ってどんなもの？：古典から現在までを解説！ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <article class="video-question-card" id="q-223">
+          <div class="video-question-meta"><span>ネットワーク · 暗号・認証とデジタル署名 · 2/9 · Q223</span></div>
+          <h2>一般的な公開鍵暗号方式では、鍵を作成するのは送信者である。<br />
+            ◯か✕か。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>✕</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">公開鍵暗号では、受信者が公開鍵と秘密鍵の組を作ります。<br />
+            公開鍵は配布できますが、秘密鍵は本人が厳重に管理します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-223-1" data-video-id="i_TwlWLKdDw" data-video-title="223 公開鍵暗号方式の基本を解説：暗号化の流れを体感しよう！ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <article class="video-question-card" id="q-224">
+          <div class="video-question-meta"><span>ネットワーク · 暗号・認証とデジタル署名 · 3/9 · Q224</span></div>
+          <h2>RSA暗号は公開鍵暗号方式の代表例のひとつである。<br />
+            ◯か✕か。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>◯</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">RSAでは、受信者の公開鍵で暗号化したデータを、対応する秘密鍵で復号します。<br />
+            公開鍵から秘密鍵を現実的な時間で求めにくいことを利用します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-224-1" data-video-id="55G_ztX9pjY" data-video-title="224 公開鍵暗号方式の代表RSA暗号ってどんなの？：インターネットのセキュリティを支える暗号技術！ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <article class="video-question-card" id="q-225">
+          <div class="video-question-meta"><span>ネットワーク · 暗号・認証とデジタル署名 · 4/9 · Q225</span></div>
+          <h2>一般的に、共通鍵暗号方式は公開鍵暗号方式に比べ暗号化・復号にかかる時間が短い。<br />
+            ◯か✕か。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>◯</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">共通鍵暗号は、同じデータ量を処理するなら公開鍵暗号より高速です。<br />
+            そのため、実際の通信では鍵交換と本体暗号化を組み合わせます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-225-1" data-video-id="qipelhWtWGM" data-video-title="225 共通鍵暗号方式と公開鍵暗号方式のメリット・デメリットを解説：計算速度と鍵の配送問題 #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <h2 class="video-topic-heading">認証局・HTTPS・デジタル署名</h2>
+        <article class="video-question-card" id="q-226">
+          <div class="video-question-meta"><span>ネットワーク · 暗号・認証とデジタル署名 · 5/9 · Q226</span></div>
+          <h2>認証局とは、公開鍵と持ち主の対応関係を保証する機関であり、中間者攻撃を防ぐ仕組みである。<br />
+            ◯か✕か。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>◯</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">認証局は、公開鍵とその所有者の対応を証明書として発行します。<br />
+            利用者は証明書を検証し、偽の相手との接続を見分ける手がかりにします。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-226-1" data-video-id="2P4aieIDmZ8" data-video-title="226 認証局と公開鍵基盤：インターネットの安全を守る仕組み #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-after-question="5" hidden></div>
+        <article class="video-question-card" id="q-227">
+          <div class="video-question-meta"><span>ネットワーク · 暗号・認証とデジタル署名 · 6/9 · Q227</span></div>
+          <h2>認証局はウェブサイトが適正に運営されていることを証明する組織である。<br />
+            ◯か✕か。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>✕</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">認証局が証明するのは、主に公開鍵とドメインなどの対応です。<br />
+            そのWebサイトに書かれた内容の正しさや合法性まで保証するものではありません。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-227-1" data-video-id="vPWjVsm7lVA" data-video-title="227 認証局が保証するものはなにか：そのウェブサイトって安全？ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <article class="video-question-card" id="q-228">
+          <div class="video-question-meta"><span>ネットワーク · 暗号・認証とデジタル署名 · 7/9 · Q228</span></div>
+          <h2>ハイブリッド暗号方式では、公開鍵暗号の秘密鍵を使って共通鍵を暗号化する。<br />
+            ◯か✕か。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>✕</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">ハイブリッド暗号では、受信者の公開鍵で短いセッション鍵を渡し、その後の大量データは高速な共通鍵暗号で処理します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-228-1" data-video-id="1vtfKCnpK-o" data-video-title="228 公開鍵と共通鍵の合せ技ハイブリッド暗号方式：具体的な手続きを見て原理を理解しよう！ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <article class="video-question-card" id="q-229">
+          <div class="video-question-meta"><span>ネットワーク · 暗号・認証とデジタル署名 · 8/9 · Q229</span></div>
+          <h2>HTTPSの暗号化プロセスでは公開鍵暗号方式と共通鍵暗号方式が組み合わされて使われている。<br />
+            ◯か✕か。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>◯</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">HTTPSは、証明書や公開鍵暗号を使った接続確認・鍵交換と、共通鍵暗号による本体通信を組み合わせます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-229-1" data-video-id="0YjbiB3yc1s" data-video-title="229 HTTPSで使われている暗号化技術：公開鍵と共通鍵を組み合わせてインターネットの安全を守る！ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <article class="video-question-card" id="q-230">
+          <div class="video-question-meta"><span>ネットワーク · 暗号・認証とデジタル署名 · 9/9 · Q230</span></div>
+          <h2>デジタル署名とはメールの末尾などに記載される氏名や所属、連絡先のことである。<br />
+            ◯か✕か。</h2>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>✕</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">電子署名は、文書の要約値を作り、送信者の秘密鍵で署名します。<br />
+            受信者が公開鍵で検証すると、送信者の確認と内容の改変検出ができます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-230-1" data-video-id="F9ydcpgfez0" data-video-title="230 デジタル署名ってなに？：具体的な仕組みから理解しよう！ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article></section>
+      </div>
+      <section class="video-genre-navigation" aria-labelledby="genre-navigation-bottom-heading" data-video-static-only>
+        <h2 id="genre-navigation-bottom-heading">分野</h2>
+        <details class="video-theme-group"><summary>通信の仕組み</summary><div class="video-genre-links"><a href="network-fundamentals.html" data-video-nav="network-fundamentals">LAN・WANと無線通信</a><a href="network-processing.html" data-video-nav="network-processing">ネットワークの処理モデル</a><a href="network-routing.html" data-video-nav="network-routing">インターネットとパケット交換</a><a href="network-protocols.html" data-video-nav="network-protocols">通信プロトコルとTCP・UDP</a><a href="network-ip-dns.html" data-video-nav="network-ip-dns">IPアドレスとDNS</a><a href="network-web-mail.html" data-video-nav="network-web-mail">Webと電子メールの基本</a><a href="network-http.html" data-video-nav="network-http">HTTP・HTTPSとWebの仕組み</a></div></details><details class="video-theme-group"><summary>情報システムとデータ活用</summary><div class="video-genre-links"><a href="network-information-systems.html" data-video-nav="network-information-systems">POSシステムと電子商取引</a><a href="network-search.html" data-video-nav="network-search">検索エンジンと情報検索</a><a href="network-databases.html" data-video-nav="network-databases">データベース</a><a href="network-emerging.html" data-video-nav="network-emerging">データ活用と先端技術</a></div></details><details class="video-theme-group" open><summary>情報セキュリティと安全対策</summary><div class="video-genre-links"><a href="network-security.html" data-video-nav="network-security">情報セキュリティと防御技術</a><a href="network-safe-use.html" data-video-nav="network-safe-use">ネット上の詐欺と安全な利用</a><a href="network-cryptography.html" data-video-nav="network-cryptography" aria-current="page">暗号・認証とデジタル署名</a><a href="network-safety.html" data-video-nav="network-safety">安全設計と誤り検出・訂正</a></div></details>
+
+        <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
+      </section>
+      <aside class="content-note archive-policy" data-video-static-only><h2>学び方</h2><p>まず問題を自分で考え、「答えと解説を見る」を開いて文章の解説と解説動画で確認しましょう。</p></aside>
+    </main>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"暗号・認証とデジタル署名｜解説動画｜情報Ⅰ Study Atlas","description":"情報Ⅰ「ネットワーク・暗号・認証とデジタル署名」の一問一答9問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。","url":"https://mei-chan-nel.com/archive/network-cryptography.html","inLanguage":"ja","about":["情報Ⅰ","大学入学共通テスト","ネットワーク","暗号・認証とデジタル署名"],"numberOfItems":9,"isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"解説動画","item":"https://mei-chan-nel.com/archive/"},{"@type":"ListItem","position":3,"name":"ネットワーク","item":"https://mei-chan-nel.com/archive/#network"},{"@type":"ListItem","position":4,"name":"暗号・認証とデジタル署名","item":"https://mei-chan-nel.com/archive/network-cryptography.html"}]}</script>
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+        <nav aria-label="フッターナビゲーション">
+          <a href="../">トップページ</a>
+          <a href="../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../mock-exams/">実戦演習</a>
+          <a href="../lab/">ラボ</a>
+          <a href="../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../terms/">用語一覧</a>
+          <a href="../program-trace/">プログラムトレース</a>
+          <a href="./">解説動画</a>
+          <a href="../LectureNote/">講義ノート</a>
+          <a href="../about.html">このサイトについて</a>
+          <a href="../study-guide.html">使い方</a>
+          <a href="../books/">書籍案内</a>
+          <a href="../privacy.html">プライバシーポリシー</a>
+          <a href="../sitemap.html">サイトマップ</a>
+        </nav>
+      </div>
+      <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+    </footer>
+    <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  </body>
+</html>

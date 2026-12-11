@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+    <title>配列の操作と集計｜解説動画｜情報Ⅰ Study Atlas</title>
+    <meta name="description" content="情報Ⅰ「プログラミング・配列の操作と集計」の一問一答5問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
+    <meta name="theme-color" content="#102f35" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
+    <meta property="og:title" content="配列の操作と集計｜解説動画｜情報Ⅰ Study Atlas" />
+    <meta property="og:description" content="情報Ⅰ「プログラミング・配列の操作と集計」の一問一答5問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
+    <meta property="og:url" content="https://mei-chan-nel.com/archive/programming-aggregation.html" />
+    <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1734" />
+    <meta property="og:image:height" content="907" />
+    <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
+    <link rel="canonical" href="https://mei-chan-nel.com/archive/programming-aggregation.html" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css?v=2026121102" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+    <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../assets/video-embeds.js?v=2026121102" defer></script>
+    <script type="module" src="../assets/video-reader.js?v=2026121102"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../">
+          <span class="brand-mark" aria-hidden="true">I</span>
+          <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+        </a>
+        <nav class="global-nav" aria-label="メインナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="./" aria-current="page">解説動画</a><a href="../LectureNote/">講義ノート</a></nav>
+      </div>
+    </header>
+    <main id="main-content" class="subpage archive-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../">学習トップ</a><span aria-hidden="true">/</span><a href="./">解説動画</a><span aria-hidden="true">/</span><a href="./#programming">プログラミング</a><span aria-hidden="true">/</span><span aria-current="page">配列の操作と集計</span></nav>
+      <div data-video-article="programming-aggregation">
+        <h1 class="visually-hidden">配列の操作と集計</h1>
+        <section class="video-genre-navigation" aria-labelledby="genre-navigation-top-heading">
+        <h2 id="genre-navigation-top-heading">テーマ</h2>
+        <details class="video-theme-group"><summary>変数・配列・条件分岐</summary><div class="video-genre-links"><a href="programming-variables-arrays.html" data-video-nav="programming-variables-arrays">変数と代入</a><a href="programming-types.html" data-video-nav="programming-types">変数の更新とデータ型</a><a href="programming-arrays.html" data-video-nav="programming-arrays">配列の基本操作</a><a href="programming-matrices.html" data-video-nav="programming-matrices">2次元配列</a><a href="programming-branches.html" data-video-nav="programming-branches">条件分岐の基本</a><a href="programming-conditions.html" data-video-nav="programming-conditions">複雑な条件分岐と論理演算</a></div></details><details class="video-theme-group" open><summary>繰り返しと応用</summary><div class="video-genre-links"><a href="programming-loops.html" data-video-nav="programming-loops">回数を指定する繰り返し（for）</a><a href="programming-nested.html" data-video-nav="programming-nested">繰り返しと分岐・二重ループ</a><a href="programming-while.html" data-video-nav="programming-while">条件による繰り返し（while）</a><a href="programming-aggregation.html" data-video-nav="programming-aggregation" aria-current="page">配列の操作と集計</a><a href="programming-integers.html" data-video-nav="programming-integers">商と余りを使うプログラム</a><a href="programming-radix.html" data-video-nav="programming-radix">基数変換プログラム</a></div></details><details class="video-theme-group"><summary>アルゴリズムと応用</summary><div class="video-genre-links"><a href="programming-search-sort.html" data-video-nav="programming-search-sort">探索と整列</a><a href="programming-functions.html" data-video-nav="programming-functions">関数と再帰呼び出し</a><a href="programming-simulation.html" data-video-nav="programming-simulation">モデル化とシミュレーション</a></div></details>
+        <p class="video-genre-course-link"><a href="programming-shortest-course.html" data-video-nav="programming-shortest-course">最短学習</a></p>
+        <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
+      </section>
+        <section class="video-question-list" aria-label="配列の操作と集計の問題">        <article class="video-question-card" id="q-292">
+          <div class="video-question-meta"><span>プログラミング · 配列の操作と集計 · 1/5 · Q292</span></div>
+          <h2>配列Tokutenには5人の生徒の得点が入力されている。<br />
+            60点以上を合格、59点以下は不合格とする。<br />
+            配列Gouhiに「合格」または「不合格」を入力するプログラムとなるように、空欄に入る最も適切なものを選べ。<br />
+            ただし、配列の添字は0から始まるものとし、要素数(配列)は配列の要素数を返すものとする。</h2><pre class="question-code" tabindex="0" aria-label="Q292のプログラム"><code>（1）Tokuten = [79, 55, 69, 80, 32]
+（2）Gouhi = [&quot; &quot;, &quot; &quot;, &quot; &quot;, &quot; &quot;, &quot; &quot;]
+（3）i を（　ア　）繰り返す：
+（4）｜ もし（　イ　）ならば：
+（5）｜ ⎿ Gouhi[i] = &quot;合格&quot;
+（6）｜ そうでなければ：
+（7）⎿ ⎿ Gouhi[i] = &quot;不合格&quot;
+
+（　ア　）
+1．0 から 要素数(Tokuten) まで 1 ずつ増やしながら
+2．0 から 要素数(Tokuten) - 1 まで 1 ずつ増やしながら
+3．1 から 要素数(Tokuten) まで 1 ずつ増やしながら
+4．1 から 要素数(Tokuten) - 1 まで 1 ずつ増やしながら
+
+（　イ　）
+1．Tokuten[i] &gt;= 60
+2．Tokuten[i] &lt;= 59
+3．Gouhi[i] == &quot;合格&quot;
+4．Gouhi[i] == &quot;不合格&quot;</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>ア 2．0 から 要素数(Tokuten) - 1 まで 1 ずつ増やしながら
+
+イ 1．Tokuten[i] &gt;= 60</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">5要素の添字は0～4なので、iは0から要素数(Tokuten)−1まで動かします。<br />
+            各Tokuten[i]が60以上なら同じ位置のGouhi[i]を「合格」にし、それ以外を「不合格」にするため、アは選択肢2、イは選択肢1です。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-292-1" data-video-id="Z88WtqAg0_4" data-video-title="292 配列・繰り返し・分岐：プログラミングの必須技術詰め合わせ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-aggregation#video-q-292">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-aggregation&amp;question=video-q-292#run">フローチャートで表示する</a></div></div>
+        </article>
+        <article class="video-question-card" id="q-293">
+          <div class="video-question-meta"><span>プログラミング · 配列の操作と集計 · 2/5 · Q293</span></div>
+          <h2>配列Dataに格納された数のうち最大のものを表示するプログラムとなるように、空欄に入る最も適切なものを選べ。<br />
+            ただし、配列の添字は0から始まるものとし、要素数(配列)は配列の要素数を返すものとする。</h2><pre class="question-code" tabindex="0" aria-label="Q293のプログラム"><code>（1）Data = [54, 23, 34, 67, 49]
+（2）max_value = Data[0]
+（3）i を（　ア　）まで 1 ずつ増やしながら繰り返す：
+（4）｜ もし（　イ　）ならば：
+（5）⎿ ⎿ max_value = Data[i]
+（6）表示する(&quot;配列Data内の最大の数は&quot;, max_value)
+（　ア　）
+1．0 から 要素数(Data) - 2
+2．1 から 要素数(Data) - 1
+3．2 から 要素数(Data)
+（　イ　）
+1．Data[i] &gt; max_value
+2．Data[i] &lt; max_value
+3．Data[i] &gt; Data[i - 1]
+4．Data[i] &lt; Data[i - 1]</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>ア 2．1 から 要素数(Data) - 1
+イ 1．Data[i] &gt; max_value</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">最大値を探すときは、最初の要素を仮の最大値にし、残りを順に比較します。<br />
+            現在の最大値より大きい要素が出たとき更新します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-293-1" data-video-id="oayLi1c9lBE" data-video-title="293 配列内の最大値を探すプログラム：一つずつ値を確認してmax_valueを更新する #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-aggregation#video-q-293">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-aggregation&amp;question=video-q-293#run">フローチャートで表示する</a></div></div>
+        </article>
+        <article class="video-question-card" id="q-294">
+          <div class="video-question-meta"><span>プログラミング · 配列の操作と集計 · 3/5 · Q294</span></div>
+          <h2>入力された配列Dataの要素を1つずつ左にずらし、先頭の要素は配列の末尾に移動するプログラムとなるように、空欄に入る最も適切なものを選べ。<br />
+            ただし、配列の添字は0から始まるものとし、要素数(配列)は配列の要素数を返すものとする。</h2><pre class="question-code" tabindex="0" aria-label="Q294のプログラム"><code>（1）Data =【外部からの入力】
+（2）tmp = Data[0]
+（3）i を 1 から （　ア　） まで 1 ずつ増やしながら繰り返す：
+（4）⎿ （　　イ　　）
+（5）Data[要素数(Data) - 1] = tmp
+
+（　ア　）
+1．要素数(Data) - 2
+2．要素数(Data) - 1
+3．要素数(Data)
+4．要素数(Data) + 1
+
+（　　イ　　）
+1．Data[i - 1] = Data[i]
+2．Data[i] = Data[i - 1]
+3．Data[i + 1] = Data[i]
+4．Data[i] = Data[i + 1]</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>ア 2．要素数(Data) - 1
+イ 1．Data[i - 1] = Data[i]</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">配列を左へ一つずらすには、2番目以降の値を一つ前の要素へ順番にコピーします。<br />
+            最後の要素には、先頭を退避しておいた値を入れます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-294-1" data-video-id="6qdKAqhitys" data-video-title="294 配列のデータを一つ左にずらすプログラム：2つの操作の組み合わせ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-aggregation#video-q-294">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-aggregation&amp;question=video-q-294#run">フローチャートで表示する</a></div></div>
+        </article>
+        <article class="video-question-card" id="q-295">
+          <div class="video-question-meta"><span>プログラミング · 配列の操作と集計 · 4/5 · Q295</span></div>
+          <h2>入力された配列Dataの要素の並びを逆順にするプログラムとなるように、空欄に入る最も適切なものを選べ。<br />
+            a ÷ bはaをbで割ったときの商を返す。<br />
+            配列の添字は0から始まるものとし、要素数(配列)は配列の要素数を返すものとする。</h2><pre class="question-code" tabindex="0" aria-label="Q295のプログラム"><code>（1）Data = 【外部からの入力】
+（2）i を 0 から（ ア ） まで 1 ずつ増やしながら繰り返す：
+（3）｜ tmp = Data[i]
+（4）｜ Data[i] = Data[（ イ ）]
+（5）⎿ Data[（ イ ）] = tmp
+
+（ ア ）
+1．要素数(Data)
+2．要素数(Data) - 1
+3．要素数(Data) ÷ 2
+4．要素数(Data) ÷ 2 - 1
+（ イ ）
+1．要素数(Data) - i
+2．要素数(Data) - i + 1
+3．要素数(Data) - i - 1</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>ア 4．要素数(Data) ÷ 2 - 1
+イ 3．要素数(Data) - i - 1</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">反転では、先頭と末尾、次の要素と末尾から二番目を交換します。<br />
+            中央までの前半だけを処理すれば、同じ組を二度交換せずに済みます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-295-1" data-video-id="5_HOp0wIFK4" data-video-title="295 配列の要素を逆順にする：具体例を使ってプログラムを完成させよう！　#shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-aggregation#video-q-295">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-aggregation&amp;question=video-q-295#run">フローチャートで表示する</a></div></div>
+        </article>
+        <article class="video-question-card" id="q-301">
+          <div class="video-question-meta"><span>プログラミング · 配列の操作と集計 · 5/5 · Q301</span></div>
+          <h2>次のプログラムは、配列 Tokuten に格納されたテストの素点をもとに、階級が0～9、10～19、……、80～89、90～の度数分布を作成するものである。<br />
+            度数分布は配列Dosuに格納する。<br />
+            Dosu[0]に階級0～9の度数、Dosu[1]に階級10～19の度数、……、Dosu[9]に階級90～の度数を格納する。<br />
+            素点は0から100の整数値である。<br />
+            a % bはaをbで割ったときのあまりを返し、a ÷ bはaをbで割ったときの商を返す。<br />
+            配列の添字は0から始まるものとし、要素数(配列)は配列の要素数を返すものとする。<br />
+            空欄に入る最も適切なものを選べ。</h2><pre class="question-code" tabindex="0" aria-label="Q301のプログラム"><code>（1）Tokuten = 【外部からの入力】
+（2）Dosu = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] #配列を初期化
+（3）i を 0 から 要素数(Tokuten) - 1 まで 1 ずつ増やしながら繰り返す：
+（4）｜ もし Tokuten[i] == 100 ならば：
+（5）｜ ｜ index = （　ア　）
+（6）｜ そうでなければ：
+（7）｜ ⎿ index = （　イ　）
+（8）⎿ Dosu[index] = Dosu[index] + 1
+（9）表示する(&quot;度数分布は&quot;, Dosu)
+
+1．ア 9　イ Tokuten[i] % 10
+2．ア 9　イ Tokuten[i] ÷ 10
+3．ア 10　イ Tokuten[i] % 10
+4．ア 10　イ Tokuten[i] ÷ 10</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>2．ア 9　イ Tokuten[i] ÷ 10</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">0から9の10個の区間へ得点を分類するなら、得点を10で割った整数部分を添字として使えます。<br />
+            90点台や100点は最後の区間へまとめます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-301-1" data-video-id="YQY1JBqkDck" data-video-title="301 度数分布表を作成するプログラム：狙い通りの階級に入れる方法は？ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-aggregation#video-q-301">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-aggregation&amp;question=video-q-301#run">フローチャートで表示する</a></div></div>
+        </article></section>
+      </div>
+      <section class="video-genre-navigation" aria-labelledby="genre-navigation-bottom-heading" data-video-static-only>
+        <h2 id="genre-navigation-bottom-heading">分野</h2>
+        <details class="video-theme-group"><summary>変数・配列・条件分岐</summary><div class="video-genre-links"><a href="programming-variables-arrays.html" data-video-nav="programming-variables-arrays">変数と代入</a><a href="programming-types.html" data-video-nav="programming-types">変数の更新とデータ型</a><a href="programming-arrays.html" data-video-nav="programming-arrays">配列の基本操作</a><a href="programming-matrices.html" data-video-nav="programming-matrices">2次元配列</a><a href="programming-branches.html" data-video-nav="programming-branches">条件分岐の基本</a><a href="programming-conditions.html" data-video-nav="programming-conditions">複雑な条件分岐と論理演算</a></div></details><details class="video-theme-group" open><summary>繰り返しと応用</summary><div class="video-genre-links"><a href="programming-loops.html" data-video-nav="programming-loops">回数を指定する繰り返し（for）</a><a href="programming-nested.html" data-video-nav="programming-nested">繰り返しと分岐・二重ループ</a><a href="programming-while.html" data-video-nav="programming-while">条件による繰り返し（while）</a><a href="programming-aggregation.html" data-video-nav="programming-aggregation" aria-current="page">配列の操作と集計</a><a href="programming-integers.html" data-video-nav="programming-integers">商と余りを使うプログラム</a><a href="programming-radix.html" data-video-nav="programming-radix">基数変換プログラム</a></div></details><details class="video-theme-group"><summary>アルゴリズムと応用</summary><div class="video-genre-links"><a href="programming-search-sort.html" data-video-nav="programming-search-sort">探索と整列</a><a href="programming-functions.html" data-video-nav="programming-functions">関数と再帰呼び出し</a><a href="programming-simulation.html" data-video-nav="programming-simulation">モデル化とシミュレーション</a></div></details>
+
+        <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
+      </section>
+      <aside class="content-note archive-policy" data-video-static-only><h2>学び方</h2><p>まず問題を自分で考え、「答えと解説を見る」を開いて文章の解説と解説動画で確認しましょう。</p></aside>
+    </main>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"配列の操作と集計｜解説動画｜情報Ⅰ Study Atlas","description":"情報Ⅰ「プログラミング・配列の操作と集計」の一問一答5問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。","url":"https://mei-chan-nel.com/archive/programming-aggregation.html","inLanguage":"ja","about":["情報Ⅰ","大学入学共通テスト","プログラミング","配列の操作と集計"],"numberOfItems":5,"isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"解説動画","item":"https://mei-chan-nel.com/archive/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/archive/#programming"},{"@type":"ListItem","position":4,"name":"配列の操作と集計","item":"https://mei-chan-nel.com/archive/programming-aggregation.html"}]}</script>
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+        <nav aria-label="フッターナビゲーション">
+          <a href="../">トップページ</a>
+          <a href="../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../mock-exams/">実戦演習</a>
+          <a href="../lab/">ラボ</a>
+          <a href="../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../terms/">用語一覧</a>
+          <a href="../program-trace/">プログラムトレース</a>
+          <a href="./">解説動画</a>
+          <a href="../LectureNote/">講義ノート</a>
+          <a href="../about.html">このサイトについて</a>
+          <a href="../study-guide.html">使い方</a>
+          <a href="../books/">書籍案内</a>
+          <a href="../privacy.html">プライバシーポリシー</a>
+          <a href="../sitemap.html">サイトマップ</a>
+        </nav>
+      </div>
+      <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+    </footer>
+    <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  </body>
+</html>

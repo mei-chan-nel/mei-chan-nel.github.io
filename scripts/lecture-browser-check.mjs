@@ -518,10 +518,10 @@ for (const width of [390, 1280]) {
       const primary = stage.locator('[data-reader-default]');
       const lab = stage.locator('[data-reader-kind="lab"]');
       await primary.waitFor();
-      assert.equal(await stage.locator('.atlas-reader-preview').count(), 3);
+      assert.equal(await stage.locator('.atlas-reader-preview').count(), 4);
       await primary.locator('.atlas-reader-preview p').filter({ hasText: "補数" }).waitFor();
       await lab.locator('.atlas-reader-preview p').filter({ hasText: "途中計算" }).waitFor();
-      assert.deepEqual(await stage.locator("a").evaluateAll(nodes => nodes.map(n => n.dataset.readerKind)), ["term", "lecture", "lab"]);
+      assert.deepEqual(await stage.locator("a").evaluateAll(nodes => nodes.map(n => n.dataset.readerKind)), ["term", "video", "lecture", "lab"]);
       assert.equal(await stage.getByText("次の教材", { exact: true }).count(), 0);
       assert.equal(await stage.evaluate(el => getComputedStyle(el).borderTopWidth), "0px");
       const placeStage = (y) => stage.evaluate((node, y) => {
@@ -762,10 +762,11 @@ for (const width of [390, 1280]) {
             width: rect.width,
           };
         }));
-        const def = boxes.find((b) => b.isDefault);
-        const others = boxes.filter((b) => !b.isDefault);
-        assert.ok(def.width > 220 && others.every((b) => def.width > b.width + 40), `expected featured wide default card on mobile, got ${def.width}`);
-        assert.ok(others.every((b) => b.top > def.top + 40 && b.width > 150));
+        assert.equal(boxes.length, 4);
+        assert.ok(boxes.every((box) => box.width > 150 && Math.abs(box.width - boxes[0].width) < 1));
+        const firstRow = boxes.filter((box) => box.top < Math.min(...boxes.map(b => b.top)) + 45);
+        assert.equal(firstRow.length, 2);
+        assert.ok(firstRow.some((box) => box.isDefault));
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       }
 
@@ -1337,7 +1338,7 @@ test("archive pages reveal videos inside answer panels and branch via infinite s
     await edge.locator("[data-reader-candidate]").first().waitFor();
     assert.deepEqual(
       await edge.locator("[data-reader-candidate]").evaluateAll((nodes) => nodes.map((node) => node.dataset.readerKind)),
-      ["term", "video", "lecture"],
+      ["term", "video", "lecture", "lab"],
     );
     assert.equal(await edge.locator("[data-reader-default]").getAttribute("data-reader-kind"), "video");
 
@@ -1345,7 +1346,7 @@ test("archive pages reveal videos inside answer panels and branch via infinite s
     await page.locator('[data-video-article="digital-data"]').waitFor({ state: "attached" });
     await scrollToElement(page, '[data-video-article="digital-data"]');
     await page.waitForURL(base + "/archive/digital-data.html");
-    assert.equal(await page.locator('.breadcrumb [aria-current="page"]').textContent(), "デジタルデータ");
+    assert.equal(await page.locator('.breadcrumb [aria-current="page"]').textContent(), "音と画像のデジタル化");
 
     const appendedPanel = page.locator('[data-video-article="digital-data"] .video-answer-panel').first();
     await appendedPanel.locator("summary").click();
@@ -1357,9 +1358,59 @@ test("archive pages reveal videos inside answer panels and branch via infinite s
     await page.waitForURL(base + lesson("digital-image"));
     const lectureDown = page.locator(unit("digital-image") + ' + [data-reader-direction="down"]');
     assert.equal(await lectureDown.locator("[data-reader-default]").getAttribute("data-reader-kind"), "video");
-    assert.equal(new URL(await lectureDown.locator("[data-reader-default]").getAttribute("href")).pathname, "/archive/digital-computers.html");
+    assert.equal(new URL(await lectureDown.locator("[data-reader-default]").getAttribute("href")).pathname, "/archive/digital-compression.html");
   } finally {
     await context.close();
   }
 });
 
+
+test("term and lecture branches start at the selected video question and retain the source continuation", async () => {
+  const context = await createContext({ viewport: { width: 390, height: 850 } });
+  try {
+    const page = await context.newPage();
+    for (const [path, target, source] of [
+      ["/terms/normalization/", "network-databases.html#q-202", "term"],
+      [lesson("network-dns"), "network-ip-dns.html#q-158", "lecture"],
+    ]) {
+      await page.goto(base + path);
+      const edge = page.locator(`[data-reader-article="${source}"] + nav`).first();
+      const video = edge.locator('[data-reader-kind="video"]');
+      await video.waitFor();
+      const continuation = await edge.locator("[data-reader-default]").getAttribute("href");
+      const href = base + "/archive/" + target;
+      assert.equal(await video.getAttribute("href"), href);
+      await video.click();
+      await video.click();
+      await page.waitForURL(href);
+      const article = page.locator('[data-reader-article="video"]').first();
+      const first = article.locator(".video-question-card:visible").first();
+      assert.ok((await first.getAttribute("id")).endsWith(target.split("#")[1]));
+      assert.ok((await first.boundingBox()).y < 240);
+      await first.locator("summary").click();
+      await first.locator(".video-frame iframe").waitFor({ state: "attached" });
+      const next = page.locator('[data-reader-article="video"] + nav [data-reader-default]').first();
+      assert.equal(await next.getAttribute("href"), continuation);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+test("legacy bookmarks follow moved questions and opened answers update the term card", async () => {
+  const context = await createContext();
+  try {
+    const page = await context.newPage();
+    await page.goto(base + "/archive/network-fundamentals.html#q-158");
+    await page.waitForURL(base + "/archive/network-ip-dns.html#q-158");
+    await page.locator("#q-158 summary").click();
+    const edge = page.locator('[data-video-article="network-ip-dns"] + nav');
+    await edge.locator('[data-reader-kind="term"][href$="/terms/dns/"]').waitFor();
+    await page.locator("#q-157 summary").click();
+    await edge.locator('[data-reader-kind="term"][href$="/terms/domain-name/"]').waitFor();
+    assert.equal(await edge.locator('[data-reader-kind="lecture"]').getAttribute("href"), base + lesson("network-addressing"));
+  } finally {
+    await context.close();
+  }
+});

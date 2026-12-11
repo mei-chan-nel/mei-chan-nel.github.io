@@ -60,4 +60,5 @@ node --test scripts/term-browser-check.mjs
 2. `LectureNote/sections.json` の現行カリキュラムと節の本文を照合し、用語を最も直接説明する節を `assets/reading-links.js` の `termLectures` に1件登録する。キーは用語URLのスラッグ。該当する節がなければ省略する。
 3. `lab/catalog.mjs` と対象ラボの実ページを照合し、用語のしくみを操作して確かめられるラボを `termLabs` に1件登録する。キーは同じ用語スラッグ、値は `/lab/` 以下の公開パス。統計の個別ラボを増やす場合は `statisticsLabTitles` に表示名も登録する。該当するラボがなければ省略する。講義の節とラボの対応を変える場合は `lectureLabs` を更新する。
 4. 講義から用語への候補は、閲覧中の分岐点ごとにその節の `.section-body` にある用語解説リンクを重複除去して抽選する。講義側の候補は本文リンクを正本とする。用語が本文の強調語と一致するか、強調箇所の `data-term-tags` に新規タグが入っていれば、既存の自動リンクが候補に加える。手動の本文リンクも対象になる。
-5. 用語追加を自動化する処理にも手順2〜4を組み込む。講義本文の強調語と関連タグを最初に照合し、ラボ説明と実ページで操作内容を確認して、合致する関連先だけ登録する。生成後は `--check` と `scripts/lecture-browser-check.mjs` で確認する。
+5. `data/video-questions.json` と `data/video-explanations.json` で内容を確認し、直接関連する1問の番号を `assets/reading-links.js` の `termVideos` に登録する。例えば DNS は `"dns": 158` とする。該当する問題がなければ省略する。通常の掲載先を `data/video-curriculum.json` から検索し、動画から用語への候補にも自動的に加える。他の動画ページからも案内するときだけ `videoTerms` にスラッグを追記する。
+6. 用語追加を自動化する処理にも手順2〜5を組み込む。講義本文の強調語と関連タグを最初に照合し、ラボ説明と実ページで操作内容を確認して、合致する関連先だけ登録する。生成後は `--check` と `scripts/lecture-browser-check.mjs` で確認する。

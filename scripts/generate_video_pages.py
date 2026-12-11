@@ -25,61 +25,61 @@ ADSENSE_CLIENT = "ca-pub-6257644709224446"
 ADSENSE_SCRIPT = f'''    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>'''
 MANUAL_ADS_SCRIPT = '''    <script src="../assets/manual-ads.js?v=2026120101" defer></script>'''
 EXPECTED_COURSE = [231, 233, 235, 236, 241, 242, 248, 252, 255, 260, 263, 265, 270, 272, 276, 278, 281, 282, 285, 292, 301, 310, 315, 318, 324, 325, 330]
-EXPECTED_FIELD_GENRES = {
-    "information-society": [
-        "information-society-morals",
-        "information-society-intellectual-property",
-    ],
-    "information-design": [
-        "information-design-communication",
-        "information-design-web",
-        "information-design-organization",
-    ],
-    "digital": [
-        "digital-calculation",
-        "digital-logic-circuits",
-        "digital-data",
-        "digital-computers",
-    ],
-    "network": [
-        "network-fundamentals",
-        "network-protocols",
-        "network-security",
-        "network-information-systems",
-        "network-databases",
-        "network-safety",
-    ],
-    "programming": [
-        "programming-variables-arrays",
-        "programming-branches",
-        "programming-loops",
-        "programming-search-sort",
-        "programming-functions",
-        "programming-simulation",
-    ],
-}
+# Keep the approved order and question allocation independent of the editable curriculum.
 EXPECTED_GENRE_NUMBERS = {
-    "information-society-morals": list(range(1, 8)),
-    "information-society-intellectual-property": list(range(8, 33)),
-    "information-design-communication": list(range(33, 42)),
-    "information-design-web": list(range(42, 51)),
-    "information-design-organization": list(range(51, 66)),
-    "digital-calculation": list(range(66, 90)) + list(range(123, 126)),
-    "digital-logic-circuits": list(range(90, 96)),
-    "digital-data": list(range(96, 105)),
-    "digital-computers": list(range(105, 123)),
-    "network-fundamentals": list(range(126, 161)),
-    "network-protocols": list(range(161, 176)),
-    "network-security": list(range(176, 184)),
-    "network-information-systems": list(range(184, 195)),
-    "network-databases": list(range(195, 209)),
-    "network-safety": list(range(209, 231)),
-    "programming-variables-arrays": list(range(231, 252)),
-    "programming-branches": list(range(252, 270)),
-    "programming-loops": list(range(270, 310)),
-    "programming-search-sort": list(range(310, 318)),
-    "programming-functions": list(range(318, 323)),
-    "programming-simulation": list(range(323, 331)),
+    "information-society-morals": [1, 2, 3, 4, 5, 6, 7],
+    "information-society-intellectual-property": [8, 9, 10, 14, 15, 16, 17, 21, 28],
+    "information-society-copyright-use": [11, 12, 13, 18, 19, 22, 25, 26, 27],
+    "information-society-licensing": [20, 23, 24, 29, 30, 31, 32],
+    "information-design-communication": [33, 58, 59, 60, 61],
+    "information-design-accessibility": [34, 35, 36, 37, 38, 39, 41, 51],
+    "information-design-web": [40, 42, 43, 45, 46, 47, 44, 48, 49, 50],
+    "information-design-organization": [52, 53, 54, 55, 56, 57],
+    "information-design-problem-solving": [62, 63, 64, 65],
+    "digital-information-amount": [66, 68, 69, 70, 71, 72, 89],
+    "digital-calculation": [73, 74, 75, 76, 77],
+    "digital-binary-arithmetic": [78, 79, 80, 81, 82],
+    "digital-precision": [83, 84, 85, 86, 87, 88, 123, 124, 125],
+    "digital-logic-circuits": [90, 91, 92, 93, 94, 95],
+    "digital-data": [67, 96, 97, 98, 99],
+    "digital-compression": [100, 101, 102, 103, 104],
+    "digital-computers": [105, 106, 107, 108, 109, 110],
+    "digital-cpu": [111, 112, 113, 114, 115, 116],
+    "digital-software": [117, 118, 119, 120, 121, 122],
+    "network-fundamentals": [126, 127, 128, 129, 130, 131, 132, 133],
+    "network-processing": [134, 135, 136, 137, 138, 139, 140],
+    "network-routing": [141, 142, 143, 144, 145, 146, 147, 148, 160],
+    "network-protocols": [149, 150, 151, 161, 162, 163],
+    "network-ip-dns": [152, 153, 154, 155, 156, 157, 158, 159],
+    "network-web-mail": [164, 165, 166, 172, 173],
+    "network-http": [167, 168, 169, 170, 171, 174, 175],
+    "network-information-systems": [184, 185, 186, 187, 188, 189],
+    "network-search": [190, 191, 192, 193, 194],
+    "network-databases": [195, 196, 197, 198, 199, 200, 201, 202, 203, 204],
+    "network-emerging": [205, 206, 207, 208, 212, 213, 214, 215],
+    "network-security": [217, 176, 178, 179, 216],
+    "network-safe-use": [177, 180, 181, 182, 183],
+    "network-cryptography": [222, 223, 224, 225, 226, 227, 228, 229, 230],
+    "network-safety": [209, 210, 211, 218, 219, 220, 221],
+    "programming-variables-arrays": [231, 232, 233, 234, 235],
+    "programming-types": [236, 237, 238, 239, 240],
+    "programming-arrays": [241, 242, 243, 244, 245, 246, 247],
+    "programming-matrices": [248, 249, 250, 251],
+    "programming-branches": [252, 253, 254, 255, 256, 257, 258, 259],
+    "programming-conditions": [260, 261, 262, 263, 264, 265, 266, 267, 268, 269],
+    "programming-loops": [270, 271, 272, 273, 274, 275, 276],
+    "programming-nested": [277, 278, 279, 280, 281, 282, 283, 284],
+    "programming-while": [285, 286, 287, 288, 289, 290, 291],
+    "programming-aggregation": [292, 293, 294, 295, 301],
+    "programming-integers": [296, 297, 298, 299, 300, 302],
+    "programming-radix": [303, 304, 305, 306, 307, 308, 309],
+    "programming-search-sort": [310, 311, 312, 313, 314, 315, 316, 317],
+    "programming-functions": [318, 319, 320, 321, 322],
+    "programming-simulation": [323, 324, 325, 326, 327, 328, 329, 330],
+}
+EXPECTED_FIELD_GENRES = {
+    field: [key for key in EXPECTED_GENRE_NUMBERS if key.startswith(field + "-")]
+    for field in ("information-society", "information-design", "digital", "network", "programming")
 }
 
 
@@ -111,8 +111,8 @@ def head(title: str, description: str, canonical_path: str, *, ads: bool = False
     canonical = f"{SITE_ORIGIN}{canonical_path}"
     ad_scripts = f"\n{ADSENSE_SCRIPT}\n{MANUAL_ADS_SCRIPT}" if ads else ""
     video_embed_script = (
-        '\n    <script src="../assets/video-embeds.js?v=2026121101" defer></script>'
-        '\n    <script type="module" src="../assets/video-reader.js?v=2026121101"></script>'
+        '\n    <script src="../assets/video-embeds.js?v=2026121102" defer></script>'
+        '\n    <script type="module" src="../assets/video-reader.js?v=2026121102"></script>'
         if video_script
         else ""
     )
@@ -142,7 +142,7 @@ def head(title: str, description: str, canonical_path: str, *, ads: bool = False
     <meta name="twitter:image:alt" content="{OG_IMAGE_ALT}" />
     <link rel="canonical" href="{e(canonical)}" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../assets/site.css?v=2026121101" />{ad_scripts}{video_embed_script}
+    <link rel="stylesheet" href="../assets/site.css?v=2026121102" />{ad_scripts}{video_embed_script}
   </head>"""
 
 
@@ -338,10 +338,13 @@ def manual_article_ad(after_question: int) -> str:
     )
 
 
-def render_video_cards(questions: list[dict[str, object]], section_id: str, meta_builder) -> str:
+def render_video_cards(questions: list[dict[str, object]], section_id: str, meta_builder, headings=None) -> str:
     ad_positions = set(video_ad_positions(len(questions)))
     parts: list[str] = []
     for index, question in enumerate(questions, start=1):
+        heading = (headings or {}).get(str(question["number"]))
+        if heading:
+            parts.append(f'        <h2 class="video-topic-heading">{e(heading)}</h2>')
         parts.append(question_card(question, section_id, meta_builder(index, question)))
         if index in ad_positions:
             parts.append(manual_article_ad(index))
@@ -352,12 +355,22 @@ def page_href(identifier: str) -> str:
     return f"{identifier}.html"
 
 
+def theme_groups(items, current=None):
+    groups = []
+    for label in dict.fromkeys(item["group"] for item in items):
+        members = [item for item in items if item["group"] == label]
+        links = []
+        for item in members:
+            active = ' aria-current="page"' if item["id"] == current else ""
+            links.append(f'<a href="{page_href(item["id"])}" data-video-nav="{e(item["id"])}"{active}>{e(item["label"])}</a>')
+        expanded = " open" if any(item["id"] == current for item in members) else ""
+        groups.append(f'<details class="video-theme-group"{expanded}><summary>{e(label)}</summary><div class="video-genre-links">{"".join(links)}</div></details>')
+    return "".join(groups)
+
+
 def genre_nav(genre: dict[str, object], genres: list[dict[str, object]], position: str) -> str:
     same_field = [item for item in genres if item["field_id"] == genre["field_id"]]
-    same_field_links = "".join(
-        f'<a href="{page_href(str(item["id"]))}" data-video-nav="{e(item["id"])}"{(" aria-current=\"page\"" if item["id"] == genre["id"] else "")}>{e(item["label"])}</a>'
-        for item in same_field
-    )
+    same_field_links = theme_groups(same_field, genre["id"])
     heading_id = f"genre-navigation-{position}-heading"
     heading_label = "テーマ" if position == "top" else "分野"
     course_link = ""
@@ -366,7 +379,7 @@ def genre_nav(genre: dict[str, object], genres: list[dict[str, object]], positio
     static_only = " data-video-static-only" if position == "bottom" else ""
     return f'''<section class="video-genre-navigation" aria-labelledby="{heading_id}"{static_only}>
         <h2 id="{heading_id}">{heading_label}</h2>
-        <div class="video-genre-links">{same_field_links}</div>
+        {same_field_links}
         {course_link}
         <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
       </section>'''
@@ -374,13 +387,10 @@ def genre_nav(genre: dict[str, object], genres: list[dict[str, object]], positio
 
 def course_nav(genres: list[dict[str, object]]) -> str:
     programming_genres = [genre for genre in genres if genre["field_id"] == "programming"]
-    genre_links = "".join(
-        f'<a href="{page_href(str(genre["id"]))}" data-video-nav="{e(genre["id"])}">{e(genre["label"])}</a>'
-        for genre in programming_genres
-    )
+    genre_links = theme_groups(programming_genres)
     return f'''<section class="video-genre-navigation" aria-labelledby="course-navigation-heading">
         <h2 id="course-navigation-heading">テーマ</h2>
-        <div class="video-genre-links">{genre_links}</div>
+        {genre_links}
         <p class="video-genre-course-link"><a href="programming-shortest-course.html" data-video-nav="programming-shortest-course" aria-current="page">最短学習</a></p>
         <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
       </section>'''
@@ -388,17 +398,24 @@ def course_nav(genres: list[dict[str, object]]) -> str:
 
 def archive_index(fields: list[dict[str, object]], course: dict[str, object]) -> str:
     field_sections = []
+    serial = 0
     for index, field in enumerate(fields, start=1):
         cards = []
-        for genre_index, genre in enumerate(field["genres"], start=1):
+        current = None
+        for genre in field["genres"]:
+            serial += 1
+            if current != genre["group"]:
+                current = genre["group"]
+                cards.append(f'<h3 class="archive-group-heading">{e(current)}</h3>')
+            videos = sum(len(q["videos"]) for q in genre["questions"])
             cards.append(
                 f'''          <a class="archive-field-card" href="{page_href(str(genre['id']))}">
-            <span>{genre_index:02d}</span><div><h3>{e(genre['label'])}</h3><p>{e(genre['description'])}</p><small>{len(genre['questions'])}問・解説動画つき</small></div>
+            <span>V{serial:02d}</span><div><h4>{e(genre['label'])}</h4><p>{e(genre['description'])}</p><small>{len(genre['questions'])}問・動画{videos}本</small></div>
           </a>'''
             )
         course_card = ""
         if field["id"] == "programming":
-            course_card = f'''<a class="archive-course-card" href="{page_href(str(course['id']))}"><div><h3>{e(course['label'])}</h3><p>{e(course['description'])}</p><small>{len(course['questions'])}問・指定順で学習</small></div></a>'''
+            course_card = f'''<a class="archive-course-card" href="{page_href(str(course['id']))}"><div><h3>{e(course['label'])}</h3><p>{e(course['description'])}</p><small>{len(course['questions'])}問・動画28本</small></div></a>'''
         field_sections.append(
             f'''      <section class="archive-field-section" id="{e(field['id'])}" aria-labelledby="{e(field['id'])}-heading">
         <div class="section-heading"><div><h2 id="{e(field['id'])}-heading">{e(field['label'])}</h2></div><p>{e(field['description'])}</p></div>
@@ -407,7 +424,7 @@ def archive_index(fields: list[dict[str, object]], course: dict[str, object]) ->
       </section>'''
         )
     title = "解説動画一覧｜情報Ⅰ Study Atlas"
-    description = "情報Ⅰの一問一答330問を、情報社会・情報デザイン・デジタル・ネットワーク・プログラミングの5分野と21ジャンルで学べる解説動画一覧です。"
+    description = "情報Ⅰの一問一答330問を、情報社会・情報デザイン・デジタル・ネットワーク・プログラミングの5分野と49テーマで学べる解説動画一覧です。"
     schema = structured_data({
         "@context": "https://schema.org",
         "@type": "CollectionPage",
@@ -421,6 +438,9 @@ def archive_index(fields: list[dict[str, object]], course: dict[str, object]) ->
     <main id="main-content" class="subpage simple-page archive-page">
       <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../">学習トップ</a><span aria-hidden="true">/</span><span aria-current="page">解説動画</span></nav>
       <h1 class="visually-hidden">解説動画で学ぶ 情報Ⅰ一問一答</h1>
+      <nav class="video-genre-links archive-jumps" aria-label="分野へ移動">
+        {"".join(f'<a href="#{e(f["id"])}">{e(f["label"])}</a>' for f in fields)}
+      </nav>
       <section class="archive-intro" aria-label="分野別の解説動画">
         {''.join(field_sections)}
       </section>
@@ -437,7 +457,8 @@ def genre_page(genre: dict[str, object], genres: list[dict[str, object]]) -> str
     cards = render_video_cards(
         questions,
         str(genre["id"]),
-        lambda index, _question: f"{genre['field_label']} · {genre['label']} · QUESTION {index:03d}",
+        lambda index, question: f"{genre['field_label']} · {genre['label']} · {index}/{len(questions)} · Q{question['number']}",
+        genre.get("headings"),
     )
     schema = structured_data({
         "@context": "https://schema.org",
@@ -606,6 +627,13 @@ def main() -> int:
         "trace_link_count": len(trace_programs()) + len(course['questions']),
         "flowchart_link_count": len(trace_programs()) + len(course['questions']),
     }
+    sitemap = ROOT / "sitemap.html"
+    items = ['<li><a href="./archive/">解説動画一覧</a><span>330問・5分野・49テーマ</span></li>']
+    for entry in [*genres, {**course, "field_label": "プログラミング"}]:
+        items.append(f'<li><a href="./archive/{e(entry["id"])}.html">{e(entry["field_label"])}｜{e(entry["label"])}</a><span>{len(entry["questions"])}問</span></li>')
+    sitemap.write_text(re.sub(r'(VIDEO QUESTIONS</p>)<h2>.*?</ul>',
+                              r'\1<h2>解説動画・5分野49テーマ</h2><ul>' + "".join(items) + "</ul>",
+                              sitemap.read_text(encoding="utf-8"), count=1), encoding="utf-8")
     REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"questions=330 genres={len(genres)} course_questions={len(course['questions'])} pages={len(generated_pages)} videos={report['video_count']}")
     return 0

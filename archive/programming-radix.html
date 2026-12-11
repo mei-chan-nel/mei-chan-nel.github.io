@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../assets/site-analytics.js?v=2026101201" defer></script>
+    <title>基数変換プログラム｜解説動画｜情報Ⅰ Study Atlas</title>
+    <meta name="description" content="情報Ⅰ「プログラミング・基数変換プログラム」の一問一答7問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
+    <meta name="theme-color" content="#102f35" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
+    <meta property="og:title" content="基数変換プログラム｜解説動画｜情報Ⅰ Study Atlas" />
+    <meta property="og:description" content="情報Ⅰ「プログラミング・基数変換プログラム」の一問一答7問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
+    <meta property="og:url" content="https://mei-chan-nel.com/archive/programming-radix.html" />
+    <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1734" />
+    <meta property="og:image:height" content="907" />
+    <meta property="og:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
+    <link rel="canonical" href="https://mei-chan-nel.com/archive/programming-radix.html" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css?v=2026121102" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+    <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../assets/video-embeds.js?v=2026121102" defer></script>
+    <script type="module" src="../assets/video-reader.js?v=2026121102"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../">
+          <span class="brand-mark" aria-hidden="true">I</span>
+          <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+        </a>
+        <nav class="global-nav" aria-label="メインナビゲーション"><a href="../">トップページ</a><a href="../info1-quiz-app/app/">学習アプリ</a><a href="../mock-exams/">実戦演習</a><a href="../lab/">ラボ</a><a href="../info1-quiz-app/questions/">問題を探す</a><a href="../terms/">用語一覧</a><a href="../program-trace/">プログラムトレース</a><a href="./" aria-current="page">解説動画</a><a href="../LectureNote/">講義ノート</a></nav>
+      </div>
+    </header>
+    <main id="main-content" class="subpage archive-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../">学習トップ</a><span aria-hidden="true">/</span><a href="./">解説動画</a><span aria-hidden="true">/</span><a href="./#programming">プログラミング</a><span aria-hidden="true">/</span><span aria-current="page">基数変換プログラム</span></nav>
+      <div data-video-article="programming-radix">
+        <h1 class="visually-hidden">基数変換プログラム</h1>
+        <section class="video-genre-navigation" aria-labelledby="genre-navigation-top-heading">
+        <h2 id="genre-navigation-top-heading">テーマ</h2>
+        <details class="video-theme-group"><summary>変数・配列・条件分岐</summary><div class="video-genre-links"><a href="programming-variables-arrays.html" data-video-nav="programming-variables-arrays">変数と代入</a><a href="programming-types.html" data-video-nav="programming-types">変数の更新とデータ型</a><a href="programming-arrays.html" data-video-nav="programming-arrays">配列の基本操作</a><a href="programming-matrices.html" data-video-nav="programming-matrices">2次元配列</a><a href="programming-branches.html" data-video-nav="programming-branches">条件分岐の基本</a><a href="programming-conditions.html" data-video-nav="programming-conditions">複雑な条件分岐と論理演算</a></div></details><details class="video-theme-group" open><summary>繰り返しと応用</summary><div class="video-genre-links"><a href="programming-loops.html" data-video-nav="programming-loops">回数を指定する繰り返し（for）</a><a href="programming-nested.html" data-video-nav="programming-nested">繰り返しと分岐・二重ループ</a><a href="programming-while.html" data-video-nav="programming-while">条件による繰り返し（while）</a><a href="programming-aggregation.html" data-video-nav="programming-aggregation">配列の操作と集計</a><a href="programming-integers.html" data-video-nav="programming-integers">商と余りを使うプログラム</a><a href="programming-radix.html" data-video-nav="programming-radix" aria-current="page">基数変換プログラム</a></div></details><details class="video-theme-group"><summary>アルゴリズムと応用</summary><div class="video-genre-links"><a href="programming-search-sort.html" data-video-nav="programming-search-sort">探索と整列</a><a href="programming-functions.html" data-video-nav="programming-functions">関数と再帰呼び出し</a><a href="programming-simulation.html" data-video-nav="programming-simulation">モデル化とシミュレーション</a></div></details>
+        <p class="video-genre-course-link"><a href="programming-shortest-course.html" data-video-nav="programming-shortest-course">最短学習</a></p>
+        <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
+      </section>
+        <section class="video-question-list" aria-label="基数変換プログラムの問題">        <article class="video-question-card" id="q-303">
+          <div class="video-question-meta"><span>プログラミング · 基数変換プログラム · 1/7 · Q303</span></div>
+          <h2>配列Binaryは与えられた2進数の各桁の値を要素として持つ。<br />
+            例えば、1101(2)に対して配列Binaryは[1, 1, 0, 1]である。<br />
+            配列Binaryに入力された2進数を10進数に変換するプログラムとなるように、空欄に入る最も適切なものを選べ。<br />
+            配列の添字は左端を0とし、要素数(配列)は配列の要素数を返すものとする。</h2><pre class="question-code" tabindex="0" aria-label="Q303のプログラム"><code>（1）Binary = 【外部からの入力】
+（2）decimal = 0
+（3）i を 0 から 要素数(Binary) - 1 まで 1 ずつ増やしながら繰り返す：
+（4）⎿ decimal = （　ア　）
+（5）表示する(&quot;2進数&quot;, Binary, &quot;を10進数にすると&quot;, decimal)
+
+1．decimal + Binary[i] * 2
+2．decimal + Binary[i] * 2 ** i
+3．decimal + Binary[i] * 2 **(要素数(Binary) - i)
+4．decimal + Binary[i] * 2 **(要素数(Binary) - i - 1)</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>4．decimal + Binary[i] * 2 **(要素数(Binary) - i - 1)</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">2進数の各桁には、右端から1、2、4、8という重みがあります。<br />
+            各ビットと対応する2のべきを掛けて合計します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-303-1" data-video-id="Sw7irbkJC0Y" data-video-title="303 2進数を10進数に変換するプログラム：計算方法をそのままプログラムにしよう！ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-radix#video-q-303">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-radix&amp;question=video-q-303#run">フローチャートで表示する</a></div></div>
+        </article>
+        <article class="video-question-card" id="q-304">
+          <div class="video-question-meta"><span>プログラミング · 基数変換プログラム · 2/7 · Q304</span></div>
+          <h2>配列Binaryは与えられた2進数の各桁の値を要素として持つ。<br />
+            例えば、1101(2)に対して配列Binaryは[1, 1, 0, 1]である。<br />
+            配列Binaryに入力された2進数を10進数に変換するプログラムとなるように、空欄に入る最も適切なものを選べ。<br />
+            配列の添字は左端を0とし、要素数(配列)は配列の要素数を返すものとする。</h2><pre class="question-code" tabindex="0" aria-label="Q304のプログラム"><code>（1）Binary = 【外部からの入力】
+（2）decimal = 0
+（3）i を 0 から 要素数(Binary) - 1 まで 1 ずつ増やしながら繰り返す：
+（4）⎿ decimal = （　ア　）
+（5）表示する(&quot;2進数&quot;, Binary, &quot;を10進数にすると&quot;, decimal)
+
+1．decimal + Binary[i]
+2．decimal * 2 + Binary[i]
+3．decimal + Binary[i] * 2
+4．decimal * 2 + Binary[i] * 2</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>2．decimal * 2 + Binary[i]</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">2進数を左から読むときは、これまでの値を2倍してから次のビットを加えます。<br />
+            これは桁の重みを毎回一つ左へ移す計算です。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-304-1" data-video-id="FhARDQuLOsc" data-video-title="304 2進数を10進数に変換するプログラム2：前の計算結果を上手に使って計算しよう！ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-radix#video-q-304">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-radix&amp;question=video-q-304#run">フローチャートで表示する</a></div></div>
+        </article>
+        <article class="video-question-card" id="q-305">
+          <div class="video-question-meta"><span>プログラミング · 基数変換プログラム · 3/7 · Q305</span></div>
+          <h2>配列Binaryは与えられた2進数の各桁の値を要素として持つ。<br />
+            例えば、1101(2)に対して配列Binaryは[1, 1, 0, 1]である。<br />
+            配列Binaryに入力された2進数を10進数に変換するプログラムとなるように、空欄に入る最も適切なものを選べ。<br />
+            配列の添字は左端を0とし、要素数(配列)は配列の要素数を返すものとする。</h2><pre class="question-code" tabindex="0" aria-label="Q305のプログラム"><code>（1）Binary = 【外部からの入力】
+（2）decimal = 0 , k = 0
+（3）i を要素数(Binary) - 1 から 0 まで 1 ずつ減らしながら繰り返す：
+（4）｜ decimal = （　ア　）
+（5）⎿ k = k + 1
+（6）表示する(&quot;2進数&quot;, Binary, &quot;を10進数にすると&quot;, decimal)
+
+1．decimal + Binary[i] * 2
+2．decimal + Binary[i] * 2 ** i
+3．decimal + Binary[i] * 2 ** k
+4．decimal + Binary[i] * 2 ** (i + k)</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>3．decimal + Binary[i] * 2 ** k</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">桁の重みを表す指数kを管理し、各ビットに2のk乗を掛けて足します。<br />
+            kを桁ごとに変えることで、位置に応じた値を加算できます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-305-1" data-video-id="Nm8XvYt3EDo" data-video-title="305 2進数を10進数に変換するプログラム3：後ろ向きに進む繰り返し！？ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-radix#video-q-305">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-radix&amp;question=video-q-305#run">フローチャートで表示する</a></div></div>
+        </article>
+        <article class="video-question-card" id="q-306">
+          <div class="video-question-meta"><span>プログラミング · 基数変換プログラム · 4/7 · Q306</span></div>
+          <h2>入力された正の整数（10進数）を2進数に変換するプログラムとなるように、空欄に入る最も適切なものを選べ。<br />
+            配列の添字は左端を0とし、要素追加(配列, 値)は配列の末尾に新しい要素を追加する関数であり、逆順(配列)は配列の要素の並び順を逆にする関数である。<br />
+            また、a % bはaをbで割ったときのあまりを返し、a ÷ bはaをbで割ったときの商を返す。</h2><pre class="question-code" tabindex="0" aria-label="Q306のプログラム"><code>（1）decimal = 【外部からの入力】
+（2）Binary = [] #空のリスト
+（3）decimal &gt; 0 の間繰り返す：
+（4）｜ 追加する(Binary,（　ア　） )
+（5）⎿ decimal = （　イ　）
+（6）逆順(Binary)
+（7）表示する(&quot;2進数にすると&quot;, Binary)
+
+（　ア　）（　イ　）
+1．ア decimal % 2　イ decimal % 2
+2．ア decimal % 2　イ decimal ÷ 2
+3．ア decimal ÷ 2　イ decimal % 2
+4．ア decimal ÷ 2　イ decimal ÷ 2</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>2．ア decimal % 2　イ decimal ÷ 2</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">2で割った余りdecimal % 2をBinaryへ追加し、decimalを商decimal ÷ 2へ更新するため、空欄は選択肢2です。<br />
+            余りは下位桁から順に得られるので、最後に配列を逆順にすると正しい2進表記になります。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-306-1" data-video-id="2vxKVn5spyQ" data-video-title="306 10進数を2進数に変換するプログラム：追加される要素の順番に注意しよう！ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-radix#video-q-306">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-radix&amp;question=video-q-306#run">フローチャートで表示する</a></div></div>
+        </article>
+        <article class="video-question-card" id="q-307">
+          <div class="video-question-meta"><span>プログラミング · 基数変換プログラム · 5/7 · Q307</span></div>
+          <h2>入力された1桁の16進数（0～9，A～F）を10進数に変換するプログラムとなるように、空欄に入る最も適切なものを選べ。</h2><pre class="question-code" tabindex="0" aria-label="Q307のプログラム"><code>（1）hex = 【外部からの入力】
+（2）Henkan = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, &quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;, &quot;E&quot;, &quot;F&quot;]
+（3）j = 0
+（4）（　ア　）の間繰り返す：
+（5）⎿ j = j + 1
+（6）表示する(&quot;16進数&quot;, hex, &quot;を10進数に変換すると&quot;, j)
+
+（　ア　）
+1．Henkan[j] == hex
+2．Henkan[j] != hex
+3．Henkan[j] &gt; hex
+4．Henkan[j] &lt; hex</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>2．Henkan[j] != hex</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">16進数の変換表を先頭から調べ、入力と一致した位置を探します。<br />
+            Aなら10、Bなら11のように、位置が10進値になります。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-307-1" data-video-id="VNbv4U7No18" data-video-title="307 16進数を10進数に変換するプログラム：まずは1桁の変換から！ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-radix#video-q-307">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-radix&amp;question=video-q-307#run">フローチャートで表示する</a></div></div>
+        </article>
+        <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-after-question="5" hidden></div>
+        <article class="video-question-card" id="q-308">
+          <div class="video-question-meta"><span>プログラミング · 基数変換プログラム · 6/7 · Q308</span></div>
+          <h2>配列Hexは与えられた16進数の各桁の値を要素として持つ。<br />
+            例えば、3AB(16)に対して配列Hexは[3, A, B]である。<br />
+            配列Hexに入力された16進数を10進数に変換するプログラムとなるように、空欄に入る最も適切なものを選べ。<br />
+            配列の添字は左端を0とし、要素数(配列)は配列の要素数を返すものとする。</h2><pre class="question-code" tabindex="0" aria-label="Q308のプログラム"><code>（1）Hex = 【外部からの入力】
+（2）Henkan = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, &quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;, &quot;E&quot;, &quot;F&quot;]
+（3）decimal = 0
+（4）i を 0 から 要素数(Hex) - 1 まで 1 ずつ増やしながら繰り返す：
+（5）｜ j = 0
+（6）｜ Henkan[j] != Hex[i]の間繰り返す：
+（7）｜ ⎿ j = j + 1
+（8）⎿ decimal = decimal + （　ア　）
+（9）表示する(&quot;16進数&quot;, Hex, &quot;を10進数に変換すると&quot;, decimal)
+
+（　ア　）
+1．j * (16 ** i)
+2．j * (16 ** (i - 1))
+3．j * (16 ** (要素数(Hex) - i))
+4．j * (16 ** (要素数(Hex) - i - 1))</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>4．j * (16 ** (要素数(Hex) - i - 1))</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">16進数では各桁に16のべきを掛けます。<br />
+            A〜Fを10〜15へ置き換えてから、桁の位置に応じた重みを足します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-308-1" data-video-id="3TZHpW-XOfY" data-video-title="308 16進数複数桁を10進数に変換するプログラム：具体例で考えよう！ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-radix#video-q-308">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-radix&amp;question=video-q-308#run">フローチャートで表示する</a></div></div>
+        </article>
+        <article class="video-question-card" id="q-309">
+          <div class="video-question-meta"><span>プログラミング · 基数変換プログラム · 7/7 · Q309</span></div>
+          <h2>入力された正の整数（10進数）を16進数に変換するプログラムとなるように、空欄に入る最も適切なものを選べ。<br />
+            配列の添字は左端を0とし、要素追加(配列, 値)は配列の末尾に新しい要素を追加する関数であり、逆順(配列)は配列の要素の並び順を逆にする関数である。<br />
+            また、a % bはaをbで割ったときのあまりを返し、a ÷ bはaをbで割ったときの商を返す。</h2><pre class="question-code" tabindex="0" aria-label="Q309のプログラム"><code>（1）decimal = 【外部からの入力】
+（2）Hex = [] #空のリスト
+（3）Henkan = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, &quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;, &quot;E&quot;, &quot;F&quot;]
+（4）decimal &gt; 0 の間繰り返す：
+（5）｜ 追加する(Hex,（　ア　） )
+（6）⎿ decimal = （　イ　）
+（7）逆順(Hex)
+（8）表示する(&quot;16進数にすると&quot;, Hex)
+
+（　ア　）（　イ　）
+1．decimal % 16
+2．decimal ÷ 16
+3．Henkan(decimal ÷ 16)
+4．Henkan(decimal % 16)</code></pre>
+          <details class="video-answer-panel">
+            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <div class="video-answer-content">
+              <p class="video-answer-row"><span>答え</span><strong>ア 4．Henkan(decimal % 16)
+イ 2．decimal ÷ 16</strong></p>
+              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">16で割った余りをHenkanの添字にすると0～Fへ変換できるため、アはHenkan(decimal % 16)、イはdecimal ÷ 16です。<br />
+            余りは下位桁から得られるので、Hexを逆順にしてから16進数の変換結果として表示します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-309-1" data-video-id="JjR3MMNgxT4" data-video-title="309 10進数を16進数に変換するプログラム：手順をプログラムにしよう！ #shorts" hidden></div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="../program-trace/run.html?from=programming-radix#video-q-309">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-radix&amp;question=video-q-309#run">フローチャートで表示する</a></div></div>
+        </article></section>
+      </div>
+      <section class="video-genre-navigation" aria-labelledby="genre-navigation-bottom-heading" data-video-static-only>
+        <h2 id="genre-navigation-bottom-heading">分野</h2>
+        <details class="video-theme-group"><summary>変数・配列・条件分岐</summary><div class="video-genre-links"><a href="programming-variables-arrays.html" data-video-nav="programming-variables-arrays">変数と代入</a><a href="programming-types.html" data-video-nav="programming-types">変数の更新とデータ型</a><a href="programming-arrays.html" data-video-nav="programming-arrays">配列の基本操作</a><a href="programming-matrices.html" data-video-nav="programming-matrices">2次元配列</a><a href="programming-branches.html" data-video-nav="programming-branches">条件分岐の基本</a><a href="programming-conditions.html" data-video-nav="programming-conditions">複雑な条件分岐と論理演算</a></div></details><details class="video-theme-group" open><summary>繰り返しと応用</summary><div class="video-genre-links"><a href="programming-loops.html" data-video-nav="programming-loops">回数を指定する繰り返し（for）</a><a href="programming-nested.html" data-video-nav="programming-nested">繰り返しと分岐・二重ループ</a><a href="programming-while.html" data-video-nav="programming-while">条件による繰り返し（while）</a><a href="programming-aggregation.html" data-video-nav="programming-aggregation">配列の操作と集計</a><a href="programming-integers.html" data-video-nav="programming-integers">商と余りを使うプログラム</a><a href="programming-radix.html" data-video-nav="programming-radix" aria-current="page">基数変換プログラム</a></div></details><details class="video-theme-group"><summary>アルゴリズムと応用</summary><div class="video-genre-links"><a href="programming-search-sort.html" data-video-nav="programming-search-sort">探索と整列</a><a href="programming-functions.html" data-video-nav="programming-functions">関数と再帰呼び出し</a><a href="programming-simulation.html" data-video-nav="programming-simulation">モデル化とシミュレーション</a></div></details>
+
+        <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
+      </section>
+      <aside class="content-note archive-policy" data-video-static-only><h2>学び方</h2><p>まず問題を自分で考え、「答えと解説を見る」を開いて文章の解説と解説動画で確認しましょう。</p></aside>
+    </main>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"基数変換プログラム｜解説動画｜情報Ⅰ Study Atlas","description":"情報Ⅰ「プログラミング・基数変換プログラム」の一問一答7問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。","url":"https://mei-chan-nel.com/archive/programming-radix.html","inLanguage":"ja","about":["情報Ⅰ","大学入学共通テスト","プログラミング","基数変換プログラム"],"numberOfItems":7,"isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"解説動画","item":"https://mei-chan-nel.com/archive/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/archive/#programming"},{"@type":"ListItem","position":4,"name":"基数変換プログラム","item":"https://mei-chan-nel.com/archive/programming-radix.html"}]}</script>
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
+        <nav aria-label="フッターナビゲーション">
+          <a href="../">トップページ</a>
+          <a href="../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../mock-exams/">実戦演習</a>
+          <a href="../lab/">ラボ</a>
+          <a href="../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../terms/">用語一覧</a>
+          <a href="../program-trace/">プログラムトレース</a>
+          <a href="./">解説動画</a>
+          <a href="../LectureNote/">講義ノート</a>
+          <a href="../about.html">このサイトについて</a>
+          <a href="../study-guide.html">使い方</a>
+          <a href="../books/">書籍案内</a>
+          <a href="../privacy.html">プライバシーポリシー</a>
+          <a href="../sitemap.html">サイトマップ</a>
+        </nav>
+      </div>
+      <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+    </footer>
+    <script src="../assets/site-header.js?v=20261101-nav-order"></script>
+  </body>
+</html>

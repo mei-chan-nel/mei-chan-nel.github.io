@@ -75,7 +75,7 @@ test("video reading selection orders next/previous sections, branches, and retur
     const plan = await route.choices(logicPoint);
     assert.equal(plan.primary.key, "digital-data");
     assert.equal(plan.primary.kind, "video");
-    assert.deepEqual(plan.options.map((option) => option.kind), ["video", "lecture", "term"]);
+    assert.deepEqual(plan.options.map((option) => option.kind), ["video", "lecture", "term", "lab"]);
 
     const branchedLecture = plan.options.find((option) => option.kind === "lecture");
     const lecturePoint = route.child(logicPoint, branchedLecture, plan.primary);
@@ -182,4 +182,49 @@ test("video-embeds loads youtube-nocookie iframes on panel open and unloads on c
   assert.equal(singlePanel._frames[0].hidden, true);
   assert.equal(singlePanel._frames[0].dataset.loaded, undefined);
   assert.equal(singlePanel._frames[0].children.length, 0);
+});
+
+test("video entry points cover the curriculum and only link to published guides and labs", async () => {
+  const { lectureVideos, termVideos, videoLabs } = await import("../assets/reading-links.js");
+  const { createReadingSelection } = await import("../assets/reading-selection.js");
+  const { contents } = await import("../lab/catalog.mjs");
+  const { statisticsLabTitles } = await import("../assets/reading-links.js");
+  const labs = new Set([...contents.map(lab => lab.id), ...Object.keys(statisticsLabTitles)]);
+  const pages = curriculum.fields.flatMap(field => field.genres);
+  assert.equal(pages.length, 49);
+  const locations = new Map(pages.flatMap(page => page.numbers.map(n => [n, page.id])));
+  assert.equal(locations.size, 330);
+  const videos = JSON.parse(readFileSync(new URL("data/video-questions.json", root))).sections.flatMap(s => s.questions);
+  const counts = pages.map(page => page.numbers.reduce((n, id) => n + videos.find(q => q.number === id).videos.length, 0));
+  assert.equal(counts.reduce((a, b) => a + b), 333);
+  assert.equal(Math.min(...counts), 4);
+  assert.equal(Math.max(...counts), 10);
+  for (const [key, lab] of Object.entries(videoLabs)) {
+    assert.ok(pages.some(page => page.id === key), key);
+    assert.ok(labs.has(lab), lab);
+  }
+  await withLocation("https://mei-chan-nel.com", async () => {
+    const selection = createReadingSelection({ registry, fields: sections, videoCurriculum: curriculum, linkTerms() {} });
+    const destination = candidate => selection.related({
+      candidate, article: { element: { querySelectorAll: () => [] } },
+    }).alternatives.find(item => item?.kind === "video");
+    assert.equal(Object.keys(lectureVideos).length, 47);
+    for (const [key, number] of Object.entries(lectureVideos)) {
+      const target = destination(selection.lectures.get(key));
+      if (typeof number === "string") assert.equal(target.key, "programming-shortest-course");
+      else assert.equal(target.url, location.origin + "/archive/" + locations.get(number) + ".html#q-" + number);
+    }
+    const published = new Map([...selection.terms.values()].map(term => [new URL(term.url).pathname.split("/")[2], term]));
+    for (const [slug, number] of Object.entries(termVideos)) {
+      assert.ok(published.has(slug), slug);
+      const target = destination(published.get(slug));
+      assert.equal(target.url, location.origin + "/archive/" + locations.get(number) + ".html#q-" + number);
+      assert.equal(target.question, number);
+    }
+    for (const slug of ["scale", "digital-divide", "ransomware", "data-science", "backup"]) {
+      assert.equal(destination(published.get(slug)), undefined);
+    }
+    assert.equal(destination(published.get("normalization")).question, 202);
+    assert.equal(destination(selection.lectures.get("network-dns")).question, 158);
+  });
 });

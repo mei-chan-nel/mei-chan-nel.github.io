@@ -1,5 +1,5 @@
-import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026121101";
-import { createReadingRoute } from "./reading-route.js?v=2026121004";
+import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026121102";
+import { createReadingRoute } from "./reading-route.js?v=2026121102";
 
 const LOAD_AHEAD_PX = 450;
 const ACTIVE_MARGIN_PX = 20;
@@ -77,7 +77,7 @@ export function startContentReader({
   function load(candidate, retry = false, priority = "low") {
     const url = new URL(candidate.url);
     if (url.origin !== location.origin) return { source: Promise.reject(new Error("Expected a same-origin article")) };
-    const key = url.pathname + url.search;
+    const key = url.pathname + url.search + url.hash;
     let pending = retry ? null : cache.get(key);
     if (!pending) {
       const source = fetchReadingResource(url, { priority }).then((html) => {
@@ -347,8 +347,6 @@ export function startContentReader({
     element.after(point.down.nav);
     if (article.kind === "term") point.down.nav.classList.add("term-reading-status");
     onMount?.(article);
-    const { alternatives, lab } = route.relations(point);
-    preload((point.origin ? [lab] : alternatives).filter(Boolean));
 
     const render = (plan) => {
       if (point.article !== article || disposed) return;
@@ -359,6 +357,20 @@ export function startContentReader({
       renderChoices(point);
       schedule();
     };
+    if (article.kind === "video") {
+      article.openedQuestions = [];
+      article.onAnswerOpen = (event) => {
+        const panel = event.target;
+        if (!panel.open || !panel.matches("details.video-answer-panel")) return;
+        const number = Number(panel.closest(".video-question-card").id.split("q-").pop());
+        article.openedQuestions = article.openedQuestions.filter((n) => n !== number);
+        article.openedQuestions.push(number);
+        // Do not overwrite a branch already selected by the reader.
+        if (point.next?.origin || staged?.point === point || switching?.point === point) return;
+        void route.refresh(point).then(render);
+      };
+      element.addEventListener("toggle", article.onAnswerOpen, true);
+    }
     if (point.plan) render(point.plan);
     else void route.choices(point).then(render);
   }
@@ -369,6 +381,9 @@ export function startContentReader({
   }
 
   function unmount(point) {
+    if (point.article.onAnswerOpen) {
+      point.article.element.removeEventListener("toggle", point.article.onAnswerOpen, true);
+    }
     onUnmount?.(point.article);
     point.article.element.remove();
     stageObserver?.unobserve?.(point.down.nav);

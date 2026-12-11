@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from generate_term_guides import DEFAULT_TAG_LIST_PATH, TermMetaParser, read_tag_list
+from generate_video_pages import EXPECTED_FIELD_GENRES, EXPECTED_GENRE_NUMBERS
 from update_sitemap import lecture_page_paths
 
 
@@ -19,36 +20,6 @@ ROOT = Path(__file__).resolve().parents[1]
 APP_ROOT = ROOT.parent / "info1-quiz-app"
 REPORT_PATH = ROOT / "docs" / "reports" / "portal-validation.json"
 SITE_ORIGIN = "https://mei-chan-nel.com/"
-EXPECTED_FIELD_GENRES = {
-    "information-society": ["information-society-morals", "information-society-intellectual-property"],
-    "information-design": ["information-design-communication", "information-design-web", "information-design-organization"],
-    "digital": ["digital-calculation", "digital-logic-circuits", "digital-data", "digital-computers"],
-    "network": ["network-fundamentals", "network-protocols", "network-security", "network-information-systems", "network-databases", "network-safety"],
-    "programming": ["programming-variables-arrays", "programming-branches", "programming-loops", "programming-search-sort", "programming-functions", "programming-simulation"],
-}
-EXPECTED_GENRE_NUMBERS = {
-    "information-society-morals": list(range(1, 8)),
-    "information-society-intellectual-property": list(range(8, 33)),
-    "information-design-communication": list(range(33, 42)),
-    "information-design-web": list(range(42, 51)),
-    "information-design-organization": list(range(51, 66)),
-    "digital-calculation": list(range(66, 90)) + list(range(123, 126)),
-    "digital-logic-circuits": list(range(90, 96)),
-    "digital-data": list(range(96, 105)),
-    "digital-computers": list(range(105, 123)),
-    "network-fundamentals": list(range(126, 161)),
-    "network-protocols": list(range(161, 176)),
-    "network-security": list(range(176, 184)),
-    "network-information-systems": list(range(184, 195)),
-    "network-databases": list(range(195, 209)),
-    "network-safety": list(range(209, 231)),
-    "programming-variables-arrays": list(range(231, 252)),
-    "programming-branches": list(range(252, 270)),
-    "programming-loops": list(range(270, 310)),
-    "programming-search-sort": list(range(310, 318)),
-    "programming-functions": list(range(318, 323)),
-    "programming-simulation": list(range(323, 331)),
-}
 
 
 class PageParser(HTMLParser):
@@ -270,8 +241,8 @@ def main() -> int:
             errors.append(f"video curriculum numbers are incorrect for {genre_id}: {genre.get('numbers')}")
     if len(fields) != 5 or field_counts != {"information-society": 32, "information-design": 33, "digital": 60, "network": 105, "programming": 100}:
         errors.append(f"video curriculum field counts are incorrect: {field_counts}")
-    if len(genres) != 21 or len({genre.get("id") for genre in genres}) != 21:
-        errors.append("video curriculum must contain 21 unique genres")
+    if len(genres) != 49 or len({genre.get("id") for genre in genres}) != 49:
+        errors.append("video curriculum must contain 49 unique genres")
     normal_numbers = [number for genre in genres for number in genre.get("numbers", [])]
     if sorted(normal_numbers) != list(range(1, 331)) or len(normal_numbers) != len(set(normal_numbers)):
         errors.append("normal video genres must cover Q1-Q330 exactly once")
@@ -702,7 +673,7 @@ def main() -> int:
         "errors": errors,
         "warnings": warnings,
         "checks": [
-            "330 video questions, five fields, 21 genres, and exact shortest course",
+            "330 video questions, five fields, 49 genres, and exact shortest course",
             "video pages embed videos inside the answer panel and support branching infinite scroll without keyword UI or redundant navigation",
             "portal metadata, breadcrumbs, local links, and sitemap synchronization",
             "simplified top-page order and safe learning-history summary",
