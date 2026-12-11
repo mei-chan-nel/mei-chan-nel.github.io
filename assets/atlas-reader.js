@@ -1,7 +1,7 @@
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026121005";
-import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121004";
-import { createReadingSelection } from "./reading-selection.js?v=2026121002";
+import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121101";
+import { createReadingSelection } from "./reading-selection.js?v=2026121101";
 import { createReaderCourse } from "./reader-course.js?v=2026121002";
 import { mountReaderLab } from "./reader-lab.js?v=2026120211";
 import { createTermTools } from "./term-reading.js?v=2026120210";
@@ -10,8 +10,10 @@ const TERM_STYLE = "./term-page.css?v=2026120212";
 const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=46";
 const TERM = "[data-term-article]";
 const LECTURE = "[data-lecture-unit]";
+const VIDEO = "[data-video-article]";
 const INDEX = {
   term: { path: "/terms/", label: "用語一覧" },
+  video: { path: "/archive/", label: "解説動画" },
   lecture: { path: "/LectureNote/", label: "講義ノート" },
   lab: { path: "/lab/", label: "ラボ" },
 };
@@ -72,6 +74,12 @@ function prepare(source, candidate, namespace) {
     return { ...candidate, title, element };
   }
 
+  if (candidate.kind === "video") {
+    const { element, title } = extractArticle(source, { selector: VIDEO, url, namespace });
+    if (element.dataset.videoArticle !== candidate.key) throw new Error("Video markup does not match");
+    return { ...candidate, title, element, namespace };
+  }
+
   const term = candidate.kind === "term";
   const { element, title } = extractArticle(source, { selector: term ? TERM : LECTURE, url, namespace });
   if (!term) {
@@ -90,45 +98,74 @@ function prepare(source, candidate, namespace) {
   return { ...candidate, title, element, body, namespace, styles };
 }
 
+function breadcrumbSeparator() {
+  const separator = document.createElement("span");
+  separator.setAttribute("aria-hidden", "true");
+  separator.textContent = "/";
+  return separator;
+}
+
 function updateNavigation(article, breadcrumb) {
   const index = INDEX[article.kind];
-  for (const link of document.querySelectorAll(".global-nav > a, .site-footer nav > a")) {
+  for (const link of document.querySelectorAll(".global-nav > a, .site-footer nav > a, .app-mini-nav__menu > a")) {
     if (new URL(link.href).pathname === index.path) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
   if (breadcrumb) {
-    const links = breadcrumb.querySelectorAll("a");
-    const category = links[1];
-    if (category) {
-      category.href = index.path;
-      category.textContent = index.label;
+    const homeHref = breadcrumb.querySelector("a")?.getAttribute("href") || "/";
+    const homeLink = document.createElement("a");
+    homeLink.href = homeHref;
+    homeLink.textContent = "学習トップ";
+    const indexLink = document.createElement("a");
+    indexLink.href = index.path;
+    indexLink.textContent = index.label;
+    const parts = [homeLink, breadcrumbSeparator(), indexLink, breadcrumbSeparator()];
+    if (article.kind === "video" && article.field && article.fieldLabel) {
+      const fieldLink = document.createElement("a");
+      fieldLink.href = `/archive/#${article.field}`;
+      fieldLink.textContent = article.fieldLabel;
+      const current = document.createElement("span");
+      current.setAttribute("aria-current", "page");
+      current.textContent = article.label;
+      parts.push(fieldLink, breadcrumbSeparator(), current);
+    } else {
+      const current = document.createElement("span");
+      current.setAttribute("aria-current", "page");
+      current.textContent = article.fieldLabel ? `${article.fieldLabel}／${article.label}` : article.label;
+      parts.push(current);
     }
-    const current = breadcrumb.querySelector('[aria-current="page"]');
-    if (current) current.textContent = article.fieldLabel ? `${article.fieldLabel}／${article.label}` : article.label;
+    breadcrumb.replaceChildren(...parts);
   }
 }
 
 export async function startAtlasReading({
-  type, element, tag, fields, sidebar, onActive, onScroll, model, store, storage,
+  type, element, tag, fields, videoCurriculum, sidebar, onActive, onScroll, model, store, storage,
 }) {
   const stream = type === "lecture" ? element.closest("#lecture-content") : element.closest("main");
   const registry = window.StudyAtlasTermGuides;
   if (!stream || !registry) return false;
 
-  loadStyle("./atlas-reader.css?v=2026121004");
+  loadStyle("./atlas-reader.css?v=2026121101");
   const entryUrl = new URL(location.href);
-  if (!fields) {
-    fields = await fetchReadingResource(new URL("../LectureNote/sections.json", import.meta.url), {
+  const [loadedFields, loadedVideoCurriculum] = await Promise.all([
+    fields ?? fetchReadingResource(new URL("../LectureNote/sections.json", import.meta.url), {
       format: "json", timeout: 2500,
-    }).catch(() => ({}));
-  }
+    }).catch(() => ({})),
+    type === "video"
+      ? (videoCurriculum ?? fetchReadingResource(new URL("../data/video-curriculum.json", import.meta.url), {
+        format: "json", timeout: 2500,
+      }).catch(() => null))
+      : Promise.resolve(videoCurriculum ?? null),
+  ]);
+  fields = loadedFields;
+  videoCurriculum = loadedVideoCurriculum;
   if (!model) {
     model = window.StudyAtlasTerms;
     storage = {
       getItem: (key) => localStorage.getItem(key),
       setItem: (key, value) => localStorage.setItem(key, value),
     };
-    store = model.createStore(storage);
+    store = model?.createStore?.(storage);
   }
 
   let termScores = null;
@@ -147,7 +184,7 @@ export async function startAtlasReading({
   let reader;
   const mountedLabs = new Map();
   const selection = createReadingSelection({
-    registry, fields: fields ?? {},
+    registry, fields: fields ?? {}, videoCurriculum,
     nextTerm: (point, byTag, activeTag) => termTools.next(point, byTag, activeTag),
     linkTerms: addTermLinks,
     selectLectureTerm(guides) {
@@ -163,21 +200,25 @@ export async function startAtlasReading({
       return pool[Math.floor(Math.random() * pool.length)];
     },
   });
-  const first = type === "term" ? selection.terms.get(tag) : selection.lectures.get(element.dataset.lectureUnit);
+  const first = type === "term"
+    ? selection.terms.get(tag)
+    : type === "video"
+      ? selection.videos.get(element.dataset.videoArticle)
+      : selection.lectures.get(element.dataset.lectureUnit);
   if (!first) return false;
 
   preserveDocumentLinks(entryUrl);
   const firstArticle = { ...first, canonicalUrl: first.url, url: entryUrl.href, title: document.title, element };
   if (type === "term") firstArticle.body = element.querySelector(".term-copy");
-  const breadcrumb = type === "term" ? stream.querySelector(".breadcrumb") : null;
+  const breadcrumb = type === "lecture" ? null : stream.querySelector(".breadcrumb");
   stream.classList.add("atlas-reader-stream");
-  stream.querySelectorAll("[data-lecture-edge]").forEach((edge) => edge.remove());
+  stream.querySelectorAll("[data-lecture-edge], [data-video-static-only]").forEach((edge) => edge.remove());
 
   if (type === "lecture") {
     // Site styles supply the shared term presentation. Keep the lecture rules later in the cascade.
     const lectureStyle = [...document.head.querySelectorAll('link[rel="stylesheet"]')]
       .find((link) => new URL(link.href).pathname === "/LectureNote/lecture-note.css");
-    loadStyle("./site.css?v=2026110906", lectureStyle);
+    loadStyle("./site.css?v=2026121101", lectureStyle);
   }
 
   const course = selection.lectures.size ? createReaderCourse({
@@ -188,6 +229,11 @@ export async function startAtlasReading({
   const streamEvents = new AbortController();
   stream.addEventListener("click", (event) => {
     if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const videoNav = event.target.closest("a[data-video-nav]");
+    if (videoNav && reader?.followMounted("video", videoNav.dataset.videoNav)) {
+      event.preventDefault();
+      return;
+    }
     const link = event.target.closest("a.lecture-term-link[data-lecture-term-tag]");
     const unit = link?.closest(LECTURE);
     if (!link || !unit) return;
@@ -218,6 +264,11 @@ export async function startAtlasReading({
       for (const slot of article.element.querySelectorAll("[data-manual-ad]")) {
         window.StudyAtlasInitializeAdSlot?.(slot);
       }
+    } else if (article.kind === "video") {
+      for (const slot of article.element.querySelectorAll("[data-manual-ad]")) {
+        window.StudyAtlasInitializeAdSlot?.(slot);
+      }
+      window.StudyAtlasSyncAnswerVideos?.(article.element);
     } else {
       mountedLabs.set(article, mountReaderLab(article, stream));
     }

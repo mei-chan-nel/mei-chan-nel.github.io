@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script src="../assets/site-analytics.js?v=2026101201" defer></script>
     <title>情報セキュリティ｜解説動画｜情報Ⅰ Study Atlas</title>
-    <meta name="description" content="情報Ⅰ「ネットワーク・情報セキュリティ」の一問一答8問。答えを確認し、必要な問題だけ解説動画で学べます。" />
+    <meta name="description" content="情報Ⅰ「ネットワーク・情報セキュリティ」の一問一答8問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
     <meta name="theme-color" content="#102f35" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
     <meta property="og:title" content="情報セキュリティ｜解説動画｜情報Ⅰ Study Atlas" />
-    <meta property="og:description" content="情報Ⅰ「ネットワーク・情報セキュリティ」の一問一答8問。答えを確認し、必要な問題だけ解説動画で学べます。" />
+    <meta property="og:description" content="情報Ⅰ「ネットワーク・情報セキュリティ」の一問一答8問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
     <meta property="og:url" content="https://mei-chan-nel.com/archive/network-security.html" />
     <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
     <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
@@ -24,10 +24,11 @@
     <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
     <link rel="canonical" href="https://mei-chan-nel.com/archive/network-security.html" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../assets/site.css?v=2026110906" />
+    <link rel="stylesheet" href="../assets/site.css?v=2026121101" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../assets/manual-ads.js?v=2026080901" defer></script>
-    <script src="../assets/video-embeds.js" defer></script>
+    <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../assets/video-embeds.js?v=2026121101" defer></script>
+    <script type="module" src="../assets/video-reader.js?v=2026121101"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -42,14 +43,15 @@
     </header>
     <main id="main-content" class="subpage archive-page">
       <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../">学習トップ</a><span aria-hidden="true">/</span><a href="./">解説動画</a><span aria-hidden="true">/</span><a href="./#network">ネットワーク</a><span aria-hidden="true">/</span><span aria-current="page">情報セキュリティ</span></nav>
-      <h1 class="visually-hidden">情報セキュリティ</h1>
-      <section class="video-genre-navigation" aria-labelledby="genre-navigation-top-heading">
+      <div data-video-article="network-security">
+        <h1 class="visually-hidden">情報セキュリティ</h1>
+        <section class="video-genre-navigation" aria-labelledby="genre-navigation-top-heading">
         <h2 id="genre-navigation-top-heading">テーマ</h2>
-        <div class="video-genre-links"><a href="network-fundamentals.html">ネットワーク</a><a href="network-protocols.html">通信プロトコル</a><a href="network-security.html" aria-current="page">情報セキュリティ</a><a href="network-information-systems.html">情報システム</a><a href="network-databases.html">データベース</a><a href="network-safety.html">情報と安全</a></div>
+        <div class="video-genre-links"><a href="network-fundamentals.html" data-video-nav="network-fundamentals">ネットワーク</a><a href="network-protocols.html" data-video-nav="network-protocols">通信プロトコル</a><a href="network-security.html" data-video-nav="network-security" aria-current="page">情報セキュリティ</a><a href="network-information-systems.html" data-video-nav="network-information-systems">情報システム</a><a href="network-databases.html" data-video-nav="network-databases">データベース</a><a href="network-safety.html" data-video-nav="network-safety">情報と安全</a></div>
 
         <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
       </section>
-      <section class="video-question-list" aria-label="情報セキュリティの問題">        <article class="video-question-card" id="q-176">
+        <section class="video-question-list" aria-label="情報セキュリティの問題">        <article class="video-question-card" id="q-176">
           <div class="video-question-meta"><span>ネットワーク · 情報セキュリティ · QUESTION 001</span></div>
           <h2>ファイアウォールとはネットワークにおけるセキュリティシステムのひとつである。<br />
             ◯か✕か。</h2>
@@ -59,14 +61,14 @@
               <p class="video-answer-row"><span>答え</span><strong>◯</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">ファイアウォールは、あらかじめ決めた規則に基づいて通信を通したり遮断したりします。<br />
             外部から内部への不正な接続を抑える境界として働きます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-176-1" data-video-id="Snh8gTbqLM4" data-video-title="176 デジタルの盾でネットワークを守れ！：ファイアウォールの役割とセキュリティバランス #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="Snh8gTbqLM4" data-video-title="176 デジタルの盾でネットワークを守れ！：ファイアウォールの役割とセキュリティバランス #shorts" aria-controls="video-176-1" aria-expanded="false">解説動画を表示</button>
-              </div>
-              <div class="video-frame" id="video-176-1" hidden></div>
-            </div></div>
         </article>
         <article class="video-question-card" id="q-177">
           <div class="video-question-meta"><span>ネットワーク · 情報セキュリティ · QUESTION 002</span></div>
@@ -79,14 +81,14 @@
               <p class="video-answer-row"><span>答え</span><strong>✕</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">画面に表示された警告だけで、契約成立や支払い義務が自動的に決まるわけではありません。<br />
             焦らず、公式窓口で状況を確認します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-177-1" data-video-id="DSl-VbLbCtY" data-video-title="177 ワンクリック詐欺の手口と対処法：困ったときはすぐに相談！ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="DSl-VbLbCtY" data-video-title="177 ワンクリック詐欺の手口と対処法：困ったときはすぐに相談！ #shorts" aria-controls="video-177-1" aria-expanded="false">解説動画を表示</button>
-              </div>
-              <div class="video-frame" id="video-177-1" hidden></div>
-            </div></div>
         </article>
         <article class="video-question-card" id="q-178">
           <div class="video-question-meta"><span>ネットワーク · 情報セキュリティ · QUESTION 003</span></div>
@@ -97,14 +99,14 @@
             <div class="video-answer-content">
               <p class="video-answer-row"><span>答え</span><strong>◯</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">利用者に気付かれないように動作し、情報を盗んだり設定を変更したりするソフトウェアは、ステルス性を持つマルウェアと考えられます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-178-1" data-video-id="IETgAlMxMBw" data-video-title="178 気づかないうちに感染している！？：スパイウェア・ボットの危険性と基本的な対策 #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="IETgAlMxMBw" data-video-title="178 気づかないうちに感染している！？：スパイウェア・ボットの危険性と基本的な対策 #shorts" aria-controls="video-178-1" aria-expanded="false">解説動画を表示</button>
-              </div>
-              <div class="video-frame" id="video-178-1" hidden></div>
-            </div></div>
         </article>
         <article class="video-question-card" id="q-179">
           <div class="video-question-meta"><span>ネットワーク · 情報セキュリティ · QUESTION 004</span></div>
@@ -116,14 +118,14 @@
               <p class="video-answer-row"><span>答え</span><strong>◯</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">ボットネットは、マルウェアに感染した複数の端末を攻撃者が遠隔操作するネットワークです。<br />
             迷惑メール送信やDDoS攻撃などに悪用されます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-179-1" data-video-id="NMwvrH6GhJM" data-video-title="179 遠隔操作マルウェアが仕掛けるボットネットとDDoS攻撃：自分も加害者になっているかも？！必見の対策法 #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="NMwvrH6GhJM" data-video-title="179 遠隔操作マルウェアが仕掛けるボットネットとDDoS攻撃：自分も加害者になっているかも？！必見の対策法 #shorts" aria-controls="video-179-1" aria-expanded="false">解説動画を表示</button>
-              </div>
-              <div class="video-frame" id="video-179-1" hidden></div>
-            </div></div>
         </article>
         <article class="video-question-card" id="q-180">
           <div class="video-question-meta"><span>ネットワーク · 情報セキュリティ · QUESTION 005</span></div>
@@ -137,14 +139,14 @@
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">Webページに突然出る感染警告は、偽の警告で不安をあおるスケアウェアの可能性があります。<br />
             表示の指示からソフトを入れずにページを閉じ、必要なら既に導入している信頼できるセキュリティ機能で確認します。<br />
             したがって、この行動は不適切で答えは✕です。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-180-1" data-video-id="YenapB6p480" data-video-title="180 あなたの端末はウィルスに感染しています：これ、嘘です！ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="YenapB6p480" data-video-title="180 あなたの端末はウィルスに感染しています：これ、嘘です！ #shorts" aria-controls="video-180-1" aria-expanded="false">解説動画を表示</button>
-              </div>
-              <div class="video-frame" id="video-180-1" hidden></div>
-            </div></div>
         </article>
         <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-after-question="5" hidden></div>
         <article class="video-question-card" id="q-181">
@@ -157,14 +159,14 @@
               <p class="video-answer-row"><span>答え</span><strong>✕</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">フィッシングでは、正規の会社を装ったメールやリンクで認証情報を盗もうとします。<br />
             添付ファイルやURLは、送信者と内容を確かめてから開きます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-181-1" data-video-id="5sV__z0PBe4" data-video-title="181 メールって全部確認するべき？：メールに潜む危険性とは #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="5sV__z0PBe4" data-video-title="181 メールって全部確認するべき？：メールに潜む危険性とは #shorts" aria-controls="video-181-1" aria-expanded="false">解説動画を表示</button>
-              </div>
-              <div class="video-frame" id="video-181-1" hidden></div>
-            </div></div>
         </article>
         <article class="video-question-card" id="q-182">
           <div class="video-question-meta"><span>ネットワーク · 情報セキュリティ · QUESTION 007</span></div>
@@ -176,14 +178,14 @@
               <p class="video-answer-row"><span>答え</span><strong>◯</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">無料の公衆Wi-Fiでは、通信の盗聴や偽アクセスポイントへの誘導に注意が必要です。<br />
             重要な操作ではHTTPSやVPN、携帯回線なども検討します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-182-1" data-video-id="UoMA2o6isGo" data-video-title="182 フリーWi-Fiのセキュリティリスクと対策：盗聴だけじゃない！フィッシングサイトにもご注意！ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="UoMA2o6isGo" data-video-title="182 フリーWi-Fiのセキュリティリスクと対策：盗聴だけじゃない！フィッシングサイトにもご注意！ #shorts" aria-controls="video-182-1" aria-expanded="false">解説動画を表示</button>
-              </div>
-              <div class="video-frame" id="video-182-1" hidden></div>
-            </div></div>
         </article>
         <article class="video-question-card" id="q-183">
           <div class="video-question-meta"><span>ネットワーク · 情報セキュリティ · QUESTION 008</span></div>
@@ -195,24 +197,25 @@
               <p class="video-answer-row"><span>答え</span><strong>✕</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">短いパスワードや使い回しは、推測・漏えい時の被害を広げます。<br />
             長く、サービスごとに異なるパスワードを使い、多要素認証も有効にします。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-183-1" data-video-id="jEeIdztkvl4" data-video-title="183 パスワード保護の危険点：破られる手口と対策を徹底解説" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="jEeIdztkvl4" data-video-title="183 パスワード保護の危険点：破られる手口と対策を徹底解説" aria-controls="video-183-1" aria-expanded="false">解説動画を表示</button>
-              </div>
-              <div class="video-frame" id="video-183-1" hidden></div>
-            </div></div>
         </article></section>
-      <section class="video-genre-navigation" aria-labelledby="genre-navigation-bottom-heading">
+      </div>
+      <section class="video-genre-navigation" aria-labelledby="genre-navigation-bottom-heading" data-video-static-only>
         <h2 id="genre-navigation-bottom-heading">分野</h2>
-        <div class="video-genre-links"><a href="network-fundamentals.html">ネットワーク</a><a href="network-protocols.html">通信プロトコル</a><a href="network-security.html" aria-current="page">情報セキュリティ</a><a href="network-information-systems.html">情報システム</a><a href="network-databases.html">データベース</a><a href="network-safety.html">情報と安全</a></div>
+        <div class="video-genre-links"><a href="network-fundamentals.html" data-video-nav="network-fundamentals">ネットワーク</a><a href="network-protocols.html" data-video-nav="network-protocols">通信プロトコル</a><a href="network-security.html" data-video-nav="network-security" aria-current="page">情報セキュリティ</a><a href="network-information-systems.html" data-video-nav="network-information-systems">情報システム</a><a href="network-databases.html" data-video-nav="network-databases">データベース</a><a href="network-safety.html" data-video-nav="network-safety">情報と安全</a></div>
 
         <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
       </section>
-      <aside class="content-note archive-policy"><h2>学び方</h2><p>まず問題を自分で考え、答えを確認します。詳しく知りたい問題だけ「解説動画を表示」を押してください。</p></aside>
+      <aside class="content-note archive-policy" data-video-static-only><h2>学び方</h2><p>まず問題を自分で考え、「答えと解説を見る」を開いて文章の解説と解説動画で確認しましょう。</p></aside>
     </main>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"情報Ⅰ Study Atlas｜解説動画｜ネットワーク｜情報セキュリティ","description":"情報Ⅰ「ネットワーク・情報セキュリティ」の一問一答8問。答えを確認し、必要な問題だけ解説動画で学べます。","url":"https://mei-chan-nel.com/archive/network-security.html","inLanguage":"ja","about":["情報Ⅰ","大学入学共通テスト","ネットワーク","情報セキュリティ"],"numberOfItems":8,"isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"解説動画","item":"https://mei-chan-nel.com/archive/"},{"@type":"ListItem","position":3,"name":"ネットワーク","item":"https://mei-chan-nel.com/archive/#network"},{"@type":"ListItem","position":4,"name":"情報セキュリティ","item":"https://mei-chan-nel.com/archive/network-security.html"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"情報セキュリティ｜解説動画｜情報Ⅰ Study Atlas","description":"情報Ⅰ「ネットワーク・情報セキュリティ」の一問一答8問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。","url":"https://mei-chan-nel.com/archive/network-security.html","inLanguage":"ja","about":["情報Ⅰ","大学入学共通テスト","ネットワーク","情報セキュリティ"],"numberOfItems":8,"isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"解説動画","item":"https://mei-chan-nel.com/archive/"},{"@type":"ListItem","position":3,"name":"ネットワーク","item":"https://mei-chan-nel.com/archive/#network"},{"@type":"ListItem","position":4,"name":"情報セキュリティ","item":"https://mei-chan-nel.com/archive/network-security.html"}]}</script>
     <footer class="site-footer">
       <div class="footer-grid">
         <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>

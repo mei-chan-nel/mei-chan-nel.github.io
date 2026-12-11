@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script src="../assets/site-analytics.js?v=2026101201" defer></script>
     <title>シミュレーション｜解説動画｜情報Ⅰ Study Atlas</title>
-    <meta name="description" content="情報Ⅰ「プログラミング・シミュレーション」の一問一答8問。答えを確認し、必要な問題だけ解説動画で学べます。" />
+    <meta name="description" content="情報Ⅰ「プログラミング・シミュレーション」の一問一答8問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
     <meta name="theme-color" content="#102f35" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
     <meta property="og:title" content="シミュレーション｜解説動画｜情報Ⅰ Study Atlas" />
-    <meta property="og:description" content="情報Ⅰ「プログラミング・シミュレーション」の一問一答8問。答えを確認し、必要な問題だけ解説動画で学べます。" />
+    <meta property="og:description" content="情報Ⅰ「プログラミング・シミュレーション」の一問一答8問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
     <meta property="og:url" content="https://mei-chan-nel.com/archive/programming-simulation.html" />
     <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
     <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
@@ -24,10 +24,11 @@
     <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
     <link rel="canonical" href="https://mei-chan-nel.com/archive/programming-simulation.html" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../assets/site.css?v=2026110906" />
+    <link rel="stylesheet" href="../assets/site.css?v=2026121101" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../assets/manual-ads.js?v=2026080901" defer></script>
-    <script src="../assets/video-embeds.js" defer></script>
+    <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../assets/video-embeds.js?v=2026121101" defer></script>
+    <script type="module" src="../assets/video-reader.js?v=2026121101"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -42,14 +43,15 @@
     </header>
     <main id="main-content" class="subpage archive-page">
       <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../">学習トップ</a><span aria-hidden="true">/</span><a href="./">解説動画</a><span aria-hidden="true">/</span><a href="./#programming">プログラミング</a><span aria-hidden="true">/</span><span aria-current="page">シミュレーション</span></nav>
-      <h1 class="visually-hidden">シミュレーション</h1>
-      <section class="video-genre-navigation" aria-labelledby="genre-navigation-top-heading">
+      <div data-video-article="programming-simulation">
+        <h1 class="visually-hidden">シミュレーション</h1>
+        <section class="video-genre-navigation" aria-labelledby="genre-navigation-top-heading">
         <h2 id="genre-navigation-top-heading">テーマ</h2>
-        <div class="video-genre-links"><a href="programming-variables-arrays.html">変数・配列</a><a href="programming-branches.html">条件分岐</a><a href="programming-loops.html">繰り返し</a><a href="programming-search-sort.html">探索・整列</a><a href="programming-functions.html">関数</a><a href="programming-simulation.html" aria-current="page">シミュレーション</a></div>
-        <p class="video-genre-course-link"><a href="programming-shortest-course.html">最短学習</a></p>
+        <div class="video-genre-links"><a href="programming-variables-arrays.html" data-video-nav="programming-variables-arrays">変数・配列</a><a href="programming-branches.html" data-video-nav="programming-branches">条件分岐</a><a href="programming-loops.html" data-video-nav="programming-loops">繰り返し</a><a href="programming-search-sort.html" data-video-nav="programming-search-sort">探索・整列</a><a href="programming-functions.html" data-video-nav="programming-functions">関数</a><a href="programming-simulation.html" data-video-nav="programming-simulation" aria-current="page">シミュレーション</a></div>
+        <p class="video-genre-course-link"><a href="programming-shortest-course.html" data-video-nav="programming-shortest-course">最短学習</a></p>
         <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
       </section>
-      <section class="video-question-list" aria-label="シミュレーションの問題">        <article class="video-question-card" id="q-323">
+        <section class="video-question-list" aria-label="シミュレーションの問題">        <article class="video-question-card" id="q-323">
           <div class="video-question-meta"><span>プログラミング · シミュレーション · QUESTION 001</span></div>
           <h2>このプログラムは以下の条件で積立式の少額投資を30年間行った場合の資産総額をシミュレートするものである。<br />
             ・毎年、年初に100万円ずつ追加で投資する。<br />
@@ -81,15 +83,17 @@
 イ　4．sougaku + sougaku * rimawari / 100</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">乱数()は0以上1未満なので、1＋乱数()×5は1以上6未満の利回りを作り、アは選択肢3です。<br />
             各年は年初に100万円を加えた後、その総額に対する利益sougaku×rimawari÷100を上乗せするため、イはsougaku＋sougaku×rimawari÷100です。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-323-1" data-video-id="woJgXS0FMog" data-video-title="323 投資効果をシミュレーションする：実行するたびに結果が変化するプログラム #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="woJgXS0FMog" data-video-title="323 投資効果をシミュレーションする：実行するたびに結果が変化するプログラム #shorts" aria-controls="video-323-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-simulation#video-q-323">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-simulation&amp;question=video-q-323#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-323-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-simulation&amp;question=video-q-323#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-324">
           <div class="video-question-meta"><span>プログラミング · シミュレーション · QUESTION 002</span></div>
@@ -115,15 +119,17 @@
               <p class="video-answer-row"><span>答え</span><strong>4．dosu[count] = dosu[count] + 1</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">各セットで表が出た回数をcountに数え、dosu[count]を1増やします。<br />
             countを添字にすることで、「表がn回だったセットが何回あったか」を度数分布として集計できます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-324-1" data-video-id="Y7NGAz2uqUg" data-video-title="324 コイン投げの結果を度数分布表にまとめる：ばらつきを可視化しよう！ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="Y7NGAz2uqUg" data-video-title="324 コイン投げの結果を度数分布表にまとめる：ばらつきを可視化しよう！ #shorts" aria-controls="video-324-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-simulation#video-q-324">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-simulation&amp;question=video-q-324#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-324-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-simulation&amp;question=video-q-324#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-325">
           <div class="video-question-meta"><span>プログラミング · シミュレーション · QUESTION 003</span></div>
@@ -152,15 +158,17 @@
 イ 2．found = 1</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">新しい値を既存配列へ追加する前に、同じ値があるかを調べます。<br />
             重複が見つかったらフラグを1にし、重複なしのときだけ追加します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-325-1" data-video-id="87srfZJ6ku4" data-video-title="325 同じ誕生日の組が現れる確率：意外と少ない人数で現れる有名問題 #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="87srfZJ6ku4" data-video-title="325 同じ誕生日の組が現れる確率：意外と少ない人数で現れる有名問題 #shorts" aria-controls="video-325-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-simulation#video-q-325">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-simulation&amp;question=video-q-325#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-325-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-simulation&amp;question=video-q-325#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-326">
           <div class="video-question-meta"><span>プログラミング · シミュレーション · QUESTION 004</span></div>
@@ -194,15 +202,17 @@
 イ　1．count1 =count1 + 1</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">count1は陽性者全体、count2はそのうち実際に罹患している人を数えます。<br />
             罹患していて陽性なら両方を1増やすのでアは選択肢3、罹患していない人の偽陽性ではcount1だけを増やすのでイは選択肢1です。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-326-1" data-video-id="aOzO5glphnY" data-video-title="326 検査の精度をシミュレーション：偽陽性は意外と多い！？ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="aOzO5glphnY" data-video-title="326 検査の精度をシミュレーション：偽陽性は意外と多い！？ #shorts" aria-controls="video-326-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-simulation#video-q-326">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-simulation&amp;question=video-q-326#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-326-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-simulation&amp;question=video-q-326#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-327">
           <div class="video-question-meta"><span>プログラミング · シミュレーション · QUESTION 005</span></div>
@@ -227,15 +237,17 @@
               <p class="video-answer-row"><span>答え</span><strong>3．4 * kosu / kaisu</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">正方形の中にランダムな点を打ち、四分円の中に入った点の割合を数えます。<br />
             面積比はπ/4なので、割合を4倍するとπの近似になります。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-327-1" data-video-id="yQkWWq6w0KQ" data-video-title="327 モンテカルロ法：円周率を確率的に推定する #shrots" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="yQkWWq6w0KQ" data-video-title="327 モンテカルロ法：円周率を確率的に推定する #shrots" aria-controls="video-327-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-simulation#video-q-327">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-simulation&amp;question=video-q-327#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-327-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-simulation&amp;question=video-q-327#run">フローチャートで表示する</a></div></div>
         </article>
         <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-after-question="5" hidden></div>
         <article class="video-question-card" id="q-328">
@@ -276,15 +288,17 @@
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">初期点(0,0)を配列に入れ、各回でxは0.1、yは乱数で+1または-1だけ移動します。<br />
             追加前の最後の点は添字iにあるため、次の座標をX_zahyo[i]+0.1、Y_zahyo[i]+y_henkaとして末尾に追加します。<br />
             これはランダムウォークの軌跡を作る処理です。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-328-1" data-video-id="9OGO_snwWVY" data-video-title="328 ランダムウォーク：予測できない未来を推定する #shrots" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="9OGO_snwWVY" data-video-title="328 ランダムウォーク：予測できない未来を推定する #shrots" aria-controls="video-328-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-simulation#video-q-328">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-simulation&amp;question=video-q-328#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-328-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-simulation&amp;question=video-q-328#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-329">
           <div class="video-question-meta"><span>プログラミング · シミュレーション · QUESTION 007</span></div>
@@ -318,15 +332,17 @@
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">毎日20個を仕入れた後、15〜25個の販売数を引きます。<br />
             在庫が足りる日はzaiko=zaiko-hanbai、足りない日は在庫を0にしてsinagireを1増やします。<br />
             繰り返し後に7日目の在庫と品切れ日数を表示します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-329-1" data-video-id="mCX0WGeDTYo" data-video-title="329 定期発注モデルによる在庫管理：品切れを起こさないためのシミュレーション #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="mCX0WGeDTYo" data-video-title="329 定期発注モデルによる在庫管理：品切れを起こさないためのシミュレーション #shorts" aria-controls="video-329-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-simulation#video-q-329">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-simulation&amp;question=video-q-329#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-329-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-simulation&amp;question=video-q-329#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-330">
           <div class="video-question-meta"><span>プログラミング · シミュレーション · QUESTION 008</span></div>
@@ -368,25 +384,28 @@
               <p class="video-answer-row"><span>答え</span><strong>3．待ち客数 &gt; 0 and 利用時間 == 0</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">待ち行列に客がいて、かつATMが空いているときに次の客の処理を開始します。<br />
             平均待ち時間は、待ち時間の合計を客数で割って求めます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-330-1" data-video-id="L7krR32GPmY" data-video-title="330 待ち行列：シミュレーションの定番問題に挑戦！ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="L7krR32GPmY" data-video-title="330 待ち行列：シミュレーションの定番問題に挑戦！ #shorts" aria-controls="video-330-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-simulation#video-q-330">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-simulation&amp;question=video-q-330#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-330-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-simulation&amp;question=video-q-330#run">フローチャートで表示する</a></div></div>
         </article></section>
-      <section class="video-genre-navigation" aria-labelledby="genre-navigation-bottom-heading">
+      </div>
+      <section class="video-genre-navigation" aria-labelledby="genre-navigation-bottom-heading" data-video-static-only>
         <h2 id="genre-navigation-bottom-heading">分野</h2>
-        <div class="video-genre-links"><a href="programming-variables-arrays.html">変数・配列</a><a href="programming-branches.html">条件分岐</a><a href="programming-loops.html">繰り返し</a><a href="programming-search-sort.html">探索・整列</a><a href="programming-functions.html">関数</a><a href="programming-simulation.html" aria-current="page">シミュレーション</a></div>
+        <div class="video-genre-links"><a href="programming-variables-arrays.html" data-video-nav="programming-variables-arrays">変数・配列</a><a href="programming-branches.html" data-video-nav="programming-branches">条件分岐</a><a href="programming-loops.html" data-video-nav="programming-loops">繰り返し</a><a href="programming-search-sort.html" data-video-nav="programming-search-sort">探索・整列</a><a href="programming-functions.html" data-video-nav="programming-functions">関数</a><a href="programming-simulation.html" data-video-nav="programming-simulation" aria-current="page">シミュレーション</a></div>
 
         <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
       </section>
-      <aside class="content-note archive-policy"><h2>学び方</h2><p>まず問題を自分で考え、答えを確認します。詳しく知りたい問題だけ「解説動画を表示」を押してください。</p></aside>
+      <aside class="content-note archive-policy" data-video-static-only><h2>学び方</h2><p>まず問題を自分で考え、「答えと解説を見る」を開いて文章の解説と解説動画で確認しましょう。</p></aside>
     </main>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"情報Ⅰ Study Atlas｜解説動画｜プログラミング｜シミュレーション","description":"情報Ⅰ「プログラミング・シミュレーション」の一問一答8問。答えを確認し、必要な問題だけ解説動画で学べます。","url":"https://mei-chan-nel.com/archive/programming-simulation.html","inLanguage":"ja","about":["情報Ⅰ","大学入学共通テスト","プログラミング","シミュレーション"],"numberOfItems":8,"isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"解説動画","item":"https://mei-chan-nel.com/archive/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/archive/#programming"},{"@type":"ListItem","position":4,"name":"シミュレーション","item":"https://mei-chan-nel.com/archive/programming-simulation.html"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"シミュレーション｜解説動画｜情報Ⅰ Study Atlas","description":"情報Ⅰ「プログラミング・シミュレーション」の一問一答8問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。","url":"https://mei-chan-nel.com/archive/programming-simulation.html","inLanguage":"ja","about":["情報Ⅰ","大学入学共通テスト","プログラミング","シミュレーション"],"numberOfItems":8,"isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"解説動画","item":"https://mei-chan-nel.com/archive/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/archive/#programming"},{"@type":"ListItem","position":4,"name":"シミュレーション","item":"https://mei-chan-nel.com/archive/programming-simulation.html"}]}</script>
     <footer class="site-footer">
       <div class="footer-grid">
         <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>

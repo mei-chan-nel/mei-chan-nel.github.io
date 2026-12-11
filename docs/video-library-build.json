@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-10-09",
+  "generated_on": "2026-12-11",
   "generator": "scripts/generate_video_pages.py",
   "source": "data/video-questions.json",
   "curriculum_source": "data/video-curriculum.json",

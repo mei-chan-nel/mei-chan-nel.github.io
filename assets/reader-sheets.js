@@ -1,4 +1,4 @@
-const TYPES = { term: "用語解説", lecture: "講義ノート", lab: "ラボ" };
+const TYPES = { term: "用語解説", video: "解説動画", lecture: "講義ノート", lab: "ラボ" };
 const ORDER = Object.keys(TYPES);
 const clamp = (value) => Math.max(0, Math.min(1, value));
 const ease = (value) => value * value * (3 - 2 * value);
@@ -9,7 +9,19 @@ function plainText(node) {
 }
 
 // Copy only text from the inert document. Previewing a lab never creates a frame or form.
-function readOpening(root, { kind, description }) {
+function readOpening(root, { kind, description, fieldLabel, count }) {
+  if (kind === "video") {
+    const firstQuestion = plainText(root.querySelector(".video-question-card h2"));
+    const meta = [fieldLabel, count ? `全${count}問` : ""].filter(Boolean).join("・");
+    const excerpt = [description, firstQuestion].filter(Boolean).join(" ")
+      || root.querySelector('meta[name="description"]')?.content
+      || "";
+    return {
+      number: "",
+      subtitle: meta || plainText(root.querySelector(".video-question-meta")),
+      excerpt: excerpt.slice(0, 260),
+    };
+  }
   const body = root.querySelector(kind === "term" ? ".term-copy" : kind === "lecture" ? ".section-body" : "main");
   let excerpt = description;
   if (!excerpt && body) {

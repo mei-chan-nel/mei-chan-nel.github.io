@@ -1318,3 +1318,48 @@ test("bottom branch card to term continues to the next lecture section, even aft
     await context.close();
   }
 });
+
+test("archive pages reveal videos inside answer panels and branch via infinite scroll", async () => {
+  const context = await createContext({ viewport: { width: 1280, height: 850 } });
+  await context.addInitScript(() => { window.adsbygoogle = []; });
+  try {
+    const page = await context.newPage();
+    await page.goto(base + "/archive/digital-logic-circuits.html");
+    assert.equal(await page.locator(".video-trigger").count(), 0);
+    assert.equal(await page.locator("iframe").count(), 0);
+
+    const firstPanel = page.locator('[data-video-article="digital-logic-circuits"] .video-answer-panel').first();
+    await firstPanel.locator("summary").click();
+    await firstPanel.locator(".video-answer-videos iframe").waitFor();
+    assert.match(await firstPanel.locator(".video-answer-videos iframe").getAttribute("src"), /^https:\/\/www\.youtube-nocookie\.com\/embed\//);
+
+    const edge = page.locator('[data-reader-article="video"] + [data-reader-direction="down"]').first();
+    await edge.locator("[data-reader-candidate]").first().waitFor();
+    assert.deepEqual(
+      await edge.locator("[data-reader-candidate]").evaluateAll((nodes) => nodes.map((node) => node.dataset.readerKind)),
+      ["term", "video", "lecture"],
+    );
+    assert.equal(await edge.locator("[data-reader-default]").getAttribute("data-reader-kind"), "video");
+
+    await scrollToElement(page, '[data-lecture-edge="next"]', 740);
+    await page.locator('[data-video-article="digital-data"]').waitFor({ state: "attached" });
+    await scrollToElement(page, '[data-video-article="digital-data"]');
+    await page.waitForURL(base + "/archive/digital-data.html");
+    assert.equal(await page.locator('.breadcrumb [aria-current="page"]').textContent(), "デジタルデータ");
+
+    const appendedPanel = page.locator('[data-video-article="digital-data"] .video-answer-panel').first();
+    await appendedPanel.locator("summary").click();
+    await appendedPanel.locator(".video-answer-videos iframe").waitFor();
+
+    const lectureCard = page.locator('[data-video-article="digital-data"] + nav [data-reader-kind="lecture"]');
+    await lectureCard.click();
+    await lectureCard.click();
+    await page.waitForURL(base + lesson("digital-image"));
+    const lectureDown = page.locator(unit("digital-image") + ' + [data-reader-direction="down"]');
+    assert.equal(await lectureDown.locator("[data-reader-default]").getAttribute("data-reader-kind"), "video");
+    assert.equal(new URL(await lectureDown.locator("[data-reader-default]").getAttribute("href")).pathname, "/archive/digital-computers.html");
+  } finally {
+    await context.close();
+  }
+});
+

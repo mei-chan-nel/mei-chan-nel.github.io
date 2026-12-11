@@ -42,7 +42,7 @@
   "warnings": [],
   "checks": [
     "330 video questions, five fields, 21 genres, and exact shortest course",
-    "video pages use click-to-load embeds without keyword UI or redundant navigation",
+    "video pages embed videos inside the answer panel and support branching infinite scroll without keyword UI or redundant navigation",
     "portal metadata, breadcrumbs, local links, and sitemap synchronization",
     "simplified top-page order and safe learning-history summary",
     "LectureNote index no longer exposes redundant numeric summary"

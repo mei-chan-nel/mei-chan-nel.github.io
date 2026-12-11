@@ -1,12 +1,12 @@
 {
   "status": "pass",
-  "validated_on": "2026-11-02",
+  "validated_on": "2026-12-11",
   "publisher_id": "ca-pub-6257644709224446",
   "slot_configuration": {
     "display": "7759620808",
     "article": "7839511857"
   },
-  "target_pages": 121,
+  "target_pages": 188,
   "boundary_tests": {
     "1": [],
     "5": [],
@@ -285,63 +285,529 @@
       ]
     },
     {
-      "path": "LectureNote/society.html",
+      "path": "LectureNote/society-data.html",
       "format": "in-article",
-      "content_count": 11,
-      "ad_count": 3,
+      "content_count": 1,
+      "ad_count": 1,
       "positions_after": [
-        3,
-        6,
-        9
+        "lecture section"
       ]
     },
     {
-      "path": "LectureNote/digital.html",
+      "path": "LectureNote/society-media.html",
       "format": "in-article",
-      "content_count": 10,
-      "ad_count": 3,
+      "content_count": 1,
+      "ad_count": 1,
       "positions_after": [
-        3,
-        6,
-        9
+        "lecture section"
       ]
     },
     {
-      "path": "LectureNote/network.html",
+      "path": "LectureNote/society-problem-solving.html",
       "format": "in-article",
-      "content_count": 14,
-      "ad_count": 4,
+      "content_count": 1,
+      "ad_count": 1,
       "positions_after": [
-        3,
-        6,
-        9,
-        12
+        "lecture section"
       ]
     },
     {
-      "path": "LectureNote/statistics.html",
+      "path": "LectureNote/society-law-safety.html",
       "format": "in-article",
-      "content_count": 12,
-      "ad_count": 3,
+      "content_count": 1,
+      "ad_count": 1,
       "positions_after": [
-        3,
-        6,
-        9
+        "lecture section"
       ]
     },
     {
-      "path": "LectureNote/programming.html",
+      "path": "LectureNote/society-personal-data.html",
       "format": "in-article",
-      "content_count": 10,
-      "ad_count": 3,
+      "content_count": 1,
+      "ad_count": 1,
       "positions_after": [
-        3,
-        6,
-        9
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/society-privacy.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/society-industrial-property.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/society-copyright.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/society-neighbouring-rights.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/society-copyright-exceptions.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/society-judgement.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/digital-analog.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/digital-bases-bits.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/digital-conversion.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/digital-signed-float-text.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/digital-logic.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/digital-adders.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/digital-sound.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/digital-image.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/digital-computer.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/digital-performance.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/network-scope.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/network-processing.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/network-protocols.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/network-encapsulation.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/network-addressing.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/network-routing.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/network-dns.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/network-web-mail.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/network-information-systems.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/network-database.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/network-security.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/network-cryptography.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/network-signature.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/network-integrity.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/statistics-scales.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/statistics-data-collection.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/statistics-investigation.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/statistics-spreadsheet.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/statistics-summary.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/statistics-graphs.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/statistics-correlation.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/statistics-regression.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/statistics-normal.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/statistics-public-data.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/statistics-time-series.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/statistics-modeling.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/programming-common-test.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/programming-algorithm.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/programming-values.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/programming-branch.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/programming-for.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/programming-while.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/programming-data-structures.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/programming-functions.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/programming-sort-search.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
+      ]
+    },
+    {
+      "path": "LectureNote/programming-test.html",
+      "format": "in-article",
+      "content_count": 1,
+      "ad_count": 1,
+      "positions_after": [
+        "lecture section"
       ]
     },
     {
       "path": "terms/access-control/index.html",
+      "format": "in-article",
+      "content_count": null,
+      "ad_count": 1,
+      "positions_after": [
+        "term content"
+      ]
+    },
+    {
+      "path": "terms/access-rights/index.html",
       "format": "in-article",
       "content_count": null,
       "ad_count": 1,
@@ -449,6 +915,24 @@
       ]
     },
     {
+      "path": "terms/certificate-authority/index.html",
+      "format": "in-article",
+      "content_count": null,
+      "ad_count": 1,
+      "positions_after": [
+        "term content"
+      ]
+    },
+    {
+      "path": "terms/check-digit/index.html",
+      "format": "in-article",
+      "content_count": null,
+      "ad_count": 1,
+      "positions_after": [
+        "term content"
+      ]
+    },
+    {
       "path": "terms/common-key-encryption/index.html",
       "format": "in-article",
       "content_count": null,
@@ -459,6 +943,15 @@
     },
     {
       "path": "terms/communication/index.html",
+      "format": "in-article",
+      "content_count": null,
+      "ad_count": 1,
+      "positions_after": [
+        "term content"
+      ]
+    },
+    {
+      "path": "terms/complement/index.html",
       "format": "in-article",
       "content_count": null,
       "ad_count": 1,
@@ -575,6 +1068,15 @@
       ]
     },
     {
+      "path": "terms/domain-name/index.html",
+      "format": "in-article",
+      "content_count": null,
+      "ad_count": 1,
+      "positions_after": [
+        "term content"
+      ]
+    },
+    {
       "path": "terms/email/index.html",
       "format": "in-article",
       "content_count": null,
@@ -629,6 +1131,15 @@
       ]
     },
     {
+      "path": "terms/hash-value/index.html",
+      "format": "in-article",
+      "content_count": null,
+      "ad_count": 1,
+      "positions_after": [
+        "term content"
+      ]
+    },
+    {
       "path": "terms/hexadecimal/index.html",
       "format": "in-article",
       "content_count": null,
@@ -647,7 +1158,25 @@
       ]
     },
     {
+      "path": "terms/https/index.html",
+      "format": "in-article",
+      "content_count": null,
+      "ad_count": 1,
+      "positions_after": [
+        "term content"
+      ]
+    },
+    {
       "path": "terms/image/index.html",
+      "format": "in-article",
+      "content_count": null,
+      "ad_count": 1,
+      "positions_after": [
+        "term content"
+      ]
+    },
+    {
+      "path": "terms/industrial-property-rights/index.html",
       "format": "in-article",
       "content_count": null,
       "ad_count": 1,
@@ -755,7 +1284,25 @@
       ]
     },
     {
+      "path": "terms/normalization/index.html",
+      "format": "in-article",
+      "content_count": null,
+      "ad_count": 1,
+      "positions_after": [
+        "term content"
+      ]
+    },
+    {
       "path": "terms/os/index.html",
+      "format": "in-article",
+      "content_count": null,
+      "ad_count": 1,
+      "positions_after": [
+        "term content"
+      ]
+    },
+    {
+      "path": "terms/packet/index.html",
       "format": "in-article",
       "content_count": null,
       "ad_count": 1,
@@ -809,6 +1356,15 @@
       ]
     },
     {
+      "path": "terms/problem-solving/index.html",
+      "format": "in-article",
+      "content_count": null,
+      "ad_count": 1,
+      "positions_after": [
+        "term content"
+      ]
+    },
+    {
       "path": "terms/protocol/index.html",
       "format": "in-article",
       "content_count": null,
@@ -845,7 +1401,25 @@
       ]
     },
     {
+      "path": "terms/reliability/index.html",
+      "format": "in-article",
+      "content_count": null,
+      "ad_count": 1,
+      "positions_after": [
+        "term content"
+      ]
+    },
+    {
       "path": "terms/rgb/index.html",
+      "format": "in-article",
+      "content_count": null,
+      "ad_count": 1,
+      "positions_after": [
+        "term content"
+      ]
+    },
+    {
+      "path": "terms/router/index.html",
       "format": "in-article",
       "content_count": null,
       "ad_count": 1,
@@ -864,6 +1438,15 @@
     },
     {
       "path": "terms/scale/index.html",
+      "format": "in-article",
+      "content_count": null,
+      "ad_count": 1,
+      "positions_after": [
+        "term content"
+      ]
+    },
+    {
+      "path": "terms/selection-projection-join/index.html",
       "format": "in-article",
       "content_count": null,
       "ad_count": 1,
@@ -953,6 +1536,15 @@
       ]
     },
     {
+      "path": "terms/universal-design/index.html",
+      "format": "in-article",
+      "content_count": null,
+      "ad_count": 1,
+      "positions_after": [
+        "term content"
+      ]
+    },
+    {
       "path": "terms/usability/index.html",
       "format": "in-article",
       "content_count": null,
@@ -1000,7 +1592,7 @@
     {
       "path": "info1-quiz-app/questions/index.html",
       "format": "responsive-display",
-      "content_count": 1438,
+      "content_count": 0,
       "ad_count": 1,
       "positions_after": [
         "random-question controls"

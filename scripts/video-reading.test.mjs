@@ -1,0 +1,185 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import vm from "node:vm";
+
+import { createReadingRoute } from "../assets/reading-route.js";
+
+const root = new URL("../", import.meta.url);
+const curriculum = JSON.parse(readFileSync(new URL("data/video-curriculum.json", root), "utf8"));
+const sections = JSON.parse(readFileSync(new URL("LectureNote/sections.json", root), "utf8"));
+const termGuidesSource = readFileSync(new URL("assets/term-guides.js", root), "utf8");
+const registry = JSON.parse(termGuidesSource.slice(termGuidesSource.indexOf("Object.freeze(") + 14, termGuidesSource.lastIndexOf(");")));
+const videoEmbedsSource = readFileSync(new URL("assets/video-embeds.js", root), "utf8");
+
+async function withLocation(origin, fn) {
+  const previous = globalThis.location;
+  globalThis.location = new URL(`${origin}/archive/`);
+  try {
+    return await fn();
+  } finally {
+    if (previous === undefined) delete globalThis.location;
+    else globalThis.location = previous;
+  }
+}
+
+test("videoLectures and videoTerms cover every video section and reference valid targets", async () => {
+  const { videoLectures, videoTerms } = await import("../assets/reading-links.js");
+  const expectedIds = [
+    ...curriculum.fields.flatMap((field) => field.genres.map((genre) => genre.id)),
+    ...curriculum.courses.map((course) => course.id),
+  ];
+  const validLectures = new Set(Object.values(sections).flatMap((field) => field.sections.map((section) => section.id)));
+  const validTermSlugs = new Set(Object.values(registry).map((entry) => entry.url.replace(/^\/terms\/|\/$/g, "")));
+
+  assert.deepEqual(Object.keys(videoLectures).sort(), [...expectedIds].sort());
+  assert.deepEqual(Object.keys(videoTerms).sort(), [...expectedIds].sort());
+  for (const id of expectedIds) {
+    assert.ok(validLectures.has(videoLectures[id]), `${id}: unknown lecture ${videoLectures[id]}`);
+    assert.ok(Array.isArray(videoTerms[id]) && videoTerms[id].length > 0, `${id}: expected related terms`);
+    for (const slug of videoTerms[id]) {
+      assert.ok(validTermSlugs.has(slug), `${id}: unknown term slug ${slug}`);
+    }
+  }
+});
+
+test("video reading selection orders next/previous sections, branches, and returns from branched nodes", async () => {
+  const { createReadingSelection } = await import("../assets/reading-selection.js");
+
+  await withLocation("https://mei-chan-nel.com", async () => {
+    const selection = createReadingSelection({
+      registry,
+      fields: sections,
+      videoCurriculum: curriculum,
+      nextTerm: () => null,
+      linkTerms: () => {},
+      selectLectureTerm: (guides) => guides[0],
+    });
+    const route = createReadingRoute({
+      defaultNext: (point) => selection.defaultNext(point, point.candidate),
+      related: selection.related,
+      previous: selection.previous,
+    });
+
+    const first = selection.videos.get("information-society-morals");
+    const last = selection.videos.get("programming-simulation");
+    assert.equal(selection.previous(first).key, "programming-simulation");
+    assert.equal(selection.defaultNext({ candidate: last }, last).key, "information-society-morals");
+
+    const course = selection.videos.get("programming-shortest-course");
+    assert.equal(selection.previous(course), null);
+    assert.equal(selection.defaultNext({ candidate: course }, course).key, "programming-variables-arrays");
+
+    const logic = selection.videos.get("digital-logic-circuits");
+    const logicPoint = route.node(logic);
+    const plan = await route.choices(logicPoint);
+    assert.equal(plan.primary.key, "digital-data");
+    assert.equal(plan.primary.kind, "video");
+    assert.deepEqual(plan.options.map((option) => option.kind), ["video", "lecture", "term"]);
+
+    const branchedLecture = plan.options.find((option) => option.kind === "lecture");
+    const lecturePoint = route.child(logicPoint, branchedLecture, plan.primary);
+    lecturePoint.article = { element: { querySelectorAll: () => [] } };
+    const lecturePlan = await route.choices(lecturePoint);
+    assert.equal(lecturePlan.primary.key, "digital-data");
+    assert.equal(lecturePlan.primary.kind, "video");
+
+    const branchedTerm = plan.options.find((option) => option.kind === "term");
+    const termPoint = route.child(logicPoint, branchedTerm, plan.primary);
+    const termPlan = await route.choices(termPoint);
+    assert.equal(termPlan.primary.key, "digital-data");
+    assert.equal(termPlan.primary.kind, "video");
+  });
+});
+
+test("video-embeds loads youtube-nocookie iframes on panel open and unloads on close", () => {
+  class FakeHTMLDetailsElement {
+    constructor(classList = [], frames = []) {
+      this.classList = { contains: (name) => classList.includes(name) };
+      this.open = false;
+      this._container = { hidden: true };
+      this._frames = frames;
+    }
+
+    matches(selector) {
+      return selector === "details.video-answer-panel";
+    }
+
+    querySelector(selector) {
+      return selector === ".video-answer-videos" ? this._container : null;
+    }
+
+    querySelectorAll(selector) {
+      return selector === ".video-frame[data-video-id]" ? this._frames : [];
+    }
+  }
+
+  function makeFrame(id, videoId, videoTitle) {
+    return {
+      id,
+      hidden: true,
+      dataset: { videoId, videoTitle },
+      children: [],
+      replaceChildren(...nodes) {
+        this.children = nodes;
+      },
+    };
+  }
+
+  const singlePanel = new FakeHTMLDetailsElement(["video-answer-panel"], [
+    makeFrame("reader-1-video-90-1", "pRRrQmioo-Q", "090 論理積回路"),
+  ]);
+  const multiPanel = new FakeHTMLDetailsElement(["video-answer-panel"], [
+    makeFrame("video-231-1", "R9ySRH071NQ", "231-2"),
+    makeFrame("video-231-2", "BPCQU1rGD4k", "231-1"),
+  ]);
+  multiPanel.open = true;
+
+  const listeners = [];
+  const document = {
+    readyState: "complete",
+    addEventListener(type, listener, capture) {
+      listeners.push({ type, listener, capture });
+    },
+    createElement(tag) {
+      assert.equal(tag, "iframe");
+      return {};
+    },
+    querySelectorAll(selector) {
+      assert.equal(selector, "details.video-answer-panel[open]");
+      return [multiPanel];
+    },
+  };
+  const window = {};
+  const context = vm.createContext({ window, document, HTMLDetailsElement: FakeHTMLDetailsElement });
+  vm.runInContext(videoEmbedsSource, context);
+
+  // Calling the script twice stays idempotent.
+  vm.runInContext(videoEmbedsSource, context);
+  assert.equal(listeners.length, 1);
+  assert.equal(listeners[0].type, "toggle");
+  assert.equal(listeners[0].capture, true);
+
+  // Pre-opened panel initializes immediately.
+  assert.equal(multiPanel._container.hidden, false);
+  assert.equal(multiPanel._frames[0].hidden, false);
+  assert.equal(multiPanel._frames[0].children[0].src, "https://www.youtube-nocookie.com/embed/R9ySRH071NQ");
+  assert.equal(multiPanel._frames[1].children[0].src, "https://www.youtube-nocookie.com/embed/BPCQU1rGD4k");
+
+  // Namespaced panel opens on toggle event and unloads on close.
+  singlePanel.open = true;
+  listeners[0].listener({ target: singlePanel });
+  assert.equal(singlePanel._container.hidden, false);
+  assert.equal(singlePanel._frames[0].hidden, false);
+  assert.equal(singlePanel._frames[0].dataset.loaded, "true");
+  assert.equal(singlePanel._frames[0].children[0].src, "https://www.youtube-nocookie.com/embed/pRRrQmioo-Q");
+  assert.equal(singlePanel._frames[0].children[0].loading, "lazy");
+  assert.equal(singlePanel._frames[0].children[0].allowFullscreen, true);
+
+  singlePanel.open = false;
+  listeners[0].listener({ target: singlePanel });
+  assert.equal(singlePanel._container.hidden, true);
+  assert.equal(singlePanel._frames[0].hidden, true);
+  assert.equal(singlePanel._frames[0].dataset.loaded, undefined);
+  assert.equal(singlePanel._frames[0].children.length, 0);
+});

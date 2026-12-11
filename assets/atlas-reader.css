@@ -26,14 +26,14 @@
     pointer-events: auto;
   }
 
-  .atlas-reader-stream.subpage.term-page {
+  .atlas-reader-stream.subpage:is(.term-page, .archive-page) {
     width: min(1500px, calc(100% - 40px));
     max-width: none;
   }
 
   .atlas-reader-stream > [data-reader-article="lecture"],
   .atlas-reader-stream > [data-reader-article="lecture"] + .atlas-reader-edge,
-  .atlas-reader-stream > [data-lecture-edge="previous"] {
+  .atlas-reader-stream > [data-lecture-edge="previous"]:has(+ [data-reader-article="lecture"]) {
     margin-inline-start: 300px;
   }
 
@@ -43,6 +43,21 @@
     max-width: 1040px;
     margin-inline: auto;
   }
+}
+
+.atlas-reader-stream > [data-reader-article="video"],
+.atlas-reader-stream > [data-reader-article="video"] + .atlas-reader-edge,
+.atlas-reader-stream > [data-lecture-edge="previous"]:has(+ [data-reader-article="video"]) {
+  max-width: var(--atlas-prose, 49.375rem);
+  margin-inline: auto;
+}
+
+.atlas-reader-stream > [data-reader-article="video"] {
+  display: flow-root;
+}
+
+.atlas-reader-stream > [data-reader-article="video"] > .video-genre-navigation:first-of-type {
+  margin-top: 0;
 }
 
 .atlas-reader-stream .atlas-reader-article {

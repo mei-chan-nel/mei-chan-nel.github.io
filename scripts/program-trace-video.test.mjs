@@ -87,20 +87,33 @@ for(const entry of VIDEO_PROGRAMS) test(`Q${entry.number} ${entry.title}：適�
  if(entry.number===330){assert.equal(state.variables.現在時刻,parameters.営業終了時刻);assert.ok(state.variables.顧客数>0);assert.ok(state.variables.総待ち時間>=0);assert.ok(Number.isFinite(state.variables.総待ち時間/state.variables.顧客数));}
 });
 
-test('すべての動画ページで各問題の最初の動画ボタンの右側に対応する実行リンクを置く',()=>{
+test('すべての動画ページで各問題の解答解説内に動画を配置し、プログラミング問題に実行リンクを置く',()=>{
  let links=0;
  for(const page of [...curriculum.fields.flatMap(f=>f.genres),...curriculum.courses]){
   const text=readFileSync(new URL(`../archive/${page.id}.html`,import.meta.url),'utf8');
   const cards=[...text.matchAll(/<article class="video-question-card" id="q-(\d+)">([\s\S]*?)<\/article>/g)];
   assert.equal(cards.length,page.numbers.length);
+  assert.doesNotMatch(text,/video-trigger|解説動画を表示/);
   for(const [,rawNumber,card] of cards){
    const number=Number(rawNumber),href=`../program-trace/run.html?from=${page.id}#video-q-${number}`;
+   const expectedVideos=questions.get(number).videos.map(v=>v.id);
+   const panel=card.match(/<details class="video-answer-panel">([\s\S]*?)<\/details>/)?.[1]??'';
+   assert.match(panel,/class="video-explanation-row"[\s\S]*class="video-answer-videos" hidden/);
+   const frameIds=[...panel.matchAll(/<div class="video-frame"[^>]*data-video-id="([^"]+)"/g)].map(m=>m[1]);
+   assert.deepEqual(frameIds,expectedVideos,`Q${number} answer panel videos`);
    const matches=[...card.matchAll(/<a class="program-trace-link" href="([^"]+)">実行する<\/a>/g)];
    const flowLinks=[...card.matchAll(/<a class="program-flowchart-link program-trace-link" href="([^"]+)">フローチャートで表示する<\/a>/g)];
    assert.equal(matches.length,number>=231?1:0,`Q${number} links`);
    assert.equal(flowLinks.length,matches.length,`Q${number} flowchart links`);
-   if(number>=231){assert.equal(flowLinks[0][1],`../lab/flowchart/?from=${page.id}&amp;question=video-q-${number}#run`);assert.match(card,/>実行する<\/a>\s*<a class="program-flowchart-link program-trace-link"/);}
-   if(number>=231){assert.equal(matches[0][1],href);assert.match(card,/<div class="video-action-row">\s*<button class="video-trigger"[^>]*>解説動画を表示(?: 1)?<\/button>\s*<a class="program-trace-link"/);links++;}
+   if(number>=231){
+    assert.equal(flowLinks[0][1],`../lab/flowchart/?from=${page.id}&amp;question=video-q-${number}#run`);
+    assert.match(card,/>実行する<\/a>\s*<a class="program-flowchart-link program-trace-link"/);
+    assert.equal(matches[0][1],href);
+    assert.match(card,/<div class="video-action-row">\s*<a class="program-trace-link"/);
+    links++;
+   } else {
+    assert.doesNotMatch(card,/class="video-question-tools"/);
+   }
   }
  }
  assert.equal(links,127);

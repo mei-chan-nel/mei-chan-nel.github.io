@@ -1,4 +1,4 @@
-import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026121004";
+import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026121101";
 import { createReadingRoute } from "./reading-route.js?v=2026121004";
 
 const LOAD_AHEAD_PX = 450;

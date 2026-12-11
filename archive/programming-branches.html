@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script src="../assets/site-analytics.js?v=2026101201" defer></script>
     <title>条件分岐｜解説動画｜情報Ⅰ Study Atlas</title>
-    <meta name="description" content="情報Ⅰ「プログラミング・条件分岐」の一問一答18問。答えを確認し、必要な問題だけ解説動画で学べます。" />
+    <meta name="description" content="情報Ⅰ「プログラミング・条件分岐」の一問一答18問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
     <meta name="theme-color" content="#102f35" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
     <meta property="og:title" content="条件分岐｜解説動画｜情報Ⅰ Study Atlas" />
-    <meta property="og:description" content="情報Ⅰ「プログラミング・条件分岐」の一問一答18問。答えを確認し、必要な問題だけ解説動画で学べます。" />
+    <meta property="og:description" content="情報Ⅰ「プログラミング・条件分岐」の一問一答18問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
     <meta property="og:url" content="https://mei-chan-nel.com/archive/programming-branches.html" />
     <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
     <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
@@ -24,10 +24,11 @@
     <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ" />
     <link rel="canonical" href="https://mei-chan-nel.com/archive/programming-branches.html" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../assets/site.css?v=2026110906" />
+    <link rel="stylesheet" href="../assets/site.css?v=2026121101" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../assets/manual-ads.js?v=2026080901" defer></script>
-    <script src="../assets/video-embeds.js" defer></script>
+    <script src="../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../assets/video-embeds.js?v=2026121101" defer></script>
+    <script type="module" src="../assets/video-reader.js?v=2026121101"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -42,14 +43,15 @@
     </header>
     <main id="main-content" class="subpage archive-page">
       <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../">学習トップ</a><span aria-hidden="true">/</span><a href="./">解説動画</a><span aria-hidden="true">/</span><a href="./#programming">プログラミング</a><span aria-hidden="true">/</span><span aria-current="page">条件分岐</span></nav>
-      <h1 class="visually-hidden">条件分岐</h1>
-      <section class="video-genre-navigation" aria-labelledby="genre-navigation-top-heading">
+      <div data-video-article="programming-branches">
+        <h1 class="visually-hidden">条件分岐</h1>
+        <section class="video-genre-navigation" aria-labelledby="genre-navigation-top-heading">
         <h2 id="genre-navigation-top-heading">テーマ</h2>
-        <div class="video-genre-links"><a href="programming-variables-arrays.html">変数・配列</a><a href="programming-branches.html" aria-current="page">条件分岐</a><a href="programming-loops.html">繰り返し</a><a href="programming-search-sort.html">探索・整列</a><a href="programming-functions.html">関数</a><a href="programming-simulation.html">シミュレーション</a></div>
-        <p class="video-genre-course-link"><a href="programming-shortest-course.html">最短学習</a></p>
+        <div class="video-genre-links"><a href="programming-variables-arrays.html" data-video-nav="programming-variables-arrays">変数・配列</a><a href="programming-branches.html" data-video-nav="programming-branches" aria-current="page">条件分岐</a><a href="programming-loops.html" data-video-nav="programming-loops">繰り返し</a><a href="programming-search-sort.html" data-video-nav="programming-search-sort">探索・整列</a><a href="programming-functions.html" data-video-nav="programming-functions">関数</a><a href="programming-simulation.html" data-video-nav="programming-simulation">シミュレーション</a></div>
+        <p class="video-genre-course-link"><a href="programming-shortest-course.html" data-video-nav="programming-shortest-course">最短学習</a></p>
         <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
       </section>
-      <section class="video-question-list" aria-label="条件分岐の問題">        <article class="video-question-card" id="q-252">
+        <section class="video-question-list" aria-label="条件分岐の問題">        <article class="video-question-card" id="q-252">
           <div class="video-question-meta"><span>プログラミング · 条件分岐 · QUESTION 001</span></div>
           <h2>次のプログラムの実行した際の表示結果を答えよ。</h2><pre class="question-code" tabindex="0" aria-label="Q252のプログラム"><code>（1）x = 7
 （2）もし x &lt; 10 ならば：
@@ -64,15 +66,17 @@ xの値は17</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">x＝7では条件x&lt;10が成り立つため、まず「xに10を加える。<br />
             」と表示します。<br />
             続いてxを7＋10＝17へ更新し、分岐の外で「xの値は17」と表示します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-252-1" data-video-id="g3ptHHhwxkM" data-video-title="252 条件が成立する条件分岐：if文の最も基本的な形をマスターしよう！ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="g3ptHHhwxkM" data-video-title="252 条件が成立する条件分岐：if文の最も基本的な形をマスターしよう！ #shorts" aria-controls="video-252-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-252">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-252#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-252-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-252#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-253">
           <div class="video-question-meta"><span>プログラミング · 条件分岐 · QUESTION 002</span></div>
@@ -87,15 +91,17 @@ xの値は17</strong></p>
               <p class="video-answer-row"><span>答え</span><strong>xの値は11</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">x&lt;10が偽なら、条件の中の加算処理は実行されません。<br />
             xが11なら、そのまま11が残ります。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-253-1" data-video-id="BdBPbv8wPAg" data-video-title="253 条件が成立しない条件分岐：書かれている命令がすべて実行されるとは限らない！ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="BdBPbv8wPAg" data-video-title="253 条件が成立しない条件分岐：書かれている命令がすべて実行されるとは限らない！ #shorts" aria-controls="video-253-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-253">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-253#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-253-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-253#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-254">
           <div class="video-question-meta"><span>プログラミング · 条件分岐 · QUESTION 003</span></div>
@@ -108,15 +114,17 @@ xの値は17</strong></p>
               <p class="video-answer-row"><span>答え</span><strong>※ なにも表示されない。</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">条件が偽で、elseもない場合は、どの分岐の処理も実行されません。<br />
             条件式の真偽と、用意された分岐の数を分けて考えます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-254-1" data-video-id="MyJjbIDyjdE" data-video-title="254 後ろに命令がない条件分岐：実行結果を正しく答えられる？ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="MyJjbIDyjdE" data-video-title="254 後ろに命令がない条件分岐：実行結果を正しく答えられる？ #shorts" aria-controls="video-254-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-254">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-254#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-254-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-254#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-255">
           <div class="video-question-meta"><span>プログラミング · 条件分岐 · QUESTION 004</span></div>
@@ -131,15 +139,17 @@ xの値は17</strong></p>
               <p class="video-answer-row"><span>答え</span><strong>xは10以下です。</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">x&gt;10が偽のときは、xが10以下であることが分かります。<br />
             else側では、その条件に対応する処理が行われます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-255-1" data-video-id="U2pX9SS6vW8" data-video-title="255 数の大きさを判定するプログラム：条件が成立しないときの処理の書き方" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="U2pX9SS6vW8" data-video-title="255 数の大きさを判定するプログラム：条件が成立しないときの処理の書き方" aria-controls="video-255-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-255">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-255#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-255-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-255#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-256">
           <div class="video-question-meta"><span>プログラミング · 条件分岐 · QUESTION 005</span></div>
@@ -154,15 +164,17 @@ xの値は17</strong></p>
               <p class="video-answer-row"><span>答え</span><strong>未成年です。</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">年齢が18歳以上かを判定し、偽ならelse側を実行します。<br />
             17歳では成人の分岐に入らず、未成年側の処理になります。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-256-1" data-video-id="WSHBppiUzpk" data-video-title="256 成人か未成年かを判断するプログラム：分岐処理の具体的な使い方！ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="WSHBppiUzpk" data-video-title="256 成人か未成年かを判断するプログラム：分岐処理の具体的な使い方！ #shorts" aria-controls="video-256-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-256">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-256#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-256-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-256#run">フローチャートで表示する</a></div></div>
         </article>
         <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-after-question="5" hidden></div>
         <article class="video-question-card" id="q-257">
@@ -178,15 +190,17 @@ xの値は17</strong></p>
               <p class="video-answer-row"><span>答え</span><strong>xは偶数です。</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">2で割った余りが0なら偶数です。<br />
             10%2は0なので、10は偶数と判定されます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-257-1" data-video-id="PJQSG2gmgoI" data-video-title="257 偶数・奇数を判定するプログラム：%の計算をマスターしよう！ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="PJQSG2gmgoI" data-video-title="257 偶数・奇数を判定するプログラム：%の計算をマスターしよう！ #shorts" aria-controls="video-257-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-257">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-257#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-257-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-257#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-258">
           <div class="video-question-meta"><span>プログラミング · 条件分岐 · QUESTION 007</span></div>
@@ -202,15 +216,17 @@ xの値は17</strong></p>
               <p class="video-answer-row"><span>答え</span><strong>xの値は370</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">奇数なら3倍して1を加える処理です。<br />
             123は奇数なので、3×123+1を計算して370になります。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-258-1" data-video-id="jj-JzCttanU" data-video-title="258 コラッツ予想をプログラムで検証してみる：偶奇で処理を変更するプログラム #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="jj-JzCttanU" data-video-title="258 コラッツ予想をプログラムで検証してみる：偶奇で処理を変更するプログラム #shorts" aria-controls="video-258-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-258">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-258#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-258-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-258#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-259">
           <div class="video-question-meta"><span>プログラミング · 条件分岐 · QUESTION 008</span></div>
@@ -224,15 +240,17 @@ xの値は17</strong></p>
               <p class="video-answer-row"><span>答え</span><strong>xの値は15</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">13を3で割った余りは1です。<br />
             余りが0になるまでに不足している2を加えると、次の3の倍数15になります。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-259-1" data-video-id="GY7TnNAI55c" data-video-title="259 「等しくなければ」という条件を指定する：意外と便利な「!=」をマスターしよう！ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="GY7TnNAI55c" data-video-title="259 「等しくなければ」という条件を指定する：意外と便利な「!=」をマスターしよう！ #shorts" aria-controls="video-259-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-259">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-259#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-259-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-259#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-260">
           <div class="video-question-meta"><span>プログラミング · 条件分岐 · QUESTION 009</span></div>
@@ -249,15 +267,17 @@ xの値は17</strong></p>
               <p class="video-answer-row"><span>答え</span><strong>xは5より大きく10以下です。</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">条件を上から順に調べ、最初に真になった分岐だけを実行します。<br />
             7は10より大きくありませんが、5より大きいので中央の分岐です。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-260-1" data-video-id="oAFcAWuQ-v8" data-video-title="260 複数の条件を含む条件分岐：「そうでなくもし」の処理の仕方を身に着けよう！ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="oAFcAWuQ-v8" data-video-title="260 複数の条件を含む条件分岐：「そうでなくもし」の処理の仕方を身に着けよう！ #shorts" aria-controls="video-260-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-260">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-260#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-260-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-260#run">フローチャートで表示する</a></div></div>
         </article>
         <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-after-question="9" hidden></div>
         <article class="video-question-card" id="q-261">
@@ -275,15 +295,17 @@ xの値は17</strong></p>
               <p class="video-answer-row"><span>答え</span><strong>未成年です。</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">年齢17は18歳以上ではないため、次の6歳以上の条件を調べます。<br />
             そこが真なので、該当する年齢区分の処理を行います。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-261-1" data-video-id="iZJb_3d_lcw" data-video-title="261 成人・未成年・未就学児を判定するプログラム：複数の分岐処理を使ってきめ細やかな対応をする！ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="iZJb_3d_lcw" data-video-title="261 成人・未成年・未就学児を判定するプログラム：複数の分岐処理を使ってきめ細やかな対応をする！ #shorts" aria-controls="video-261-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-261">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-261#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-261-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-261#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-262">
           <div class="video-question-meta"><span>プログラミング · 条件分岐 · QUESTION 011</span></div>
@@ -302,15 +324,17 @@ xの値は17</strong></p>
               <p class="video-answer-row"><span>答え</span><strong>3の倍数だが2の倍数でない</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">9は6で割り切れず、次の2でも割り切れませんが、3で割った余りは0です。<br />
             上から6、2、3の順に条件を調べるため、3番目の分岐が実行され、「3の倍数だが2の倍数でない」と表示されます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-262-1" data-video-id="qGOqPY7BmtA" data-video-title="262 2・3・6の倍数かを判定するプログラム：条件分岐を行う順番がポイント！ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="qGOqPY7BmtA" data-video-title="262 2・3・6の倍数かを判定するプログラム：条件分岐を行う順番がポイント！ #shorts" aria-controls="video-262-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-262">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-262#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-262-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-262#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-263">
           <div class="video-question-meta"><span>プログラミング · 条件分岐 · QUESTION 012</span></div>
@@ -329,15 +353,17 @@ xの値は17</strong></p>
               <p class="video-answer-row"><span>答え</span><strong>20%の割引</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">年齢条件で対象外になった後、学生かどうかを調べます。<br />
             19歳の学生なら、学生向けの20%割引の条件に該当します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-263-1" data-video-id="7XukxqbWOOA" data-video-title="263 入れ子状になった条件分岐：2つの条件を適切に判断する #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="7XukxqbWOOA" data-video-title="263 入れ子状になった条件分岐：2つの条件を適切に判断する #shorts" aria-controls="video-263-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-263">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-263#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-263-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-263#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-264">
           <div class="video-question-meta"><span>プログラミング · 条件分岐 · QUESTION 013</span></div>
@@ -356,15 +382,17 @@ xの値は17</strong></p>
               <p class="video-answer-row"><span>答え</span><strong>散歩に出かけよう！</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">天気と時刻の条件を組み合わせ、両方が真のときだけ処理を選びます。<br />
             晴れでも午前でなければ、午前向けの分岐には入りません。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-264-1" data-video-id="xfw6RhkucRM" data-video-title="264 お出かけする条件をプログラムしよう！：複雑な条件分岐を読み解く #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="xfw6RhkucRM" data-video-title="264 お出かけする条件をプログラムしよう！：複雑な条件分岐を読み解く #shorts" aria-controls="video-264-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-264">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-264#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-264-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-264#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-265">
           <div class="video-question-meta"><span>プログラミング · 条件分岐 · QUESTION 014</span></div>
@@ -385,15 +413,17 @@ xの値は17</strong></p>
             次の「25歳以下かつ学生」が成立するためpriceへ1500が直接代入され、「1500円です。<br />
             」と表示されます。<br />
             割引率を計算する処理はありません。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-265-1" data-video-id="Be3Ux245T_Y" data-video-title="265 andやorを含む複雑な条件：映画のチケット代を判断するプログラム #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="Be3Ux245T_Y" data-video-title="265 andやorを含む複雑な条件：映画のチケット代を判断するプログラム #shorts" aria-controls="video-265-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-265">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-265#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-265-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-265#run">フローチャートで表示する</a></div></div>
         </article>
         <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-after-question="14" hidden></div>
         <article class="video-question-card" id="q-266">
@@ -415,15 +445,17 @@ xの値は17</strong></p>
               <p class="video-answer-row"><span>答え</span><strong>②　date % 10 == 5</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">日付の一の位は、10で割った余りで取り出せます。<br />
             date%10==5とすれば、末尾が5の日だけを選べます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-266-1" data-video-id="7aSGQGe9fog" data-video-title="266 5の付く日が割引になるプログラム：正しくあまりを求める計算を選ぼう！ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="7aSGQGe9fog" data-video-title="266 5の付く日が割引になるプログラム：正しくあまりを求める計算を選ぼう！ #shorts" aria-controls="video-266-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-266">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-266#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-266-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-266#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-267">
           <div class="video-question-meta"><span>プログラミング · 条件分岐 · QUESTION 016</span></div>
@@ -443,15 +475,17 @@ xの値は17</strong></p>
               <p class="video-answer-row"><span>答え</span><strong>②　x != 0</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">逆数は1/xで求められますが、xが0のときは0で割ることになります。<br />
             先にxが0でないことを条件にして安全に計算します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-267-1" data-video-id="wXTRy5bGZCU" data-video-title="267 入力された数の逆数を計算するプログラム：0割にご注意！ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="wXTRy5bGZCU" data-video-title="267 入力された数の逆数を計算するプログラム：0割にご注意！ #shorts" aria-controls="video-267-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-267">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-267#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-267-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-267#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-268">
           <div class="video-question-meta"><span>プログラミング · 条件分岐 · QUESTION 017</span></div>
@@ -471,15 +505,17 @@ xの値は17</strong></p>
               <p class="video-answer-row"><span>答え</span><strong>①　age &lt;= 18 or age &gt;= 65</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">18歳以下または65歳以上を選ぶ条件は、age&lt;=18 と age&gt;=65 を論理和ORで結びます。<br />
             どちらか一方を満たせば該当します。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-268-1" data-video-id="cgyRZFVqtj8" data-video-title="268 年齢による割引判定するプログラム：or（または）とand（かつ）を適切に使おう！ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="cgyRZFVqtj8" data-video-title="268 年齢による割引判定するプログラム：or（または）とand（かつ）を適切に使おう！ #shorts" aria-controls="video-268-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-268">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-268#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-268-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-268#run">フローチャートで表示する</a></div></div>
         </article>
         <article class="video-question-card" id="q-269">
           <div class="video-question-meta"><span>プログラミング · 条件分岐 · QUESTION 018</span></div>
@@ -501,25 +537,28 @@ xの値は17</strong></p>
               <p class="video-answer-row"><span>答え</span><strong>④　age &lt; 60</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">2番目の条件を調べる時点では、最初の分岐で18歳以下が除かれているため、年齢はすでに19歳以上です。<br />
             そこでage &lt; 60だけを確認すれば19～59歳が通常料金となり、それ以外の60歳以上は最後の分岐へ進みます。</span></p>
+              <div class="video-answer-videos" hidden>
+                <div class="video-embed-item">
+                  <span class="video-embed-label">解説動画</span>
+                  <div class="video-frame" id="video-269-1" data-video-id="X9o4O2GvPtk" data-video-title="269 年齢別チケット代をプログラムしよう！：「そうでなくもし」の条件はどうすればいいの？ #shorts" hidden></div>
+                </div>
+              </div>
             </div>
           </details>
-          <div class="video-question-tools"><div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="X9o4O2GvPtk" data-video-title="269 年齢別チケット代をプログラムしよう！：「そうでなくもし」の条件はどうすればいいの？ #shorts" aria-controls="video-269-1" aria-expanded="false">解説動画を表示</button>
+          <div class="video-question-tools"><div class="video-action-row">
               <a class="program-trace-link" href="../program-trace/run.html?from=programming-branches#video-q-269">実行する</a>
-              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-269#run">フローチャートで表示する</a></div>
-              <div class="video-frame" id="video-269-1" hidden></div>
-            </div></div>
+              <a class="program-flowchart-link program-trace-link" href="../lab/flowchart/?from=programming-branches&amp;question=video-q-269#run">フローチャートで表示する</a></div></div>
         </article></section>
-      <section class="video-genre-navigation" aria-labelledby="genre-navigation-bottom-heading">
+      </div>
+      <section class="video-genre-navigation" aria-labelledby="genre-navigation-bottom-heading" data-video-static-only>
         <h2 id="genre-navigation-bottom-heading">分野</h2>
-        <div class="video-genre-links"><a href="programming-variables-arrays.html">変数・配列</a><a href="programming-branches.html" aria-current="page">条件分岐</a><a href="programming-loops.html">繰り返し</a><a href="programming-search-sort.html">探索・整列</a><a href="programming-functions.html">関数</a><a href="programming-simulation.html">シミュレーション</a></div>
+        <div class="video-genre-links"><a href="programming-variables-arrays.html" data-video-nav="programming-variables-arrays">変数・配列</a><a href="programming-branches.html" data-video-nav="programming-branches" aria-current="page">条件分岐</a><a href="programming-loops.html" data-video-nav="programming-loops">繰り返し</a><a href="programming-search-sort.html" data-video-nav="programming-search-sort">探索・整列</a><a href="programming-functions.html" data-video-nav="programming-functions">関数</a><a href="programming-simulation.html" data-video-nav="programming-simulation">シミュレーション</a></div>
 
         <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
       </section>
-      <aside class="content-note archive-policy"><h2>学び方</h2><p>まず問題を自分で考え、答えを確認します。詳しく知りたい問題だけ「解説動画を表示」を押してください。</p></aside>
+      <aside class="content-note archive-policy" data-video-static-only><h2>学び方</h2><p>まず問題を自分で考え、「答えと解説を見る」を開いて文章の解説と解説動画で確認しましょう。</p></aside>
     </main>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"情報Ⅰ Study Atlas｜解説動画｜プログラミング｜条件分岐","description":"情報Ⅰ「プログラミング・条件分岐」の一問一答18問。答えを確認し、必要な問題だけ解説動画で学べます。","url":"https://mei-chan-nel.com/archive/programming-branches.html","inLanguage":"ja","about":["情報Ⅰ","大学入学共通テスト","プログラミング","条件分岐"],"numberOfItems":18,"isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"解説動画","item":"https://mei-chan-nel.com/archive/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/archive/#programming"},{"@type":"ListItem","position":4,"name":"条件分岐","item":"https://mei-chan-nel.com/archive/programming-branches.html"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"条件分岐｜解説動画｜情報Ⅰ Study Atlas","description":"情報Ⅰ「プログラミング・条件分岐」の一問一答18問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。","url":"https://mei-chan-nel.com/archive/programming-branches.html","inLanguage":"ja","about":["情報Ⅰ","大学入学共通テスト","プログラミング","条件分岐"],"numberOfItems":18,"isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"解説動画","item":"https://mei-chan-nel.com/archive/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/archive/#programming"},{"@type":"ListItem","position":4,"name":"条件分岐","item":"https://mei-chan-nel.com/archive/programming-branches.html"}]}</script>
     <footer class="site-footer">
       <div class="footer-grid">
         <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>

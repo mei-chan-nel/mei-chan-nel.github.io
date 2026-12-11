@@ -1,32 +1,63 @@
-document.addEventListener("click", (event) => {
-  const button = event.target.closest(".video-trigger");
-  if (!button) return;
+(() => {
+  "use strict";
 
-  const videoId = button.dataset.videoId;
-  const targetId = button.getAttribute("aria-controls");
-  const target = targetId ? document.getElementById(targetId) : null;
-  if (!videoId || !target) return;
+  if (window.__studyAtlasVideoEmbedsBound) return;
+  window.__studyAtlasVideoEmbedsBound = true;
 
-  if (target.dataset.loaded === "true") {
-    const expanded = button.getAttribute("aria-expanded") === "true";
-    target.hidden = expanded;
-    button.setAttribute("aria-expanded", String(!expanded));
-    button.textContent = expanded ? "解説動画を表示" : "解説動画を閉じる";
-    return;
+  function createVideoFrame(frame) {
+    const videoId = frame.dataset.videoId;
+    if (!videoId) return;
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}`;
+    iframe.title = frame.dataset.videoTitle || "解説動画";
+    iframe.loading = "lazy";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    frame.replaceChildren(iframe);
+    frame.dataset.loaded = "true";
   }
 
-  const iframe = document.createElement("iframe");
-  iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}`;
-  iframe.title = button.dataset.videoTitle || "解説動画";
-  iframe.loading = "lazy";
-  iframe.referrerPolicy = "strict-origin-when-cross-origin";
-  iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-  iframe.allowFullscreen = true;
+  function syncAnswerVideos(panel) {
+    if (!panel || !panel.matches?.("details.video-answer-panel")) return;
+    const container = panel.querySelector(".video-answer-videos");
+    if (!container) return;
+    const frames = panel.querySelectorAll(".video-frame[data-video-id]");
+    if (panel.open) {
+      container.hidden = false;
+      for (const frame of frames) {
+        frame.hidden = false;
+        if (frame.dataset.loaded !== "true") {
+          createVideoFrame(frame);
+        }
+      }
+      return;
+    }
 
-  target.replaceChildren(iframe);
-  target.dataset.loaded = "true";
-  target.hidden = false;
-  button.textContent = "解説動画を閉じる";
-  button.setAttribute("aria-expanded", "true");
+    for (const frame of frames) {
+      frame.replaceChildren();
+      delete frame.dataset.loaded;
+      frame.hidden = true;
+    }
+    container.hidden = true;
+  }
 
-});
+  function syncAllOpen(root = document) {
+    root.querySelectorAll("details.video-answer-panel[open]").forEach(syncAnswerVideos);
+  }
+
+  window.StudyAtlasSyncAnswerVideos = syncAllOpen;
+
+  document.addEventListener("toggle", (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLDetailsElement)) return;
+    if (!target.classList.contains("video-answer-panel")) return;
+    syncAnswerVideos(target);
+  }, true);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => syncAllOpen(), { once: true });
+  } else {
+    syncAllOpen();
+  }
+})();

@@ -209,13 +209,14 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
 .video-answer-content span { color: var(--atlas-accent); font-size: .68rem; font-weight: 800; }
 .video-answer-content strong { font-size: 1rem; line-height: 1.75; white-space: pre-line; }
 .video-answer-content span.video-explanation-text { color: var(--ink-soft); font-size: 1rem; font-weight: 400; line-height: 1.85; overflow-wrap: anywhere; }
+.video-answer-videos { margin-top: 18px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 18px; }
+.video-answer-videos[hidden] { display: none; }
+.video-embed-item { flex: 1 1 280px; max-width: 360px; min-width: 0; }
+.video-embed-label { display: block; margin-bottom: 10px; }
+.video-answer-videos .video-frame { width: 100%; margin-top: 0; }
 .video-question-tools { padding: 24px 32px 30px; border-top: 1px solid var(--line); }
 .video-question-meta { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .video-question-meta a { color: var(--ink-soft); font-size: .63rem; letter-spacing: 0; text-underline-offset: 3px; }
-.video-control + .video-control { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
-.video-trigger { min-height: 42px; padding: 9px 18px; border: 1px solid var(--ink); border-radius: 999px; color: var(--white); background: var(--ink); cursor: pointer; font: inherit; font-size: .78rem; font-weight: 800; }
-.video-trigger:hover { background: var(--atlas-accent); }
-.video-trigger:focus-visible { outline: 3px solid var(--atlas-accent); outline-offset: 3px; }
 .video-action-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .program-trace-link { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 9px 18px; border: 1px solid var(--atlas-line); border-radius: 999px; color: var(--ink); background: var(--atlas-soft); font-size: .78rem; font-weight: 800; text-decoration: none; }
 .program-trace-link:hover { background: var(--atlas-soft); }

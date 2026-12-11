@@ -23,7 +23,7 @@ OG_IMAGE_WIDTH = 1734
 OG_IMAGE_HEIGHT = 907
 ADSENSE_CLIENT = "ca-pub-6257644709224446"
 ADSENSE_SCRIPT = f'''    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>'''
-MANUAL_ADS_SCRIPT = '''    <script src="../assets/manual-ads.js?v=2026080901" defer></script>'''
+MANUAL_ADS_SCRIPT = '''    <script src="../assets/manual-ads.js?v=2026120101" defer></script>'''
 EXPECTED_COURSE = [231, 233, 235, 236, 241, 242, 248, 252, 255, 260, 263, 265, 270, 272, 276, 278, 281, 282, 285, 292, 301, 310, 315, 318, 324, 325, 330]
 EXPECTED_FIELD_GENRES = {
     "information-society": [
@@ -110,7 +110,12 @@ def breadcrumb_data(items: list[tuple[str, str]]) -> dict[str, object]:
 def head(title: str, description: str, canonical_path: str, *, ads: bool = False, video_script: bool = False) -> str:
     canonical = f"{SITE_ORIGIN}{canonical_path}"
     ad_scripts = f"\n{ADSENSE_SCRIPT}\n{MANUAL_ADS_SCRIPT}" if ads else ""
-    video_embed_script = '\n    <script src="../assets/video-embeds.js" defer></script>' if video_script else ""
+    video_embed_script = (
+        '\n    <script src="../assets/video-embeds.js?v=2026121101" defer></script>'
+        '\n    <script type="module" src="../assets/video-reader.js?v=2026121101"></script>'
+        if video_script
+        else ""
+    )
     return f"""<!doctype html>
 <html lang="ja">
   <head>
@@ -137,7 +142,7 @@ def head(title: str, description: str, canonical_path: str, *, ads: bool = False
     <meta name="twitter:image:alt" content="{OG_IMAGE_ALT}" />
     <link rel="canonical" href="{e(canonical)}" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../assets/site.css?v=2026110906" />{ad_scripts}{video_embed_script}
+    <link rel="stylesheet" href="../assets/site.css?v=2026121101" />{ad_scripts}{video_embed_script}
   </head>"""
 
 
@@ -145,7 +150,7 @@ def header(current: str) -> str:
     links = [
         ("home", "../", "トップページ"),
         ("app", "../info1-quiz-app/app/", "学習アプリ"),
-        ("mock", "../mock-exams/", "実践演習"),
+        ("mock", "../mock-exams/", "実戦演習"),
         ("lab", "../lab/", "ラボ"),
         ("questions", "../info1-quiz-app/questions/", "問題を探す"),
         ("terms", "../terms/", "用語一覧"),
@@ -177,7 +182,7 @@ def footer() -> str:
         <nav aria-label="フッターナビゲーション">
           <a href="../">トップページ</a>
           <a href="../info1-quiz-app/app/">学習アプリ</a>
-          <a href="../mock-exams/">実践演習</a>
+          <a href="../mock-exams/">実戦演習</a>
           <a href="../lab/">ラボ</a>
           <a href="../info1-quiz-app/questions/">問題を探す</a>
           <a href="../terms/">用語一覧</a>
@@ -260,31 +265,38 @@ def trace_programs() -> dict[int, str]:
     return programs
 
 
-def video_controls(number: int, videos: list[dict[str, str]], section_id: str) -> str:
-    controls = []
+def answer_videos(number: int, videos: list[dict[str, str]]) -> str:
+    items = []
     for index, video in enumerate(videos, start=1):
         frame_id = f"video-{number}-{index}"
         suffix = f" {index}" if len(videos) > 1 else ""
-        trace = ''
-        if index == 1 and number in trace_programs():
-            href = f"../program-trace/run.html?from={section_id}#{trace_programs()[number]}"
-            trace = f'<a class="program-trace-link" href="{e(href)}">実行する</a>'
-            flow_href = f"../lab/flowchart/?from={section_id}&question={trace_programs()[number]}#run"
-            trace += f'\n              <a class="program-flowchart-link program-trace-link" href="{e(flow_href)}">フローチャートで表示する</a>'
-        controls.append(
-            f'''<div class="video-control">
-              <div class="video-action-row">
-              <button class="video-trigger" type="button" data-video-id="{e(video['id'])}" data-video-title="{e(video['title'])}" aria-controls="{frame_id}" aria-expanded="false">解説動画を表示{suffix}</button>
-              {trace}</div>
-              <div class="video-frame" id="{frame_id}" hidden></div>
-            </div>'''
+        items.append(
+            f'''<div class="video-embed-item">
+                  <span class="video-embed-label">解説動画{suffix}</span>
+                  <div class="video-frame" id="{frame_id}" data-video-id="{e(video['id'])}" data-video-title="{e(video['title'])}" hidden></div>
+                </div>'''
         )
-    return "\n".join(controls)
+    return '<div class="video-answer-videos" hidden>\n                ' + "\n                ".join(items) + "\n              </div>"
+
+
+def programming_tools(number: int, section_id: str) -> str:
+    programs = trace_programs()
+    if number not in programs:
+        return ""
+    program_id = programs[number]
+    href = f"../program-trace/run.html?from={section_id}#{program_id}"
+    flow_href = f"../lab/flowchart/?from={section_id}&question={program_id}#run"
+    return f'''          <div class="video-question-tools"><div class="video-action-row">
+              <a class="program-trace-link" href="{e(href)}">実行する</a>
+              <a class="program-flowchart-link program-trace-link" href="{e(flow_href)}">フローチャートで表示する</a></div></div>'''
 
 
 def question_card(question: dict[str, object], section_id: str, meta: str) -> str:
     number = int(question["number"])
     explanation = prose_markup(str(question["explanation"]))
+    videos_html = answer_videos(number, list(question.get("videos") or []))
+    tools_html = programming_tools(number, section_id)
+    tools_block = f"\n{tools_html}" if tools_html else ""
     return f'''        <article class="video-question-card" id="q-{number}">
           <div class="video-question-meta"><span>{e(meta)}</span></div>
           {question_markup(question, section_id)}
@@ -293,9 +305,9 @@ def question_card(question: dict[str, object], section_id: str, meta: str) -> st
             <div class="video-answer-content">
               <p class="video-answer-row"><span>答え</span><strong>{e(question['answer'])}</strong></p>
               <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">{explanation}</span></p>
+              {videos_html}
             </div>
-          </details>
-          <div class="video-question-tools">{video_controls(number, list(question.get('videos') or []), section_id)}</div>
+          </details>{tools_block}
         </article>'''
 
 
@@ -343,15 +355,16 @@ def page_href(identifier: str) -> str:
 def genre_nav(genre: dict[str, object], genres: list[dict[str, object]], position: str) -> str:
     same_field = [item for item in genres if item["field_id"] == genre["field_id"]]
     same_field_links = "".join(
-        f'<a href="{page_href(str(item["id"]))}"{(" aria-current=\"page\"" if item["id"] == genre["id"] else "")}>{e(item["label"])}</a>'
+        f'<a href="{page_href(str(item["id"]))}" data-video-nav="{e(item["id"])}"{(" aria-current=\"page\"" if item["id"] == genre["id"] else "")}>{e(item["label"])}</a>'
         for item in same_field
     )
     heading_id = f"genre-navigation-{position}-heading"
     heading_label = "テーマ" if position == "top" else "分野"
     course_link = ""
     if genre["field_id"] == "programming" and position == "top":
-        course_link = '<p class="video-genre-course-link"><a href="programming-shortest-course.html">最短学習</a></p>'
-    return f'''<section class="video-genre-navigation" aria-labelledby="{heading_id}">
+        course_link = '<p class="video-genre-course-link"><a href="programming-shortest-course.html" data-video-nav="programming-shortest-course">最短学習</a></p>'
+    static_only = " data-video-static-only" if position == "bottom" else ""
+    return f'''<section class="video-genre-navigation" aria-labelledby="{heading_id}"{static_only}>
         <h2 id="{heading_id}">{heading_label}</h2>
         <div class="video-genre-links">{same_field_links}</div>
         {course_link}
@@ -362,13 +375,13 @@ def genre_nav(genre: dict[str, object], genres: list[dict[str, object]], positio
 def course_nav(genres: list[dict[str, object]]) -> str:
     programming_genres = [genre for genre in genres if genre["field_id"] == "programming"]
     genre_links = "".join(
-        f'<a href="{page_href(str(genre["id"]))}">{e(genre["label"])}</a>'
+        f'<a href="{page_href(str(genre["id"]))}" data-video-nav="{e(genre["id"])}">{e(genre["label"])}</a>'
         for genre in programming_genres
     )
     return f'''<section class="video-genre-navigation" aria-labelledby="course-navigation-heading">
         <h2 id="course-navigation-heading">テーマ</h2>
         <div class="video-genre-links">{genre_links}</div>
-        <p class="video-genre-course-link"><a href="programming-shortest-course.html" aria-current="page">最短学習</a></p>
+        <p class="video-genre-course-link"><a href="programming-shortest-course.html" data-video-nav="programming-shortest-course" aria-current="page">最短学習</a></p>
         <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
       </section>'''
 
@@ -420,7 +433,7 @@ def genre_page(genre: dict[str, object], genres: list[dict[str, object]]) -> str
     questions = list(genre["questions"])
     path = f"archive/{genre['id']}.html"
     title = f"{genre['label']}｜解説動画｜情報Ⅰ Study Atlas"
-    description = f"情報Ⅰ「{genre['field_label']}・{genre['label']}」の一問一答{len(questions)}問。答えを確認し、必要な問題だけ解説動画で学べます。"
+    description = f"情報Ⅰ「{genre['field_label']}・{genre['label']}」の一問一答{len(questions)}問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。"
     cards = render_video_cards(
         questions,
         str(genre["id"]),
@@ -445,11 +458,13 @@ def genre_page(genre: dict[str, object], genres: list[dict[str, object]]) -> str
 {header("archive")}
     <main id="main-content" class="subpage archive-page">
       {breadcrumb([("学習トップ", "../"), ("解説動画", "./"), (str(genre["field_label"]), f"./#{genre['field_id']}"), (str(genre["label"]), None)])}
-      <h1 class="visually-hidden">{e(genre['label'])}</h1>
-      {genre_nav(genre, genres, "top")}
-      <section class="video-question-list" aria-label="{e(genre['label'])}の問題">{cards}</section>
+      <div data-video-article="{e(genre['id'])}">
+        <h1 class="visually-hidden">{e(genre['label'])}</h1>
+        {genre_nav(genre, genres, "top")}
+        <section class="video-question-list" aria-label="{e(genre['label'])}の問題">{cards}</section>
+      </div>
       {genre_nav(genre, genres, "bottom")}
-      <aside class="content-note archive-policy"><h2>学び方</h2><p>まず問題を自分で考え、答えを確認します。詳しく知りたい問題だけ「解説動画を表示」を押してください。</p></aside>
+      <aside class="content-note archive-policy" data-video-static-only><h2>学び方</h2><p>まず問題を自分で考え、「答えと解説を見る」を開いて文章の解説と解説動画で確認しましょう。</p></aside>
     </main>
     {schema}
 {footer()}'''
@@ -481,10 +496,12 @@ def course_page(course: dict[str, object], genres: list[dict[str, object]]) -> s
 {header("archive")}
     <main id="main-content" class="subpage archive-page">
       {breadcrumb([("学習トップ", "../"), ("解説動画", "./"), ("プログラミング", "./#programming"), (str(course["label"]), None)])}
-      <h1 class="visually-hidden">{e(course['label'])}</h1>
-      {course_nav(genres)}
-      <section class="video-question-list" aria-label="{e(course['label'])}の問題">{cards}</section>
-      <aside class="content-note archive-policy"><h2>コースについて</h2><p>このページは通常のジャンル別一覧とは別に、プログラミングを指定順で進めるための27問を掲載しています。</p></aside>
+      <div data-video-article="{e(course['id'])}">
+        <h1 class="visually-hidden">{e(course['label'])}</h1>
+        {course_nav(genres)}
+        <section class="video-question-list" aria-label="{e(course['label'])}の問題">{cards}</section>
+      </div>
+      <aside class="content-note archive-policy" data-video-static-only><h2>コースについて</h2><p>このページは通常のジャンル別一覧とは別に、プログラミングを指定順で進めるための27問を掲載しています。</p></aside>
     </main>
     {schema}
 {footer()}'''

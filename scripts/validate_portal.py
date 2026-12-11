@@ -302,14 +302,33 @@ def main() -> int:
 
     def validate_trace_links(text: str, page_id: str) -> None:
         nonlocal trace_link_count, flowchart_link_count
+        if f'data-video-article="{page_id}"' not in text:
+            errors.append(f'archive/{page_id}.html: data-video-article wrapper is missing')
+        if 'assets/video-embeds.js?v=' not in text or 'assets/video-reader.js?v=' not in text:
+            errors.append(f'archive/{page_id}.html: video embed or reader script is missing')
+        if 'class="video-trigger"' in text or '解説動画を表示' in text:
+            errors.append(f'archive/{page_id}.html: obsolete video trigger button remains')
         for raw_number, card in re.findall(r'<article class="video-question-card" id="q-(\d+)">([\s\S]*?)</article>', text):
             number = int(raw_number)
+            expected_videos = [str(video["id"]) for video in video_questions.get(number, {}).get("videos", [])]
+            panel_match = re.search(r'<details class="video-answer-panel">([\s\S]*?)</details>', card)
+            if not panel_match:
+                errors.append(f'archive/{page_id}.html Q{number}: answer panel is missing')
+            else:
+                panel_html = panel_match.group(1)
+                if not re.search(r'class="video-explanation-row"[\s\S]*class="video-answer-videos" hidden', panel_html):
+                    errors.append(f'archive/{page_id}.html Q{number}: answer panel must place videos after the explanation')
+                frame_ids = re.findall(r'<div class="video-frame" id="video-\d+-\d+" data-video-id="([^"]+)"[^>]*\bhidden\b', panel_html)
+                if frame_ids != expected_videos:
+                    errors.append(f'archive/{page_id}.html Q{number}: answer panel videos {frame_ids} do not match {expected_videos}')
             links = re.findall(r'<a class="program-trace-link" href="([^"]+)">実行する</a>', card)
             expected = [f'../program-trace/run.html?from={page_id}#video-q-{number}'] if number >= 231 else []
             if links != expected:
                 errors.append(f'archive/{page_id}.html Q{number}: trace link is missing or incorrect')
-            if expected and not re.search(r'<div class="video-action-row">\s*<button class="video-trigger"[^>]*>解説動画を表示(?: 1)?</button>\s*<a class="program-trace-link"', card):
-                errors.append(f'archive/{page_id}.html Q{number}: trace link must follow the first video button')
+            if expected and not re.search(r'<div class="video-question-tools"><div class="video-action-row">\s*<a class="program-trace-link"', card):
+                errors.append(f'archive/{page_id}.html Q{number}: trace link must sit inside video-question-tools')
+            if not expected and 'class="video-question-tools"' in card:
+                errors.append(f'archive/{page_id}.html Q{number}: non-programming question must not have empty video-question-tools')
             trace_link_count += len(links)
             flow_links = re.findall(r'<a class="program-flowchart-link program-trace-link" href="([^"]+)">フローチャートで表示する</a>', card)
             flow_expected = [f'../lab/flowchart/?from={page_id}&amp;question=video-q-{number}#run'] if expected else []
@@ -684,7 +703,7 @@ def main() -> int:
         "warnings": warnings,
         "checks": [
             "330 video questions, five fields, 21 genres, and exact shortest course",
-            "video pages use click-to-load embeds without keyword UI or redundant navigation",
+            "video pages embed videos inside the answer panel and support branching infinite scroll without keyword UI or redundant navigation",
             "portal metadata, breadcrumbs, local links, and sitemap synchronization",
             "simplified top-page order and safe learning-history summary",
             "LectureNote index no longer exposes redundant numeric summary",
