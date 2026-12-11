@@ -7,85 +7,33 @@
     "article": "7839511857"
   },
   "target_pages": 216,
-  "boundary_tests": {
-    "1": [],
-    "5": [],
-    "6": [
-      5
-    ],
-    "10": [
-      5
-    ],
-    "11": [
-      5,
-      10
-    ],
-    "15": [
-      5,
-      10
-    ],
-    "16": [
-      4,
-      8,
-      12
-    ],
-    "17": [
-      4,
-      9,
-      13
-    ],
-    "18": [
-      5,
-      9,
-      14
-    ],
-    "21": [
-      5,
-      11,
-      16
-    ],
-    "25": [
-      6,
-      13,
-      19
-    ],
-    "27": [
-      7,
-      14,
-      20
-    ],
-    "35": [
-      9,
-      18,
-      26
-    ],
-    "40": [
-      10,
-      20,
-      30
-    ]
-  },
   "pages": [
     {
       "path": "archive/digital-binary-arithmetic.html",
       "format": "in-article",
       "content_count": 5,
-      "ad_count": 0,
-      "positions_after": []
+      "ad_count": 1,
+      "positions_after": [
+        5
+      ]
     },
     {
       "path": "archive/digital-calculation.html",
       "format": "in-article",
       "content_count": 5,
-      "ad_count": 0,
-      "positions_after": []
+      "ad_count": 1,
+      "positions_after": [
+        5
+      ]
     },
     {
       "path": "archive/digital-compression.html",
       "format": "in-article",
       "content_count": 5,
-      "ad_count": 0,
-      "positions_after": []
+      "ad_count": 1,
+      "positions_after": [
+        5
+      ]
     },
     {
       "path": "archive/digital-computers.html",
@@ -93,7 +41,7 @@
       "content_count": 6,
       "ad_count": 1,
       "positions_after": [
-        5
+        6
       ]
     },
     {
@@ -102,15 +50,17 @@
       "content_count": 6,
       "ad_count": 1,
       "positions_after": [
-        5
+        6
       ]
     },
     {
       "path": "archive/digital-data.html",
       "format": "in-article",
       "content_count": 5,
-      "ad_count": 0,
-      "positions_after": []
+      "ad_count": 1,
+      "positions_after": [
+        5
+      ]
     },
     {
       "path": "archive/digital-information-amount.html",
@@ -118,7 +68,7 @@
       "content_count": 7,
       "ad_count": 1,
       "positions_after": [
-        5
+        7
       ]
     },
     {
@@ -127,7 +77,7 @@
       "content_count": 6,
       "ad_count": 1,
       "positions_after": [
-        5
+        6
       ]
     },
     {
@@ -136,7 +86,7 @@
       "content_count": 9,
       "ad_count": 1,
       "positions_after": [
-        5
+        9
       ]
     },
     {
@@ -145,7 +95,7 @@
       "content_count": 6,
       "ad_count": 1,
       "positions_after": [
-        5
+        6
       ]
     },
     {
@@ -154,15 +104,17 @@
       "content_count": 8,
       "ad_count": 1,
       "positions_after": [
-        5
+        8
       ]
     },
     {
       "path": "archive/information-design-communication.html",
       "format": "in-article",
       "content_count": 5,
-      "ad_count": 0,
-      "positions_after": []
+      "ad_count": 1,
+      "positions_after": [
+        5
+      ]
     },
     {
       "path": "archive/information-design-organization.html",
@@ -170,15 +122,17 @@
       "content_count": 6,
       "ad_count": 1,
       "positions_after": [
-        5
+        6
       ]
     },
     {
       "path": "archive/information-design-problem-solving.html",
       "format": "in-article",
       "content_count": 4,
-      "ad_count": 0,
-      "positions_after": []
+      "ad_count": 1,
+      "positions_after": [
+        4
+      ]
     },
     {
       "path": "archive/information-design-web.html",
@@ -186,7 +140,7 @@
       "content_count": 10,
       "ad_count": 1,
       "positions_after": [
-        5
+        10
       ]
     },
     {
@@ -195,7 +149,7 @@
       "content_count": 9,
       "ad_count": 1,
       "positions_after": [
-        5
+        9
       ]
     },
     {
@@ -204,7 +158,7 @@
       "content_count": 9,
       "ad_count": 1,
       "positions_after": [
-        5
+        9
       ]
     },
     {
@@ -213,7 +167,7 @@
       "content_count": 7,
       "ad_count": 1,
       "positions_after": [
-        5
+        7
       ]
     },
     {
@@ -222,7 +176,7 @@
       "content_count": 7,
       "ad_count": 1,
       "positions_after": [
-        5
+        7
       ]
     },
     {
@@ -231,7 +185,7 @@
       "content_count": 9,
       "ad_count": 1,
       "positions_after": [
-        5
+        9
       ]
     },
     {
@@ -240,7 +194,7 @@
       "content_count": 10,
       "ad_count": 1,
       "positions_after": [
-        5
+        10
       ]
     },
     {
@@ -249,7 +203,7 @@
       "content_count": 8,
       "ad_count": 1,
       "positions_after": [
-        5
+        8
       ]
     },
     {
@@ -258,7 +212,7 @@
       "content_count": 8,
       "ad_count": 1,
       "positions_after": [
-        5
+        8
       ]
     },
     {
@@ -267,7 +221,7 @@
       "content_count": 7,
       "ad_count": 1,
       "positions_after": [
-        5
+        7
       ]
     },
     {
@@ -276,7 +230,7 @@
       "content_count": 6,
       "ad_count": 1,
       "positions_after": [
-        5
+        6
       ]
     },
     {
@@ -285,7 +239,7 @@
       "content_count": 8,
       "ad_count": 1,
       "positions_after": [
-        5
+        8
       ]
     },
     {
@@ -294,7 +248,7 @@
       "content_count": 7,
       "ad_count": 1,
       "positions_after": [
-        5
+        7
       ]
     },
     {
@@ -303,7 +257,7 @@
       "content_count": 6,
       "ad_count": 1,
       "positions_after": [
-        5
+        6
       ]
     },
     {
@@ -312,15 +266,17 @@
       "content_count": 9,
       "ad_count": 1,
       "positions_after": [
-        5
+        9
       ]
     },
     {
       "path": "archive/network-safe-use.html",
       "format": "in-article",
       "content_count": 5,
-      "ad_count": 0,
-      "positions_after": []
+      "ad_count": 1,
+      "positions_after": [
+        5
+      ]
     },
     {
       "path": "archive/network-safety.html",
@@ -328,36 +284,44 @@
       "content_count": 7,
       "ad_count": 1,
       "positions_after": [
-        5
+        7
       ]
     },
     {
       "path": "archive/network-search.html",
       "format": "in-article",
       "content_count": 5,
-      "ad_count": 0,
-      "positions_after": []
+      "ad_count": 1,
+      "positions_after": [
+        5
+      ]
     },
     {
       "path": "archive/network-security.html",
       "format": "in-article",
       "content_count": 5,
-      "ad_count": 0,
-      "positions_after": []
+      "ad_count": 1,
+      "positions_after": [
+        5
+      ]
     },
     {
       "path": "archive/network-web-mail.html",
       "format": "in-article",
       "content_count": 5,
-      "ad_count": 0,
-      "positions_after": []
+      "ad_count": 1,
+      "positions_after": [
+        5
+      ]
     },
     {
       "path": "archive/programming-aggregation.html",
       "format": "in-article",
       "content_count": 5,
-      "ad_count": 0,
-      "positions_after": []
+      "ad_count": 1,
+      "positions_after": [
+        5
+      ]
     },
     {
       "path": "archive/programming-arrays.html",
@@ -365,7 +329,7 @@
       "content_count": 7,
       "ad_count": 1,
       "positions_after": [
-        5
+        7
       ]
     },
     {
@@ -374,7 +338,7 @@
       "content_count": 8,
       "ad_count": 1,
       "positions_after": [
-        5
+        8
       ]
     },
     {
@@ -383,15 +347,17 @@
       "content_count": 10,
       "ad_count": 1,
       "positions_after": [
-        5
+        10
       ]
     },
     {
       "path": "archive/programming-functions.html",
       "format": "in-article",
       "content_count": 5,
-      "ad_count": 0,
-      "positions_after": []
+      "ad_count": 1,
+      "positions_after": [
+        5
+      ]
     },
     {
       "path": "archive/programming-integers.html",
@@ -399,7 +365,7 @@
       "content_count": 6,
       "ad_count": 1,
       "positions_after": [
-        5
+        6
       ]
     },
     {
@@ -408,15 +374,17 @@
       "content_count": 7,
       "ad_count": 1,
       "positions_after": [
-        5
+        7
       ]
     },
     {
       "path": "archive/programming-matrices.html",
       "format": "in-article",
       "content_count": 4,
-      "ad_count": 0,
-      "positions_after": []
+      "ad_count": 1,
+      "positions_after": [
+        4
+      ]
     },
     {
       "path": "archive/programming-nested.html",
@@ -424,7 +392,7 @@
       "content_count": 8,
       "ad_count": 1,
       "positions_after": [
-        5
+        8
       ]
     },
     {
@@ -433,7 +401,7 @@
       "content_count": 7,
       "ad_count": 1,
       "positions_after": [
-        5
+        7
       ]
     },
     {
@@ -442,18 +410,16 @@
       "content_count": 8,
       "ad_count": 1,
       "positions_after": [
-        5
+        8
       ]
     },
     {
       "path": "archive/programming-shortest-course.html",
       "format": "in-article",
       "content_count": 27,
-      "ad_count": 3,
+      "ad_count": 1,
       "positions_after": [
-        7,
-        14,
-        20
+        27
       ]
     },
     {
@@ -462,22 +428,26 @@
       "content_count": 8,
       "ad_count": 1,
       "positions_after": [
-        5
+        8
       ]
     },
     {
       "path": "archive/programming-types.html",
       "format": "in-article",
       "content_count": 5,
-      "ad_count": 0,
-      "positions_after": []
+      "ad_count": 1,
+      "positions_after": [
+        5
+      ]
     },
     {
       "path": "archive/programming-variables-arrays.html",
       "format": "in-article",
       "content_count": 5,
-      "ad_count": 0,
-      "positions_after": []
+      "ad_count": 1,
+      "positions_after": [
+        5
+      ]
     },
     {
       "path": "archive/programming-while.html",
@@ -485,7 +455,7 @@
       "content_count": 7,
       "ad_count": 1,
       "positions_after": [
-        5
+        7
       ]
     },
     {

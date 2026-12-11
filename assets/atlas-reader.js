@@ -7,7 +7,7 @@ import { createReaderCourse } from "./reader-course.js?v=2026121002";
 import { mountReaderLab } from "./reader-lab.js?v=2026120211";
 import { createTermTools } from "./term-reading.js?v=2026120210";
 
-const TERM_STYLE = "./term-page.css?v=2026120212";
+const TERM_STYLE = "./term-page.css?v=2026121103";
 const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=46";
 const TERM = "[data-term-article]";
 const LECTURE = "[data-lecture-unit]";
@@ -96,14 +96,6 @@ function prepare(source, candidate, namespace) {
         earlier.append(summary, ...previous);
         list.prepend(earlier);
       }
-      const nav = element.querySelector(".video-genre-navigation");
-      for (const group of nav.querySelectorAll("details")) group.open = false;
-      const themes = document.createElement("details");
-      themes.className = "video-earlier";
-      const summary = document.createElement("summary");
-      summary.textContent = candidate.label + "のテーマ一覧";
-      nav.replaceWith(themes);
-      themes.append(summary, nav);
     }
     return { ...candidate, title, element, namespace };
   }
@@ -173,7 +165,7 @@ export async function startAtlasReading({
   const registry = window.StudyAtlasTermGuides;
   if (!stream || !registry) return false;
 
-  loadStyle("./atlas-reader.css?v=2026121102");
+  loadStyle("./atlas-reader.css?v=2026121103");
   const entryUrl = new URL(location.href);
   const [loadedFields, loadedVideoCurriculum] = await Promise.all([
     fields ?? fetchReadingResource(new URL("../LectureNote/sections.json", import.meta.url), {
@@ -254,13 +246,13 @@ export async function startAtlasReading({
   if (type === "term") firstArticle.body = element.querySelector(".term-copy");
   const breadcrumb = type === "lecture" ? null : stream.querySelector(".breadcrumb");
   stream.classList.add("atlas-reader-stream");
-  stream.querySelectorAll("[data-lecture-edge], [data-video-static-only]").forEach((edge) => edge.remove());
+  stream.querySelectorAll("[data-lecture-edge]").forEach((edge) => edge.remove());
 
   if (type === "lecture") {
     // Site styles supply the shared term presentation. Keep the lecture rules later in the cascade.
     const lectureStyle = [...document.head.querySelectorAll('link[rel="stylesheet"]')]
       .find((link) => new URL(link.href).pathname === "/LectureNote/lecture-note.css");
-    loadStyle("./site.css?v=2026121102", lectureStyle);
+    loadStyle("./site.css?v=2026121103", lectureStyle);
   }
 
   const course = selection.lectures.size ? createReaderCourse({
@@ -303,16 +295,14 @@ export async function startAtlasReading({
       article.stylesReady = loadStyle(LECTURE_STYLE);
       lectureTools ??= createLectureTools();
       lectureTools.mount(article.element);
-      for (const slot of article.element.querySelectorAll("[data-manual-ad]")) {
-        window.StudyAtlasInitializeAdSlot?.(slot);
-      }
     } else if (article.kind === "video") {
-      for (const slot of article.element.querySelectorAll("[data-manual-ad]")) {
-        window.StudyAtlasInitializeAdSlot?.(slot);
-      }
       window.StudyAtlasSyncAnswerVideos?.(article.element);
     } else {
       mountedLabs.set(article, mountReaderLab(article, stream));
+      return;
+    }
+    for (const slot of article.element.querySelectorAll("[data-manual-ad]")) {
+      window.StudyAtlasInitializeAdSlot?.(slot);
     }
   }
 

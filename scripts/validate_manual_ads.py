@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import math
 import re
 import sys
 from datetime import date
@@ -15,37 +14,6 @@ APP_ROOT = ROOT.parent / "info1-quiz-app"
 REPORT_PATH = ROOT / "docs" / "reports" / "manual-ads-validation.json"
 ADSENSE_LOADER = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446"
 MANUAL_LOADER = "manual-ads.js?v="
-
-
-def video_positions(question_count: int) -> list[int]:
-    if question_count <= 5:
-        return []
-    if question_count <= 10:
-        return [5]
-    if question_count <= 15:
-        return [5, 10]
-    return [
-        math.floor(question_count / 4 + 0.5),
-        math.floor(question_count / 2 + 0.5),
-        math.floor(3 * question_count / 4 + 0.5),
-    ]
-
-
-def count_tokens_in_order(text: str, content_pattern: str, position_attribute: str) -> tuple[int, list[int]]:
-    token_pattern = re.compile(
-        rf"(?:{content_pattern})|(?:{re.escape(position_attribute)}=\"(\d+)\")"
-    )
-    content_count = 0
-    positions: list[int] = []
-    for match in token_pattern.finditer(text):
-        if match.group(1) is None:
-            content_count += 1
-        else:
-            declared_position = int(match.group(1))
-            positions.append(declared_position)
-            if declared_position != content_count:
-                positions.append(-content_count)
-    return content_count, positions
 
 
 def require_target_loaders(path: Path, text: str, errors: list[str]) -> None:
@@ -62,17 +30,6 @@ def main() -> int:
     errors: list[str] = []
     page_table: list[dict[str, object]] = []
 
-    boundary_expectations = {
-        1: [], 5: [], 6: [5], 10: [5], 11: [5, 10], 15: [5, 10],
-        16: [4, 8, 12], 17: [4, 9, 13], 18: [5, 9, 14],
-        21: [5, 11, 16], 25: [6, 13, 19], 27: [7, 14, 20],
-        35: [9, 18, 26], 40: [10, 20, 30],
-    }
-    for question_count, expected in boundary_expectations.items():
-        actual = video_positions(question_count)
-        if actual != expected:
-            errors.append(f"video boundary N={question_count}: expected {expected}, found {actual}")
-
     target_paths: set[Path] = set()
 
     video_paths = sorted(path for path in (ROOT / "archive").glob("*.html") if path.name != "index.html")
@@ -82,22 +39,20 @@ def main() -> int:
         text = path.read_text(encoding="utf-8")
         target_paths.add(path.resolve())
         require_target_loaders(path, text, errors)
-        count, actual_positions = count_tokens_in_order(
-            text,
-            r'<article class="video-question-card"',
-            "data-ad-after-question",
+        count = text.count('<article class="video-question-card"')
+        ad_count = text.count('data-manual-ad=')
+        end_slot = re.search(
+            r'</article>\s*</section>\s*<div [^>]*data-manual-ad="article" '
+            r'data-ad-placement="video-end" hidden></div>\s*</div>\s*</main>', text
         )
-        expected_positions = video_positions(count)
-        if actual_positions != expected_positions:
-            errors.append(f"archive/{path.name}: expected ads after {expected_positions}, found {actual_positions}")
-        if expected_positions and expected_positions[-1] >= count:
-            errors.append(f"archive/{path.name}: an ad would appear after the final question")
+        if ad_count != 1 or not end_slot:
+            errors.append(f"archive/{path.name}: expected one ad inside the video article after the last question")
         page_table.append({
             "path": f"archive/{path.name}",
             "format": "in-article",
             "content_count": count,
-            "ad_count": len(actual_positions),
-            "positions_after": actual_positions,
+            "ad_count": ad_count,
+            "positions_after": [count] if end_slot else [],
         })
 
     for relative in lecture_page_paths(sections_only=True):
@@ -105,14 +60,11 @@ def main() -> int:
         text = path.read_text(encoding="utf-8")
         target_paths.add(path.resolve())
         require_target_loaders(path, text, errors)
-        expected = (
-            '<!-- lecture-body:end -->',
-            'data-manual-ad="article" data-ad-placement="lecture-section-end"',
-            '</section>',
-        )
-        tail = text.partition(expected[0])[2]
-        if text.count('data-manual-ad=') != 1 or expected[1] not in tail.partition(expected[2])[0]:
-            errors.append(f"{relative}: expected one article wrapper at the end of the lecture section")
+        if text.count('data-manual-ad=') != 1 or not re.search(
+            r'<!-- lecture-body:end -->\s*<div [^>]*data-manual-ad="article" '
+            r'data-ad-placement="lecture-section-end" hidden></div>\s*</section>', text
+        ):
+            errors.append(f"{relative}: expected one ad at the end of the lecture section")
         page_table.append({
             "path": relative,
             "format": "in-article",
@@ -126,21 +78,12 @@ def main() -> int:
         text = path.read_text(encoding="utf-8")
         target_paths.add(path.resolve())
         require_target_loaders(path, text, errors)
-        ad_count = text.count('data-manual-ad="article"')
-        if ad_count != 1:
-            errors.append(f"{path.relative_to(ROOT).as_posix()}: expected exactly one article wrapper")
-        try:
-            quiz_end = text.index("</section>", text.index('class="term-practice-section"'))
-            ad_position = text.index('data-manual-ad="article"')
-            footer_position = text.index("<footer")
-            if not quiz_end < ad_position < footer_position:
-                errors.append(
-                    f"{path.relative_to(ROOT).as_posix()}: article wrapper must be after the term quiz and before the footer"
-                )
-        except ValueError:
-            errors.append(
-                f"{path.relative_to(ROOT).as_posix()}: required term quiz/ad/footer placement markers are missing"
-            )
+        ad_count = text.count('data-manual-ad=')
+        quiz = text.partition('class="term-practice-section"')[2]
+        if ad_count != 1 or not re.search(
+            r'</section>\s*<div [^>]*data-manual-ad="article" hidden></div>\s*</div>', quiz
+        ):
+            errors.append(f"{path.relative_to(ROOT)}: expected one ad inside the term article after the quiz")
         page_table.append({
             "path": path.relative_to(ROOT).as_posix(),
             "format": "in-article",
@@ -311,7 +254,6 @@ def main() -> int:
         "publisher_id": "ca-pub-6257644709224446",
         "slot_configuration": slot_configuration,
         "target_pages": len(page_table),
-        "boundary_tests": boundary_expectations,
         "pages": page_table,
         "errors": errors,
     }

@@ -112,7 +112,7 @@ def head(title: str, description: str, canonical_path: str, *, ads: bool = False
     ad_scripts = f"\n{ADSENSE_SCRIPT}\n{MANUAL_ADS_SCRIPT}" if ads else ""
     video_embed_script = (
         '\n    <script src="../assets/video-embeds.js?v=2026121102" defer></script>'
-        '\n    <script type="module" src="../assets/video-reader.js?v=2026121102"></script>'
+        '\n    <script type="module" src="../assets/video-reader.js?v=2026121103"></script>'
         if video_script
         else ""
     )
@@ -142,7 +142,7 @@ def head(title: str, description: str, canonical_path: str, *, ads: bool = False
     <meta name="twitter:image:alt" content="{OG_IMAGE_ALT}" />
     <link rel="canonical" href="{e(canonical)}" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../assets/site.css?v=2026121102" />{ad_scripts}{video_embed_script}
+    <link rel="stylesheet" href="../assets/site.css?v=2026121103" />{ad_scripts}{video_embed_script}
   </head>"""
 
 
@@ -311,43 +311,19 @@ def question_card(question: dict[str, object], section_id: str, meta: str) -> st
         </article>'''
 
 
-def round_positive_fraction(numerator: int, denominator: int) -> int:
-    """Match JavaScript Math.round for the positive fractions used by the placement rule."""
-    return (2 * numerator + denominator) // (2 * denominator)
-
-
-def video_ad_positions(question_count: int) -> list[int]:
-    if question_count <= 5:
-        return []
-    if question_count <= 10:
-        return [5]
-    if question_count <= 15:
-        return [5, 10]
-    positions = [
-        round_positive_fraction(question_count, 4),
-        round_positive_fraction(question_count, 2),
-        round_positive_fraction(3 * question_count, 4),
-    ]
-    return sorted({position for position in positions if 0 < position < question_count})
-
-
-def manual_article_ad(after_question: int) -> str:
-    return (
-        '        <div class="manual-ad-slot manual-ad-slot--article" '
-        f'data-manual-ad="article" data-ad-after-question="{after_question}" hidden></div>'
-    )
+VIDEO_END_AD = (
+    '<div class="manual-ad-slot manual-ad-slot--article" '
+    'data-manual-ad="article" data-ad-placement="video-end" hidden></div>'
+)
 
 
 def render_video_cards(questions: list[dict[str, object]], section_id: str, meta_builder, headings=None) -> str:
-    ad_positions = set(video_ad_positions(len(questions)))
     parts: list[str] = []
     for index, question in enumerate(questions, start=1):
         heading = (headings or {}).get(str(question["number"]))
         if heading:
             parts.append(f'        <h2 class="video-topic-heading">{e(heading)}</h2>')
         parts.append(question_card(question, section_id, meta_builder(index, question)))
-        if index in ad_positions:
-            parts.append(manual_article_ad(index))
     return "\n".join(parts)
 
 
@@ -355,45 +331,18 @@ def page_href(identifier: str) -> str:
     return f"{identifier}.html"
 
 
-def theme_groups(items, current=None):
-    groups = []
-    for label in dict.fromkeys(item["group"] for item in items):
-        members = [item for item in items if item["group"] == label]
-        links = []
-        for item in members:
-            active = ' aria-current="page"' if item["id"] == current else ""
-            links.append(f'<a href="{page_href(item["id"])}" data-video-nav="{e(item["id"])}"{active}>{e(item["label"])}</a>')
-        expanded = " open" if any(item["id"] == current for item in members) else ""
-        groups.append(f'<details class="video-theme-group"{expanded}><summary>{e(label)}</summary><div class="video-genre-links">{"".join(links)}</div></details>')
-    return "".join(groups)
-
-
-def genre_nav(genre: dict[str, object], genres: list[dict[str, object]], position: str) -> str:
-    same_field = [item for item in genres if item["field_id"] == genre["field_id"]]
-    same_field_links = theme_groups(same_field, genre["id"])
-    heading_id = f"genre-navigation-{position}-heading"
-    heading_label = "テーマ" if position == "top" else "分野"
+def video_heading(label: str, field_id: str, field_label: str, *, course: bool = False) -> str:
     course_link = ""
-    if genre["field_id"] == "programming" and position == "top":
-        course_link = '<p class="video-genre-course-link"><a href="programming-shortest-course.html" data-video-nav="programming-shortest-course">最短学習</a></p>'
-    static_only = " data-video-static-only" if position == "bottom" else ""
-    return f'''<section class="video-genre-navigation" aria-labelledby="{heading_id}"{static_only}>
-        <h2 id="{heading_id}">{heading_label}</h2>
-        {same_field_links}
-        {course_link}
-        <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
-      </section>'''
-
-
-def course_nav(genres: list[dict[str, object]]) -> str:
-    programming_genres = [genre for genre in genres if genre["field_id"] == "programming"]
-    genre_links = theme_groups(programming_genres)
-    return f'''<section class="video-genre-navigation" aria-labelledby="course-navigation-heading">
-        <h2 id="course-navigation-heading">テーマ</h2>
-        {genre_links}
-        <p class="video-genre-course-link"><a href="programming-shortest-course.html" data-video-nav="programming-shortest-course" aria-current="page">最短学習</a></p>
-        <p class="video-genre-back-link"><a href="./">一覧へ</a></p>
-      </section>'''
+    if field_id == "programming" and not course:
+        course_link = '<a class="video-genre-course-link" href="programming-shortest-course.html" data-video-nav="programming-shortest-course">最短学習</a>'
+    return f'''<header class="video-heading">
+          <h1>{e(label)}</h1>
+          <div class="video-heading-links">
+            <a class="video-genre-back-link" href="./">解説動画一覧</a>
+            <a href="./#{e(field_id)}">{e(field_label)}</a>
+            {course_link}
+          </div>
+        </header>'''
 
 
 def archive_index(fields: list[dict[str, object]], course: dict[str, object]) -> str:
@@ -449,7 +398,7 @@ def archive_index(fields: list[dict[str, object]], course: dict[str, object]) ->
 {footer()}'''
 
 
-def genre_page(genre: dict[str, object], genres: list[dict[str, object]]) -> str:
+def genre_page(genre: dict[str, object]) -> str:
     questions = list(genre["questions"])
     path = f"archive/{genre['id']}.html"
     title = f"{genre['label']}｜解説動画｜情報Ⅰ Study Atlas"
@@ -457,7 +406,7 @@ def genre_page(genre: dict[str, object], genres: list[dict[str, object]]) -> str
     cards = render_video_cards(
         questions,
         str(genre["id"]),
-        lambda index, question: f"{genre['field_label']} · {genre['label']} · {index}/{len(questions)} · Q{question['number']}",
+        lambda index, question: f"Q{question['number']} · {index}/{len(questions)}",
         genre.get("headings"),
     )
     schema = structured_data({
@@ -480,18 +429,16 @@ def genre_page(genre: dict[str, object], genres: list[dict[str, object]]) -> str
     <main id="main-content" class="subpage archive-page">
       {breadcrumb([("学習トップ", "../"), ("解説動画", "./"), (str(genre["field_label"]), f"./#{genre['field_id']}"), (str(genre["label"]), None)])}
       <div data-video-article="{e(genre['id'])}">
-        <h1 class="visually-hidden">{e(genre['label'])}</h1>
-        {genre_nav(genre, genres, "top")}
+        {video_heading(genre['label'], genre['field_id'], genre['field_label'])}
         <section class="video-question-list" aria-label="{e(genre['label'])}の問題">{cards}</section>
+        {VIDEO_END_AD}
       </div>
-      {genre_nav(genre, genres, "bottom")}
-      <aside class="content-note archive-policy" data-video-static-only><h2>学び方</h2><p>まず問題を自分で考え、「答えと解説を見る」を開いて文章の解説と解説動画で確認しましょう。</p></aside>
     </main>
     {schema}
 {footer()}'''
 
 
-def course_page(course: dict[str, object], genres: list[dict[str, object]]) -> str:
+def course_page(course: dict[str, object]) -> str:
     questions = list(course["questions"])
     path = f"archive/{course['id']}.html"
     title = f"{course['label']}｜解説動画｜情報Ⅰ Study Atlas"
@@ -518,11 +465,10 @@ def course_page(course: dict[str, object], genres: list[dict[str, object]]) -> s
     <main id="main-content" class="subpage archive-page">
       {breadcrumb([("学習トップ", "../"), ("解説動画", "./"), ("プログラミング", "./#programming"), (str(course["label"]), None)])}
       <div data-video-article="{e(course['id'])}">
-        <h1 class="visually-hidden">{e(course['label'])}</h1>
-        {course_nav(genres)}
+        {video_heading(course['label'], "programming", "プログラミング", course=True)}
         <section class="video-question-list" aria-label="{e(course['label'])}の問題">{cards}</section>
+        {VIDEO_END_AD}
       </div>
-      <aside class="content-note archive-policy" data-video-static-only><h2>コースについて</h2><p>このページは通常のジャンル別一覧とは別に、プログラミングを指定順で進めるための27問を掲載しています。</p></aside>
     </main>
     {schema}
 {footer()}'''
@@ -595,10 +541,10 @@ def main() -> int:
     generated_pages = ["archive/index.html"]
     for genre in genres:
         path = f"archive/{genre['id']}.html"
-        (ROOT / path).write_text(clean_html(genre_page(genre, genres)), encoding="utf-8")
+        (ROOT / path).write_text(clean_html(genre_page(genre)), encoding="utf-8")
         generated_pages.append(path)
     course_path = f"archive/{course['id']}.html"
-    (ROOT / course_path).write_text(clean_html(course_page(course, genres)), encoding="utf-8")
+    (ROOT / course_path).write_text(clean_html(course_page(course)), encoding="utf-8")
     generated_pages.append(course_path)
     field_counts = {str(field["id"]): sum(len(genre["questions"]) for genre in field["genres"]) for field in fields}
     genre_counts = {str(genre["id"]): len(genre["questions"]) for genre in genres}

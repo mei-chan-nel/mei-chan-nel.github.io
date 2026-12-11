@@ -32,6 +32,7 @@ class TermGenerationTest(unittest.TestCase):
         self.assertEqual(first, generator.enhance_term_page(first))
         self.assertEqual(first.count('data-term-page-state'), 1)
         self.assertEqual(first.count('<div data-term-article>'), 1)
+        self.assertIn('advert-secret</div>\n      </div>', first)
         self.assertEqual(first.count('assets/term-state.js'), 1)
         self.assertEqual(first.count('assets/term-reader.js'), 1)
         self.assertIn('data-term-favorite', first)

@@ -286,6 +286,11 @@ test("term guides still append forward with their own active URL and controls", 
     const next = page.locator(".term-following-article").first();
     await next.waitFor();
     await next.locator("[data-term-read-status]").waitFor();
+    assert.equal(await page.locator("main.term-page > [data-manual-ad]").count(), 0);
+    for (const article of await page.locator("[data-term-article]").all()) {
+      assert.equal(await article.locator("[data-manual-ad]").count(), 1);
+      assert.equal(await article.locator(':scope > [data-manual-ad]:last-child').getAttribute("data-ad-initialized"), "true");
+    }
     const tag = await next.locator("[data-term-page-state]").getAttribute("data-term-page-state");
     const target = await page.evaluate(tag => window.StudyAtlasTermGuides[tag].url, tag);
     await next.evaluate(el => scrollTo(0, scrollY + el.getBoundingClientRect().top - 100));
@@ -1384,6 +1389,9 @@ test("term and lecture branches start at the selected video question and retain 
       await video.click();
       await page.waitForURL(href);
       const article = page.locator('[data-reader-article="video"]').first();
+      assert.ok(await article.locator(".video-heading h1").isVisible());
+      assert.equal(await article.locator("[data-manual-ad]").count(), 1);
+      assert.equal(await article.locator('.video-question-list + [data-manual-ad]:last-child').getAttribute("data-ad-initialized"), "true");
       const first = article.locator(".video-question-card:visible").first();
       assert.ok((await first.getAttribute("id")).endsWith(target.split("#")[1]));
       assert.ok((await first.boundingBox()).y < 240);

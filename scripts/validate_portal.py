@@ -271,6 +271,14 @@ def main() -> int:
     trace_link_count = 0
     flowchart_link_count = 0
 
+    def validate_video_heading(text: str, page_id: str, label: str, field_id: str) -> None:
+        header = text.partition('<header class="video-heading">')[2].partition('</header>')[0]
+        if (f'<h1>{label}</h1>' not in unescape(header)
+                or 'class="video-genre-back-link" href="./"' not in header
+                or f'href="./#{field_id}"' not in header
+                or 'video-genre-navigation' in text):
+            errors.append(f"archive/{page_id}.html: expected a simple title and links to the video index and field")
+
     def validate_trace_links(text: str, page_id: str) -> None:
         nonlocal trace_link_count, flowchart_link_count
         if f'data-video-article="{page_id}"' not in text:
@@ -320,12 +328,7 @@ def main() -> int:
         if len(html_ids) != len(set(html_ids)):
             errors.append(f"archive/{genre['id']}.html: duplicate HTML IDs remain")
         rendered_normal.extend(ids)
-        if "video-genre-back-link" not in text:
-            errors.append(f"archive/{genre['id']}.html: the standalone 一覧へ link is missing")
-        top_heading = '<h2 id="genre-navigation-top-heading">テーマ</h2>'
-        bottom_heading = '<h2 id="genre-navigation-bottom-heading">分野</h2>'
-        if top_heading not in text or bottom_heading not in text:
-            errors.append(f"archive/{genre['id']}.html: theme/field navigation headings are incorrect")
+        validate_video_heading(text, genre["id"], genre["label"], genre_field_ids[genre["id"]])
         has_course_link = 'class="video-genre-course-link"' in text
         if genre_field_ids.get(genre.get("id")) == "programming" and not has_course_link:
             errors.append(f"archive/{genre['id']}.html: programming shortest-course link is missing")
@@ -349,7 +352,9 @@ def main() -> int:
     course_html_ids = re.findall(r'(?:^|\s)id="([^"]+)"', course_text)
     if len(course_html_ids) != len(set(course_html_ids)):
         errors.append("programming-shortest-course.html: duplicate HTML IDs remain")
-    if "video-genre-back-link" not in course_text or '<h2 id="course-navigation-heading">テーマ</h2>' not in course_text or 'class="video-genre-course-link"' not in course_text or any(marker in course_text for marker in ("video-question-jump", "問題番号", "一覧へ戻る", "page-direction", "前後のジャンル", "archive-field-hero")):
+    if courses:
+        validate_video_heading(course_text, "programming-shortest-course", courses[0]["label"], "programming")
+    if 'class="video-genre-course-link"' in course_text or any(marker in course_text for marker in ("video-question-jump", "問題番号", "一覧へ戻る", "page-direction", "前後のジャンル", "archive-field-hero")):
         errors.append("programming-shortest-course.html: obsolete video navigation or hero markup remains")
 
     report_path = ROOT / "docs" / "video-library-build.json"
@@ -602,8 +607,8 @@ def main() -> int:
     for marker in (".home-action-grid", ".home-action-heading", ".home-misc-grid"):
         if marker not in home_css:
             errors.append(f"home.css: required homepage layout style is missing: {marker}")
-    if ".video-genre-back-link" not in site_css:
-        errors.append("site.css: video genre back link style is missing")
+    if ".video-heading h1" not in site_css or ".video-heading-links a" not in site_css:
+        errors.append("site.css: video heading style is missing")
     for marker in (".archive-genre-section", ".archive-genre-links", ".archive-genre-link", ".page-numbers", ".page-ellipsis", ".pagination-top", ".field-grid", ".field-card", ".topic-list", ".key-advice"):
         if marker in site_css:
             errors.append(f"site.css: obsolete reorganized-page style remains: {marker}")
