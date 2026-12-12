@@ -1,5 +1,5 @@
 import "./term-state.js?v=2026120204";
-import { startAtlasReading } from "./atlas-reader.js?v=2026121202";
+import { startAtlasReading } from "./atlas-reader.js?v=2026121203";
 
 const element = document.querySelector("[data-video-article]");
 if (element) {

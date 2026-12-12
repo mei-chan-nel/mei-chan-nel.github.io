@@ -538,7 +538,7 @@ for (const width of [390, 1280]) {
         const choices = edge.querySelector(".atlas-reader-choices");
         return edge.querySelector("[data-reader-selected]").getBoundingClientRect().top < choices.getBoundingClientRect().top - 2;
       });
-      await placeStage(190);
+      await placeStage(300);
       const next = page.locator(unit("digital-signed-float-text"));
       await page.waitForFunction(() => {
         const article = document.querySelector('[data-lecture-unit="digital-signed-float-text"]');
@@ -554,10 +554,10 @@ for (const width of [390, 1280]) {
       }, null, { timeout: 4000 });
       await assertAligned();
       const opening = await next.boundingBox();
-      await placeStage(115);
-      await page.waitForFunction(({ y }) => {
+      await placeStage(205);
+      await page.waitForFunction(({ width, y }) => {
         const next = document.querySelector('[data-lecture-unit="digital-signed-float-text"]').getBoundingClientRect();
-        return next.top < y;
+        return next.width > width + 20 && next.top < y;
       }, opening);
       await assertAligned();
       assert.equal(await page.locator("iframe[data-reader-lab-frame]").count(), 0);
@@ -566,7 +566,7 @@ for (const width of [390, 1280]) {
       await boundary.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().bottom + 40, behavior: "instant" }));
       await page.waitForURL(base + lesson("digital-signed-float-text"));
       // Return directly to the same intermediate frame, then choose another route.
-      await placeStage(190);
+      await placeStage(300);
       await assertAligned();
       const closing = await next.boundingBox();
       for (const axis of ["x", "y", "width"]) {
@@ -708,7 +708,7 @@ test("a delayed branch keeps its cards, lift and boundary height through the han
     const boundary = page.locator("[data-reader-article]").first().locator("xpath=following-sibling::nav[1]");
     const lecture = boundary.locator('[data-reader-kind="lecture"]');
     await lecture.waitFor();
-    await boundary.evaluate(n => scrollBy(0, n.getBoundingClientRect().top - 250));
+    await boundary.evaluate(n => scrollBy(0, n.getBoundingClientRect().top - 360));
     await page.waitForFunction(() => document.querySelector("[data-reader-moving]"));
     const before = await lecture.evaluate(link => {
       const edge = link.closest("nav");
@@ -774,7 +774,7 @@ for (const width of [390, 1280]) {
         assert.equal(boxes.length, 5);
         const nonDefaults = boxes.filter((box) => !box.isDefault);
         assert.ok(nonDefaults.every((box) => box.width > 150 && Math.abs(box.width - nonDefaults[0].width) < 1));
-        assert.ok(boxes.find((box) => box.isDefault).width > nonDefaults[0].width * 1.5);
+        assert.ok(boxes.find((box) => box.isDefault).width > nonDefaults[0].width * 1.4);
         const firstRow = boxes.filter((box) => box.top < Math.min(...boxes.map(b => b.top)) + 45);
         assert.equal(firstRow.length, 1);
         assert.ok(firstRow.some((box) => box.isDefault));

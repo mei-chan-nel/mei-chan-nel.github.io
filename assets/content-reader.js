@@ -1,4 +1,4 @@
-import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026121202";
+import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026121203";
 import { createReadingRoute } from "./reading-route.js?v=2026121104";
 
 const LOAD_AHEAD_PX = 450;
@@ -329,10 +329,7 @@ export function startContentReader({
     const edge = point.down;
     const { options, primary } = point.plan;
     edge.nav.toggleAttribute("data-reader-awaiting", staged?.point === point || switching?.point === point);
-    edge.render(options, primary, (candidate) => handleChoice(point, candidate), {
-      returnToOrigin: Boolean(point.returnToOrigin),
-      branched: Boolean(point.origin),
-    });
+    edge.render(options, primary, (candidate) => handleChoice(point, candidate));
     edge.select(staged?.point === point ? staged.candidate : switching?.point === point ? switching.candidate : (point.next?.candidate ?? primary));
   }
 

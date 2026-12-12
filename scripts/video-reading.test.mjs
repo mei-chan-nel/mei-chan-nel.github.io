@@ -392,7 +392,7 @@ async function withDocument(doc, fn) {
   }
 }
 
-test("createSheetEdge places primary first, renders header/divider, and updates selection hints", async () => {
+test("createSheetEdge places primary first, renders clean cards without extra copy, and updates selection", async () => {
   const { createSheetEdge } = await import("../assets/reader-sheets.js");
   await withDocument(createFakeDom(), async () => {
     const load = () => ({ source: new Promise(() => {}) });
@@ -406,58 +406,56 @@ test("createSheetEdge places primary first, renders header/divider, and updates 
     const app = { kind: "app", key: "q1", count: 5, label: "基数変換", url: "https://mei-chan-nel.com/info1-quiz-app/app/?challenge=q1" };
 
     const chosen = [];
-    edge.render([term, video, primary, lab, app], primary, (opt) => chosen.push(opt), { branched: false, returnToOrigin: false });
+    edge.render([term, video, primary, lab, app], primary, (opt) => chosen.push(opt));
 
     assert.equal(edge.nav.hidden, false);
     assert.equal(edge.nav.dataset.readerCount, "5");
-    assert.equal(edge.nav.querySelector(".atlas-reader-header").hidden, false);
-    assert.equal(edge.nav.querySelector(".atlas-reader-heading-text").textContent, "このままスクロールで次へ");
-    assert.equal(edge.nav.querySelector(".atlas-reader-guide").textContent, "下の教材を押して切替・もう一度かスクロールで開く");
+    assert.equal(edge.nav.querySelector(".atlas-reader-header"), null);
+    assert.equal(edge.nav.querySelector(".atlas-reader-branch-divider"), null);
     assert.equal(edge.nav.hasAttribute("data-reader-switched"), false);
 
-    // Primary card appears first, followed by the branch divider and remaining options in ORDER.
+    // Primary card appears first, followed by remaining options in ORDER, with only card anchors inside sheets.
+    assert.equal(edge.sheets.children.length, 5);
     assert.equal(edge.sheets.children[0].dataset.readerKind, "lecture");
     assert.equal(edge.sheets.children[0].hasAttribute("data-reader-default"), true);
-    assert.equal(edge.sheets.children[1].className, "atlas-reader-branch-divider");
-    assert.equal(edge.sheets.children[1].querySelector("span").textContent, "関連教材・演習に切り替える");
     assert.deepEqual(
       edge.sheets.querySelectorAll("a[data-reader-candidate]").map((a) => a.dataset.readerKind),
       ["lecture", "term", "video", "lab", "app"],
     );
-    assert.equal(edge.sheets.children[0].querySelector(".atlas-reader-role").textContent, "通常のつづき");
-    assert.equal(edge.sheets.children[0].querySelector(".atlas-reader-action-wide").textContent, "押すかスクロールで開く ↓");
+    assert.equal(edge.nav.querySelector(".atlas-reader-role"), null);
+    assert.equal(edge.nav.querySelector(".atlas-reader-selected-pill"), null);
+    assert.equal(edge.nav.querySelector(".atlas-reader-card-action"), null);
 
-    // Selecting a branch card updates the stage header, switched state, and action hints.
+    // Category icon, kind name, and detail badges render on the card choices.
+    for (const card of edge.sheets.children) {
+      assert.ok(card.querySelector(".atlas-reader-kind-icon"));
+      assert.ok(card.querySelector(".atlas-reader-kind-name")?.textContent);
+    }
+    const cards = edge.sheets.querySelectorAll("a[data-reader-candidate]");
+    assert.equal(cards[2].querySelector(".atlas-reader-choice-detail").textContent, "Q73");
+    assert.equal(cards[4].querySelector(".atlas-reader-choice-detail").textContent, "5問");
+
+    // Selecting a branch card updates [data-reader-selected] and aria-description consistently.
     edge.select(app);
-    assert.equal(edge.nav.hasAttribute("data-reader-switched"), true);
-    assert.equal(edge.nav.querySelector(".atlas-reader-heading-text").textContent, "選択中：学習アプリ「基数変換」");
-    assert.equal(edge.nav.querySelector(".atlas-reader-guide").textContent, "もう一度押すか、このままスクロールで開く");
-    assert.equal(edge.sheets.children[0].hasAttribute("data-reader-selected"), false);
-    const appLink = edge.sheets.querySelectorAll("a[data-reader-candidate]").at(-1);
-    assert.equal(appLink.hasAttribute("data-reader-selected"), true);
-    assert.equal(appLink.querySelector(".atlas-reader-action-wide").textContent, "✓ 選択中 · もう一度で開く ↓");
-    assert.equal(appLink.querySelector(".atlas-reader-action-compact").textContent, "✓ 選択中 · 押して開く");
-
-    // Re-selecting primary restores default header and clears switched state.
-    edge.select(primary);
     assert.equal(edge.nav.hasAttribute("data-reader-switched"), false);
-    assert.equal(edge.nav.querySelector(".atlas-reader-heading-text").textContent, "このままスクロールで次へ");
+    assert.equal(cards[0].hasAttribute("data-reader-selected"), false);
+    assert.equal(cards[0].getAttribute("aria-description"), "クリックで選択");
+    assert.equal(cards[4].hasAttribute("data-reader-selected"), true);
+    assert.ok(cards[4].getAttribute("aria-description")?.length > 0);
+    assert.notEqual(cards[4].getAttribute("aria-description"), "クリックで選択");
 
-    // Return-to-origin context and single-option edge omit divider and secondary guide.
-    edge.render([primary], primary, () => {}, { branched: true, returnToOrigin: true });
-    assert.equal(edge.nav.querySelector(".atlas-reader-branch-divider"), null);
-    assert.equal(edge.nav.querySelector(".atlas-reader-heading-text").textContent, "このままスクロールで元の教材へ戻る");
-    assert.equal(edge.nav.querySelector(".atlas-reader-guide").hidden, true);
-    assert.equal(edge.sheets.children[0].querySelector(".atlas-reader-role").textContent, "元の教材へ戻る");
-
-    // Branched (non-return) context shows もとの流れのつづき.
-    edge.render([primary, term], primary, () => {}, { branched: true, returnToOrigin: false });
-    assert.equal(edge.sheets.children[0].querySelector(".atlas-reader-role").textContent, "もとの流れのつづき");
-    assert.equal(edge.sheets.children[1].querySelector("span").textContent, "別の教材に切り替える");
+    // Re-selecting primary restores [data-reader-selected] and aria-description on the default card.
+    edge.select(primary);
+    assert.equal(cards[4].hasAttribute("data-reader-selected"), false);
+    assert.equal(cards[4].getAttribute("aria-description"), "クリックで選択");
+    assert.equal(cards[0].hasAttribute("data-reader-selected"), true);
+    assert.ok(cards[0].getAttribute("aria-description")?.length > 0);
+    assert.notEqual(cards[0].getAttribute("aria-description"), "クリックで選択");
 
     // Empty options hide nav cleanly.
     edge.render([], null, () => {});
     assert.equal(edge.nav.hidden, true);
   });
 });
+
 

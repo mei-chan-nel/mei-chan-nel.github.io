@@ -1,7 +1,7 @@
 import "./video-embeds.js?v=2026121102";
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026121005";
-import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121202";
+import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121203";
 import { createReadingSelection } from "./reading-selection.js?v=2026121201";
 import { createReaderCourse } from "./reader-course.js?v=2026121002";
 import { mountReaderFrame } from "./reader-lab.js?v=2026121201";
@@ -166,7 +166,7 @@ export async function startAtlasReading({
   const registry = window.StudyAtlasTermGuides;
   if (!stream || !registry) return false;
 
-  loadStyle("./atlas-reader.css?v=2026121202");
+  loadStyle("./atlas-reader.css?v=2026121203");
   const entryUrl = new URL(location.href);
   const [loadedFields, loadedVideoCurriculum, readerQuestions] = await Promise.all([
     fields ?? fetchReadingResource(new URL("../LectureNote/sections.json", import.meta.url), {
