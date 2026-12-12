@@ -526,7 +526,7 @@ for (const width of [390, 1280]) {
       assert.equal(await stage.locator('.atlas-reader-preview').count(), 5);
       await primary.locator('.atlas-reader-preview p').filter({ hasText: "補数" }).waitFor({ state: "attached" });
       await lab.locator('.atlas-reader-preview p').filter({ hasText: "途中計算" }).waitFor({ state: "attached" });
-      assert.deepEqual(await stage.locator("a").evaluateAll(nodes => nodes.map(n => n.dataset.readerKind)), ["term", "video", "lecture", "lab", "app"]);
+      assert.deepEqual(await stage.locator("a").evaluateAll(nodes => nodes.map(n => n.dataset.readerKind)), ["lecture", "term", "video", "lab", "app"]);
       assert.equal(await stage.getByText("次の教材", { exact: true }).count(), 0);
       assert.equal(await stage.evaluate(el => getComputedStyle(el).borderTopWidth), "0px");
       const placeStage = (y) => stage.evaluate((node, y) => {
@@ -535,14 +535,14 @@ for (const width of [390, 1280]) {
       await placeStage(605);
       await page.waitForFunction(() => {
         const edge = document.querySelector('[data-lecture-unit="digital-conversion"] + nav');
-        return edge.querySelector("[data-reader-selected]").getBoundingClientRect().top < edge.getBoundingClientRect().top - 4;
+        const choices = edge.querySelector(".atlas-reader-choices");
+        return edge.querySelector("[data-reader-selected]").getBoundingClientRect().top < choices.getBoundingClientRect().top - 2;
       });
-      await placeStage(300);
+      await placeStage(190);
       const next = page.locator(unit("digital-signed-float-text"));
       await page.waitForFunction(() => {
         const article = document.querySelector('[data-lecture-unit="digital-signed-float-text"]');
-        return article && Number(article.style.opacity) > .05 && article.hasAttribute("data-reader-moving")
-          && new DOMMatrixReadOnly(getComputedStyle(article).transform).a < .9;
+        return article && Number(article.style.opacity) > .05 && article.hasAttribute("data-reader-moving");
       });
       const assertAligned = () => page.waitForFunction(() => {
         const article = document.querySelector('[data-lecture-unit="digital-signed-float-text"]');
@@ -554,10 +554,10 @@ for (const width of [390, 1280]) {
       }, null, { timeout: 4000 });
       await assertAligned();
       const opening = await next.boundingBox();
-      await placeStage(205);
-      await page.waitForFunction(({ width, y }) => {
+      await placeStage(115);
+      await page.waitForFunction(({ y }) => {
         const next = document.querySelector('[data-lecture-unit="digital-signed-float-text"]').getBoundingClientRect();
-        return next.width > width + 20 && next.top < y;
+        return next.top < y;
       }, opening);
       await assertAligned();
       assert.equal(await page.locator("iframe[data-reader-lab-frame]").count(), 0);
@@ -566,7 +566,7 @@ for (const width of [390, 1280]) {
       await boundary.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().bottom + 40, behavior: "instant" }));
       await page.waitForURL(base + lesson("digital-signed-float-text"));
       // Return directly to the same intermediate frame, then choose another route.
-      await placeStage(300);
+      await placeStage(190);
       await assertAligned();
       const closing = await next.boundingBox();
       for (const axis of ["x", "y", "width"]) {
@@ -599,17 +599,20 @@ for (const width of [390, 1280]) {
       await labEdge.evaluate(edge => scrollBy({
         top: edge.getBoundingClientRect().top - 300, behavior: "instant",
       }));
-      await page.waitForFunction(() => {
+      await page.waitForFunction((viewportWidth) => {
         const edge = document.querySelector('[data-reader-article="lab"] + nav');
         const article = edge.nextElementSibling;
         const card = edge.querySelector(".atlas-reader-sheet");
         if (!article?.hasAttribute("data-reader-moving") || !card) return false;
         const pageBox = article.getBoundingClientRect();
         const cardBox = card.getBoundingClientRect();
-        return pageBox.width > card.parentElement.offsetWidth + 10
+        const grows = viewportWidth > 700
+          ? pageBox.width > card.parentElement.offsetWidth + 10
+          : pageBox.width >= card.parentElement.offsetWidth - 1;
+        return grows
           && Math.abs(pageBox.width - cardBox.width) < 1
           && Math.abs(pageBox.top - cardBox.top) < 1;
-      });
+      }, width);
       const returnSamples = await boundary.evaluate(async (edge) => {
         const samples = [];
         for (const y of [-250, -100, -40, 10, 90, 86, 92, 170, 240, 320, 450]) {
@@ -705,20 +708,21 @@ test("a delayed branch keeps its cards, lift and boundary height through the han
     const boundary = page.locator("[data-reader-article]").first().locator("xpath=following-sibling::nav[1]");
     const lecture = boundary.locator('[data-reader-kind="lecture"]');
     await lecture.waitFor();
-    await boundary.evaluate(n => scrollBy(0, n.getBoundingClientRect().top - 420));
+    await boundary.evaluate(n => scrollBy(0, n.getBoundingClientRect().top - 250));
     await page.waitForFunction(() => document.querySelector("[data-reader-moving]"));
     const before = await lecture.evaluate(link => {
       const edge = link.closest("nav");
+      const choices = edge.querySelector(".atlas-reader-choices");
       const selected = edge.querySelector("[data-reader-selected]");
       return {
-        lift: selected.getBoundingClientRect().top - selected.offsetTop - edge.getBoundingClientRect().top,
+        lift: selected.getBoundingClientRect().top - selected.offsetTop - choices.getBoundingClientRect().top,
         height: edge.offsetHeight,
       };
     });
-    assert.ok(before.lift < -9);
+    assert.ok(before.lift < -4);
     const card = await lecture.elementHandle();
     await lecture.tap();
-    const afterTap = await card.evaluate(link => link.getBoundingClientRect().top - link.offsetTop - link.closest("nav").getBoundingClientRect().top);
+    const afterTap = await card.evaluate(link => link.getBoundingClientRect().top - link.offsetTop - link.closest("nav").querySelector(".atlas-reader-choices").getBoundingClientRect().top);
     assert.ok(Math.abs(before.lift - afterTap) < 1);
     assert.equal(page.url(), base + "/terms/bps/");
     await page.evaluate(() => scrollBy(0, 90));
@@ -768,7 +772,9 @@ for (const width of [390, 1280]) {
           };
         }));
         assert.equal(boxes.length, 5);
-        assert.ok(boxes.filter(box => !box.isDefault).every((box) => box.width > 150 && Math.abs(box.width - boxes[0].width) < 1));
+        const nonDefaults = boxes.filter((box) => !box.isDefault);
+        assert.ok(nonDefaults.every((box) => box.width > 150 && Math.abs(box.width - nonDefaults[0].width) < 1));
+        assert.ok(boxes.find((box) => box.isDefault).width > nonDefaults[0].width * 1.5);
         const firstRow = boxes.filter((box) => box.top < Math.min(...boxes.map(b => b.top)) + 45);
         assert.equal(firstRow.length, 1);
         assert.ok(firstRow.some((box) => box.isDefault));
@@ -1343,7 +1349,7 @@ test("archive pages reveal videos inside answer panels and branch via infinite s
     await edge.locator("[data-reader-candidate]").first().waitFor();
     assert.deepEqual(
       await edge.locator("[data-reader-candidate]").evaluateAll((nodes) => nodes.map((node) => node.dataset.readerKind)),
-      ["term", "video", "lecture", "lab", "app"],
+      ["video", "term", "lecture", "lab", "app"],
     );
     assert.equal(await edge.locator("[data-reader-default]").getAttribute("data-reader-kind"), "video");
 

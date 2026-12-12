@@ -269,3 +269,195 @@ test("reader retries use other questions in the same topic before repeating avai
   assert.deepEqual(sampleReaderRetry(groups, last, new Set("a")), ["a"]);
   assert.deepEqual(sampleReaderRetry(groups, last, new Set()), []);
 });
+
+function createFakeDom() {
+  function matches(node, selector) {
+    if (selector === "a[data-reader-candidate]") {
+      return node.tagName === "A" && node.hasAttribute("data-reader-candidate");
+    }
+    if (selector === "[data-reader-selected]") {
+      return node.hasAttribute("data-reader-selected");
+    }
+    if (selector.startsWith(".")) {
+      return node.className.split(/\s+/).includes(selector.slice(1));
+    }
+    if (/^[a-z]+$/i.test(selector)) {
+      return node.tagName === selector.toUpperCase();
+    }
+    return false;
+  }
+
+  class FakeElement {
+    constructor(tagName) {
+      this.tagName = tagName.toUpperCase();
+      this.className = "";
+      this.textContent = "";
+      this.hidden = false;
+      this.href = "";
+      this.type = "";
+      this.children = [];
+      this._attrs = new Map();
+      this._listeners = new Map();
+      this.style = {
+        _props: new Map(),
+        setProperty: (k, v) => this.style._props.set(k, String(v)),
+        removeProperty: (k) => this.style._props.delete(k),
+      };
+      this.dataset = new Proxy({}, {
+        get: (_, key) => {
+          const attr = "data-" + String(key).replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
+          return this._attrs.get(attr);
+        },
+        set: (_, key, value) => {
+          const attr = "data-" + String(key).replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
+          this._attrs.set(attr, String(value));
+          return true;
+        },
+      });
+    }
+
+    get childElementCount() {
+      return this.children.length;
+    }
+
+    setAttribute(name, value) {
+      this._attrs.set(name, String(value));
+    }
+
+    getAttribute(name) {
+      return this._attrs.get(name) ?? null;
+    }
+
+    hasAttribute(name) {
+      return this._attrs.has(name);
+    }
+
+    removeAttribute(name) {
+      this._attrs.delete(name);
+    }
+
+    toggleAttribute(name, force) {
+      const next = force === undefined ? !this._attrs.has(name) : Boolean(force);
+      if (next) this._attrs.set(name, "");
+      else this._attrs.delete(name);
+      return next;
+    }
+
+    append(...nodes) {
+      for (const node of nodes) {
+        if (typeof node !== "string") this.children.push(node);
+      }
+    }
+
+    replaceChildren(...nodes) {
+      this.children = [];
+      this.append(...nodes);
+    }
+
+    addEventListener(type, fn) {
+      if (!this._listeners.has(type)) this._listeners.set(type, []);
+      this._listeners.get(type).push(fn);
+    }
+
+    querySelectorAll(selector) {
+      const result = [];
+      const walk = (node) => {
+        for (const child of node.children) {
+          if (matches(child, selector)) result.push(child);
+          walk(child);
+        }
+      };
+      walk(this);
+      return result;
+    }
+
+    querySelector(selector) {
+      return this.querySelectorAll(selector)[0] ?? null;
+    }
+  }
+
+  return {
+    createElement: (tag) => new FakeElement(tag),
+  };
+}
+
+async function withDocument(doc, fn) {
+  const previous = globalThis.document;
+  globalThis.document = doc;
+  try {
+    return await fn();
+  } finally {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  }
+}
+
+test("createSheetEdge places primary first, renders header/divider, and updates selection hints", async () => {
+  const { createSheetEdge } = await import("../assets/reader-sheets.js");
+  await withDocument(createFakeDom(), async () => {
+    const load = () => ({ source: new Promise(() => {}) });
+    const edge = createSheetEdge("down", load);
+    assert.equal(edge.nav.hidden, true);
+
+    const primary = { kind: "lecture", key: "l2", label: "負数・小数・文字", url: "https://mei-chan-nel.com/LectureNote/digital-signed-float-text.html" };
+    const term = { kind: "term", key: "16進数", label: "16進数", url: "https://mei-chan-nel.com/terms/hexadecimal/" };
+    const video = { kind: "video", key: "v1", question: 73, label: "整数の基数変換", url: "https://mei-chan-nel.com/archive/digital-data.html#q-73" };
+    const lab = { kind: "lab", key: "radix", label: "進数の変換", url: "https://mei-chan-nel.com/lab/radix-conversion/" };
+    const app = { kind: "app", key: "q1", count: 5, label: "基数変換", url: "https://mei-chan-nel.com/info1-quiz-app/app/?challenge=q1" };
+
+    const chosen = [];
+    edge.render([term, video, primary, lab, app], primary, (opt) => chosen.push(opt), { branched: false, returnToOrigin: false });
+
+    assert.equal(edge.nav.hidden, false);
+    assert.equal(edge.nav.dataset.readerCount, "5");
+    assert.equal(edge.nav.querySelector(".atlas-reader-header").hidden, false);
+    assert.equal(edge.nav.querySelector(".atlas-reader-heading-text").textContent, "このままスクロールで次へ");
+    assert.equal(edge.nav.querySelector(".atlas-reader-guide").textContent, "下の教材を押して切替・もう一度かスクロールで開く");
+    assert.equal(edge.nav.hasAttribute("data-reader-switched"), false);
+
+    // Primary card appears first, followed by the branch divider and remaining options in ORDER.
+    assert.equal(edge.sheets.children[0].dataset.readerKind, "lecture");
+    assert.equal(edge.sheets.children[0].hasAttribute("data-reader-default"), true);
+    assert.equal(edge.sheets.children[1].className, "atlas-reader-branch-divider");
+    assert.equal(edge.sheets.children[1].querySelector("span").textContent, "関連教材・演習に切り替える");
+    assert.deepEqual(
+      edge.sheets.querySelectorAll("a[data-reader-candidate]").map((a) => a.dataset.readerKind),
+      ["lecture", "term", "video", "lab", "app"],
+    );
+    assert.equal(edge.sheets.children[0].querySelector(".atlas-reader-role").textContent, "通常のつづき");
+    assert.equal(edge.sheets.children[0].querySelector(".atlas-reader-action-wide").textContent, "押すかスクロールで開く ↓");
+
+    // Selecting a branch card updates the stage header, switched state, and action hints.
+    edge.select(app);
+    assert.equal(edge.nav.hasAttribute("data-reader-switched"), true);
+    assert.equal(edge.nav.querySelector(".atlas-reader-heading-text").textContent, "選択中：学習アプリ「基数変換」");
+    assert.equal(edge.nav.querySelector(".atlas-reader-guide").textContent, "もう一度押すか、このままスクロールで開く");
+    assert.equal(edge.sheets.children[0].hasAttribute("data-reader-selected"), false);
+    const appLink = edge.sheets.querySelectorAll("a[data-reader-candidate]").at(-1);
+    assert.equal(appLink.hasAttribute("data-reader-selected"), true);
+    assert.equal(appLink.querySelector(".atlas-reader-action-wide").textContent, "✓ 選択中 · もう一度で開く ↓");
+    assert.equal(appLink.querySelector(".atlas-reader-action-compact").textContent, "✓ 選択中 · 押して開く");
+
+    // Re-selecting primary restores default header and clears switched state.
+    edge.select(primary);
+    assert.equal(edge.nav.hasAttribute("data-reader-switched"), false);
+    assert.equal(edge.nav.querySelector(".atlas-reader-heading-text").textContent, "このままスクロールで次へ");
+
+    // Return-to-origin context and single-option edge omit divider and secondary guide.
+    edge.render([primary], primary, () => {}, { branched: true, returnToOrigin: true });
+    assert.equal(edge.nav.querySelector(".atlas-reader-branch-divider"), null);
+    assert.equal(edge.nav.querySelector(".atlas-reader-heading-text").textContent, "このままスクロールで元の教材へ戻る");
+    assert.equal(edge.nav.querySelector(".atlas-reader-guide").hidden, true);
+    assert.equal(edge.sheets.children[0].querySelector(".atlas-reader-role").textContent, "元の教材へ戻る");
+
+    // Branched (non-return) context shows もとの流れのつづき.
+    edge.render([primary, term], primary, () => {}, { branched: true, returnToOrigin: false });
+    assert.equal(edge.sheets.children[0].querySelector(".atlas-reader-role").textContent, "もとの流れのつづき");
+    assert.equal(edge.sheets.children[1].querySelector("span").textContent, "別の教材に切り替える");
+
+    // Empty options hide nav cleanly.
+    edge.render([], null, () => {});
+    assert.equal(edge.nav.hidden, true);
+  });
+});
+
