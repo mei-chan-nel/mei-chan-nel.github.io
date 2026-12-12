@@ -294,9 +294,16 @@ async function restoreNavigation(state) {
     closeAnswer();
     $("#action-dialog").close();
     $("#figure-dialog").close();
+    if (!pauseActiveAttempt(attempt?.mode === "timed")) {
+      // popstate has already changed the URL. Restore the active entry before
+      // offering a retry, keeping the current DOM and the attempt lock.
+      navigationReplay = false;
+      setView("workspace");
+      offerSaveRetry(() => window.history.back());
+      return;
+    }
     frameObserver?.disconnect();
     secondaryObserver?.disconnect();
-    pauseActiveAttempt(attempt?.mode === "timed");
     releaseLock?.();
     releaseLock = null;
     attempt = null;
@@ -423,24 +430,39 @@ function notify(text) {
       $("#notice").textContent = "";
     }, 1600);
 }
-function persist() {
+let saveFailed = false;
+function persist(candidate = attempt) {
   try {
-    attempt.updatedAt = Date.now();
-    store.save(attempt);
+    candidate.updatedAt = Date.now();
+    store.save(candidate);
+    if (saveFailed) notify("このブラウザに保存しました");
+    saveFailed = false;
 
     return true;
   } catch {
+    saveFailed = true;
     notify("保存できません。ブラウザの保存容量や設定を確認してください。");
     return false;
   }
 }
+function offerSaveRetry(retry) {
+  ask("答案を保存できませんでした。空き容量や保存設定を確認してください。", [
+    ["保存を再試行", retry],
+    ["解答に戻る", () => {}],
+  ]);
+}
+
 function pauseActiveAttempt(reportPause = false, transfer = true) {
-  if (attempt?.status !== "active" || reviewing || readingMode) return false;
-  pause(attempt);
-  attempt.resumeSectionId = sectionId;
-  if (transfer) delete attempt.localOnlyPause;
-  else attempt.localOnlyPause = true;
-  if (persist() && transfer) checkpoint(attempt);
+  if (attempt?.status !== "active" || reviewing || readingMode) return true;
+  // Pause a copy: a failed write must not stop the timer or lock the answers.
+  const candidate = structuredClone(attempt);
+  pause(candidate);
+  candidate.resumeSectionId = sectionId;
+  if (transfer) delete candidate.localOnlyPause;
+  else candidate.localOnlyPause = true;
+  if (!persist(candidate)) return false;
+  attempt = candidate;
+  if (transfer) checkpoint(attempt);
   if (reportPause) trackExamAction("pause", exam, attempt, "ungraded");
   return true;
 }
@@ -613,10 +635,11 @@ async function lockAttempt(id) {
     ),
   );
 }
-function leave(destination = navigationContext.origin) {
+function leave(destination = navigationContext.origin, reportPause = attempt?.mode === "timed") {
   if (!["catalog", "history"].includes(destination))
     destination = navigationContext.origin;
-  pauseActiveAttempt(attempt?.mode === "timed");
+  if (!pauseActiveAttempt(reportPause))
+    return offerSaveRetry(() => leave(destination, reportPause));
   if (returnToParent(destination)) return;
   closeAnswer();
   frameObserver?.disconnect();
@@ -905,10 +928,8 @@ function renderWorkspace() {
     );
   if (!reading && !reviewing && attempt.result)
     $(".book-nav").append(
-      button("採点結果", () => {
-        if (attempt.status === "active" && !reviewing) {
-          pauseActiveAttempt();
-        }
+      button("採点結果", function showSavedResult() {
+        if (!pauseActiveAttempt()) return offerSaveRetry(showSavedResult);
         renderResults();
       }),
     );
@@ -1358,13 +1379,7 @@ function requestPause(toList) {
     return leave();
   }
   ask("中断のしかたを選ぶ", [
-    [
-      "採点せずに中断",
-      () => {
-        pauseActiveAttempt(true);
-        leave();
-      },
-    ],
+    ["採点せずに中断", () => leave(navigationContext.origin, true)],
     ["ここまでを採点して中断", () => doGrade("interim")],
   ]);
 }
@@ -1377,9 +1392,13 @@ function doGrade(kind = "final") {
   )
     return;
   if ($("#answer-dialog").open) $("#answer-dialog").close();
-  submit(exam, attempt);
-  attempt.gradingKind = kind === "interim" ? "interim" : "final";
-  if (persist()) checkpoint(attempt);
+  const graded = structuredClone(attempt);
+  submit(exam, graded);
+  graded.gradingKind = kind === "interim" ? "interim" : "final";
+  const saved = persist(graded);
+  if (!saved && kind === "interim") return offerSaveRetry(() => doGrade(kind));
+  attempt = graded;
+  if (saved) checkpoint(attempt);
   trackExamAction(
     "grade",
     exam,
@@ -1410,13 +1429,19 @@ function tick() {
   ) {
     attempt.elapsedMs = exam.durationSeconds * 1000;
     attempt.startedAt = null;
+    $("#action-dialog").close();
     doGrade("timeout");
-    notify("制限時間になったため採点しました。");
+    if (!saveFailed) notify("制限時間になったため採点しました。");
   }
 }
 setInterval(tick, 1000);
 // A restore aborted during unload must not rewrite the next document's URL.
-window.addEventListener("beforeunload", () => {
+window.addEventListener("beforeunload", (event) => {
+  if (saveFailed && attempt?.status === "active" && !persist()) {
+    event.preventDefault();
+    event.returnValue = "";
+    return;
+  }
   documentLeaving = true;
 });
 window.addEventListener("pageshow", (event) => {
@@ -1437,7 +1462,7 @@ window.navigation?.addEventListener("navigate", event => {
 window.addEventListener("pagehide", () => {
   documentLeaving = true;
   if (attempt?.mode === "timed") {
-    if (pauseActiveAttempt(true, traversingHistory)) {
+    if (attempt.status === "active" && pauseActiveAttempt(true, traversingHistory)) {
       releaseLock?.();
       releaseLock = null;
     }
