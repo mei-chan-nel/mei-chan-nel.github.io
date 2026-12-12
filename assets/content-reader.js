@@ -1,5 +1,5 @@
-import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026121102";
-import { createReadingRoute } from "./reading-route.js?v=2026121102";
+import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026121104";
+import { createReadingRoute } from "./reading-route.js?v=2026121104";
 
 const LOAD_AHEAD_PX = 450;
 const ACTIVE_MARGIN_PX = 20;
@@ -18,11 +18,11 @@ export async function fetchReadingResource(url, { format = "text", timeout = 100
 }
 
 export function startContentReader({
-  first, stream, defaultNext, related, previous, prepare, preloadStyles, onMount, onUnmount, onActive, onViewportChange, onDispose,
+  first, stream, defaultNext, related, practice, previous, prepare, preloadStyles, onMount, onUnmount, onActive, onViewportChange, onDispose,
 }) {
   const route = createReadingRoute({
     defaultNext: (point) => defaultNext(point, active.candidate),
-    related,
+    related, practice,
     previous,
   });
   const initial = route.node({
@@ -77,6 +77,10 @@ export function startContentReader({
   function load(candidate, retry = false, priority = "low") {
     const url = new URL(candidate.url);
     if (url.origin !== location.origin) return { source: Promise.reject(new Error("Expected a same-origin article")) };
+    // App previews use only the local index. Load the real document on selection.
+    if (candidate.kind === "app") {
+      return { source: Promise.resolve(null), take: () => prepare(null, candidate) };
+    }
     const key = url.pathname + url.search + url.hash;
     let pending = retry ? null : cache.get(key);
     if (!pending) {
@@ -275,14 +279,14 @@ export function startContentReader({
     autoScrollFrame = requestAnimationFrame(step);
   }
 
-  function handleChoice(point, candidate) {
+  function handleChoice(point, candidate, open = false) {
     if (!point.article || disposed) return;
     const selected = staged?.point === point
       ? staged.candidate
       : switching?.point === point
         ? switching.candidate
         : (point.next?.candidate ?? point.plan?.primary);
-    if (selected?.url !== candidate.url) {
+    if (!open && selected?.url !== candidate.url) {
       stopAutoScroll();
       if (staged?.point !== point || switching) cancelChoice();
       const reusable = point.next && !point.next.returnToOrigin ? point.next.candidate : null;
@@ -346,6 +350,12 @@ export function startContentReader({
     stageObserver?.observe?.(point.down.nav);
     element.after(point.down.nav);
     if (article.kind === "term") point.down.nav.classList.add("term-reading-status");
+    if (article.kind === "app") {
+      article.continuation = point.origin.plan.primary;
+      article.continueReading = () => {
+        if (article.continuation) handleChoice(point, article.continuation, true);
+      };
+    }
     onMount?.(article);
 
     const render = (plan) => {
@@ -579,7 +589,10 @@ export function startContentReader({
     const { point, y, candidate } = staged;
     const { top } = point.down.nav.getBoundingClientRect();
     if (window.scrollY <= y || top > innerHeight * .74) return;
-    const choice = { point, y, candidate, autoScroll: false };
+    // Before the first neighbor loads a fast swipe can hit the document end
+    // with the chosen app still below the reading line. Finish that transition.
+    const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+    const choice = { point, y, candidate, autoScroll: candidate.kind === "app" && !point.next && atEnd };
     switching = choice;
     staged = null;
     void extend(point, candidate, choice).then((mounted) => {

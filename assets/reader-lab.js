@@ -1,11 +1,19 @@
-// Each lab keeps its document so its styles, IDs and interactive state stay local.
+// Each lab or learning app keeps its document so its styles, IDs and interactive state stay local.
 // In the reading stream, the document fits its content and the outer page scrolls it.
-export function mountReaderLab({ element, label, url }, stream) {
+export function mountReaderFrame(article, stream) {
+  const { element, label, url, kind, continuation } = article;
+  const app = kind === "app";
   const frame = document.createElement("iframe");
-  frame.title = label;
+  frame.title = app ? "学習アプリ・" + label : label;
   frame.src = url;
   frame.allowFullscreen = true;
-  frame.dataset.readerLabFrame = "";
+  if (app) {
+    const labels = { term: "次の用語へ", lecture: "次の講義ノートへ", video: "次の解説動画へ" };
+    frame.dataset.readerAppFrame = labels[continuation?.kind] ?? "次の教材へ";
+    frame.addEventListener("atlas:continue", article.continueReading);
+  } else {
+    frame.dataset.readerLabFrame = "";
+  }
   element.setAttribute("aria-busy", "true");
 
   const events = new AbortController();
@@ -124,5 +132,6 @@ export function mountReaderLab({ element, label, url }, stream) {
     disconnectDocument?.();
     streamSize.disconnect();
     events.abort();
+    if (app) frame.removeEventListener("atlas:continue", article.continueReading);
   };
 }

@@ -28,7 +28,7 @@
 2. ページに固有のスタイルを、その後に読み込む。ホームは assets/home.css、用語は assets/term-page.css、Labは lab/lab.css と各教材CSS、実戦演習は mock-exams/app.css を使う。
 3. 講義本文は LectureNote/lecture-note.css を入口とし、同じトークンと外枠だけを読み込む。教材の図表・穴埋め・拡大表示・印刷は講義側が管理する。
 4. 学習アプリ・問題検索は隣接リポジトリの app/styles.css と assets/question-search.css が担当する。共通CSSの取得が遅れた場合にも読めるよう、主要な変数には既定色がある。
-5. 学習アプリと用語ページの確認テストでは、学習アプリ側の app/question-view.js と app/question-view.css で問題文、選択肢、採点結果と解説の表示を揃える。
+5. 連続表示でも学習アプリ本体を使い、学習アプリ側の app/question-view.js と app/question-view.css で問題文、選択肢、採点結果と解説の表示を揃える。
 
 幅767px以下のヘッダーは、学習アプリと共通のロゴ・サイト名・メニューで表示する。学習記録はアプリのメニューに置く。メニューの開閉状態は aria-expanded に反映する。ヘッダーは下へスクロールすると隠れ、上に戻ると現れる。メニューを開いている間とキーボード操作中は表示する。
 

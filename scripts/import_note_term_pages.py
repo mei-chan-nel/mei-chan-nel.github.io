@@ -405,94 +405,13 @@ def direct_text(element) -> str:
     return " ".join(element.text_content().split())
 
 
-def split_br_lines(element) -> list[str]:
-    lines: list[str] = []
-    fragments = [element.text or ""]
-    for child in element:
-        if child.tag == "br":
-            lines.append("".join(fragments).strip())
-            fragments = []
-        else:
-            fragments.append("".join(child.itertext()))
-        if child.tail:
-            fragments.append(child.tail)
-    lines.append("".join(fragments).strip())
-    return [line for line in lines if line]
-
-
-def extract_question(body):
-    children = body.xpath("./*")
-    confirm_index = next(
-        (i for i, element in enumerate(children) if element.tag == "h2" and "確認問題" in direct_text(element)),
-        None,
-    )
-    answer_index = next(
-        (i for i, element in enumerate(children) if element.tag == "h2" and "解答" in direct_text(element)),
-        None,
-    )
-    app_index = next(
-        (i for i, element in enumerate(children) if element.tag == "h2" and "アプリ" in direct_text(element)),
-        len(children),
-    )
-    if confirm_index is None or answer_index is None or answer_index <= confirm_index:
-        raise ValueError("note body does not contain the expected confirmation and answer sections")
-
-    question_elements = children[confirm_index + 1 : answer_index]
-    answer_elements = children[answer_index + 1 : app_index]
-    paragraphs = [element for element in question_elements if element.tag == "p"]
-    if len(paragraphs) < 3:
-        raise ValueError("note confirmation section is missing stem, choices, or source")
-    stem = direct_text(paragraphs[0])
-    choices = split_br_lines(paragraphs[1])
-    choices = [re.sub(r"^\d[．.]\s*", "", choice) for choice in choices]
-    source = re.sub(r"^出典：?", "", direct_text(paragraphs[2])).strip()
-
-    answer_paragraphs = [element for element in answer_elements if element.tag == "p"]
-    if len(answer_paragraphs) < 2:
-        raise ValueError("note answer section is missing answer or explanation")
-    answer_label = direct_text(answer_paragraphs[0])
-    answer_match = re.match(r"正解：?\s*(\d)[．.]\s*(.*)", answer_label)
-    if not answer_match:
-        raise ValueError(f"could not parse answer: {answer_label}")
-    answer_index_value = int(answer_match.group(1))
-    answer_text = f"{answer_match.group(1)}．{answer_match.group(2)}"
-    explanation = html.tostring(clean_element(answer_paragraphs[1]), encoding="unicode", method="html")
-    related = ""
-    for element in answer_paragraphs[2:]:
-        if direct_text(element).startswith("関連キーワード："):
-            related = direct_text(element)
-            break
-    return {
-        "stem": stem,
-        "choices": choices,
-        "source": source,
-        "answer_index": answer_index_value,
-        "answer_text": answer_text,
-        "explanation": explanation,
-        "related": related,
-    }
-
-
-def render_choices(choices: list[str]) -> str:
-    return "\n            ".join(
-        f'<li><span>{index}</span><p>{escape(choice)}</p></li>'
-        for index, choice in enumerate(choices)
-    )
-
-
-def render_page(article: dict, body, question: dict) -> str:
+def render_page(article: dict, body) -> str:
     term = escape(article["term"])
     tag = escape(article["tag"])
     slug = article["slug"]
     canonical = f"{SITE_ORIGIN}/terms/{slug}/"
     note_url = f"{NOTE_ORIGIN}{article['key']}"
-    related = (
-        f'\n              <p class="term-related-keywords">{escape(question["related"])}</p>'
-        if question["related"]
-        else ""
-    )
     body_html = serialize_explanation(body.xpath("./*")[: next(i for i, element in enumerate(body.xpath("./*")) if element.tag == "h2" and "確認問題" in direct_text(element))])
-    explanation = question["explanation"]
     return enhance_term_page(f'''<!doctype html>
 <html lang="ja">
   <head>
@@ -555,30 +474,6 @@ def render_page(article: dict, body, question: dict) -> str:
         </section>
       </div>
 
-      <section class="term-practice-section" aria-labelledby="term-example-heading">
-        <div class="term-section-heading">
-          <h2 id="term-example-heading">確認テスト</h2>
-        </div>
-
-        <article class="question-card term-quiz-card" data-term-quiz data-answer-index="{question['answer_index']}">
-          <h3>{escape(question["stem"])}</h3>
-          <ol class="choice-list">
-            {render_choices(question["choices"])}
-          </ol>
-          <details class="answer-panel">
-            <summary><span>解答・解説を確認</span><span class="detail-icon" aria-hidden="true"></span></summary>
-            <div class="answer-content">
-              <p class="correct-answer"><span>正解</span><strong>{escape(question["answer_text"])}</strong></p>
-              <div class="explanation">
-                <h3>解説</h3>
-                {explanation}
-              </div>
-              <dl class="term-question-source"><dt>出典</dt><dd>{escape(question["source"])}</dd></dl>{related}
-            </div>
-          </details>
-        </article>
-      </section>
-
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
 
       <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{term}とは","description":"{escape(article["description"])}","url":"{canonical}","inLanguage":"ja","isPartOf":{{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"{SITE_ORIGIN}/"}},"sameAs":"{note_url}"}}</script>
@@ -616,10 +511,9 @@ def main() -> int:
     TERMS_ROOT.mkdir(parents=True, exist_ok=True)
     for article in ARTICLES:
         body = fetch_body(article["key"])
-        question = extract_question(body)
         path = TERMS_ROOT / article["slug"] / "index.html"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(render_page(article, body, question), encoding="utf-8")
+        path.write_text(render_page(article, body), encoding="utf-8")
         print(f"Generated {path.relative_to(ROOT)} from {article['key']}")
     return 0
 

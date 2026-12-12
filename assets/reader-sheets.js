@@ -1,4 +1,4 @@
-const TYPES = { term: "用語解説", video: "解説動画", lecture: "講義ノート", lab: "ラボ" };
+const TYPES = { term: "用語解説", video: "解説動画", lecture: "講義ノート", lab: "ラボ", app: "学習アプリ" };
 const ORDER = Object.keys(TYPES);
 const clamp = (value) => Math.max(0, Math.min(1, value));
 const ease = (value) => value * value * (3 - 2 * value);
@@ -10,6 +10,7 @@ function plainText(node) {
 
 // Copy only text from the inert document. Previewing a lab never creates a frame or form.
 function readOpening(root, { kind, description, fieldLabel, count, question }) {
+  if (kind === "app") return { excerpt: "解答は学習記録に残ります。" };
   if (kind === "video") {
     const firstQuestion = plainText(root.querySelector(question ? "#q-" + question + " h2" : ".video-question-card h2"));
     const meta = [fieldLabel, count ? `全${count}問` : ""].filter(Boolean).join("・");
@@ -86,10 +87,12 @@ export function createSheetEdge(direction, load) {
       link.dataset.readerKind = option.kind;
       link.dataset.readerCandidate = "";
       link.toggleAttribute("data-reader-default", option === primary);
-      link.setAttribute("aria-label", `${TYPES[option.kind]}、${option.label}` + (option.question ? "、Q" + option.question : ""));
+      const detail = option.kind === "app" ? option.count + "問" : option.question ? "Q" + option.question : "";
+      const caption = [TYPES[option.kind], detail].filter(Boolean).join(" · ");
+      link.setAttribute("aria-label", caption + "、" + option.label);
       const type = document.createElement("span");
       type.className = "atlas-reader-choice-type";
-      type.textContent = TYPES[option.kind] + (option.question ? " · Q" + option.question : "");
+      type.textContent = caption;
       const title = document.createElement("strong");
       title.className = "atlas-reader-sheet-title";
       title.textContent = option.label;
@@ -166,10 +169,16 @@ export function createSheetMotion(reducedMotion) {
     if (reducedMotion.matches || !edge || bottom <= top) { reset(); return; }
     const approach = innerHeight - top;
     const release = .08;
-    const travel = Math.max(innerHeight * .52, (bottom - top + 64) / (1 - release));
+    // Leave room to see and tap all three rows before expanding the selected sheet.
+    const compact = edge.nav.dataset.readerCount === "5" && innerWidth <= 700;
+    const height = bottom - top;
+    const travel = compact
+      ? Math.max(120, Math.min(innerHeight * .52, innerHeight - height - 112))
+      : Math.max(innerHeight * .52, (height + 64) / (1 - release));
     const blend = element ? clamp((approach - innerHeight * .96 + travel) / travel) : 0;
     const progress = clamp((approach / innerHeight - .12) / .77);
-    const lift = -3 - progress * 35;
+    // A lifted lower card should not cover the row above on a phone.
+    const lift = -3 - progress * (compact ? 10 : 35);
     const link = edge.sheets.querySelector("[data-reader-selected]");
     const preview = link?.querySelector(".atlas-reader-sheet");
     if (moving !== element || surface !== preview) reset();

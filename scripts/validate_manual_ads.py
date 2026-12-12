@@ -79,11 +79,11 @@ def main() -> int:
         target_paths.add(path.resolve())
         require_target_loaders(path, text, errors)
         ad_count = text.count('data-manual-ad=')
-        quiz = text.partition('class="term-practice-section"')[2]
+        article = text.partition('id="term-explanation"')[2]
         if ad_count != 1 or not re.search(
-            r'</section>\s*<div [^>]*data-manual-ad="article" hidden></div>\s*</div>', quiz
+            r'</div>\s*<div [^>]*data-manual-ad="article" hidden></div>\s*</div>', article
         ):
-            errors.append(f"{path.relative_to(ROOT)}: expected one ad inside the term article after the quiz")
+            errors.append(f"{path.relative_to(ROOT)}: expected one ad inside the term article after the explanation")
         page_table.append({
             "path": path.relative_to(ROOT).as_posix(),
             "format": "in-article",

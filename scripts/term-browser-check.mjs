@@ -398,109 +398,86 @@ test('late recommendation loading does not override a search or an explicit view
   await context.close();
 });
 
-test('a term quiz ends after five distinct questions, shows the rate, and restarts without writing learning history', async () => {
-  const stored = { v: 1, q: { saved: [1, 1, 1] } };
-  const { context, page, errors } = await setup({ 'info1LearningRecord:v1': stored });
-  const related = Array.from({ length: 8 }, (_, index) => ({
-    id: `wifi-${index}`,
-    stem: `関連問題 ${index + 1}`,
-    tags: ['Wi-Fi'],
-    choices: [
-      { choice_id: 'correct', label: '0', text: '正しい選択肢' },
-      { choice_id: 'wrong', label: '1', text: '誤った選択肢' },
-    ],
-    answer_choice_id: 'correct',
-    explanation: '関連問題の解説',
-  }));
-  let requests = 0;
-  await page.route('**/completed_questions.json', (route) => {
-    requests += 1;
-    return route.fulfill({ json: [...related, { ...related[0], id: 'duplicate' }] });
-  });
-  await page.goto(`${base}/terms/wi-fi/`);
-  const quiz = page.locator('[data-term-quiz]').first();
-  const stem = quiz.locator('.stem');
-  await stem.waitFor();
-  const firstStem = await stem.textContent();
-  assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '（1/5）');
-  assert.equal(requests, 0);
-
-  await quiz.locator('[data-choice-id="2"]').click();
-  const asked = new Set([firstStem]);
-  for (const answer of ['correct', 'wrong', 'correct', 'wrong']) {
-    await quiz.getByRole('button', { name: '次の問題', exact: true }).click();
-    asked.add(await stem.textContent());
-    await quiz.locator(`[data-choice-id="${answer}"]`).click();
+test('term practice runs the app only on demand, records answers once and preserves the next choices', async () => {
+  const {context, page, errors} = await setup({}, {width:375,height:810});
+  try {
+    await page.emulateMedia({reducedMotion:'reduce'});
+    let requests = 0;
+    page.on('request', request => { if (request.url().endsWith('/completed_questions.json')) requests++; });
+    await page.goto(base + '/terms/wi-fi/');
+    const edge = page.locator('[data-term-article] + nav').first();
+    const card = edge.locator('[data-reader-kind="app"]');
+    await card.waitFor();
+    assert.equal(await page.locator('[data-term-quiz], .term-practice-section').count(), 0);
+    const choices = edge => edge.locator('a:not([data-reader-kind="app"])').evaluateAll(links =>
+      links.map(link => [link.href, link.hasAttribute('data-reader-default')]));
+    const original = await choices(edge);
+    const url = new URL(await card.getAttribute('href'));
+    const ids = url.searchParams.get('challenge').split(',');
+    assert.equal(new Set(ids).size, 5);
+    assert.ok(ids.every(id => questionTags[id].includes('Wi-Fi')));
+    await card.click();
+    assert.equal(requests, 0);
+    await edge.evaluate(el => scrollBy({top:el.getBoundingClientRect().bottom + 20, behavior:'instant'}));
+    await page.waitForURL(url.href);
+    const frame = page.frameLocator('[data-reader-app-frame]').first();
+    const next = page.locator('[data-reader-article="app"] + nav').first();
+    assert.deepEqual(await choices(next), original);
+    assert.equal(await next.locator('[data-reader-kind="app"]').count(), 0);
+    const stems = new Set();
+    for (let i = 0; i < 5; i++) {
+      stems.add(await frame.locator('.stem').textContent());
+      await frame.locator('.choice-button').first().click();
+      if (i === 4) {
+        assert.equal(await frame.locator('#readerContinueButton').innerText(), '次の用語へ');
+        await frame.locator('#readerContinueButton').click();
+        await page.waitForURL(original.find(([, primary]) => primary)[0]);
+        await page.locator('[data-reader-article="app"]').evaluate(el => el.scrollIntoView({behavior:'instant'}));
+        await page.waitForURL(url.href);
+      }
+      await frame.locator('#nextButton').click();
+    }
+    assert.equal(stems.size, 5);
+    assert.match(await frame.locator('#summaryTitle').innerText(), /5問中/);
+    const record = await page.evaluate(() => JSON.parse(localStorage.getItem('info1LearningRecord:v1')));
+    assert.ok(ids.every(id => record.q[id][0] === 1));
+    assert.equal(requests, 1);
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
   }
-  assert.equal(asked.size, 5);
-  assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '（5/5）');
-  assert.equal(await quiz.locator('.result-panel').isVisible(), true);
-  assert.equal(await quiz.getByRole('button', { name: 'もう一度挑戦する', exact: true }).count(), 0);
-
-  await quiz.getByRole('button', { name: '結果を見る', exact: true }).click();
-  const summary = quiz.locator('.term-quiz-summary');
-  assert.equal(await summary.isVisible(), true);
-  assert.equal(await summary.locator('.term-quiz-score').textContent(), '5問中3問正解 60%');
-  assert.equal(await quiz.locator('.term-quiz-progress').isVisible(), false);
-  assert.equal(await quiz.locator('.result-panel').isVisible(), false);
-  assert.equal(await quiz.locator('.stem').isVisible(), false);
-
-  await page.evaluate(() => { Math.random = () => 0.12; });
-  await quiz.getByRole('button', { name: 'もう一度挑戦する', exact: true }).click();
-  assert.equal(await stem.textContent(), '関連問題 1');
-  assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '（1/5）');
-  assert.equal(await quiz.locator('.term-quiz-message').textContent(), '');
-  assert.equal(await quiz.locator('.result-panel').isVisible(), false);
-  assert.equal(await summary.isVisible(), false);
-
-  await quiz.locator('[data-choice-id="correct"]').click();
-  await quiz.getByRole('button', { name: '次の問題', exact: true }).click();
-  assert.equal(await stem.textContent(), firstStem);
-  assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '（2/5）');
-  assert.equal(await quiz.locator('[data-choice-id="2"]').isEnabled(), true);
-  await quiz.locator('[data-choice-id="2"]').click();
-  assert.match(await quiz.locator('.result-panel .explanation').textContent(), /Wi-Fi Alliance/);
-  assert.equal(requests, 1);
-  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('info1LearningRecord:v1'))), stored);
-  for (const [slug, total] of [['server', 3], ['memory', 4]]) {
-    await page.goto(`${base}/terms/${slug}/`);
-    const initial = page.locator('.term-quiz-progress').first();
-    await initial.waitFor({ state: 'attached' });
-    assert.equal(await initial.textContent(), `（1/${total}）`);
-  }
-  assert.equal(requests, 1);
-  assert.deepEqual(errors, []);
-  await context.close();
 });
 
-test('an appended term with no extra questions can complete and retry independently', async () => {
-  const { context, page, errors } = await setup({}, { width: 390, height: 844 });
-  await page.route('**/assets/term-guides.js', (route) => route.fulfill({
-    contentType: 'application/javascript',
-    body: 'window.StudyAtlasTermGuides = { LAN: { url: "/terms/lan/" }, "Wi-Fi": { url: "/terms/wi-fi/" } };',
-  }));
-  await page.route('**/completed_questions.json', (route) => route.fulfill({ json: [] }));
-  await page.goto(`${base}/terms/lan/`);
-  await page.locator('[data-term-article]').first().evaluate((article) => {
-    scrollTo({ top: scrollY + article.getBoundingClientRect().bottom - innerHeight / 2, behavior: 'instant' });
-  });
-  const quiz = page.locator('.term-following-article [data-term-quiz]').first();
-  await quiz.locator('[data-choice-id="0"]').click();
-  const results = quiz.getByRole('button', { name: '結果を見る', exact: true });
-  await results.waitFor();
-  assert.equal(await quiz.locator('.term-quiz-progress').textContent(), '（1/1）');
-  await results.click();
-  const score = quiz.locator('.term-quiz-score');
-  assert.equal(await score.textContent(), '1問中0問正解 0%');
-  const retry = quiz.getByRole('button', { name: 'もう一度挑戦する', exact: true });
-  await retry.click();
-  await quiz.locator('[data-choice-id="2"]').click();
-  await results.click();
-  assert.equal(await score.textContent(), '1問中1問正解 100%');
-  assert.equal(await page.locator('[data-term-quiz]').first().locator('.term-quiz-message').textContent(), '');
-  assert.equal(await page.evaluate(() => localStorage.getItem('info1LearningRecord:v1')), null);
-  assert.deepEqual(errors, []);
-  await context.close();
+test('a reader challenge can be shorter than five and unmatched programming pages omit it', async () => {
+  const {context, page, errors} = await setup();
+  try {
+    await page.emulateMedia({reducedMotion:'reduce'});
+    for (const path of ['/LectureNote/programming-branch.html', '/archive/programming-matrices.html']) {
+      await page.goto(base + path);
+      const edge = page.locator('[data-reader-article] + nav').first();
+      await edge.locator('[data-reader-default]').waitFor();
+      assert.equal(await edge.locator('[data-reader-kind="app"]').count(), 0);
+    }
+    for (const path of ['/LectureNote/programming-functions.html', '/archive/programming-functions.html']) {
+      await page.goto(base + path);
+      const edge = page.locator('[data-reader-article] + nav').first();
+      const card = edge.locator('[data-reader-kind="app"]');
+      const primary = await edge.locator('[data-reader-default]').getAttribute('href');
+      assert.match(await card.innerText(), /2問/);
+      await card.click();
+      await card.click();
+      const frame = page.frameLocator('[data-reader-app-frame]').first();
+      await frame.locator('.choice-button').first().waitFor();
+      assert.match(await frame.locator('#statusBar').innerText(), /1\/2/);
+      const after = page.locator('[data-reader-article="app"] + nav').first();
+      assert.equal(await after.locator('[data-reader-default]').getAttribute('href'), primary);
+      await after.evaluate(el => scrollBy({top:el.getBoundingClientRect().bottom + 20,behavior:'instant'}));
+      await page.waitForURL(primary);
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
 });
 
 test('search title and excerpt entries still continue when paint and ranking notifications stall', async () => {

@@ -1,10 +1,11 @@
 // Each node represents one occurrence. A URL can appear anywhere on the route.
-export function createReadingRoute({ defaultNext, related, previous }) {
+export function createReadingRoute({ defaultNext, related, previous, practice }) {
   function node(candidate, before = null, origin = null, returnToOrigin = false) {
     return { candidate, before, origin, returnToOrigin, next: null, children: new Map() };
   }
 
   function standardNext(point) {
+    if (point.candidate.kind === "app") return choices(point).then((plan) => plan.primary);
     return point.standardNext ??= Promise.resolve().then(() => defaultNext(point));
   }
 
@@ -14,6 +15,12 @@ export function createReadingRoute({ defaultNext, related, previous }) {
 
   function choices(point) {
     return point.choices ??= (async () => {
+      if (point.candidate.kind === "app") {
+        // Copy the actual plan, including nested returns and the last video choice.
+        // Recalculating it would reroll the term or lose the original default.
+        const { primary, options } = point.origin.plan ?? await choices(point.origin);
+        return { primary, options: options.filter((item) => item.kind !== "app") };
+      }
       const own = await standardNext(point);
       const fromOrigin = point.origin && (point.returnToOrigin ? point.origin.candidate : await standardNext(point.origin));
       // A nested choice can already be its source's standard continuation.
@@ -23,6 +30,10 @@ export function createReadingRoute({ defaultNext, related, previous }) {
         : point.origin ? [own, ...relations(point).alternatives] : relations(point).alternatives;
       for (const option of others) {
         if (option && !options.some((item) => item.kind === option.kind)) options.push(option);
+      }
+      if (point.candidate.kind !== "lab") {
+        const app = point.practice ??= practice?.(point);
+        if (app) options.push(app);
       }
       return { primary, options };
     })();

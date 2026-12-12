@@ -63,15 +63,7 @@ function openRanking(terms, model, storage) {
   return { personal: () => personal, global, refresh, close };
 }
 
-function mountArticleTools({ element, key, namespace }) {
-  const quiz = element.querySelector("[data-term-quiz]");
-  if (quiz) {
-    import("./term-quiz.js?v=2026120202")
-      .then(({ mountTermQuiz }) => {
-        if (quiz.isConnected) mountTermQuiz(quiz, key, namespace);
-      })
-      .catch((error) => console.warn("確認テストを開始できませんでした。", error));
-  }
+function mountArticleTools({ element }) {
   const mixer = element.querySelector("[data-rgb-mixer]");
   if (mixer) {
     import("../terms/rgb/rgb-mixer.js?v=2026120102")

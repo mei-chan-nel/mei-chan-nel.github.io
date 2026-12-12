@@ -1,13 +1,13 @@
 import "./video-embeds.js?v=2026121102";
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026121005";
-import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121102";
-import { createReadingSelection } from "./reading-selection.js?v=2026121102";
+import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121104";
+import { createReadingSelection } from "./reading-selection.js?v=2026121104";
 import { createReaderCourse } from "./reader-course.js?v=2026121002";
-import { mountReaderLab } from "./reader-lab.js?v=2026120211";
-import { createTermTools } from "./term-reading.js?v=2026120210";
+import { mountReaderFrame } from "./reader-lab.js?v=2026121104";
+import { createTermTools } from "./term-reading.js?v=2026121104";
 
-const TERM_STYLE = "./term-page.css?v=2026121103";
+const TERM_STYLE = "./term-page.css?v=2026121104";
 const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=46";
 const TERM = "[data-term-article]";
 const LECTURE = "[data-lecture-unit]";
@@ -16,6 +16,7 @@ const INDEX = {
   term: { path: "/terms/", label: "用語一覧" },
   video: { path: "/archive/", label: "解説動画" },
   lecture: { path: "/LectureNote/", label: "講義ノート" },
+  app: { path: "/info1-quiz-app/app/", label: "学習アプリ" },
   lab: { path: "/lab/", label: "ラボ" },
 };
 const styleLoads = new Map();
@@ -63,14 +64,14 @@ function loadStyle(path, before, preload = false) {
 
 function prepare(source, candidate, namespace) {
   const url = new URL(candidate.url);
-  if (candidate.kind === "lab") {
-    const title = source.querySelector("title")?.textContent.trim();
-    if (!title || !source.querySelector("main")) throw new Error("Lab markup is incomplete");
+  if (candidate.kind === "lab" || candidate.kind === "app") {
+    const title = candidate.kind === "app" ? candidate.label + "｜学習アプリ" : source.querySelector("title")?.textContent.trim();
+    if (!title || (candidate.kind === "lab" && !source.querySelector("main"))) throw new Error("Lab markup is incomplete");
     const element = document.createElement("section");
-    element.className = "atlas-reader-lab";
+    element.className = "atlas-reader-frame atlas-reader-" + candidate.kind;
     const heading = document.createElement("h2");
     heading.className = "atlas-reader-sr-only";
-    heading.textContent = candidate.label;
+    heading.textContent = INDEX[candidate.kind].label + "・" + candidate.label;
     element.append(heading);
     return { ...candidate, title, element };
   }
@@ -165,13 +166,16 @@ export async function startAtlasReading({
   const registry = window.StudyAtlasTermGuides;
   if (!stream || !registry) return false;
 
-  loadStyle("./atlas-reader.css?v=2026121103");
+  loadStyle("./atlas-reader.css?v=2026121104");
   const entryUrl = new URL(location.href);
-  const [loadedFields, loadedVideoCurriculum] = await Promise.all([
+  const [loadedFields, loadedVideoCurriculum, readerQuestions] = await Promise.all([
     fields ?? fetchReadingResource(new URL("../LectureNote/sections.json", import.meta.url), {
       format: "json", timeout: 2500,
     }).catch(() => ({})),
     videoCurriculum ?? fetchReadingResource(new URL("../data/video-curriculum.json?v=2026121102", import.meta.url), {
+      format: "json", timeout: 2500,
+    }).catch(() => null),
+    fetchReadingResource(new URL("../data/reader-questions.json", import.meta.url), {
       format: "json", timeout: 2500,
     }).catch(() => null),
   ]);
@@ -210,9 +214,9 @@ export async function startAtlasReading({
   let termTools;
   let lectureTools;
   let reader;
-  const mountedLabs = new Map();
+  const mountedFrames = new Map();
   const selection = createReadingSelection({
-    registry, fields: fields ?? {}, videoCurriculum,
+    registry, fields: fields ?? {}, videoCurriculum, readerQuestions,
     nextTerm: (point, byTag, activeTag) => termTools.next(point, byTag, activeTag),
     linkTerms: addTermLinks,
     selectLectureTerm(guides, priority = []) {
@@ -280,9 +284,6 @@ export async function startAtlasReading({
   function mount(article) {
     if (article.kind === "term") {
       const styleTasks = [loadStyle(TERM_STYLE)];
-      if (article.element.querySelector("[data-term-quiz]")) {
-        styleTasks.push(loadStyle("../info1-quiz-app/app/question-view.css?v=2026113002"));
-      }
       for (const style of article.styles ?? []) styleTasks.push(loadStyle(style));
       article.stylesReady = Promise.all(styleTasks);
       termTools ??= createTermTools({
@@ -298,7 +299,7 @@ export async function startAtlasReading({
     } else if (article.kind === "video") {
       window.StudyAtlasSyncAnswerVideos?.(article.element);
     } else {
-      mountedLabs.set(article, mountReaderLab(article, stream));
+      mountedFrames.set(article, mountReaderFrame(article, stream));
       return;
     }
     for (const slot of article.element.querySelectorAll("[data-manual-ad]")) {
@@ -315,8 +316,8 @@ export async function startAtlasReading({
     },
     onMount: mount,
     onUnmount(article) {
-      mountedLabs.get(article)?.();
-      mountedLabs.delete(article);
+      mountedFrames.get(article)?.();
+      mountedFrames.delete(article);
       if (article.kind === "term") termTools?.unmount(article);
       if (article.kind === "lecture") lectureTools?.unmount(article.element);
     },
@@ -332,8 +333,8 @@ export async function startAtlasReading({
     onDispose() {
       streamEvents.abort();
       course?.dispose();
-      for (const dispose of mountedLabs.values()) dispose();
-      mountedLabs.clear();
+      for (const dispose of mountedFrames.values()) dispose();
+      mountedFrames.clear();
       termTools?.dispose();
       lectureTools?.dispose();
     },

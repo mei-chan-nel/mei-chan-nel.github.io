@@ -228,3 +228,32 @@ test("video entry points cover the curriculum and only link to published guides 
     assert.equal(destination(selection.lectures.get("network-dns")).question, 158);
   });
 });
+
+test("the app preserves a nested branch's actual default and returns its other candidates", async () => {
+  const video = { kind: "video", url: "/next-video" };
+  const lecture = { kind: "lecture", url: "/lesson" };
+  const app = { kind: "app", url: "/app" };
+  const lab = { kind: "lab", url: "/lab" };
+  const route = createReadingRoute({
+    defaultNext: point => point.candidate.kind === "video" ? video : { kind: "lecture", url: "/next-lesson" },
+    related: () => ({ alternatives: [lecture, lab] }),
+    practice: () => app,
+  });
+  const first = route.node({ kind: "video", url: "/video" });
+  const branch = route.child(first, lecture, (await route.choices(first)).primary);
+  const original = await route.choices(branch);
+  const practice = route.child(branch, app, original.primary);
+  const result = await route.choices(practice);
+  assert.equal(result.primary, video);
+  assert.deepEqual(result.options, original.options.filter(option => option !== app));
+  const afterLab = await route.choices(route.child(practice, lab, result.primary));
+  assert.deepEqual(afterLab.options, [video]);
+});
+
+test("question sampling varies the first question, covers subtopics and never changes the pool", async () => {
+  const { sampleReaderQuestions } = await import("../assets/reading-selection.js");
+  const pools = [["a", "b", "c", "d", "e"], ["f"]];
+  assert.deepEqual(sampleReaderQuestions(pools, () => 0), ["a", "f", "b", "c", "d"]);
+  assert.deepEqual(sampleReaderQuestions(pools, () => .99), ["f", "e", "d", "c", "b"]);
+  assert.deepEqual(sampleReaderQuestions([["a"]]), ["a"]);
+});

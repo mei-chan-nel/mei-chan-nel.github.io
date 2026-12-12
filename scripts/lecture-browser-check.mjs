@@ -479,7 +479,7 @@ test("lecture branch samples unique links from the loaded lesson body", async ()
     const candidates = page.locator(unit(initial) + " + nav [data-reader-candidate]");
     await candidates.first().waitFor();
     assert.deepEqual(await candidates.evaluateAll(links => links.map(a => a.pathname)), [
-      "/terms/rgb/", lesson("society-media"),
+      "/terms/rgb/", lesson("society-media"), "/info1-quiz-app/app/",
     ]);
   } finally {
     await context.close();
@@ -523,10 +523,10 @@ for (const width of [390, 1280]) {
       const primary = stage.locator('[data-reader-default]');
       const lab = stage.locator('[data-reader-kind="lab"]');
       await primary.waitFor();
-      assert.equal(await stage.locator('.atlas-reader-preview').count(), 4);
-      await primary.locator('.atlas-reader-preview p').filter({ hasText: "補数" }).waitFor();
-      await lab.locator('.atlas-reader-preview p').filter({ hasText: "途中計算" }).waitFor();
-      assert.deepEqual(await stage.locator("a").evaluateAll(nodes => nodes.map(n => n.dataset.readerKind)), ["term", "video", "lecture", "lab"]);
+      assert.equal(await stage.locator('.atlas-reader-preview').count(), 5);
+      await primary.locator('.atlas-reader-preview p').filter({ hasText: "補数" }).waitFor({ state: "attached" });
+      await lab.locator('.atlas-reader-preview p').filter({ hasText: "途中計算" }).waitFor({ state: "attached" });
+      assert.deepEqual(await stage.locator("a").evaluateAll(nodes => nodes.map(n => n.dataset.readerKind)), ["term", "video", "lecture", "lab", "app"]);
       assert.equal(await stage.getByText("次の教材", { exact: true }).count(), 0);
       assert.equal(await stage.evaluate(el => getComputedStyle(el).borderTopWidth), "0px");
       const placeStage = (y) => stage.evaluate((node, y) => {
@@ -535,7 +535,7 @@ for (const width of [390, 1280]) {
       await placeStage(605);
       await page.waitForFunction(() => {
         const edge = document.querySelector('[data-lecture-unit="digital-conversion"] + nav');
-        return edge.querySelector("[data-reader-selected]").getBoundingClientRect().top < edge.getBoundingClientRect().top - 9;
+        return edge.querySelector("[data-reader-selected]").getBoundingClientRect().top < edge.getBoundingClientRect().top - 4;
       });
       await placeStage(300);
       const next = page.locator(unit("digital-signed-float-text"));
@@ -767,10 +767,10 @@ for (const width of [390, 1280]) {
             width: rect.width,
           };
         }));
-        assert.equal(boxes.length, 4);
-        assert.ok(boxes.every((box) => box.width > 150 && Math.abs(box.width - boxes[0].width) < 1));
+        assert.equal(boxes.length, 5);
+        assert.ok(boxes.filter(box => !box.isDefault).every((box) => box.width > 150 && Math.abs(box.width - boxes[0].width) < 1));
         const firstRow = boxes.filter((box) => box.top < Math.min(...boxes.map(b => b.top)) + 45);
-        assert.equal(firstRow.length, 2);
+        assert.equal(firstRow.length, 1);
         assert.ok(firstRow.some((box) => box.isDefault));
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       }
@@ -1343,7 +1343,7 @@ test("archive pages reveal videos inside answer panels and branch via infinite s
     await edge.locator("[data-reader-candidate]").first().waitFor();
     assert.deepEqual(
       await edge.locator("[data-reader-candidate]").evaluateAll((nodes) => nodes.map((node) => node.dataset.readerKind)),
-      ["term", "video", "lecture", "lab"],
+      ["term", "video", "lecture", "lab", "app"],
     );
     assert.equal(await edge.locator("[data-reader-default]").getAttribute("data-reader-kind"), "video");
 

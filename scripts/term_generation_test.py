@@ -61,19 +61,19 @@ class TermGenerationTest(unittest.TestCase):
             self.assertLess(index.index('href="./beta/"'), index.index('href="./alpha/"'))
             self.assertNotIn('href="./unpublished/"', index)
 
-    def test_quiz_count_excludes_the_fixed_question_and_duplicate_or_invalid_candidates(self):
+    def test_reader_pools_deduplicate_stems_and_require_a_valid_answer(self):
         questions = [
-            {"id": str(index), "stem": stem, "answer_choice_id": answer, "choices": [{"choice_id": "a"}]}
-            for index, (stem, answer) in enumerate([
-                ("First ， question", "a"), ("Second", "a"), (" Se cond ", "a"), ("Third", "a"), ("Invalid", "b"),
+            {"id": str(index), "stem": stem, "answer_choice_id": answer, "choices": [{"choice_id": "a"}],
+             "tags": ["Alpha", "CPU"], "field_ids": [field]}
+            for index, (stem, answer, field) in enumerate([
+                ("First ， question", "a", "digital"), ("First、question", "a", "digital"),
+                ("Second", "a", "network"), ("Invalid", "b", "digital"),
             ])
         ]
-        stems = generator.build_question_stems(questions, {question["id"]: ["Alpha"] for question in questions})
-        quiz = '<article data-term-quiz data-answer-index="0"><h3>First、question</h3></article>'
-        page = self.page().replace('<ol class="choice-list">', quiz + '<ol class="choice-list">')
-        updated = generator.enhance_term_page(page, stems["Alpha"])
-        self.assertIn('data-quiz-count="3"', updated)
-        self.assertEqual(updated, generator.enhance_term_page(updated, stems["Alpha"]))
+        index = generator.build_reader_questions(questions, ["Alpha", "Beta"])
+        self.assertEqual(index["term"], {"Alpha": [["0", "2"]]})
+        self.assertEqual(index["topics"]["digital-cpu"], [["0"]])
+        self.assertNotIn("programming-functions", index["topics"])
 
 
 if __name__ == '__main__':

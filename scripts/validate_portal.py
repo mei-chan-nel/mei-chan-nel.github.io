@@ -383,19 +383,8 @@ def main() -> int:
         if tag in term_page_meta:
             errors.append(f"{relative}: duplicate term tag metadata: {tag}")
         term_page_meta[tag] = path.parent.name
-        if term_text.count(">確認テスト</h2>") != 1 or not all(asset in term_text for asset in (
-            'src="../../assets/term-quiz.js?', 'href="../../info1-quiz-app/app/question-view.css?',
-        )):
-            errors.append(f"{relative}: the confirmation test heading or shared quiz assets are missing")
-        quiz_cards = re.findall(r'<article class="question-card term-quiz-card" data-term-quiz data-answer-index="(\d+)" data-quiz-count="[1-5]">(.*?)</article>', term_text, re.DOTALL)
-        if len(quiz_cards) != 1:
-            errors.append(f"{relative}: exactly one fixed first question is required")
-        else:
-            answer_index, card = quiz_cards[0]
-            choice_labels = re.findall(r'<li><span>(\d+)</span><p>', card)
-            answer = re.search(r'<p class="correct-answer"><span>正解</span><strong>(\d+)．', card)
-            if choice_labels != [str(index) for index in range(len(choice_labels))] or answer_index not in choice_labels or not answer or answer[1] != answer_index:
-                errors.append(f"{relative}: the first question must identify the same correct choice in the quiz and the static answer")
+        if any(marker in term_text for marker in ("確認テスト</h2>", "term-practice-section", "term-quiz", "question-view.css")):
+            errors.append(f"{relative}: obsolete inline confirmation test remains")
         if any(marker in term_text for marker in (">例題</h2>", "アプリで解く", "アプリで類題を解く", "term-challenge", "challenge=")):
             errors.append(f"{relative}: obsolete example heading or app challenge remains")
         if '"@type":"Article"' not in term_text:

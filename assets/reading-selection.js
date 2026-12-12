@@ -1,7 +1,23 @@
 import { contents as labs } from "../lab/catalog.mjs";
 import { lectureLabs, statisticsLabTitles, termLabs, termLectures, videoLectures, videoTerms, videoLabs, lectureVideos, termVideos } from "./reading-links.js?v=2026121102";
 
-export function createReadingSelection({ registry, fields, videoCurriculum, nextTerm, linkTerms, selectLectureTerm }) {
+// Draw across subtopics before repeating one. Each term has a single pool.
+export function sampleReaderQuestions(groups, random = Math.random) {
+  const pools = groups.map((group) => [...group]);
+  const ids = [];
+  while (ids.length < 5) {
+    const round = pools.filter((pool) => pool.length);
+    if (!round.length) break;
+    while (round.length && ids.length < 5) {
+      const [pool] = round.splice(Math.floor(random() * round.length), 1);
+      const [id] = pool.splice(Math.floor(random() * pool.length), 1);
+      ids.push(id);
+    }
+  }
+  return ids;
+}
+
+export function createReadingSelection({ registry, fields, videoCurriculum, readerQuestions, nextTerm, linkTerms, selectLectureTerm }) {
   const terms = new Map(Object.entries(registry).map(([key, { url }]) =>
     [key, { kind: "term", key, label: key, url: new URL(url, location.origin).href }]));
   const pathKey = (url) => url.pathname.replace(/\/index\.html$/, "/");
@@ -108,6 +124,18 @@ export function createReadingSelection({ registry, fields, videoCurriculum, next
       return point.candidate.kind === "term" ? nextTerm(point, (tag) => terms.get(tag),
         current.kind === "term" ? current.key : null)
         : neighbor(point.candidate, 1);
+    },
+    practice({ candidate }) {
+      const { kind, key } = candidate;
+      const groups = (kind === "term" ? readerQuestions?.term : readerQuestions?.topics)?.[key];
+      if (!Array.isArray(groups)) return null;
+      const ids = sampleReaderQuestions(groups);
+      if (!ids.length) return null;
+      const url = new URL("/info1-quiz-app/app/", location.origin);
+      url.searchParams.set("challenge", ids.join(","));
+      return {
+        kind: "app", key: ids.join(","), label: candidate.label, count: ids.length, url: url.href,
+      };
     },
     related({ candidate, article }) {
       if (candidate.kind === "term") {
