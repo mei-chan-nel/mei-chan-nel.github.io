@@ -10,6 +10,12 @@ export function mountReaderFrame(article, stream) {
   if (app) {
     const labels = { term: "次の用語へ", lecture: "次の講義ノートへ", video: "次の解説動画へ" };
     frame.dataset.readerAppFrame = labels[continuation?.kind] ?? "次の教材へ";
+    frame.dataset.readerPoolSize = article.poolSize;
+    frame.retryReaderQuestions = (previous, available) => {
+      const ids = article.sampleRetry(previous, available);
+      if (ids.length) article.onRetry(ids);
+      return ids;
+    };
     frame.addEventListener("atlas:continue", article.continueReading);
   } else {
     frame.dataset.readerLabFrame = "";

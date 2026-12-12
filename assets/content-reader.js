@@ -352,6 +352,14 @@ export function startContentReader({
     if (article.kind === "term") point.down.nav.classList.add("term-reading-status");
     if (article.kind === "app") {
       article.continuation = point.origin.plan.primary;
+      // Keep the original candidate URL as the identity of this branch. Only
+      // the mounted article and its history entry follow subsequent draws.
+      article.onRetry = (ids) => {
+        const url = new URL(article.url);
+        url.searchParams.set("challenge", ids.join(","));
+        article.url = url.href;
+        if (active === point) writeHistory(point, history.state?.atlasReader?.back);
+      };
       article.continueReading = () => {
         if (article.continuation) handleChoice(point, article.continuation, true);
       };

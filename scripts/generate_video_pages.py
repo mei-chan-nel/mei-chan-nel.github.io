@@ -112,7 +112,7 @@ def head(title: str, description: str, canonical_path: str, *, ads: bool = False
     ad_scripts = f"\n{ADSENSE_SCRIPT}\n{MANUAL_ADS_SCRIPT}" if ads else ""
     video_embed_script = (
         '\n    <script src="../assets/video-embeds.js?v=2026121102" defer></script>'
-        '\n    <script type="module" src="../assets/video-reader.js?v=2026121104"></script>'
+        '\n    <script type="module" src="../assets/video-reader.js?v=2026121201"></script>'
         if video_script
         else ""
     )

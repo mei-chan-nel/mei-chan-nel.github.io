@@ -438,9 +438,28 @@ test('term practice runs the app only on demand, records answers once and preser
       await frame.locator('#nextButton').click();
     }
     assert.equal(stems.size, 5);
+    assert.deepEqual(await frame.locator('.finish-actions button:visible').allTextContents(),
+      ['別の問題で挑戦する', '次の用語へ', '別の問題で挑戦する', '次の用語へ']);
+    assert.equal(await frame.locator('#readerRetryNote').isVisible(), false);
     assert.match(await frame.locator('#summaryTitle').innerText(), /5問中/);
     const record = await page.evaluate(() => JSON.parse(localStorage.getItem('info1LearningRecord:v1')));
     assert.ok(ids.every(id => record.q[id][0] === 1));
+    await frame.locator('#summaryMiddleRetryButton').click();
+    await frame.locator('.choice-button').first().waitFor();
+    const retryIds = new URL(page.url()).searchParams.get('challenge').split(',');
+    assert.equal(new Set(retryIds).size, 5);
+    assert.ok(retryIds.every(id => questionTags[id].includes('Wi-Fi')));
+    assert.ok(!ids.includes(retryIds[0]));
+    assert.deepEqual(await choices(next), original);
+    for (let i = 0; i < 5; i++) {
+      await frame.locator('.choice-button').first().click();
+      await frame.locator('#nextButton').click();
+    }
+    const attempts = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('info1LearningRecord:v1')).q)
+      .reduce((total, row) => total + row[0], 0));
+    assert.equal(attempts, 10);
+    await frame.locator('#finishButton').click();
+    await page.waitForURL(original.find(([, primary]) => primary)[0]);
     assert.equal(requests, 1);
     assert.deepEqual(errors, []);
   } finally {
@@ -469,6 +488,17 @@ test('a reader challenge can be shorter than five and unmatched programming page
       const frame = page.frameLocator('[data-reader-app-frame]').first();
       await frame.locator('.choice-button').first().waitFor();
       assert.match(await frame.locator('#statusBar').innerText(), /1\/2/);
+      const lesson = path.startsWith('/LectureNote/');
+      const first = await frame.locator('.stem').innerText();
+      for (let i = 0; i < 2; i++) {
+        await frame.locator('.choice-button').first().click();
+        await frame.locator('#nextButton').click();
+      }
+      await frame.locator('#readerRetryNote').waitFor();
+      assert.equal(await frame.locator('#summaryMiddleFinishButton').innerText(), lesson ? '次の講義ノートへ' : '次の解説動画へ');
+      await frame.locator('#retryButton').click();
+      await frame.locator('.choice-button').first().waitFor();
+      assert.notEqual(await frame.locator('.stem').innerText(), first);
       const after = page.locator('[data-reader-article="app"] + nav').first();
       assert.equal(await after.locator('[data-reader-default]').getAttribute('href'), primary);
       await after.evaluate(el => scrollBy({top:el.getBoundingClientRect().bottom + 20,behavior:'instant'}));

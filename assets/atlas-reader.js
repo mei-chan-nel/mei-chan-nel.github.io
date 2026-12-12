@@ -1,10 +1,10 @@
 import "./video-embeds.js?v=2026121102";
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026121005";
-import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121104";
-import { createReadingSelection } from "./reading-selection.js?v=2026121104";
+import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121201";
+import { createReadingSelection } from "./reading-selection.js?v=2026121201";
 import { createReaderCourse } from "./reader-course.js?v=2026121002";
-import { mountReaderFrame } from "./reader-lab.js?v=2026121104";
+import { mountReaderFrame } from "./reader-lab.js?v=2026121201";
 import { createTermTools } from "./term-reading.js?v=2026121104";
 
 const TERM_STYLE = "./term-page.css?v=2026121104";

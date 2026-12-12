@@ -257,3 +257,15 @@ test("question sampling varies the first question, covers subtopics and never ch
   assert.deepEqual(sampleReaderQuestions(pools, () => .99), ["f", "e", "d", "c", "b"]);
   assert.deepEqual(sampleReaderQuestions([["a"]]), ["a"]);
 });
+
+test("reader retries use other questions in the same topic before repeating available questions", async () => {
+  const { sampleReaderRetry } = await import("../assets/reading-selection.js");
+  const groups = [["a", "b", "c", "d", "e", "f"], ["g", "h", "i", "j", "removed"]];
+  const last = ["a", "b", "c", "g", "h"];
+  const available = new Set("abcdefghij");
+  assert.deepEqual(sampleReaderRetry(groups, last, available, () => 0), ["d", "i", "e", "j", "f"]);
+  assert.deepEqual(sampleReaderRetry(groups, last, new Set("abcdg"), () => 0), ["d", "a", "g", "b", "c"]);
+  assert.deepEqual(sampleReaderRetry(groups, last, new Set("ab"), () => 0), ["b", "a"]);
+  assert.deepEqual(sampleReaderRetry(groups, last, new Set("a")), ["a"]);
+  assert.deepEqual(sampleReaderRetry(groups, last, new Set()), []);
+});

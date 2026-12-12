@@ -17,6 +17,17 @@ export function sampleReaderQuestions(groups, random = Math.random) {
   return ids;
 }
 
+// Keep the source topic and exhaust alternatives before reusing the last set.
+export function sampleReaderRetry(groups, previous, available, random = Math.random) {
+  const last = new Set(previous);
+  const eligible = groups.map(group => group.filter(id => available.has(id)));
+  const fresh = sampleReaderQuestions(eligible.map(group => group.filter(id => !last.has(id))), random);
+  if (fresh.length === 5) return fresh;
+  const review = sampleReaderQuestions(eligible.map(group => group.filter(id => last.has(id))), random);
+  if (!fresh.length && review.length > 1 && review[0] === previous[0]) review.push(review.shift());
+  return [...fresh, ...review].slice(0, 5);
+}
+
 export function createReadingSelection({ registry, fields, videoCurriculum, readerQuestions, nextTerm, linkTerms, selectLectureTerm }) {
   const terms = new Map(Object.entries(registry).map(([key, { url }]) =>
     [key, { kind: "term", key, label: key, url: new URL(url, location.origin).href }]));
@@ -135,6 +146,8 @@ export function createReadingSelection({ registry, fields, videoCurriculum, read
       url.searchParams.set("challenge", ids.join(","));
       return {
         kind: "app", key: ids.join(","), label: candidate.label, count: ids.length, url: url.href,
+        poolSize: groups.reduce((total, group) => total + group.length, 0),
+        sampleRetry: (previous, available) => sampleReaderRetry(groups, previous, available),
       };
     },
     related({ candidate, article }) {
