@@ -4,6 +4,8 @@ import { createReadingRoute } from "./reading-route.js?v=2026121104";
 const LOAD_AHEAD_PX = 450;
 const ACTIVE_MARGIN_PX = 20;
 const CACHE_SIZE = 12;
+const FLING_SPEED = 1.25; // CSS pixels per millisecond
+const GESTURE_GAP_MS = 180;
 
 export async function fetchReadingResource(url, { format = "text", timeout = 10000, priority = "low" } = {}) {
   const controller = new AbortController();
@@ -49,6 +51,10 @@ export function startContentReader({
   let lastScrollY = window.scrollY;
   let preservedY;
   let touchY = null;
+  let touchSample;
+  let wheelTime = -Infinity;
+  let flingUntil = 0;
+  let stopY = null;
   let prependPending = false;
   let prependFailed = false;
   let staged;
@@ -133,6 +139,7 @@ export function startContentReader({
   }
 
   function stopAutoScroll(reschedule = false) {
+    clearFling();
     scrollToken += 1;
     if (autoScrollFrame) {
       cancelAnimationFrame(autoScrollFrame);
@@ -781,7 +788,41 @@ export function startContentReader({
     return Boolean(nearest);
   }
 
+  function clearFling() {
+    flingUntil = 0;
+    stopY = null;
+    wheelTime = -Infinity;
+  }
+
+  // Only intercept fast user gestures. Let the native scroll and the existing
+  // sheet animation run normally until the choices reach the viewport bottom.
+  function limitFling() {
+    const now = performance.now();
+    if (now >= flingUntil || window.scrollY < lastScrollY) {
+      clearFling();
+      return;
+    }
+    // Inertia can continue long after touchend, even after an instant scroll.
+    if (!touchSample || stopY !== null) flingUntil = now + GESTURE_GAP_MS;
+    if (stopY === null) {
+      for (let point = active; point; point = point.next) {
+        const edge = point.down.nav;
+        if (!edge.hasAttribute("data-reader-preview")) break;
+        const { top, bottom } = edge.getBoundingClientRect();
+        // On short screens keep the first choice visible before it expands.
+        const target = window.scrollY + Math.min(bottom + 16 - innerHeight, top - innerHeight * .5);
+        if (target <= lastScrollY + 2) continue; // Already at or beyond this stop.
+        if (window.scrollY >= target - 2) stopY = Math.round(target);
+        break;
+      }
+    }
+    if (stopY !== null && window.scrollY > stopY) {
+      window.scrollTo({ top: stopY, behavior: "instant" });
+    }
+  }
+
   function onScroll() {
+    if (flingUntil && !autoScrollFrame) limitFling();
     if (window.scrollY !== lastScrollY) {
       upward = window.scrollY < lastScrollY;
       lastScrollY = window.scrollY;
@@ -790,25 +831,48 @@ export function startContentReader({
   }
 
   function onWheel(event) {
-    if (event.deltaY < 0 && !event.ctrlKey && !event.defaultPrevented) {
+    if (event.ctrlKey || event.defaultPrevented || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    const elapsed = event.timeStamp - wheelTime;
+    if (elapsed > GESTURE_GAP_MS || event.deltaY < 0) clearFling();
+    wheelTime = event.timeStamp;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+    // A single ordinary mouse notch should still move freely.
+    if (event.deltaY * unit >= FLING_SPEED * (elapsed > GESTURE_GAP_MS ? 120 : Math.max(16, elapsed))) {
+      flingUntil = performance.now() + GESTURE_GAP_MS;
+    }
+    if (start && event.deltaY < 0) {
       upward = true;
       schedule();
     }
   }
 
   function onTouchStart(event) {
+    clearFling();
     touchY = event.touches.length === 1 ? event.touches[0].clientY : null;
+    touchSample = touchY === null ? null : { y: touchY, time: event.timeStamp };
   }
 
   function onTouchMove(event) {
-    if (touchY !== null && event.touches.length === 1 && event.touches[0].clientY - touchY > 12) {
+    if (!touchSample || event.touches.length !== 1) return;
+    const y = event.touches[0].clientY;
+    const delta = touchSample.y - y;
+    const elapsed = Math.max(8, event.timeStamp - touchSample.time);
+    touchSample = { y, time: event.timeStamp };
+    if (delta < 0) clearFling();
+    else if (delta >= FLING_SPEED * elapsed) flingUntil = performance.now() + GESTURE_GAP_MS;
+    if (start && y - touchY > 12) {
       upward = true;
       schedule();
     }
   }
 
+  function onTouchEnd() {
+    touchSample = null;
+  }
+
   function onKeyDown(event) {
-    if (["ArrowUp", "PageUp", "Home"].includes(event.key) && !event.defaultPrevented
+    clearFling();
+    if (start && ["ArrowUp", "PageUp", "Home"].includes(event.key) && !event.defaultPrevented
       && !event.target.closest?.("input, textarea, select, [contenteditable], dialog[open]")) {
       upward = true;
       schedule();
@@ -835,12 +899,13 @@ export function startContentReader({
   window.addEventListener("resize", schedule, { signal });
   document.addEventListener("visibilitychange", schedule, { signal });
   window.addEventListener("pageshow", schedule, { signal });
-  if (start) {
-    window.addEventListener("wheel", onWheel, { passive: true, signal });
-    window.addEventListener("touchstart", onTouchStart, { passive: true, signal });
-    window.addEventListener("touchmove", onTouchMove, { passive: true, signal });
-    window.addEventListener("keydown", onKeyDown, { signal });
-  }
+  window.addEventListener("wheel", onWheel, { passive: true, signal });
+  window.addEventListener("touchstart", onTouchStart, { passive: true, signal });
+  window.addEventListener("touchmove", onTouchMove, { passive: true, signal });
+  window.addEventListener("touchend", onTouchEnd, { passive: true, signal });
+  window.addEventListener("touchcancel", onTouchEnd, { passive: true, signal });
+  window.addEventListener("pointerdown", clearFling, { passive: true, signal });
+  window.addEventListener("keydown", onKeyDown, { signal });
   window.addEventListener("pagehide", (event) => {
     if (event.persisted) return;
     disposed = true;

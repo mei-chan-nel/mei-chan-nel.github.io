@@ -252,6 +252,72 @@ test("phone reading can prepend the previous field from a direct entry", async (
   }
 });
 
+test("a fast swipe stops at the choices once, while a slow drag crosses smoothly", async () => {
+  const context = await createContext({
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "no-preference",
+  });
+  try {
+    const page = await context.newPage();
+    const touch = await context.newCDPSession(page);
+    const send = (type, y) => touch.send("Input.dispatchTouchEvent", {
+      type, touchPoints: y ? [{ x: 175, y }] : [],
+    });
+    const first = base + lesson("network-dns");
+    const edge = page.locator(unit("network-dns") + " + [data-reader-preview]");
+    const gap = () => edge.evaluate(node => innerHeight - node.getBoundingClientRect().bottom);
+    const swipe = async (step) => {
+      await send("touchStart", 740);
+      for (let y = 740 - step; y >= 100; y -= step) await send("touchMove", y);
+      await send("touchEnd");
+    };
+
+    await page.goto(first);
+    await scrollToElement(page, unit("network-dns") + " + [data-reader-preview]", 1044);
+    await page.locator(unit("network-web-mail")).waitFor({ state: "attached" });
+    await swipe(80);
+    await page.waitForTimeout(1200); // Include the inertial tail after touchend.
+    assert.equal(page.url(), first);
+    assert.ok(Math.abs(await gap() - 16) < 2);
+    await swipe(80);
+    await page.waitForURL(base + lesson("network-web-mail"));
+
+    await page.goto(first);
+    await scrollToElement(page, unit("network-dns") + " + [data-reader-preview]", 760);
+    await page.locator(unit("network-web-mail")).waitFor({ state: "attached" });
+    await swipe(12);
+    assert.ok(await gap() > 200);
+    const blend = await edge.evaluate(node => Number(node.style.getPropertyValue("--reader-blend")));
+    assert.ok(blend > 0 && blend < 1);
+    await swipe(12);
+    await page.waitForURL(base + lesson("network-web-mail"));
+  } finally {
+    await context.close();
+  }
+});
+
+test("wheel momentum stops at the video boundary and a new gesture can proceed", async () => {
+  const context = await createContext({ viewport: { width: 1280, height: 850 } });
+  try {
+    const page = await context.newPage();
+    const first = base + "/archive/digital-logic-circuits.html";
+    await page.goto(first);
+    const selector = '[data-video-article="digital-logic-circuits"] + [data-reader-preview]';
+    await scrollToElement(page, selector, 910);
+    await page.locator('[data-video-article="digital-data"]').waitFor({ state: "attached" });
+    await page.mouse.move(640, 380);
+    await page.mouse.wheel(0, 1300);
+    await page.mouse.wheel(0, 400);
+    await page.waitForTimeout(250);
+    assert.equal(page.url(), first);
+    const gap = await page.locator(selector).evaluate(node => innerHeight - node.getBoundingClientRect().bottom);
+    assert.ok(Math.abs(gap - 16) < 2);
+    await page.mouse.wheel(0, 900);
+    await page.waitForURL(base + "/archive/digital-data.html");
+  } finally {
+    await context.close();
+  }
+});
+
 test("failed neighbor fetch can be retried without losing the current chapter", async () => {
   const context = await createContext();
   try {
@@ -538,7 +604,7 @@ for (const width of [390, 1280]) {
         const choices = edge.querySelector(".atlas-reader-choices");
         return edge.querySelector("[data-reader-selected]").getBoundingClientRect().top < choices.getBoundingClientRect().top - 2;
       });
-      await placeStage(300);
+      await placeStage(285);
       const next = page.locator(unit("digital-signed-float-text"));
       await page.waitForFunction(() => {
         const article = document.querySelector('[data-lecture-unit="digital-signed-float-text"]');
@@ -554,7 +620,7 @@ for (const width of [390, 1280]) {
       }, null, { timeout: 4000 });
       await assertAligned();
       const opening = await next.boundingBox();
-      await placeStage(205);
+      await placeStage(100);
       await page.waitForFunction(({ width, y }) => {
         const next = document.querySelector('[data-lecture-unit="digital-signed-float-text"]').getBoundingClientRect();
         return next.width > width + 20 && next.top < y;
@@ -566,7 +632,7 @@ for (const width of [390, 1280]) {
       await boundary.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().bottom + 40, behavior: "instant" }));
       await page.waitForURL(base + lesson("digital-signed-float-text"));
       // Return directly to the same intermediate frame, then choose another route.
-      await placeStage(300);
+      await placeStage(285);
       await assertAligned();
       const closing = await next.boundingBox();
       for (const axis of ["x", "y", "width"]) {
