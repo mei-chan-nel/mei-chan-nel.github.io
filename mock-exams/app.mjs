@@ -32,8 +32,8 @@ import {
   interleavedProblemHTML,
   mountInterleavedExplanations,
 } from "./ui/interleaved-reading.mjs";
-import { sendUnsentUnits } from "./engine/submission.mjs";
-import { fetchStats } from "./engine/stats.mjs";
+import { sendUnsentUnits } from "./engine/submission.mjs?v=2026121312";
+import { loadResultStats } from "./engine/stats.mjs?v=2026121312";
 import { trackExamAction } from "./analytics.mjs";
 import { catalogSections, isInterrupted, examLabel } from "./engine/catalog.mjs";
 const $ = (s) => document.querySelector(s),
@@ -1689,23 +1689,15 @@ function renderResults({ record = false } = {}) {
     resultStats = calculateStats(activeExam, rows);
     applyResultStats(resultStats, r);
   };
-  fetchStats(activeExam)
-    .then(update)
-    .catch(() => {});
-  // The result screen is already visible. Network requests only update its cells.
+  // Save and start sending immediately. The report itself never waits for the network.
+  let delivery;
   if (record && !reviewing) {
     try {
       store.save(current);
-    } catch {
-      return;
-    }
-    sendUnsentUnits(activeExam, current, store)
-      .then((ack) => {
-        if (ack.status === "sent" && ack.count && seq === uiSequence)
-          return fetchStats(activeExam).then(update);
-      })
-      .catch(() => {});
+      delivery = sendUnsentUnits(activeExam, current, store).catch(() => null);
+    } catch { /* Never submit a result that could not be saved. */ }
   }
+  loadResultStats(activeExam, delivery, store.storage).then(update).catch(() => {});
 }
 
 function resumeGraded() {

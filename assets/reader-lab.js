@@ -7,7 +7,7 @@ function questionPool(file) {
   if (!/^[a-z0-9-]+\.json\?v=[a-f0-9]{12}$/.test(file)) return null;
   if (pools.has(file)) return pools.get(file);
   const request = fetch("/data/reader-pools/" + file, {
-    mode: "same-origin", signal: AbortSignal.timeout?.(3000),
+    mode: "same-origin", cache: "force-cache", signal: AbortSignal.timeout?.(3000),
   }).then(response => {
     if (!response.ok) throw new Error("Practice pool unavailable");
     return response.json();

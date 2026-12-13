@@ -25,7 +25,7 @@ export function buildEntry() {
   else content = content.replace("</head>", embedded + "\n</head>");
   content = content.replace(
     /src="(?:app|entry)\.mjs[^\"]*"/,
-    'src="entry.mjs?v=20261212-save"',
+    'src="entry.mjs?v=2026121312"',
   );
   content = content.replace(
     /<body(?: data-view="catalog")?>/,

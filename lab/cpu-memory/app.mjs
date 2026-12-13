@@ -11,8 +11,8 @@ import {
 } from "./model.mjs";
 import { presets } from "./presets.mjs";
 import { createMemoryFullscreen } from "./fullscreen.mjs";
-import { createAutoplay } from "../../program-trace/autoplay.js";
-import { bindStepKeys } from "../../program-trace/step-keys.js";
+import { createAutoplay } from "../../program-trace/autoplay.js?v=20261210-mobile2";
+import { bindStepKeys } from "../../program-trace/step-keys.js?v=20261009-functions";
 import { installSpeed } from "./speed.mjs";
 import { installProgramDocuments } from "./document-ui.mjs";
 import { createTransfers, transferSteps } from "./transfers.mjs";

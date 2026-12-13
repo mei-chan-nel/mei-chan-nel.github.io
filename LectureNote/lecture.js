@@ -1,4 +1,4 @@
-import "../assets/term-state.js?v=2026120203";
+import "../assets/term-state.js?v=2026120204";
 import { startAtlasReading } from "../assets/atlas-reader.js?v=2026121307";
 
 const content = document.querySelector("#lecture-content");

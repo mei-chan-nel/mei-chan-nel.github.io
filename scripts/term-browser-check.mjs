@@ -611,7 +611,7 @@ test("term cards do not wait for aggregate statistics and reuse a complete ranki
 });
 
 test("a stale ranking remains usable after a partial refresh", async () => {
-  const stale = {order: ["2進数"], savedAt: Date.now() - 25 * 3600000};
+  const stale = {order: ["2進数"], savedAt: Date.now() - 23 * 3600000};
   const {context, page, errors} = await setup({[rankingKey]: stale});
   try {
     await context.addInitScript(() => {
@@ -648,13 +648,15 @@ test("personal mistakes outrank the fresh aggregate cache without another stats 
     "info1LearningRecord:v1": {v: 1, q: {center_style_seed_0005: [1, 0, 0]}},
   });
   try {
-    let calls = 0;
+    let calls = 0, tags = 0;
+    await context.route("**/data/term-question-tags.json", route => { tags++; return route.continue(); });
     await context.route(statsRoute, route => { calls++; return route.abort(); });
     await page.goto(base + "/terms/ai/");
     const path = new URL(await nextTermCard(page).getAttribute("href")).pathname;
     assert.ok(["/terms/hash-value/", "/terms/tampering/"].includes(path), path);
     await page.waitForLoadState("networkidle");
     assert.equal(calls, 0);
+    assert.equal(tags, 1);
     assert.deepEqual(errors, []);
   } finally {
     await context.close();
@@ -711,7 +713,10 @@ for (const kind of ["lab", "app"]) {
       await frame.waitFor();
       const content = frame.contentFrame();
       if (kind === "lab") {
-        await content.locator("#number-input").fill("31");
+        const input = content.locator("#number-input");
+        await input.click();
+        await input.fill("31");
+        assert.equal(await input.inputValue(), "31");
         await content.locator(".convert-button").click();
         await content.locator("#assembly").getByText("11111", {exact: false}).first().waitFor();
       } else {
@@ -730,3 +735,184 @@ for (const kind of ["lab", "app"]) {
     }
   });
 }
+
+test("shared stats skip record views, reuse app counts on the map and in the ranking worker, and add submitted answers without another read", async () => {
+  const {context, page, errors} = await setup();
+  const reads = [], writes = [];
+  let similar = 0;
+  try {
+    page.on("request", req => {
+      if (req.url().includes("similar_questions_compact.json")) similar++;
+    });
+    await context.route(statsRoute, route => {
+      const ids = route.request().postDataJSON().p_ids;
+      reads.push(ids);
+      const questions = Object.fromEntries(ids.map(id => [id, {attempts: 4, correct: 2, choices: {a: 4}}]));
+      return route.fulfill({json: {questions}, headers: {"access-control-allow-origin": "*"}});
+    });
+    await context.route("**/rest/v1/rpc/record_quiz_results", route => {
+      writes.push(route.request().postDataJSON());
+      return route.fulfill({json: {}, headers: {"access-control-allow-origin": "*"}});
+    });
+    const app = base + "/info1-quiz-app/app/";
+    await page.goto(app + "?view=record");
+    await page.waitForLoadState("networkidle");
+    assert.equal(reads.length, 0);
+    await page.goto(app);
+    await page.waitForLoadState("networkidle");
+    assert.ok(reads.length > 0);
+    assert.ok(reads.every(batch => batch.length > 0 && batch.length <= 200));
+    const all = reads.flat();
+    assert.equal(new Set(all).size, all.length);
+    reads.length = 0;
+    await page.goto(base + "/lab/question-map/");
+    await page.locator("#map-status").waitFor({state: "hidden"});
+    await page.locator("#score-global").evaluate(button => button.click());
+    await page.locator("#score-global[aria-busy]").waitFor({state: "detached"});
+    assert.ok(await page.locator("#score-retry").isHidden());
+    await page.goto(base + "/terms/ai/");
+    await page.waitForFunction(key => localStorage.getItem(key), rankingKey);
+    assert.equal(reads.length, 0);
+    await page.goto(app + "?challenge=" + all[0]);
+    await page.locator(".choice-button").first().click();
+    const submitted = page.waitForResponse("**/rest/v1/rpc/record_quiz_results");
+    await page.locator("#nextButton").click();
+    await submitted;
+    const [answer] = writes[0].p_responses;
+    await page.waitForFunction(async id => {
+      const stats = await import("/assets/question-stats.mjs");
+      const {records} = await stats.readQuestionStats([id]);
+      return records.get(id)?.attempts === 5;
+    }, all[0]);
+    const counts = await page.evaluate(async id => {
+      const stats = await import("/assets/question-stats.mjs");
+      return (await stats.readQuestionStats([id])).records.get(id);
+    }, all[0]);
+    assert.equal(counts.correct, 2 + Number(answer.isCorrect));
+    assert.equal(counts.choices[answer.selectedChoiceId], 1);
+    assert.deepEqual(reads, []);
+    assert.equal(writes.length, 1);
+    assert.equal(similar, 0);
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+});
+
+test("shared stats survive blocked storage and a failed submission without an extra read or increment", async () => {
+  const { context, page, errors } = await setup();
+  let reads = 0, writes = 0;
+  const id = "center_style_seed_0005";
+  try {
+    await context.addInitScript(() => {
+      Object.defineProperty(window, "indexedDB", { get() { throw Error("blocked"); } });
+      Object.defineProperty(navigator, "locks", { value: undefined });
+    });
+    await context.route(statsRoute, route => {
+      reads++;
+      return route.fulfill({json: {questions: {}}, headers: {"access-control-allow-origin": "*"}});
+    });
+    await context.route("**/rest/v1/rpc/record_quiz_results", route => {
+      writes++;
+      return route.fulfill({status: 503, json: {}, headers: {"access-control-allow-origin": "*"}});
+    });
+    await page.goto(base + "/info1-quiz-app/app/?challenge=" + id);
+    await page.locator(".choice-button").first().click();
+    const failed = page.waitForEvent("console", msg => msg.text().includes("回答結果の送信を確認できませんでした"));
+    await page.locator("#nextButton").click();
+    await failed;
+    const counts = await page.evaluate(async id => {
+      const stats = await import("/assets/question-stats.mjs");
+      const before = await stats.readQuestionStats([id]);
+      await stats.applySubmittedAnswers([{ questionId: id, selectedChoiceId: "x", isCorrect: true }], Date.now());
+      const after = await stats.readQuestionStats([id]);
+      return [before.records.get(id).attempts, after.records.get(id).attempts];
+    }, id);
+    assert.deepEqual(counts, [0, 1]);
+    assert.equal(reads, 1);
+    assert.equal(writes, 1);
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+});
+
+test("shared stats expire per question, deduplicate concurrent reads and survive a failed refresh", async () => {
+  const {context, page} = await setup();
+  try {
+    await page.goto(base + "/");
+    const calls = await page.evaluate(async () => {
+      const { readQuestionStats, applySubmittedAnswers } = await import("/assets/question-stats.mjs");
+      const start = Date.now();
+      let minutes = 0;
+      Date.now = () => start + minutes * 60000;
+      const calls = [];
+      const read = (ids, options) => readQuestionStats(ids, {fetchImpl: async (_, init) => {
+        const batch = JSON.parse(init.body).p_ids;
+        calls.push(batch);
+        return Response.json({questions: {}});
+      }, ...options});
+      await Promise.all([read(["a", "b"]), read(["b", "a"])]);
+      minutes = 6;
+      await read(["a", "b"]);
+      await read(["a"], {detail: true});
+      minutes = 1379;
+      await applySubmittedAnswers([{questionId: "a", selectedChoiceId: "x", isCorrect: true}], Date.now());
+      const before = await read(["a", "b", "c"], {detail: true});
+      if (before.records.get("a").choices.x !== 1) throw Error("Local addition missing");
+      minutes = 1380;
+      const failed = await read(["a", "b"], {partial: true, fetchImpl: async () => Response.error()});
+      if (failed.complete) throw Error("A failed refresh must not be marked complete");
+      await read(["a", "b", "c"]);
+      return calls;
+    });
+    assert.deepEqual(calls, [["a", "b"], ["c"], ["a", "b"]]);
+  } finally {
+    await context.close();
+  }
+});
+
+test("record summaries only need the field index until the learner opens a question list", async () => {
+  const {context, page, errors} = await setup({
+    "info1LearningRecord:v1": { v: 1, q: {center_style_seed_0005: [1, 1, 1, 1, "1", 1]}, d: [] },
+  });
+  const requests = [];
+  try {
+    page.on("request", r => requests.push(new URL(r.url()).pathname));
+    await page.goto(base + "/info1-quiz-app/app/?view=record");
+    await page.locator('#recordView[aria-busy="false"]').waitFor();
+    assert.match(await page.locator("#recordMetrics").innerText(), /1\/[1-9]\d+/);
+    assert.equal(requests.filter(p => p.endsWith("/record-index.json")).length, 1);
+    assert.ok(!requests.some(p => /completed_questions|similar_questions|term-guides|get_question_stats/.test(p)));
+    await page.locator("#checkedQuestionsButton").click();
+    await page.locator("#checkedView").waitFor();
+    assert.equal(requests.filter(p => p.endsWith("/completed_questions.json")).length, 1);
+    assert.ok(!requests.some(p => p.endsWith("/get_question_stats")));
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+});
+
+test("record index failure falls back to the catalog without starting a stats download", async () => {
+  const {context, page, errors} = await setup();
+  const reads = [];
+  try {
+    await context.route("**/record-index.json", route => route.abort());
+    await context.route(statsRoute, route => {
+      reads.push(route.request().postDataJSON().p_ids);
+      return route.fulfill({json: {questions: {}}, headers: {"access-control-allow-origin":"*"}});
+    });
+    await page.goto(base + "/info1-quiz-app/app/?view=record");
+    await page.locator('#recordView[aria-busy="false"]').waitFor();
+    assert.match(await page.locator("#recordMetrics").innerText(), /0\/[1-9]\d+/);
+    assert.equal(reads.length, 0);
+    const stats = page.waitForRequest(statsRoute);
+    await page.locator("#recordBackButton").click();
+    await stats;
+    assert.ok(await page.locator("#startButton").isEnabled());
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+});

@@ -2,7 +2,7 @@ import { STAGES, STAGE_ZOOMS, clamp, stageAt, prepareMap, verifySourceText, fitC
   viewBounds, zoomAbout, labelCandidates, placeLabels, spatialOrder, historyRecords, rateColor, colorRate, heatField, coastContours, labelPresentation, questionPresentation, cardFocus, surroundingQuestions, placeQuestionCards, practiceCandidates, samplePractice, initialPracticeCircle, PRACTICE_LIMIT } from "./map-model.mjs?v=10";
 import { RegionPicker } from "./region-picker.mjs?v=4";
 
-import { loadQuestionStats } from "./question-stats.mjs?v=2";
+import { loadQuestionStats } from "./question-stats.mjs?v=3";
 
 const $ = selector => document.querySelector(selector);
 const viewport = $("#map-viewport"), canvas = $("#map-canvas"), context = canvas.getContext("2d");
@@ -11,7 +11,7 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const dataRoot = new URL("../../info1-quiz-app/data/questions/", location.href);
 const state = { model: null, records: new Map(), width: 0, height: 0, fitScale: 1,
   automatic: true, layerModes: { tag: "auto", term: "auto", question: "auto" }, heatModes: { personal: "absolute", global: "distribution" },
-  camera: null, target: null, stage: -1, selected: null, heat: null, terrain: null, scoreSource: "personal", personalRecords: new Map(), globalRecords: null, globalRequest: null, globalError: "", personalUnavailable: false,
+  camera: null, target: null, stage: -1, selected: null, heat: null, terrain: null, scoreSource: "personal", personalRecords: new Map(), globalRecords: null, globalExpiresAt: 0, globalRequest: null, globalError: "", personalUnavailable: false,
   labels: new Map(), labelMemory: new Map(), labelNodes: new Map(), cardNodes: new Map(), cardMeasurements: new Map(), charWidths: new Map(), layoutScale: 0, frame: 0,
   lastLayout: 0, layoutCamera: null, summaryTimer: 0, pointers: new Map(), gesture: null, inertia: null };
 
@@ -22,24 +22,37 @@ function element(tag, className, text) {
   return node;
 }
 
-async function load() {
+async function load(cache = "default") {
   status.hidden = false;
   status.textContent = "問題の地図を読み込んでいます…";
   const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 20000);
   try {
     const files = ["completed_questions.json", "map_points.json", "map_terms.json", "map_metadata.json"];
-    let questionSource;
-    const data = await Promise.all(files.map(async file => {
-      const response = await fetch(new URL(file, dataRoot), { cache: "no-cache", signal: controller.signal });
-      if (!response.ok) throw new Error(`${file} を読み込めません（HTTP ${response.status}）。`);
-      const text = await response.text();
-      if (file === "completed_questions.json") questionSource = text;
-      return JSON.parse(text);
-    }));
-    const model = prepareMap(...data);
-    if (await verifySourceText(questionSource, model.metadata.source_sha256) === false) {
-      throw new Error("問題の本文が地図生成時から更新されています。地図データの更新後に再読み込みしてください。");
-    }
+    const catalog = window.StudyAtlasQuestionData;
+    const read = async mode => {
+      let questionSource;
+      const data = await Promise.all(files.map(async file => {
+        const response = await fetch(new URL(file, dataRoot), { cache: mode, signal: controller.signal });
+        if (!response.ok) throw new Error(`${file} を読み込めません（HTTP ${response.status}）。`);
+        const text = await response.text();
+        if (file === "completed_questions.json") questionSource = text;
+        return JSON.parse(text);
+      }));
+      try {
+        const model = prepareMap(...data);
+        if (await verifySourceText(questionSource, model.metadata.source_sha256) === false) {
+          throw new Error("問題の本文が地図生成時から更新されています。地図データの更新後に再読み込みしてください。");
+        }
+        return model;
+      } catch (error) {
+        // An updated catalog may have been cached before its matching coordinates.
+        if (mode === "force-cache") throw new catalog.InvalidCatalog(error.message);
+        throw error;
+      }
+    };
+    const model = catalog?.withCache
+      ? await catalog.withCache(new URL(files[0], dataRoot), read, cache === "no-cache")
+      : await read(cache);
     state.model = model;
     buildTerrain();
     resize(true);
@@ -51,7 +64,7 @@ async function load() {
     status.replaceChildren(element("p", "", "地図を読み込めませんでした。"),
       element("p", "", error.name === "AbortError" ? "通信がタイムアウトしました。接続を確認して再読み込みしてください。" : error.message));
     const retry = element("button", "", "再読み込み");
-    retry.type = "button"; retry.addEventListener("click", load); status.append(retry);
+    retry.type = "button"; retry.addEventListener("click", () => load("no-cache")); status.append(retry);
   } finally { clearTimeout(timer); }
 }
 
@@ -480,6 +493,7 @@ function updateHistory() {
   const records = historyRecords(current, legacy);
   for (const id of records.keys()) if (!state.model.byId.has(id)) records.delete(id);
   state.personalRecords = records; state.personalUnavailable = unavailable; updateScore();
+  if (state.scoreSource === "global" && state.globalRecords && Date.now() >= state.globalExpiresAt) loadGlobal();
 }
 function updateScore() {
   const records = state.scoreSource === "personal" ? state.personalRecords : state.globalRecords || new Map();
@@ -514,12 +528,13 @@ async function loadGlobal() {
   $("#score-global").setAttribute("aria-busy", "true"); $("#score-retry").hidden = true;
   $("#score-status").textContent = "全体成績を取得中…";
   try {
-    const records = await loadQuestionStats(state.model.points.map(p => p.id), new URL("../../info1-quiz-app/app/startup.js", location.href), {
+    const { rates, expiresAt } = await loadQuestionStats(state.model.points.map(p => p.id), {
       signal: controller.signal, onProgress: (done, total) => {
         if (state.scoreSource === "global") $("#score-status").textContent = `全体成績を取得中… ${done}/${total}`;
       },
     });
-    state.globalRecords = records;
+    state.globalRecords = rates;
+    state.globalExpiresAt = expiresAt;
   } catch (error) {
     controller.abort();
     state.globalError = error.name === "AbortError" ? "取得がタイムアウトしました。再取得できます。" : "全体成績を取得できませんでした。再取得できます。";
@@ -530,7 +545,7 @@ async function loadGlobal() {
 for (const source of ["personal", "global"]) $("#score-" + source).addEventListener("click", () => {
   if (!state.model) return;
   state.scoreSource = source; updateScore();
-  if (source === "global" && !state.globalRecords) loadGlobal();
+  if (source === "global" && Date.now() >= state.globalExpiresAt) loadGlobal();
 });
 $("#score-retry").addEventListener("click", loadGlobal);
 for (const mode of ["absolute", "distribution"]) $("#heat-" + mode).addEventListener("click", () => {

@@ -2,18 +2,19 @@
 const nav = [
   ["", "トップページ"],
   ["info1-quiz-app/app/", "学習アプリ"],
+  ["mock-exams/", "実戦演習"],
+  ["lab/", "ラボ"],
   ["info1-quiz-app/questions/", "問題を探す"],
   ["terms/", "用語一覧"],
-  ["archive/", "解説動画"],
   ["program-trace/", "プログラムトレース"],
+  ["archive/", "解説動画"],
   ["LectureNote/", "講義ノート"],
-  ["lab/", "ラボ"],
 ];
 const footer = [
   ...nav,
+  ["about.html", "このサイトについて"],
   ["study-guide.html", "使い方"],
   ["books/", "書籍案内"],
-  ["about.html", "このサイトについて"],
   ["privacy.html", "プライバシーポリシー"],
   ["sitemap.html", "サイトマップ"],
 ];
@@ -58,7 +59,7 @@ export function renderPage({
 <html lang="ja"><head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<script src="${prefix}assets/site-analytics.js?v=${slug === "cpu-memory" ? "2026102001" : "2026101201"}" defer></script>
+<script src="${prefix}assets/site-analytics.js?v=2026101201" defer></script>
 <title>${title}</title>
 <meta name="description" content="${description}" />
 <meta property="og:type" content="website" /><meta property="og:locale" content="ja_JP" />
@@ -66,13 +67,13 @@ export function renderPage({
 <meta property="og:url" content="${url}" /><meta property="og:site_name" content="情報Ⅰ Study Atlas" />
 <link rel="canonical" href="${url}" /><meta name="theme-color" content="#102f35" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="${prefix}assets/site.css?v=2026110906" />
+<link rel="stylesheet" href="${prefix}assets/site.css?v=2026121103" />
 <link rel="stylesheet" href="${local}lab.css?v=3" />${help ? `\n<link rel="stylesheet" href="${local}help/help.css?v=2026110907" />\n<script type="module" src="${local}help/launcher.mjs?v=2026110907"></script>` : ""}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-<script src="${prefix}assets/manual-ads.js?v=2026080901" defer></script>
+<script src="${prefix}assets/manual-ads.js?v=2026120101" defer></script>
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs })}</script>
 ${styles.map((path) => `<link rel="stylesheet" href="./${path}" />`).join("\n")}
-${scripts.map((path) => `<script type="module" src="./${path}"></script>`).join("\n")}
+${slug === "question-map" ? `<script defer src="${prefix}info1-quiz-app/app/question-data.js?v=2026121311"></script>\n` : ""}${scripts.map((path) => `<script type="module" src="./${path}"></script>`).join("\n")}
 <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
 <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
 <meta property="og:image:type" content="image/png" />
@@ -84,13 +85,17 @@ ${scripts.map((path) => `<script type="module" src="./${path}"></script>`).join(
 <meta name="twitter:image:alt" content="情報Ⅰ Study Atlasの学習マップ" />
 </head><body>
 <a class="skip-link" href="#main-content">本文へ移動</a>
-<header class="site-header"><div class="header-inner"><a class="brand" href="${prefix}"><span class="brand-mark" aria-hidden="true">I</span><span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span></a><nav class="global-nav" aria-label="メインナビゲーション">${links(nav, prefix)}</nav></div></header>
+<header class="site-header"><div class="header-inner"><a class="brand" href="${prefix}"><span class="brand-mark" aria-hidden="true">I</span><span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span></a><nav class="global-nav" aria-label="メインナビゲーション">
+${links(nav, prefix)}
+</nav></div></header>
 <main id="main-content" class="lab-shell ${slug ? "lab-content-page" : ""}">
 <nav class="breadcrumb" aria-label="パンくずリスト"><a href="${prefix}">学習トップ</a><span aria-hidden="true">/</span>${slug ? `<a href="${local}">ラボ</a><span aria-hidden="true">/</span>${depth > 1 ? `<a href="../">統計・データ分析</a><span aria-hidden="true">/</span>` : ""}<span aria-current="page">${name}</span>` : '<span aria-current="page">ラボ</span>'}</nav>
 ${body}
 </main>
 <div class="manual-ad-slot manual-ad-slot--display" data-manual-ad="display" data-ad-placement="after-interactive-lab-main" hidden></div>
-<footer class="site-footer"><div class="footer-grid"><div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div><nav aria-label="フッターナビゲーション">${links(footer, prefix)}</nav></div><p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p></footer>
+<footer class="site-footer"><div class="footer-grid"><div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div><nav aria-label="フッターナビゲーション">
+${links(footer, prefix)}
+</nav></div><p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p></footer>
 <script type="module" src="${local}navigation.mjs?v=1"></script>
 </body></html>\n`;
 }

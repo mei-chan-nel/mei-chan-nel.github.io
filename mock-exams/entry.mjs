@@ -33,7 +33,7 @@ async function launch(action) {
   application = (async () => {
     if (action?.kind === "history" || (!action && location.hash))
       await sampleHistory();
-    const { initializeApp } = await import("./app.mjs?v=20261212-save");
+    const { initializeApp } = await import("./app.mjs?v=2026121312");
     await initializeApp({ entries, view, action });
   })().catch((error) => {
     application = null;

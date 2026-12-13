@@ -71,6 +71,10 @@ export async function fetchStats(exam, request = fetch) {
   if (!r.ok) throw Error("統計を取得できませんでした");
   const body = await r.json(),
     rows = body?.items;
+  return validateRows(exam, rows);
+}
+
+function validateRows(exam, rows) {
   if (!Array.isArray(rows)) throw Error("統計の応答形式が不正です");
   const seen = new Set();
   for (const row of rows) {
@@ -103,4 +107,65 @@ export async function fetchStats(exam, request = fetch) {
       throw Error("統計の得点が配点を超えています");
   }
   return rows;
+}
+
+// The diagnostic RPC and connection checks always use fetchStats directly.
+// Only the results UI reuses public aggregates, isolated by exam and edition.
+const resultCache = new Map();
+const resultQueues = new Map();
+const maxAge = 23 * 3600000;
+
+export async function loadResultStats(exam, delivery, storage, request = fetch, now = Date.now) {
+  validateExamIdentity(exam);
+  const key = "studyAtlasExamStats:v1:" + exam.id + ":" + exam.version;
+  const run = async () => {
+    // On a cold cache fetch once, after delivery, so this response already includes it.
+    const ack = await delivery;
+    let cached = resultCache.get(key);
+    try {
+      const raw = storage.getItem(key);
+      if (raw && !cached) cached = JSON.parse(raw);
+    } catch { /* The in-memory copy also works without storage. */ }
+    let rows;
+    if (Number.isFinite(cached?.savedAt) && now() >= cached.savedAt && now() - cached.savedAt < maxAge) {
+      try { rows = validateRows(exam, cached.rows); } catch { /* Replace invalid data. */ }
+    }
+    if (!rows) {
+      rows = await fetchStats(exam, request);
+      cached = { savedAt: now(), rows };
+    } else if (ack?.status === "sent" && ack.additions && cached.savedAt <= ack.attemptedAt) {
+      const byId = new Map(rows.map(row => [row.scoring_id, row]));
+      for (const { scoring_id, section_id, points, correct } of ack.additions) {
+        const row = byId.get(scoring_id);
+        byId.set(scoring_id, {
+          scoring_id, section_id,
+          answered_count: Number(row?.answered_count ?? 0) + 1,
+          correct_count: Number(row?.correct_count ?? 0) + Number(correct),
+          points_sum: Math.round((Number(row?.points_sum ?? 0) + points) * 100) / 100,
+        });
+      }
+      cached = { savedAt: cached.savedAt, rows: [...byId.values()] };
+    } else {
+      return rows;
+    }
+    try {
+      storage.setItem(key, JSON.stringify(cached));
+      resultCache.delete(key);
+    } catch { resultCache.set(key, cached); }
+    return cached.rows;
+  };
+  if (globalThis.navigator?.locks) {
+    let started = false;
+    try {
+      return await navigator.locks.request(key, () => { started = true; return run(); });
+    } catch (error) {
+      if (started) throw error;
+    }
+  }
+  const next = (resultQueues.get(key) ?? Promise.resolve()).then(run);
+  const pending = next.catch(() => {});
+  resultQueues.set(key, pending);
+  try { return await next; } finally {
+    if (resultQueues.get(key) === pending) resultQueues.delete(key);
+  }
 }

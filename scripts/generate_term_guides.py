@@ -22,8 +22,7 @@ TAG_META = "study-atlas-term-tag"
 FEATURE_VERSION = "2026120204"
 TERM_READER_VERSION = "2026121307"
 TERM_PAGE_STYLE_VERSION = "2026121104"
-TERM_SEARCH_VERSION = "20261202-initial-view"
-TERM_CONTROLS_VERSION = "2026112301"
+TERM_SEARCH_VERSION = "2026121310"
 
 
 class ExplanationParser(HTMLParser):
@@ -281,9 +280,9 @@ def render_term_list(tags: list[str], pages: list[TermPage]) -> str:
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="{SITE_ORIGIN}/terms/" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../assets/site.css?v=2026110906" />
-    <link rel="stylesheet" href="../assets/term-page.css?v={TERM_CONTROLS_VERSION}" />
-    <script src="../assets/term-state.js?v={TERM_SEARCH_VERSION}" defer></script>
+    <link rel="stylesheet" href="../assets/site.css?v=2026121103" />
+    <link rel="stylesheet" href="../assets/term-page.css?v={TERM_PAGE_STYLE_VERSION}" />
+    <script src="../assets/term-state.js?v={FEATURE_VERSION}" defer></script>
     <script src="../assets/term-index.js?v={TERM_SEARCH_VERSION}" defer></script>
   </head>
   <body>

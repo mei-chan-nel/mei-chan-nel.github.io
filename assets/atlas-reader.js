@@ -4,8 +4,8 @@ import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.j
 import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121307";
 import { createReadingSelection } from "./reading-selection.js?v=2026121306";
 import { createReaderCourse } from "./reader-course.js?v=2026121002";
-import { mountReaderFrame, warmReaderFrame } from "./reader-lab.js?v=2026121306";
-import { createTermTools } from "./term-reading.js?v=2026121305";
+import { mountReaderFrame, warmReaderFrame } from "./reader-lab.js?v=2026121311";
+import { createTermTools } from "./term-reading.js?v=2026121310";
 
 const TERM_STYLE = "./term-page.css?v=2026121104";
 const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=46";
@@ -200,11 +200,17 @@ export async function startAtlasReading({
     store = model?.createStore?.(storage);
   }
 
+  // The lecture suggestions and ranking worker use exactly the same tag index.
+  let tagRequest;
+  const loadQuestionTags = () => tagRequest ??= fetchReadingResource(
+    new URL("../data/term-question-tags.json", import.meta.url), { format: "json", timeout: 8000 },
+  ).catch(() => {
+    tagRequest = null;
+    return null;
+  });
   let termScores = null;
   if (model && storage && model.hasWrongHistory?.(model.loadLearning?.(storage))) {
-    void fetchReadingResource(new URL("../data/term-question-tags.json", import.meta.url), {
-      format: "json", timeout: 2500,
-    }).then((questionTags) => {
+    void loadQuestionTags().then((questionTags) => {
       if (questionTags && typeof questionTags === "object") {
         termScores = model.recommendationScores(model.loadLearning(storage), questionTags);
       }
@@ -287,7 +293,7 @@ export async function startAtlasReading({
       for (const style of article.styles ?? []) styleTasks.push(loadStyle(style));
       article.stylesReady = Promise.all(styleTasks);
       termTools ??= createTermTools({
-        stream, registry, model, store, storage,
+        stream, registry, model, store, storage, loadQuestionTags,
         initialElement: type === "term" ? element : null,
         visibleArticles: () => reader?.visibleArticles() ?? [],
       });

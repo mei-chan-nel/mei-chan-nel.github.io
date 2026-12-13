@@ -4,7 +4,7 @@ import { createTermReadingProgress } from "./term-reading-progress.js";
 const ARTICLE_SELECTOR = "[data-term-article]";
 
 const RANKING_KEY = "studyAtlasGlobalTermRanking:v1";
-const RANKING_TTL = 24 * 60 * 60 * 1000;
+const RANKING_TTL = 23 * 60 * 60 * 1000;
 const PERSONAL_WAIT_MS = 350;
 
 function readRanking(storage, terms) {
@@ -17,11 +17,11 @@ function readRanking(storage, terms) {
   return null;
 }
 
-function openRanking(terms, model, storage) {
+function openRanking(terms, model, storage, loadQuestionTags) {
   const cached = readRanking(storage, terms);
   let order = cached?.order ?? [];
   const refreshGlobal = !cached || Date.now() - cached.savedAt >= RANKING_TTL;
-  let worker;
+  let worker, ready;
   let personalDeadline;
   let history;
   let requestId = 0;
@@ -42,7 +42,7 @@ function openRanking(terms, model, storage) {
       order = data.order;
       if (data.complete) {
         try {
-          storage.setItem(RANKING_KEY, JSON.stringify({ savedAt: Date.now(), order }));
+          storage.setItem(RANKING_KEY, JSON.stringify({ savedAt: data.savedAt, order }));
         } catch { /* Keep the in-memory ranking. */ }
       }
     }
@@ -66,16 +66,22 @@ function openRanking(terms, model, storage) {
     if (!refreshGlobal && !value) return;
     try {
       if (!worker) {
-        worker = new Worker(new URL("./term-ranking-worker.js?v=2026121305", import.meta.url), { type: "module" });
+        worker = new Worker(new URL("./term-ranking-worker.js?v=2026121310", import.meta.url), { type: "module" });
         worker.addEventListener("error", close);
         worker.addEventListener("messageerror", close);
         worker.addEventListener("message", receive);
-        worker.postMessage({ type: "init", terms, refreshGlobal });
+        const active = worker;
+        ready = loadQuestionTags().then(questionTags => {
+          if (active === worker) active.postMessage({ type: "init", terms, refreshGlobal, questionTags });
+        }).catch(close);
       }
       if (value) {
         personal = new Promise((resolve) => { resolvePersonal = resolve; });
         personalDeadline = setTimeout(resolvePersonal, PERSONAL_WAIT_MS, []);
-        worker.postMessage({ type: "history", value, requestId });
+        const id = requestId;
+        void ready.then(() => {
+          if (id === requestId) worker?.postMessage({ type: "history", value, requestId: id });
+        }).catch(close);
       }
     } catch {
       close();
@@ -97,7 +103,7 @@ function mountArticleTools({ element }) {
   }
 }
 
-export function createTermTools({ stream, registry, model, store, storage, initialElement, visibleArticles }) {
+export function createTermTools({ stream, registry, model, store, storage, loadQuestionTags, initialElement, visibleArticles }) {
   const terms = Object.keys(registry);
   const controls = new Set();
   const events = new AbortController();
@@ -186,7 +192,7 @@ export function createTermTools({ stream, registry, model, store, storage, initi
       const read = new Set(candidates.filter((tag) => progress.get(tag)?.read));
       let next;
       if (candidates.some((tag) => !read.has(tag))) {
-        ranking ??= openRanking(terms, model, storage);
+        ranking ??= openRanking(terms, model, storage, loadQuestionTags);
         const personal = await ranking.personal();
         next = chooseTerm(candidates, read, personal, ranking.global());
       } else {

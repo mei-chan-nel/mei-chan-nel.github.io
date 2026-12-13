@@ -11,7 +11,7 @@ import {
   AttemptStore,
 } from "../engine/attempt.mjs";
 import { sendUnsentUnits } from "../engine/submission.mjs";
-import { fetchStats, recordBody } from "../engine/stats.mjs";
+import { fetchStats, loadResultStats, recordBody } from "../engine/stats.mjs";
 import { calculateStats, grade } from "../engine/scoring.mjs";
 export const exam = JSON.parse(
   readFileSync(new URL("../exams/001/1/exam.json", import.meta.url)),
@@ -372,4 +372,48 @@ test("Sites sample histories preserve grades, never submit, and stay deleted", a
   } finally {
     globalThis.location = previousLocation;
   }
+});
+
+test("result statistics share one read per edition for 23 hours and add only confirmed units", async () => {
+  const { store, storage } = memoryStore();
+  const a = graded({ "q1-ア": "0" });
+  store.save(a);
+  let time = 1000, reads = 0;
+  const now = () => time;
+  const read = async () => {
+    reads++;
+    return Response.json({ items: [] });
+  };
+  const load = (delivery, edition = exam) => loadResultStats(edition, delivery, storage, read, now);
+  await Promise.all([load(), load()]);
+  assert.equal(reads, 1);
+  time += 23 * 3600000 - 1;
+  const send = () => sendUnsentUnits(exam, a, store, {request: async () => ok(1), now});
+  const rows = await load(send());
+  assert.deepEqual(rows, [{ scoring_id: "q1-01", section_id: "q1", answered_count: 1, correct_count: 1, points_sum: 2 }]);
+  assert.deepEqual(await load(send()), rows);
+  assert.deepEqual(await load({status: "unknown", count: 1}), rows);
+  assert.equal(reads, 1);
+  await load(null, {...exam, version: 2});
+  assert.equal(reads, 2);
+  time++;
+  assert.deepEqual(await load(), []);
+  assert.equal(reads, 3);
+});
+
+test("a cold result cache reads once after submission and never adds the same answer twice", async () => {
+  const { store, storage } = memoryStore();
+  const a = graded({ "q1-ア": "0" });
+  store.save(a);
+  const events = [];
+  const delivery = sendUnsentUnits(exam, a, store, { request: async () => {
+    events.push("send");
+    return ok(1);
+  } });
+  const rows = await loadResultStats(exam, delivery, storage, async () => {
+    events.push("read");
+    return Response.json({ items: [{ scoring_id: "q1-01", section_id: "q1", answered_count: 1, correct_count: 1, points_sum: 2 }] });
+  });
+  assert.deepEqual(events, ["send", "read"]);
+  assert.equal(rows[0].answered_count, 1);
 });

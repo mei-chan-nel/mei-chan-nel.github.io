@@ -432,10 +432,10 @@ def render_page(article: dict, body) -> str:
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="{canonical}" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../../assets/site.css?v=2026110906" />
+    <link rel="stylesheet" href="../../assets/site.css?v=2026121103" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026113001" />
     <script async src="{ADSENSE_LOADER}" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026080901" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -501,7 +501,7 @@ def render_page(article: dict, body) -> str:
       </div>
       <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
     </footer>
-    <script src="../../assets/site-header.js?v=2026101201"></script>
+    <script src="../../assets/site-header.js?v=20261101-nav-order"></script>
   </body>
 </html>
 ''')

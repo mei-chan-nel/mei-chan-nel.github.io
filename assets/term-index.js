@@ -49,8 +49,11 @@
   search.value = "";
   controls.hidden = false;
 
+  const tried = new Set();
   const loadJSON = async (url) => {
-    const response = await fetch(url, { cache: "no-cache" });
+    const cache = tried.has(url) ? "no-cache" : "default";
+    tried.add(url);
+    const response = await fetch(url, { cache });
     if (!response.ok) throw Error(`HTTP ${response.status}`);
     return response.json();
   };

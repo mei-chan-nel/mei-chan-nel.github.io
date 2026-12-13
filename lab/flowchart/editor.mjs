@@ -22,8 +22,8 @@ import {
   formatValue,
   validName,
 } from "./studio.mjs";
-import { createAutoplay } from "../../program-trace/autoplay.js";
-import { bindStepKeys } from "../../program-trace/step-keys.js";
+import { createAutoplay } from "../../program-trace/autoplay.js?v=20261210-mobile2";
+import { bindStepKeys } from "../../program-trace/step-keys.js?v=20261009-functions";
 import { bindDiagramKeys, editingText } from "../shared/diagram-keys.mjs";
 import { copyPart, pastePart } from "./clipboard.mjs";
 import { collapseJunctions } from "./connections.mjs";

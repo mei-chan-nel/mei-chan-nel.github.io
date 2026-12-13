@@ -97,7 +97,7 @@ test("CPU memory sharing keeps program content out of analytics URLs", () => {
     assert.equal(config.page_referrer, "https://mei-chan-nel.com/lab/cpu-memory/");
   }
   const html = readFileSync(new URL("lab/cpu-memory/index.html", root), "utf8");
-  assert.match(html, /site-analytics\.js\?v=2026102001/u);
+  assert.match(html, /site-analytics\.js\?v=2026101201/u);
 });
 
 function* htmlPages(directory) {

@@ -3,7 +3,7 @@ import {
   MAX_INTERVAL_MS,
   adjustInterval,
   intervalSeconds,
-} from "../../program-trace/autoplay.js";
+} from "../../program-trace/autoplay.js?v=20261210-mobile2";
 export function installSpeed({ autoplay, changed }) {
   const $ = (id) => document.getElementById(id),
     panel = $("speed-panel"),

@@ -1,6 +1,6 @@
 import { grade } from "./scoring.mjs";
 import { mergeDelivery } from "./delivery.mjs";
-import { statsConfig, recordBody, rpcOptions } from "./stats.mjs";
+import { statsConfig, recordBody, rpcOptions } from "./stats.mjs?v=2026121312";
 const inFlight = new Map();
 export async function sendUnsentUnits(
   exam,
@@ -72,7 +72,12 @@ export async function sendUnsentUnits(
     } catch {
       return { status: "storage-error", count: units.length };
     }
-    return { status: state, count: units.length };
+    if (state !== "sent") return { status: state, count: units.length };
+    // Only aggregate deltas from newly acknowledged units may enter the display cache.
+    const additions = units.map(({ id, sectionId, points, maxPoints }) => ({
+      scoring_id: id, section_id: sectionId, points, correct: points === maxPoints,
+    }));
+    return { status: state, count: units.length, additions, attemptedAt };
   }
   try {
     if (globalThis.navigator?.locks)

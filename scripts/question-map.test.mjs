@@ -6,7 +6,7 @@ import { resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { prepareMap, verifySourceText, SpatialIndex, fitCamera, project, unproject, zoomAbout, viewBounds,
   stageAt, labelCandidates, placeLabels, spatialOrder, overlaps, historyRecords, heatField, rateColor, colorRate, regionalColorRange, coastContours, labelPresentation, questionPresentation, cardFocus, surroundingQuestions, placeQuestionCards, practiceCandidates, samplePractice, initialPracticeCircle } from "../lab/question-map/map-model.mjs";
-import { parseStatsConfig, normalizeStats, loadQuestionStats } from "../lab/question-map/question-stats.mjs";
+import { loadQuestionStats } from "../lab/question-map/question-stats.mjs";
 
 // Local checkouts use the repository name; integrated CI checks out to app/.
 const appRoots = process.env.STUDY_ATLAS_APP_ROOT
@@ -139,25 +139,25 @@ test("周辺問題は距離順で、学習アプリの最大10問に収まる", 
   assert.equal(surroundingQuestions(model, model.byId.get("a"), 100, 2).length, 2);
 });
 test("全体成績は取得した集計だけを正規化し、不正な応答を拒否する", async () => {
-  const source = await readFile(new URL("app/startup.js", appRoot), "utf8");
-  assert.ok(parseStatsConfig(source).url.endsWith("get_question_stats"));
-  const records = normalizeStats({questions:{a:{attempts:20,correct:15},b:{attempts:0,correct:0},unknown:{attempts:99,correct:99}}},["a","b","missing"]);
+  const load = questions => loadQuestionStats(["a", "b", "missing"], {
+    fetchImpl: async () => Response.json({questions}),
+  });
+  const {rates: records} = await load({a:{attempts:20,correct:15},b:{attempts:0,correct:0},unknown:{attempts:99,correct:99}});
   assert.equal(records.get("a").rate,.75);assert.equal(records.size,1);
-  assert.throws(()=>normalizeStats({questions:[]},["a"]));
-  assert.throws(()=>normalizeStats({questions:{a:{attempts:2,correct:3}}},["a"]));
+  await assert.rejects(load([]));
+  await assert.rejects(load({a:{attempts:2,correct:3}}));
 });
 test("全体成績は200問ずつ読み取り専用で取得し、バッチ失敗を隠さない", async () => {
   const ids=Array.from({length:451},(_,i)=>"q"+i),calls=[];
-  const source='const supabaseProbeUrl = "https://example.invalid/rest/v1/rpc/get_question_stats"; const supabasePublishableKey = "public-test";';
   const fetchImpl=async (url,init)=>{
-    if(url==="config")return new Response(source);
+    assert.ok(url.endsWith("/rpc/get_question_stats"));
     calls.push(init);const batch=JSON.parse(init.body).p_ids;
     return new Response(JSON.stringify({questions:Object.fromEntries(batch.map(id=>[id,{attempts:10,correct:8}]))}));
   };
-  const records=await loadQuestionStats(ids,"config",{fetchImpl});assert.equal(records.size,451);
+  const {rates: records}=await loadQuestionStats(ids,{fetchImpl});assert.equal(records.size,451);
   assert.deepEqual(calls.map(c=>JSON.parse(c.body).p_ids.length),[200,200,51]);
   for(const c of calls){assert.equal(c.method,"POST");assert.deepEqual(Object.keys(JSON.parse(c.body)),["p_ids"]);}
-  await assert.rejects(loadQuestionStats(ids,"config",{fetchImpl:async url=>url==="config"?new Response(source):new Response("offline",{status:503})}));
+  await assert.rejects(loadQuestionStats(ids,{fetchImpl:async ()=>new Response("offline",{status:503})}));
 });
 test("移動先の問題から言葉を選び、小さな移動では地理的アンカーを維持する", () => {
   const model = fixture(), camera = { x: -20, y: 0, scale: 10 };

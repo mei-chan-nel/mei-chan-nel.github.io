@@ -2,7 +2,7 @@ import { OPS, SIZE, text, validateCell } from "./model.mjs";
 import {
   field,
   selection,
-} from "../../program-trace/studio/expression-editor.js?v=20261009-function-help3";
+} from "../../program-trace/studio/expression-editor.js?v=20261210-lecture";
 
 // Use Studio's row-dialog interaction and its shared input controls.
 // The saved initial cell is edited separately from the execution's RAM copy.

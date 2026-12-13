@@ -44,6 +44,7 @@ try {
     "assets/reading-route.js",
     "assets/reader-sheets.js",
     "assets/reader-lab.js",
+    "assets/question-stats.mjs",
     "assets/term-ranking-worker.js",
     "assets/term-reading.js",
     "lab/navigation.mjs",
@@ -74,6 +75,7 @@ try {
     "mock-exams/booklet.css",
     "mock-exams/catalog.json",
     "mock-exams/engine/stats.mjs",
+    "mock-exams/engine/submission.mjs",
   ]);
   for (const entry of catalog) {
     const manifest = "mock-exams/" + entry.manifest;
