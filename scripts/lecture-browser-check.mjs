@@ -295,7 +295,7 @@ test("a fast swipe stops at the choices once, while a slow drag crosses smoothly
   }
 });
 
-test("rapid successive flicks cannot skip the transition and touching it stops the motion", async () => {
+test("repeated flicks stop at the native boundary without corrective scrolling or queued momentum", async () => {
   const context = await createContext({
     viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "no-preference",
   });
@@ -314,23 +314,24 @@ test("rapid successive flicks cannot skip the transition and touching it stops t
     await page.goto(first);
     await scrollToElement(page, unit("network-dns") + " + [data-reader-preview]", 1044);
     await page.locator(unit("network-web-mail")).waitFor({ state: "attached" });
-    await flick();
-    const start = await page.evaluate(() => {
+    await page.evaluate(() => {
       window.readerPositions = [scrollY];
-      window.addEventListener("scroll", () => window.readerPositions.push(scrollY), { passive: true });
-      return scrollY;
+      // Sample before the reader's scroll listener, since a correction can
+      // conceal an overshoot from later listeners in the same event.
+      window.addEventListener("scroll", () => window.readerPositions.push(scrollY), { capture: true });
     });
     await flick();
-    await flick();
-    await send("touchStart", 620);
     const held = await page.evaluate(() => scrollY);
-    assert.equal(page.url(), first);
-    assert.ok(held > start && held - start < 844 * .65);
-    await page.waitForTimeout(500);
+    const edge = page.locator(unit("network-dns") + " + [data-reader-preview]");
+    assert.ok(Math.abs(await edge.evaluate(node => innerHeight - node.getBoundingClientRect().bottom) - 16) < 2);
+    await flick();
+    await flick();
     assert.equal(await page.evaluate(() => scrollY), held);
-    const jumps = await page.evaluate(() => window.readerPositions.slice(1).map((y, i) => y - window.readerPositions[i]));
-    assert.ok(Math.max(...jumps) <= Math.ceil(844 * 32 / 1200), "a flick jumped past the frame limit");
-    await send("touchEnd");
+    await page.waitForTimeout(850);
+    assert.equal(page.url(), first);
+    assert.equal(await page.evaluate(() => scrollY), held);
+    const positions = await page.evaluate(() => window.readerPositions);
+    assert.ok(positions.every((y, i) => !i || y >= positions[i - 1]), "reader rewound the viewport");
     await flick();
     await page.waitForURL(base + lesson("network-web-mail"));
   } finally {
@@ -354,10 +355,13 @@ test("wheel momentum stops at the video boundary and a new gesture can proceed",
     assert.equal(page.url(), first);
     const gap = await page.locator(selector).evaluate(node => innerHeight - node.getBoundingClientRect().bottom);
     assert.ok(Math.abs(gap - 16) < 2);
-    const start = await page.evaluate(() => performance.now());
+    // A separate gesture inside the viewing interval must still stop.
+    await page.mouse.wheel(0, 900);
+    await page.waitForTimeout(650);
+    assert.equal(page.url(), first);
+    assert.equal(await page.locator(selector).evaluate(node => innerHeight - node.getBoundingClientRect().bottom), gap);
     await page.mouse.wheel(0, 900);
     await page.waitForURL(base + "/archive/digital-data.html");
-    assert.ok(await page.evaluate(() => performance.now()) - start >= 750);
   } finally {
     await context.close();
   }

@@ -1,3 +1,15 @@
+/* Keep the next article mounted for preloading and layout, but let the
+   browser end a scroll at the choices without snapping the viewport back. */
+html[data-reader-limit] {
+  overflow-y: auto;
+  overscroll-behavior-y: none;
+}
+
+html[data-reader-limit] body {
+  max-height: var(--reader-limit);
+  overflow: clip;
+}
+
 .atlas-reader-stream {
   position: relative;
   min-width: 0;

@@ -4,11 +4,8 @@ import { createReadingRoute } from "./reading-route.js?v=2026121104";
 const LOAD_AHEAD_PX = 450;
 const ACTIVE_MARGIN_PX = 20;
 const CACHE_SIZE = 12;
-const FLING_SPEED = 1.25; // CSS pixels per millisecond
-const GESTURE_GAP_MS = 180;
-// Scale the speed limit with the viewport. Never catch up in one jump after a long frame.
-const MS_PER_VIEWPORT = 1200;
-const edgeStep = (ms) => innerHeight * Math.min(32, Math.max(0, ms)) / MS_PER_VIEWPORT;
+const EDGE_VIEW_MS = 800;
+const WHEEL_GAP_MS = 180;
 
 export async function fetchReadingResource(url, { format = "text", timeout = 10000, priority = "low" } = {}) {
   const controller = new AbortController();
@@ -54,11 +51,12 @@ export function startContentReader({
   let lastScrollY = window.scrollY;
   let preservedY;
   let touchY = null;
-  let touchSample;
-  let wheelTime = -Infinity;
-  let flingUntil = 0;
-  let stopY = null;
-  let crossing = null;
+  let lastWheel = -Infinity;
+  let wheelTimer;
+  let visibleEdge = null;
+  let visibleSince = 0;
+  let guarding = false;
+  let stoppedAt = null;
   let prependPending = false;
   let prependFailed = false;
   let staged;
@@ -143,7 +141,7 @@ export function startContentReader({
   }
 
   function stopAutoScroll(reschedule = false) {
-    clearFling();
+    releaseBoundary();
     scrollToken += 1;
     if (autoScrollFrame) {
       cancelAnimationFrame(autoScrollFrame);
@@ -223,7 +221,6 @@ export function startContentReader({
     const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     let prevTime = null;
     let elapsed = 0;
-    let previousY = startY;
 
     const step = (now) => {
       if (token !== scrollToken || disposed || point.next?.article?.element !== nextElement) {
@@ -235,8 +232,7 @@ export function startContentReader({
         return;
       }
       if (prevTime === null) prevTime = now;
-      const frameTime = Math.min(32, Math.max(0, now - prevTime));
-      elapsed += frameTime;
+      elapsed += Math.min(32, Math.max(0, now - prevTime));
       prevTime = now;
 
       const goal = targetTop();
@@ -259,11 +255,6 @@ export function startContentReader({
         const p = Math.min(1, elapsed / morphDuration);
         currentY = startY + (goal - startY) * easeInOutCubic(p);
       }
-      // Keep a distant inline link's approach fast, then cap the actual transition.
-      const limit = Math.max(goal - innerHeight, previousY + edgeStep(frameTime));
-      const limited = currentY > limit;
-      currentY = Math.min(currentY, limit);
-      previousY = currentY;
       window.scrollTo({ top: currentY, behavior: "instant" });
       expectedY = window.scrollY;
       lastScrollY = expectedY;
@@ -277,7 +268,7 @@ export function startContentReader({
         && (nextElement.hasAttribute("aria-busy") || point.next?.pending)
         && layoutBox(nextElement).top > window.innerHeight * 0.35
         && elapsed < 2500;
-      if (limited || elapsed < totalDuration || stillExpanding) {
+      if (elapsed < totalDuration || stillExpanding) {
         autoScrollFrame = requestAnimationFrame(step);
       } else {
         stopAutoScroll();
@@ -614,7 +605,7 @@ export function startContentReader({
     if (!staged) return;
     const { point, y, candidate } = staged;
     const { top } = point.down.nav.getBoundingClientRect();
-    if (window.scrollY <= y || top > innerHeight * .74) return;
+    if (stoppedAt === point || window.scrollY <= y || top > innerHeight * .74) return;
     // Before the first neighbor loads a fast swipe can hit the document end
     // with the chosen app still below the reading line. Finish that transition.
     const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
@@ -734,6 +725,7 @@ export function startContentReader({
   function update() {
     frame = 0;
     if (document.hidden) return;
+    checkBoundary();
     commitChoice();
     const readingLine = window.innerHeight * .35;
     const activeTop = layoutBox(active.article.element).top;
@@ -799,87 +791,75 @@ export function startContentReader({
     return Boolean(nearest);
   }
 
-  function clearFling() {
-    if (crossing) cancelAnimationFrame(crossing.frame);
-    crossing = null;
-    flingUntil = 0;
-    stopY = null;
-    wheelTime = -Infinity;
+  function clearLimit() {
+    clearTimeout(wheelTimer);
+    document.documentElement.removeAttribute("data-reader-limit");
+    document.body.style.removeProperty("--reader-limit");
+    stoppedAt = null;
   }
 
-  // Limit the scroll position itself so the cards, article and URL stay in sync.
-  // Further impulses can extend the destination, never the speed or the next page.
-  function advanceCrossing(now) {
-    if (touchSample && now - touchSample.movedAt > 80) {
-      clearFling();
+  function releaseBoundary() {
+    guarding = false;
+    lastWheel = -Infinity;
+    clearLimit();
+  }
+
+  function edgeEnd({ top, bottom }) {
+    // Keep the first choice visible on short screens.
+    return Math.min(bottom + 16, top + innerHeight * .5);
+  }
+
+  function limitAt(bounds) {
+    const height = Math.round(edgeEnd(bounds) - document.body.getBoundingClientRect().top);
+    document.body.style.setProperty("--reader-limit", height + "px");
+    document.documentElement.setAttribute("data-reader-limit", "");
+  }
+
+  // The browser handles momentum against a real scroll boundary. Never rewind
+  // the viewport from a scroll event, even for a very large fling.
+  function checkBoundary(newGesture = false) {
+    const edge = active.down.nav;
+    if (!edge.hasAttribute("data-reader-preview") || document.hidden) {
+      visibleEdge = null;
+      clearLimit();
       return;
     }
-    const { end, goal, time, position } = crossing;
-    const top = Math.min(goal, position + edgeStep(now - time));
-    window.scrollTo({ top, behavior: "instant" });
-    lastScrollY = window.scrollY;
-    upward = false;
-    schedule();
-    if (top >= goal || lastScrollY >= goal - .5 || lastScrollY < top - 1) {
-      if (goal === end) stopY = end;
-      crossing = null;
-      return;
-    }
-    crossing.position = top;
-    crossing.time = now;
-    crossing.frame = requestAnimationFrame(advanceCrossing);
-  }
-
-  function queueCrossing(end, now) {
-    if (!crossing) {
-      crossing = {
-        end, goal: lastScrollY, position: lastScrollY, time: now,
-        frame: requestAnimationFrame(advanceCrossing),
-      };
-    }
-    crossing.goal = Math.min(end, crossing.goal + window.scrollY - lastScrollY);
-    window.scrollTo({ top: lastScrollY, behavior: "instant" });
-  }
-
-  // Only intercept fast user gestures. Let the native scroll and the existing
-  // sheet animation run normally until the choices reach the viewport bottom.
-  function limitFling() {
+    const bounds = edge.getBoundingClientRect();
+    const { top, bottom } = bounds;
     const now = performance.now();
-    if ((!crossing && now >= flingUntil) || window.scrollY < lastScrollY) {
-      clearFling();
+    // Count continuous viewing time once the first card is clearly visible.
+    if (top > innerHeight - 48 || bottom <= 0) visibleEdge = null;
+    else if (visibleEdge !== edge) {
+      visibleEdge = edge;
+      visibleSince = now;
+    }
+    if (!guarding) return;
+
+    const remaining = edgeEnd(bounds) - innerHeight;
+    const seen = visibleEdge === edge && now - visibleSince >= EDGE_VIEW_MS;
+    // A slow drag can keep going. At rest, wait for fresh input so the tail
+    // of the previous fling cannot carry the reader into the next article.
+    const wheelIdle = lastWheel !== -Infinity && now - lastWheel >= WHEEL_GAP_MS;
+    if (remaining < -2 || (seen && (stoppedAt !== active || newGesture || wheelIdle))) {
+      // Even a very large wheel delta should not skip another boundary.
+      const next = active.next?.down.nav;
+      if (next?.hasAttribute("data-reader-preview")) {
+        stoppedAt = null;
+        clearTimeout(wheelTimer);
+        limitAt(next.getBoundingClientRect());
+      } else clearLimit();
       return;
     }
-    // Inertia can continue long after touchend, even after an instant scroll.
-    if (!touchSample || stopY !== null) flingUntil = now + GESTURE_GAP_MS;
-    if (crossing) {
-      queueCrossing(crossing.end, now);
-      return;
+    stoppedAt = remaining <= 2 ? active : null;
+    // The wheel's scroll range must already be open before the next event.
+    if (stoppedAt && lastWheel !== -Infinity) {
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(schedule, Math.max(visibleSince + EDGE_VIEW_MS, lastWheel + WHEEL_GAP_MS) - now);
     }
-    if (stopY === null) {
-      // The URL changes before the next heading reaches the top of the screen.
-      for (let point = active.before ?? active; point; point = point.next) {
-        const edge = point.down.nav;
-        if (!edge.hasAttribute("data-reader-preview")) continue;
-        const { top, bottom } = edge.getBoundingClientRect();
-        // On short screens keep the first choice visible before it expands.
-        const target = window.scrollY + Math.min(bottom + 16 - innerHeight, top - innerHeight * .5);
-        if (target <= lastScrollY + 2) {
-          const end = Math.round(window.scrollY + bottom - 12);
-          if (end <= lastScrollY + 2) continue;
-          queueCrossing(end, now);
-          return;
-        }
-        if (window.scrollY >= target - 2) stopY = Math.round(target);
-        break;
-      }
-    }
-    if (stopY !== null && window.scrollY > stopY) {
-      window.scrollTo({ top: stopY, behavior: "instant" });
-    }
+    limitAt(bounds);
   }
 
   function onScroll() {
-    if (flingUntil && !autoScrollFrame && window.scrollY !== lastScrollY) limitFling();
     if (window.scrollY !== lastScrollY) {
       upward = window.scrollY < lastScrollY;
       lastScrollY = window.scrollY;
@@ -889,54 +869,38 @@ export function startContentReader({
 
   function onWheel(event) {
     if (event.ctrlKey || event.defaultPrevented || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    const elapsed = event.timeStamp - wheelTime;
-    if (elapsed > GESTURE_GAP_MS || event.deltaY < 0) clearFling();
-    wheelTime = event.timeStamp;
-    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
-    // A single ordinary mouse notch should still move freely.
-    if (event.deltaY * unit >= FLING_SPEED * (elapsed > GESTURE_GAP_MS ? 120 : Math.max(16, elapsed))) {
-      flingUntil = performance.now() + GESTURE_GAP_MS;
-    }
-    if (start && event.deltaY < 0) {
+    if (event.deltaY > 0) {
+      guarding = true;
+      const now = performance.now();
+      const newGesture = now - lastWheel > WHEEL_GAP_MS;
+      lastWheel = now;
+      checkBoundary(newGesture);
+    } else if (event.deltaY < 0) {
+      lastWheel = -Infinity;
       upward = true;
       schedule();
     }
   }
 
   function onTouchStart(event) {
-    // A compositor may deliver one final inertial scroll after the new touch.
-    // Hold the last displayed position until this finger actually moves.
-    const braking = event.touches.length === 1 && (crossing !== null || stopY !== null);
-    clearFling();
-    if (braking) {
-      stopY = lastScrollY;
-      flingUntil = performance.now() + GESTURE_GAP_MS;
-      if (window.scrollY > stopY) window.scrollTo({ top: stopY, behavior: "instant" });
-    }
+    clearTimeout(wheelTimer);
+    lastWheel = -Infinity;
     touchY = event.touches.length === 1 ? event.touches[0].clientY : null;
-    touchSample = touchY === null ? null : { y: touchY, time: event.timeStamp, braking };
+    if (touchY === null) return releaseBoundary();
+    guarding = true;
+    checkBoundary(true);
   }
 
   function onTouchMove(event) {
-    if (!touchSample || event.touches.length !== 1) return;
-    const y = event.touches[0].clientY;
-    const delta = touchSample.y - y;
-    const elapsed = Math.max(8, event.timeStamp - touchSample.time);
-    if (touchSample.braking || delta < 0) clearFling();
-    touchSample = { y, time: event.timeStamp, movedAt: performance.now() };
-    if (delta >= FLING_SPEED * elapsed) flingUntil = performance.now() + GESTURE_GAP_MS;
-    if (start && y - touchY > 12) {
+    if (stoppedAt && performance.now() - visibleSince >= EDGE_VIEW_MS) checkBoundary(true);
+    if (start && touchY !== null && event.touches.length === 1 && event.touches[0].clientY - touchY > 12) {
       upward = true;
       schedule();
     }
   }
 
-  function onTouchEnd() {
-    touchSample = null;
-  }
-
   function onKeyDown(event) {
-    clearFling();
+    releaseBoundary();
     if (start && ["ArrowUp", "PageUp", "Home"].includes(event.key) && !event.defaultPrevented
       && !event.target.closest?.("input, textarea, select, [contenteditable], dialog[open]")) {
       upward = true;
@@ -962,16 +926,15 @@ export function startContentReader({
   window.addEventListener("popstate", restoreHistory, { signal });
   window.addEventListener("scroll", onScroll, { passive: true, signal });
   window.addEventListener("resize", schedule, { signal });
-  document.addEventListener("visibilitychange", schedule, { signal });
+  document.addEventListener("visibilitychange", () => {
+    visibleEdge = null;
+    schedule();
+  }, { signal });
   window.addEventListener("pageshow", schedule, { signal });
-  window.addEventListener("wheel", onWheel, { passive: true, signal });
-  window.addEventListener("touchstart", onTouchStart, { passive: true, signal });
+  // Install the native boundary before the first scroll delta is applied.
+  window.addEventListener("wheel", onWheel, { passive: false, signal });
+  window.addEventListener("touchstart", onTouchStart, { passive: false, signal });
   window.addEventListener("touchmove", onTouchMove, { passive: true, signal });
-  window.addEventListener("touchend", onTouchEnd, { passive: true, signal });
-  window.addEventListener("touchcancel", onTouchEnd, { passive: true, signal });
-  window.addEventListener("pointerdown", (event) => {
-    if (event.pointerType !== "touch") clearFling();
-  }, { passive: true, signal });
   window.addEventListener("keydown", onKeyDown, { signal });
   window.addEventListener("pagehide", (event) => {
     if (event.persisted) return;
