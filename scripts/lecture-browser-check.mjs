@@ -307,7 +307,7 @@ test("repeated flicks stop at the native boundary without corrective scrolling o
     });
     const flick = async () => {
       await send("touchStart", 740);
-      for (const y of [580, 420, 260, 100]) await send("touchMove", y);
+      for (const y of [420, 100]) await send("touchMove", y);
       await send("touchEnd");
     };
     const first = base + lesson("network-dns");
@@ -327,7 +327,7 @@ test("repeated flicks stop at the native boundary without corrective scrolling o
     await flick();
     await flick();
     assert.equal(await page.evaluate(() => scrollY), held);
-    await page.waitForTimeout(850);
+    await page.waitForTimeout(450);
     assert.equal(page.url(), first);
     assert.equal(await page.evaluate(() => scrollY), held);
     const positions = await page.evaluate(() => window.readerPositions);
@@ -357,7 +357,7 @@ test("wheel momentum stops at the video boundary and a new gesture can proceed",
     assert.ok(Math.abs(gap - 16) < 2);
     // A separate gesture inside the viewing interval must still stop.
     await page.mouse.wheel(0, 900);
-    await page.waitForTimeout(650);
+    await page.waitForTimeout(300);
     assert.equal(page.url(), first);
     assert.equal(await page.locator(selector).evaluate(node => innerHeight - node.getBoundingClientRect().bottom), gap);
     await page.mouse.wheel(0, 900);

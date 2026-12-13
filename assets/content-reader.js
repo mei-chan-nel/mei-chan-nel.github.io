@@ -4,7 +4,7 @@ import { createReadingRoute } from "./reading-route.js?v=2026121104";
 const LOAD_AHEAD_PX = 450;
 const ACTIVE_MARGIN_PX = 20;
 const CACHE_SIZE = 12;
-const EDGE_VIEW_MS = 800;
+const EDGE_VIEW_MS = 400;
 const WHEEL_GAP_MS = 180;
 
 export async function fetchReadingResource(url, { format = "text", timeout = 10000, priority = "low" } = {}) {
