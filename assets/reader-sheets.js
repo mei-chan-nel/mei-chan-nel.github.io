@@ -9,8 +9,8 @@ function plainText(node) {
 }
 
 // Copy only text from the inert document. Previewing a lab never creates a frame or form.
-function readOpening(root, { kind, description, fieldLabel, count, question }) {
-  if (kind === "app") return { excerpt: "解答は学習記録に残ります。" };
+function readOpening(root, { kind, description, fieldLabel, count, question, label }) {
+  if (kind === "app") return { excerpt: `${label}の問題をランダムに${count}問出題します` };
   if (kind === "video") {
     const firstQuestion = plainText(root.querySelector(question ? "#q-" + question + " h2" : ".video-question-card h2"));
     const meta = [fieldLabel, count ? `全${count}問` : ""].filter(Boolean).join("・");
@@ -93,7 +93,8 @@ export function createSheetEdge(direction, load) {
       link.toggleAttribute("data-reader-default", option === primary);
       const detail = option.kind === "app" ? option.count + "問" : option.question ? "Q" + option.question : "";
       const caption = [TYPES[option.kind], detail].filter(Boolean).join(" · ");
-      link.setAttribute("aria-label", caption + "、" + option.label);
+      const heading = option.kind === "app" ? `${option.label}の確認テスト` : option.label;
+      link.setAttribute("aria-label", caption + "、" + heading);
 
       const type = document.createElement("span");
       type.className = "atlas-reader-choice-type";
@@ -113,7 +114,7 @@ export function createSheetEdge(direction, load) {
 
       const title = document.createElement("strong");
       title.className = "atlas-reader-sheet-title";
-      title.textContent = option.label;
+      title.textContent = heading;
       const preview = document.createElement("div");
       preview.className = "atlas-reader-preview";
       preview.setAttribute("aria-hidden", "true");

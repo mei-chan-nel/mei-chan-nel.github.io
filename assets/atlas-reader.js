@@ -1,7 +1,7 @@
 import "./video-embeds.js?v=2026121102";
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026121005";
-import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121306";
+import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121307";
 import { createReadingSelection } from "./reading-selection.js?v=2026121306";
 import { createReaderCourse } from "./reader-course.js?v=2026121002";
 import { mountReaderFrame, warmReaderFrame } from "./reader-lab.js?v=2026121306";

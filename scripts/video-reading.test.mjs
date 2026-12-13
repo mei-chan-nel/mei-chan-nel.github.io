@@ -434,6 +434,9 @@ test("createSheetEdge places primary first, renders clean cards without extra co
     const cards = edge.sheets.querySelectorAll("a[data-reader-candidate]");
     assert.equal(cards[2].querySelector(".atlas-reader-choice-detail").textContent, "Q73");
     assert.equal(cards[4].querySelector(".atlas-reader-choice-detail").textContent, "5問");
+    assert.equal(cards[4].querySelector(".atlas-reader-sheet-title").textContent, "基数変換の確認テスト");
+    assert.equal(cards[4].getAttribute("aria-label"), "学習アプリ · 5問、基数変換の確認テスト");
+    assert.equal(cards[0].querySelector(".atlas-reader-sheet-title").textContent, "負数・小数・文字");
 
     // Selecting a branch card updates [data-reader-selected] and aria-description consistently.
     edge.select(app);
@@ -455,6 +458,13 @@ test("createSheetEdge places primary first, renders clean cards without extra co
     // Empty options hide nav cleanly.
     edge.render([], null, () => {});
     assert.equal(edge.nav.hidden, true);
+
+    // App preview excerpt describes the randomized test.
+    const appEdge = createSheetEdge("down", () => ({ source: Promise.resolve({}) }));
+    appEdge.render([app], null, () => {});
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    const appCard = appEdge.sheets.querySelector("a[data-reader-candidate]");
+    assert.equal(appCard.querySelector(".atlas-reader-preview").children[1].textContent, "基数変換の問題をランダムに5問出題します");
   });
 });
 
