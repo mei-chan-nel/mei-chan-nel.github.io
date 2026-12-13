@@ -1,4 +1,5 @@
 """Term data generation uses only public article content and current question tags."""
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -60,6 +61,19 @@ class TermGenerationTest(unittest.TestCase):
             index = generator.render_term_list(['Beta', 'unpublished', 'Alpha'], pages)
             self.assertLess(index.index('href="./beta/"'), index.index('href="./alpha/"'))
             self.assertNotIn('href="./unpublished/"', index)
+
+    def test_reader_pool_files_share_content_and_change_version_after_edits(self):
+        pages = [generator.TermPage(Path("terms/alpha/index.html"), "Alpha")]
+        questions = [{"id": "a", "stem": "Test"}, {"id": "b", "stem": "Other"}]
+        index = {"term": {"Alpha": [["a"]]}, "topics": {"shared": [["a"]]}}
+        files = generator.build_reader_pools(questions, pages, index)
+        self.assertEqual(len(files), 1)
+        self.assertEqual(json.loads(next(iter(files.values()))), [questions[0]])
+        path = index["files"]["term"]["Alpha"]
+        self.assertEqual(path, index["files"]["topics"]["shared"])
+        questions[0]["stem"] = "Changed"
+        generator.build_reader_pools(questions, pages, index)
+        self.assertNotEqual(path, index["files"]["term"]["Alpha"])
 
     def test_reader_pools_deduplicate_stems_and_require_a_valid_answer(self):
         questions = [

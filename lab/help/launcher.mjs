@@ -60,8 +60,12 @@ function installHelp(heading) {
     })().catch(error => { pending = null; throw error; });
     return pending;
   }
-  // Preload only maintained public instructions. No learner state is read.
-  void load().catch(() => {});
+  // Do not compete with the selected lab's startup modules.
+  const warmGuide = () => void load().catch(() => {});
+  if (window.frameElement?.matches("iframe[data-reader-lab-frame]")) {
+    button.addEventListener("focus", warmGuide, { once: true });
+    button.addEventListener("pointerenter", warmGuide, { once: true });
+  } else warmGuide();
 
   function reserveTab() {
     try {

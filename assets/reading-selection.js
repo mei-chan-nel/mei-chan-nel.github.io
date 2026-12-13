@@ -138,7 +138,8 @@ export function createReadingSelection({ registry, fields, videoCurriculum, read
     },
     practice({ candidate }) {
       const { kind, key } = candidate;
-      const groups = (kind === "term" ? readerQuestions?.term : readerQuestions?.topics)?.[key];
+      const category = kind === "term" ? "term" : "topics";
+      const groups = readerQuestions?.[category]?.[key];
       if (!Array.isArray(groups)) return null;
       const ids = sampleReaderQuestions(groups);
       if (!ids.length) return null;
@@ -146,6 +147,7 @@ export function createReadingSelection({ registry, fields, videoCurriculum, read
       url.searchParams.set("challenge", ids.join(","));
       return {
         kind: "app", key: ids.join(","), label: candidate.label, count: ids.length, url: url.href,
+        poolFile: readerQuestions.files?.[category]?.[key],
         poolSize: groups.reduce((total, group) => total + group.length, 0),
         sampleRetry: (previous, available) => sampleReaderRetry(groups, previous, available),
       };

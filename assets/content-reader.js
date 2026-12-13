@@ -20,7 +20,7 @@ export async function fetchReadingResource(url, { format = "text", timeout = 100
 }
 
 export function startContentReader({
-  first, stream, defaultNext, related, practice, previous, prepare, preloadStyles, onMount, onUnmount, onActive, onViewportChange, onDispose,
+  first, stream, defaultNext, related, practice, previous, prepare, preloadStyles, warmReaderFrame, onMount, onUnmount, onActive, onViewportChange, onDispose,
 }) {
   const route = createReadingRoute({
     defaultNext: (point) => defaultNext(point, active.candidate),
@@ -215,7 +215,9 @@ export function startContentReader({
     const pauseDuration = needApproach ? 120 : 0;
     const morphDuration = needApproach
       ? Math.min(860, Math.max(580, Math.max(1, initialGoal - initialReveal) * 0.85))
-      : Math.min(860, Math.max(520, distance * 0.78));
+      : nextElement.classList.contains("atlas-reader-frame")
+        ? Math.min(520, Math.max(360, distance * 0.55))
+        : Math.min(860, Math.max(520, distance * 0.78));
     const totalDuration = approachDuration + pauseDuration + morphDuration;
     const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
     const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -301,6 +303,9 @@ export function startContentReader({
       const reusable = point.next && !point.next.returnToOrigin ? point.next.candidate : null;
       const mounted = reusable ?? (point.next ? null : point.plan?.primary);
       staged = mounted?.url === candidate.url ? null : { point, candidate, y: window.scrollY };
+      if (staged && (candidate.kind === "app" || candidate.kind === "lab")) {
+        warmReaderFrame?.(candidate, load(candidate).source);
+      }
       point.down.select(candidate);
       point.down.nav.toggleAttribute("data-reader-awaiting", Boolean(staged));
       paintBoundary();
@@ -749,7 +754,9 @@ export function startContentReader({
     const last = points.at(-1);
     const bounds = last.down.nav.hidden ? layoutBox(last.article.element) : last.down.nav.getBoundingClientRect();
     const edgeTop = last.down.nav.hidden ? bounds.bottom : bounds.top;
-    if (edgeTop <= window.innerHeight + LOAD_AHEAD_PX) {
+    // The temporary height of a loading frame is much smaller than a typical lab.
+    // Wait for its real size before building a second, usually offscreen article.
+    if (edgeTop <= window.innerHeight + LOAD_AHEAD_PX && !last.article.element.hasAttribute("aria-busy")) {
       if (last.plan?.primary && staged?.point !== last && switching?.point !== last) void extend(last, last.plan.primary);
       else if (!last.plan) last.down.setStatus("loading");
     }

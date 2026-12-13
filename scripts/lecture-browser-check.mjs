@@ -443,7 +443,9 @@ test("branch candidates are prefetched, and a lab runs only when selected", asyn
     await labCard.tap();
     assert.equal(await labCard.getAttribute("data-reader-selected"), "");
     assert.equal(page.url(), base + lesson(initial));
-    assert.equal(requests.some(request => request.path === app), false);
+    // The browser may prefetch a script, but only a confirmed choice can run it.
+    assert.equal(requests.some(request => request.path === app && request.type === "script"), false);
+    assert.equal(requests.some(request => request.path === lab && request.type === "document"), false);
     assert.equal(await page.locator("iframe[data-reader-lab-frame]").count(), 0);
     await labCard.tap();
     await page.waitForURL(base + lab);

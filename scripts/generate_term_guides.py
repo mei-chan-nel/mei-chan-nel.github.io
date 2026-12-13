@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 from dataclasses import dataclass
@@ -19,7 +20,7 @@ DEFAULT_TAG_LIST_PATH = ROOT / "data" / "term-tag-list.json"
 SITE_ORIGIN = "https://mei-chan-nel.com"
 TAG_META = "study-atlas-term-tag"
 FEATURE_VERSION = "2026120204"
-TERM_READER_VERSION = "2026121304"
+TERM_READER_VERSION = "2026121306"
 TERM_PAGE_STYLE_VERSION = "2026121104"
 TERM_SEARCH_VERSION = "20261202-initial-view"
 TERM_CONTROLS_VERSION = "2026112301"
@@ -89,7 +90,8 @@ def enhance_term_page(text: str) -> str:
     text = re.sub(r'assets/site\.css\?v=\d+', 'assets/site.css?v=2026121103', text)
     text = text.replace("rgb-mixer.js?v=2026101501", "rgb-mixer.js?v=2026120102")
     text = re.sub(r'assets/term-page\.css\?v=\d+', f'assets/term-page.css?v={TERM_PAGE_STYLE_VERSION}', text)
-    assets = []
+    text = re.sub(r'\n\s*<link rel="modulepreload" href="../../assets/atlas-reader\.js\?v=\d+" />', '', text)
+    assets = [f'    <link rel="modulepreload" href="../../assets/atlas-reader.js?v={TERM_READER_VERSION}" />']
     text = re.sub(r'\n\s*<script src="../../assets/term-(?:state|reader)\.js[^\"]*" defer></script>', '', text)
     assets.extend(f'    <script src="../../assets/term-{name}.js?v={version}" defer></script>'
                   for name, version in (("state", FEATURE_VERSION), ("reader", TERM_READER_VERSION)))
@@ -371,6 +373,26 @@ def render_term_list(tags: list[str], pages: list[TermPage]) -> str:
 '''
 
 
+def build_reader_pools(questions, pages, index):
+    """Publish one cacheable file per distinct practice pool, including retries."""
+    by_id = {q["id"]: q for q in questions}
+    slugs = {page.tag: page.slug for page in pages}
+    paths = {}
+    outputs = {}
+    for kind in ("term", "topics"):
+        for key, groups in index[kind].items():
+            ids = tuple(sorted(qid for group in groups for qid in group))
+            if ids not in paths:
+                slug = slugs[key] if kind == "term" else key
+                name = f"{kind}-{slug}.json"
+                content = json.dumps([by_id[qid] for qid in ids], ensure_ascii=False, separators=(",", ":")) + "\n"
+                version = hashlib.sha256(content.encode()).hexdigest()[:12]
+                outputs[ROOT / "data" / "reader-pools" / name] = content
+                paths[ids] = f"{name}?v={version}"
+            index.setdefault("files", {}).setdefault(kind, {})[key] = paths[ids]
+    return outputs
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate the term registry and static term index.")
     parser.add_argument("--tag-list", type=Path, default=DEFAULT_TAG_LIST_PATH)
@@ -400,6 +422,7 @@ def main() -> None:
     question_tags = build_question_tags(questions, pages)
     reader_questions = build_reader_questions(questions, registry)
     outputs = {OUTPUT_PATH: render(registry), INDEX_PATH: render_term_list(tags, pages)}
+    outputs.update(build_reader_pools(questions, pages, reader_questions))
     for name, data in (("term-search.json", build_search_data(pages)), ("term-question-tags.json", question_tags), ("reader-questions.json", reader_questions)):
         outputs[ROOT / "data" / name] = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
     outputs.update({

@@ -1,11 +1,11 @@
 import "./video-embeds.js?v=2026121102";
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026121005";
-import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121304";
-import { createReadingSelection } from "./reading-selection.js?v=2026121201";
+import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121306";
+import { createReadingSelection } from "./reading-selection.js?v=2026121306";
 import { createReaderCourse } from "./reader-course.js?v=2026121002";
-import { mountReaderFrame } from "./reader-lab.js?v=2026121201";
-import { createTermTools } from "./term-reading.js?v=2026121104";
+import { mountReaderFrame, warmReaderFrame } from "./reader-lab.js?v=2026121306";
+import { createTermTools } from "./term-reading.js?v=2026121305";
 
 const TERM_STYLE = "./term-page.css?v=2026121104";
 const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=46";
@@ -166,7 +166,7 @@ export async function startAtlasReading({
   const registry = window.StudyAtlasTermGuides;
   if (!stream || !registry) return false;
 
-  loadStyle("./atlas-reader.css?v=2026121303");
+  loadStyle("./atlas-reader.css?v=2026121306");
   const entryUrl = new URL(location.href);
   const [loadedFields, loadedVideoCurriculum, readerQuestions] = await Promise.all([
     fields ?? fetchReadingResource(new URL("../LectureNote/sections.json", import.meta.url), {
@@ -175,7 +175,7 @@ export async function startAtlasReading({
     videoCurriculum ?? fetchReadingResource(new URL("../data/video-curriculum.json?v=2026121102", import.meta.url), {
       format: "json", timeout: 2500,
     }).catch(() => null),
-    fetchReadingResource(new URL("../data/reader-questions.json", import.meta.url), {
+    fetchReadingResource(new URL("../data/reader-questions.json?v=2026121306", import.meta.url), {
       format: "json", timeout: 2500,
     }).catch(() => null),
   ]);
@@ -309,7 +309,7 @@ export async function startAtlasReading({
 
   reader = startContentReader({
     first: firstArticle, stream, ...selection,
-    prepare,
+    prepare, warmReaderFrame,
     preloadStyles({ kind }) {
       if (kind === "lecture") loadStyle(LECTURE_STYLE, null, true);
       if (kind === "term") loadStyle(TERM_STYLE, null, true);

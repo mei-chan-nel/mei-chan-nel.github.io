@@ -3,64 +3,87 @@ import { createTermReadingProgress } from "./term-reading-progress.js";
 
 const ARTICLE_SELECTOR = "[data-term-article]";
 
+const RANKING_KEY = "studyAtlasGlobalTermRanking:v1";
+const RANKING_TTL = 24 * 60 * 60 * 1000;
+const PERSONAL_WAIT_MS = 350;
+
+function readRanking(storage, terms) {
+  try {
+    const cached = JSON.parse(storage.getItem(RANKING_KEY));
+    if (Number.isFinite(cached?.savedAt) && cached.savedAt <= Date.now()
+      && Array.isArray(cached.order) && cached.order.length > 0 && cached.order.length <= terms.length
+      && cached.order.every((tag) => terms.includes(tag))) return cached;
+  } catch { /* Storage may be unavailable or contain invalid JSON. */ }
+  return null;
+}
+
 function openRanking(terms, model, storage) {
+  const cached = readRanking(storage, terms);
+  let order = cached?.order ?? [];
+  const refreshGlobal = !cached || Date.now() - cached.savedAt >= RANKING_TTL;
   let worker;
-  let globalDeadline;
   let personalDeadline;
   let history;
   let requestId = 0;
   let personal = Promise.resolve([]);
   let resolvePersonal = () => {};
-  let resolveGlobal;
-  const global = new Promise((resolve) => { resolveGlobal = resolve; });
 
   function close() {
-    clearTimeout(globalDeadline);
     clearTimeout(personalDeadline);
     worker?.terminate();
     worker = null;
     resolvePersonal([]);
-    resolveGlobal([]);
+  }
+
+  function receive({ data }) {
+    if (data.type === "global" && data.order.length) {
+      // Partial results can help this visit, but must not replace a complete ranking.
+      if (!data.complete && order.length) return;
+      order = data.order;
+      if (data.complete) {
+        try {
+          storage.setItem(RANKING_KEY, JSON.stringify({ savedAt: Date.now(), order }));
+        } catch { /* Keep the in-memory ranking. */ }
+      }
+    }
+    if (data.type === "personal" && data.requestId === requestId) {
+      clearTimeout(personalDeadline);
+      resolvePersonal(data.order);
+      // A slow reply can still guide later choices without changing the cards on screen.
+      personal = Promise.resolve(data.order);
+    }
   }
 
   function refresh() {
-    const value = JSON.stringify(model.loadLearning(storage));
-    if (!worker || history === value) return false;
+    const records = model.loadLearning(storage);
+    const value = model.hasWrongHistory(records) ? JSON.stringify(records) : null;
+    if (history === value) return;
     history = value;
+    requestId++;
     resolvePersonal([]);
     clearTimeout(personalDeadline);
-    if (value === "{}") {
-      personal = Promise.resolve([]);
-    } else {
-      personal = new Promise((resolve) => { resolvePersonal = resolve; });
-      personalDeadline = setTimeout(resolvePersonal, 3500, []);
-      worker.postMessage({ type: "history", value, requestId: ++requestId });
+    personal = Promise.resolve([]);
+    if (!refreshGlobal && !value) return;
+    try {
+      if (!worker) {
+        worker = new Worker(new URL("./term-ranking-worker.js?v=2026121305", import.meta.url), { type: "module" });
+        worker.addEventListener("error", close);
+        worker.addEventListener("messageerror", close);
+        worker.addEventListener("message", receive);
+        worker.postMessage({ type: "init", terms, refreshGlobal });
+      }
+      if (value) {
+        personal = new Promise((resolve) => { resolvePersonal = resolve; });
+        personalDeadline = setTimeout(resolvePersonal, PERSONAL_WAIT_MS, []);
+        worker.postMessage({ type: "history", value, requestId });
+      }
+    } catch {
+      close();
     }
-    return true;
   }
 
-  try {
-    worker = new Worker(new URL("./term-ranking-worker.js?v=2026120210", import.meta.url), { type: "module" });
-    worker.addEventListener("error", close);
-    worker.addEventListener("messageerror", close);
-    worker.addEventListener("message", ({ data }) => {
-      if (data.type === "global") {
-        clearTimeout(globalDeadline);
-        resolveGlobal(data.order);
-      }
-      if (data.type === "personal" && data.requestId === requestId) {
-        clearTimeout(personalDeadline);
-        resolvePersonal(data.order);
-      }
-    });
-    // Keep reading available when the statistics service or worker stalls.
-    globalDeadline = setTimeout(resolveGlobal, 3500, []);
-    worker.postMessage({ type: "init", terms });
-    refresh();
-  } catch {
-    close();
-  }
-  return { personal: () => personal, global, refresh, close };
+  refresh();
+  return { personal: () => personal, global: () => order, refresh, close };
 }
 
 function mountArticleTools({ element }) {
@@ -165,8 +188,7 @@ export function createTermTools({ stream, registry, model, store, storage, initi
       if (candidates.some((tag) => !read.has(tag))) {
         ranking ??= openRanking(terms, model, storage);
         const personal = await ranking.personal();
-        next = personal.find((tag) => candidates.includes(tag) && !read.has(tag));
-        if (!next) next = chooseTerm(candidates, read, [], await ranking.global);
+        next = chooseTerm(candidates, read, personal, ranking.global());
       } else {
         next = chooseTerm(candidates, read, [], []);
       }

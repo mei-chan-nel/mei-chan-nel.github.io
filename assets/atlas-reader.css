@@ -439,6 +439,20 @@ html[data-reader-limit] body {
   background: var(--paper, #f6f8f7);
 }
 
+.atlas-reader-placeholder {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 2rem 1rem;
+  color: var(--atlas-muted, #495f70);
+  text-align: center;
+  animation: reader-wait .2s step-end;
+}
+
+@keyframes reader-wait {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .atlas-reader-frame iframe {
   display: block;
   width: 100%;

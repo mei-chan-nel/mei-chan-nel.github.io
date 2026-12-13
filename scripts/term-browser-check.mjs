@@ -402,8 +402,12 @@ test('term practice runs the app only on demand, records answers once and preser
   const {context, page, errors} = await setup({}, {width:375,height:810});
   try {
     await page.emulateMedia({reducedMotion:'reduce'});
-    let requests = 0;
-    page.on('request', request => { if (request.url().endsWith('/completed_questions.json')) requests++; });
+    let requests = 0, pools = 0, similar = 0;
+    page.on("request", request => {
+      if (request.url().endsWith("/completed_questions.json")) requests++;
+      if (request.url().includes("/data/reader-pools/")) pools++;
+      if (request.url().endsWith("/similar_questions_compact.json")) similar++;
+    });
     await page.goto(base + '/terms/wi-fi/');
     const edge = page.locator('[data-term-article] + nav').first();
     const card = edge.locator('[data-reader-kind="app"]');
@@ -416,7 +420,11 @@ test('term practice runs the app only on demand, records answers once and preser
     const ids = url.searchParams.get('challenge').split(',');
     assert.equal(new Set(ids).size, 5);
     assert.ok(ids.every(id => questionTags[id].includes('Wi-Fi')));
+    assert.equal(pools, 0);
+    const pool = page.waitForRequest("**/data/reader-pools/*");
     await card.click();
+    await pool;
+    assert.equal(await page.locator("iframe[data-reader-app-frame]").count(), 0);
     assert.equal(requests, 0);
     await edge.evaluate(el => scrollBy({top:el.getBoundingClientRect().bottom + 20, behavior:'instant'}));
     await page.waitForURL(url.href);
@@ -458,9 +466,15 @@ test('term practice runs the app only on demand, records answers once and preser
     const attempts = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('info1LearningRecord:v1')).q)
       .reduce((total, row) => total + row[0], 0));
     assert.equal(attempts, 10);
+    assert.equal(requests, 0);
+    assert.equal(pools, 1);
+    assert.equal(similar, 0);
+    await frame.locator("#summaryRecordButton").click();
+    await frame.locator("#recordView").waitFor();
+    assert.equal(requests, 1);
+    await frame.locator("#recordBackButton").click();
     await frame.locator('#finishButton').click();
     await page.waitForURL(original.find(([, primary]) => primary)[0]);
-    assert.equal(requests, 1);
     assert.deepEqual(errors, []);
   } finally {
     await context.close();
@@ -552,3 +566,167 @@ test('search title and excerpt entries still continue when paint and ranking not
     }
   }
 });
+
+const rankingKey = "studyAtlasGlobalTermRanking:v1";
+const statsRoute = "**/rest/v1/rpc/get_question_stats";
+const nextTermCard = page => page.locator(".term-reading-status [data-reader-default]").first();
+
+test("term cards do not wait for aggregate statistics and reuse a complete ranking on reload", async () => {
+  const {context, page, errors} = await setup();
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  let calls = 0;
+  try {
+    await context.route(statsRoute, async route => {
+      calls++;
+      await gate;
+      const ids = route.request().postDataJSON().p_ids;
+      const questions = Object.fromEntries(ids.map(id => [id, {attempts: 10, correct: 4}]));
+      await route.fulfill({json: {questions}, headers: {"access-control-allow-origin": "*"}});
+    });
+    await page.goto(base + "/terms/ai/");
+    const card = nextTermCard(page);
+    await page.locator(".term-reading-status").first().waitFor({state: "attached"});
+    await card.waitFor({state: "attached", timeout: 2500});
+    const initial = await card.getAttribute("href");
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), rankingKey), null);
+    release();
+    await page.waitForFunction(key => localStorage.getItem(key), rankingKey);
+    const cached = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), rankingKey);
+    assert.deepEqual(Object.keys(cached).sort(), ["order", "savedAt"]);
+    assert.equal(await card.getAttribute("href"), initial);
+    const fetched = calls;
+    assert.ok(fetched > 0);
+    await page.reload();
+    await card.waitFor({state: "attached"});
+    const expected = await page.evaluate(order => window.StudyAtlasTermGuides[order.find(tag => tag !== "AI")].url, cached.order);
+    assert.equal(new URL(await card.getAttribute("href")).pathname, expected);
+    await page.waitForLoadState("networkidle");
+    assert.equal(calls, fetched);
+    assert.deepEqual(errors, []);
+  } finally {
+    release();
+    await context.close();
+  }
+});
+
+test("a stale ranking remains usable after a partial refresh", async () => {
+  const stale = {order: ["2進数"], savedAt: Date.now() - 25 * 3600000};
+  const {context, page, errors} = await setup({[rankingKey]: stale});
+  try {
+    await context.addInitScript(() => {
+      window.Worker = class extends Worker {
+        constructor(...args) {
+          super(...args);
+          this.addEventListener("message", ({data}) => {
+            if (data.type === "global") window.refreshResult = data;
+          });
+        }
+      };
+    });
+    let calls = 0;
+    await context.route(statsRoute, route => {
+      if (++calls === 2) return route.abort();
+      const id = route.request().postDataJSON().p_ids[0];
+      return route.fulfill({json: {questions: {[id]: {attempts: 3, correct: 1}}},
+        headers: {"access-control-allow-origin": "*"}});
+    });
+    await page.goto(base + "/terms/ai/");
+    assert.equal(new URL(await nextTermCard(page).getAttribute("href")).pathname, "/terms/binary/");
+    await page.waitForFunction(() => window.refreshResult?.order.length > 0);
+    assert.equal(await page.evaluate(() => window.refreshResult.complete), false);
+    assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), rankingKey), stale);
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+});
+
+test("personal mistakes outrank the fresh aggregate cache without another stats request", async () => {
+  const {context, page, errors} = await setup({
+    [rankingKey]: {order: ["2進数"], savedAt: Date.now()},
+    "info1LearningRecord:v1": {v: 1, q: {center_style_seed_0005: [1, 0, 0]}},
+  });
+  try {
+    let calls = 0;
+    await context.route(statsRoute, route => { calls++; return route.abort(); });
+    await page.goto(base + "/terms/ai/");
+    const path = new URL(await nextTermCard(page).getAttribute("href")).pathname;
+    assert.ok(["/terms/hash-value/", "/terms/tampering/"].includes(path), path);
+    await page.waitForLoadState("networkidle");
+    assert.equal(calls, 0);
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+});
+
+test("broken ranking storage does not block reading or cause an uncaught write error", async () => {
+  const {context, page, errors} = await setup();
+  try {
+    await context.addInitScript(key => {
+      localStorage.setItem(key, "{");
+      const original = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (name, value) {
+        if (name === key) {
+          window.rankingWriteAttempted = true;
+          throw new DOMException("Storage full", "QuotaExceededError");
+        }
+        return original.call(this, name, value);
+      };
+    }, rankingKey);
+    await context.route(statsRoute, route => {
+      const id = route.request().postDataJSON().p_ids[0];
+      return route.fulfill({json: {questions: {[id]: {attempts: 3, correct: 1}}},
+        headers: {"access-control-allow-origin": "*"}});
+    });
+    await page.goto(base + "/terms/ai/");
+    await page.waitForFunction(() => window.rankingWriteAttempted);
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await page.locator(".term-following-article").first().waitFor({state: "attached"});
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+});
+
+for (const kind of ["lab", "app"]) {
+  test(`embedded ${kind} is usable before the ad script finishes`, async () => {
+    const {context, page, errors} = await setup({}, {width: 375, height: 812});
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    try {
+      let waiting = false;
+      await page.route("**/pagead/js/adsbygoogle.js*", async route => {
+        if (route.request().frame() === page.mainFrame()) return route.abort();
+        waiting = true;
+        await gate;
+        await route.abort();
+      });
+      await page.goto(base + "/terms/binary/");
+      const choice = page.locator(`.term-reading-status [data-reader-kind="${kind}"]`).first();
+      await choice.click();
+      await choice.click();
+      const frame = page.locator(".atlas-reader-frame iframe[data-ready]").first();
+      await frame.waitFor();
+      const content = frame.contentFrame();
+      if (kind === "lab") {
+        await content.locator("#number-input").fill("31");
+        await content.locator(".convert-button").click();
+        await content.locator("#assembly").getByText("11111", {exact: false}).first().waitFor();
+      } else {
+        await content.locator(".choice-button").first().click();
+        await content.locator("#resultPanel").waitFor();
+      }
+      assert.ok(waiting);
+      assert.equal(await frame.evaluate(f => f.contentDocument.readyState), "interactive");
+      release();
+      await page.waitForFunction(() => document.querySelector(".atlas-reader-frame iframe")?.contentDocument.readyState === "complete");
+      assert.equal(await content.locator('base[target="_top"]').count(), 1);
+      assert.deepEqual(errors, []);
+    } finally {
+      release();
+      await context.close();
+    }
+  });
+}

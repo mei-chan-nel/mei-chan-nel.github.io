@@ -48,6 +48,9 @@ async function loadGlobal(index) {
           },
           body: JSON.stringify({ p_ids: batch }),
         }, signal);
+        if (!result?.questions || typeof result.questions !== "object" || Array.isArray(result.questions)) {
+          throw new Error("Invalid question statistics");
+        }
         for (const id of batch) {
           if (result?.questions?.[id]) stats.set(id, result.questions[id]);
         }
@@ -57,14 +60,16 @@ async function loadGlobal(index) {
     }
   }
   await Promise.all(Array.from({ length: MAX_CONCURRENT_BATCHES }, readBatches));
-  return rankGlobal(index, stats);
+  return { order: rankGlobal(index, stats), complete: !failed && !signal.aborted && offset >= ids.length };
 }
 
 self.addEventListener("message", async ({ data }) => {
   if (data.type === "init") {
     related = loadRelated(data.terms).catch(() => new Map());
-    const order = await related.then(loadGlobal).catch(() => []);
-    self.postMessage({ type: "global", order });
+    if (data.refreshGlobal) {
+      const result = await related.then(loadGlobal).catch(() => ({ order: [], complete: false }));
+      self.postMessage({ type: "global", ...result });
+    }
   }
   if (data.type === "history") {
     let history = null;

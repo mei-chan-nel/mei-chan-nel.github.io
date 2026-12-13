@@ -6,6 +6,7 @@
 
   const siteRoot = new URL("../", sharedScript.src);
   import(new URL("assets/transfer/changes.mjs", siteRoot).href).catch(() => {});
+  if (window.frameElement?.matches("iframe[data-reader-app-frame]")) return;
   const siteUrl = (path) => new URL(path, siteRoot).href;
   const pagePath = window.location.pathname.toLowerCase();
   const siteRootPath = siteRoot.pathname.endsWith("/")

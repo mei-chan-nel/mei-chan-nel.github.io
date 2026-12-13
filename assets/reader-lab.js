@@ -1,3 +1,58 @@
+// The first selection may be cancelled. Fetch only inert same-origin resources.
+// No lab, analytics, ads or quiz session runs before the reader commits.
+const pools = new Map();
+const hinted = new Set();
+
+function questionPool(file) {
+  if (!/^[a-z0-9-]+\.json\?v=[a-f0-9]{12}$/.test(file)) return null;
+  if (pools.has(file)) return pools.get(file);
+  const request = fetch("/data/reader-pools/" + file, {
+    mode: "same-origin", signal: AbortSignal.timeout?.(3000),
+  }).then(response => {
+    if (!response.ok) throw new Error("Practice pool unavailable");
+    return response.json();
+  }).catch(() => {
+    // A failed first tap should fall back immediately on confirmation, not
+    // wait for the same failed request a second time.
+    setTimeout(() => {
+      if (pools.get(file) === request) pools.delete(file);
+    }, 10000);
+    return null;
+  });
+  pools.set(file, request);
+  if (pools.size > 6) pools.delete(pools.keys().next().value);
+  return request;
+}
+
+function hint(url) {
+  if (url.origin !== location.origin || hinted.has(url.href)) return;
+  const link = document.createElement("link");
+  link.rel = "prefetch";
+  link.href = url.href;
+  link.addEventListener("load", () => link.remove(), { once: true });
+  link.addEventListener("error", () => {
+    link.remove();
+    hinted.delete(url.href);
+  }, { once: true });
+  hinted.add(url.href);
+  document.head.append(link);
+}
+
+export function warmReaderFrame(candidate, source) {
+  if (navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType)) return;
+  if (candidate.kind === "app") {
+    questionPool(candidate.poolFile);
+    hint(new URL(candidate.url));
+  } else if (candidate.kind === "lab") {
+    void source.then(root => {
+      for (const node of root.querySelectorAll('link[rel="stylesheet"][href],script[type="module"][src]')) {
+        const url = new URL(node.getAttribute("href") || node.getAttribute("src"), candidate.url);
+        if (url.pathname.startsWith("/lab/")) hint(url);
+      }
+    }).catch(() => {});
+  }
+}
+
 // Each lab or learning app keeps its document so its styles, IDs and interactive state stay local.
 // In the reading stream, the document fits its content and the outer page scrolls it.
 export function mountReaderFrame(article, stream) {
@@ -11,6 +66,8 @@ export function mountReaderFrame(article, stream) {
     const labels = { term: "次の用語へ", lecture: "次の講義ノートへ", video: "次の解説動画へ" };
     frame.dataset.readerAppFrame = labels[continuation?.kind] ?? "次の教材へ";
     frame.dataset.readerPoolSize = article.poolSize;
+    frame.readerQuestionPool = questionPool(article.poolFile);
+    frame.readerTermGuides = window.StudyAtlasTermGuides;
     frame.retryReaderQuestions = (previous, available) => {
       const ids = article.sampleRetry(previous, available);
       if (ids.length) article.onRetry(ids);
@@ -25,6 +82,12 @@ export function mountReaderFrame(article, stream) {
   const events = new AbortController();
   const { signal } = events;
   let disconnectDocument;
+  let connected;
+  const placeholder = document.createElement("div");
+  placeholder.className = "atlas-reader-placeholder";
+  placeholder.setAttribute("role", "status");
+  placeholder.textContent = app ? label + "の問題を準備しています…" : label + "を準備しています…";
+  element.append(placeholder);
 
   function fitWidth() {
     const left = stream.getBoundingClientRect().left;
@@ -37,11 +100,21 @@ export function mountReaderFrame(article, stream) {
   window.addEventListener("resize", fitWidth, { signal });
   fitWidth();
 
-  frame.addEventListener("load", () => {
-    disconnectDocument?.();
+  // The child signals as soon as its UI works. The native load event remains
+  // a fallback for older documents and must not install the observers twice.
+  function connect() {
     const lab = frame.contentDocument;
-    const main = lab?.querySelector("main");
-    if (!main || !lab.head) return;
+    if (connected === lab || lab?.documentElement.hasAttribute("data-reader-app-pending")) return;
+    if (!lab?.querySelector("main") || !lab.head) {
+      const link = document.createElement("a");
+      link.href = url;
+      link.textContent = label + "を直接開く";
+      placeholder.replaceChildren(link);
+      element.removeAttribute("aria-busy");
+      return;
+    }
+    connected = lab;
+    disconnectDocument?.();
     const root = lab.documentElement;
     const view = lab.defaultView;
 
@@ -110,6 +183,7 @@ export function mountReaderFrame(article, stream) {
     root.setAttribute("data-reader-inline-lab", "");
     viewportChanged();
     fitHeight();
+    placeholder.remove();
     frame.dataset.ready = "";
     element.removeAttribute("aria-busy");
     const size = new ResizeObserver(fitHeight);
@@ -131,7 +205,9 @@ export function mountReaderFrame(article, stream) {
       mode.disconnect();
       labEvents.abort();
     };
-  }, { signal });
+  }
+  frame.addEventListener("atlas:reader-ready", connect, { signal });
+  frame.addEventListener("load", connect, { signal });
 
   element.append(frame);
   return () => {
