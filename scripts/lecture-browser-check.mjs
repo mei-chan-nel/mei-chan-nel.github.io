@@ -295,6 +295,49 @@ test("a fast swipe stops at the choices once, while a slow drag crosses smoothly
   }
 });
 
+test("rapid successive flicks cannot skip the transition and touching it stops the motion", async () => {
+  const context = await createContext({
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "no-preference",
+  });
+  try {
+    const page = await context.newPage();
+    const touch = await context.newCDPSession(page);
+    const send = (type, y) => touch.send("Input.dispatchTouchEvent", {
+      type, touchPoints: y ? [{ x: 175, y }] : [],
+    });
+    const flick = async () => {
+      await send("touchStart", 740);
+      for (const y of [580, 420, 260, 100]) await send("touchMove", y);
+      await send("touchEnd");
+    };
+    const first = base + lesson("network-dns");
+    await page.goto(first);
+    await scrollToElement(page, unit("network-dns") + " + [data-reader-preview]", 1044);
+    await page.locator(unit("network-web-mail")).waitFor({ state: "attached" });
+    await flick();
+    const start = await page.evaluate(() => {
+      window.readerPositions = [scrollY];
+      window.addEventListener("scroll", () => window.readerPositions.push(scrollY), { passive: true });
+      return scrollY;
+    });
+    await flick();
+    await flick();
+    await send("touchStart", 620);
+    const held = await page.evaluate(() => scrollY);
+    assert.equal(page.url(), first);
+    assert.ok(held > start && held - start < 844 * .65);
+    await page.waitForTimeout(500);
+    assert.equal(await page.evaluate(() => scrollY), held);
+    const jumps = await page.evaluate(() => window.readerPositions.slice(1).map((y, i) => y - window.readerPositions[i]));
+    assert.ok(Math.max(...jumps) <= Math.ceil(844 * 32 / 1200), "a flick jumped past the frame limit");
+    await send("touchEnd");
+    await flick();
+    await page.waitForURL(base + lesson("network-web-mail"));
+  } finally {
+    await context.close();
+  }
+});
+
 test("wheel momentum stops at the video boundary and a new gesture can proceed", async () => {
   const context = await createContext({ viewport: { width: 1280, height: 850 } });
   try {
@@ -311,8 +354,10 @@ test("wheel momentum stops at the video boundary and a new gesture can proceed",
     assert.equal(page.url(), first);
     const gap = await page.locator(selector).evaluate(node => innerHeight - node.getBoundingClientRect().bottom);
     assert.ok(Math.abs(gap - 16) < 2);
+    const start = await page.evaluate(() => performance.now());
     await page.mouse.wheel(0, 900);
     await page.waitForURL(base + "/archive/digital-data.html");
+    assert.ok(await page.evaluate(() => performance.now()) - start >= 750);
   } finally {
     await context.close();
   }

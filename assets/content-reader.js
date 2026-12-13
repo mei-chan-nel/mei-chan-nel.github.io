@@ -6,6 +6,9 @@ const ACTIVE_MARGIN_PX = 20;
 const CACHE_SIZE = 12;
 const FLING_SPEED = 1.25; // CSS pixels per millisecond
 const GESTURE_GAP_MS = 180;
+// Scale the speed limit with the viewport. Never catch up in one jump after a long frame.
+const MS_PER_VIEWPORT = 1200;
+const edgeStep = (ms) => innerHeight * Math.min(32, Math.max(0, ms)) / MS_PER_VIEWPORT;
 
 export async function fetchReadingResource(url, { format = "text", timeout = 10000, priority = "low" } = {}) {
   const controller = new AbortController();
@@ -55,6 +58,7 @@ export function startContentReader({
   let wheelTime = -Infinity;
   let flingUntil = 0;
   let stopY = null;
+  let crossing = null;
   let prependPending = false;
   let prependFailed = false;
   let staged;
@@ -219,6 +223,7 @@ export function startContentReader({
     const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     let prevTime = null;
     let elapsed = 0;
+    let previousY = startY;
 
     const step = (now) => {
       if (token !== scrollToken || disposed || point.next?.article?.element !== nextElement) {
@@ -230,7 +235,8 @@ export function startContentReader({
         return;
       }
       if (prevTime === null) prevTime = now;
-      elapsed += Math.min(32, Math.max(0, now - prevTime));
+      const frameTime = Math.min(32, Math.max(0, now - prevTime));
+      elapsed += frameTime;
       prevTime = now;
 
       const goal = targetTop();
@@ -253,6 +259,11 @@ export function startContentReader({
         const p = Math.min(1, elapsed / morphDuration);
         currentY = startY + (goal - startY) * easeInOutCubic(p);
       }
+      // Keep a distant inline link's approach fast, then cap the actual transition.
+      const limit = Math.max(goal - innerHeight, previousY + edgeStep(frameTime));
+      const limited = currentY > limit;
+      currentY = Math.min(currentY, limit);
+      previousY = currentY;
       window.scrollTo({ top: currentY, behavior: "instant" });
       expectedY = window.scrollY;
       lastScrollY = expectedY;
@@ -266,7 +277,7 @@ export function startContentReader({
         && (nextElement.hasAttribute("aria-busy") || point.next?.pending)
         && layoutBox(nextElement).top > window.innerHeight * 0.35
         && elapsed < 2500;
-      if (elapsed < totalDuration || stillExpanding) {
+      if (limited || elapsed < totalDuration || stillExpanding) {
         autoScrollFrame = requestAnimationFrame(step);
       } else {
         stopAutoScroll();
@@ -789,29 +800,75 @@ export function startContentReader({
   }
 
   function clearFling() {
+    if (crossing) cancelAnimationFrame(crossing.frame);
+    crossing = null;
     flingUntil = 0;
     stopY = null;
     wheelTime = -Infinity;
+  }
+
+  // Limit the scroll position itself so the cards, article and URL stay in sync.
+  // Further impulses can extend the destination, never the speed or the next page.
+  function advanceCrossing(now) {
+    if (touchSample && now - touchSample.movedAt > 80) {
+      clearFling();
+      return;
+    }
+    const { end, goal, time, position } = crossing;
+    const top = Math.min(goal, position + edgeStep(now - time));
+    window.scrollTo({ top, behavior: "instant" });
+    lastScrollY = window.scrollY;
+    upward = false;
+    schedule();
+    if (top >= goal || lastScrollY >= goal - .5 || lastScrollY < top - 1) {
+      if (goal === end) stopY = end;
+      crossing = null;
+      return;
+    }
+    crossing.position = top;
+    crossing.time = now;
+    crossing.frame = requestAnimationFrame(advanceCrossing);
+  }
+
+  function queueCrossing(end, now) {
+    if (!crossing) {
+      crossing = {
+        end, goal: lastScrollY, position: lastScrollY, time: now,
+        frame: requestAnimationFrame(advanceCrossing),
+      };
+    }
+    crossing.goal = Math.min(end, crossing.goal + window.scrollY - lastScrollY);
+    window.scrollTo({ top: lastScrollY, behavior: "instant" });
   }
 
   // Only intercept fast user gestures. Let the native scroll and the existing
   // sheet animation run normally until the choices reach the viewport bottom.
   function limitFling() {
     const now = performance.now();
-    if (now >= flingUntil || window.scrollY < lastScrollY) {
+    if ((!crossing && now >= flingUntil) || window.scrollY < lastScrollY) {
       clearFling();
       return;
     }
     // Inertia can continue long after touchend, even after an instant scroll.
     if (!touchSample || stopY !== null) flingUntil = now + GESTURE_GAP_MS;
+    if (crossing) {
+      queueCrossing(crossing.end, now);
+      return;
+    }
     if (stopY === null) {
-      for (let point = active; point; point = point.next) {
+      // The URL changes before the next heading reaches the top of the screen.
+      for (let point = active.before ?? active; point; point = point.next) {
         const edge = point.down.nav;
-        if (!edge.hasAttribute("data-reader-preview")) break;
+        if (!edge.hasAttribute("data-reader-preview")) continue;
         const { top, bottom } = edge.getBoundingClientRect();
         // On short screens keep the first choice visible before it expands.
         const target = window.scrollY + Math.min(bottom + 16 - innerHeight, top - innerHeight * .5);
-        if (target <= lastScrollY + 2) continue; // Already at or beyond this stop.
+        if (target <= lastScrollY + 2) {
+          const end = Math.round(window.scrollY + bottom - 12);
+          if (end <= lastScrollY + 2) continue;
+          queueCrossing(end, now);
+          return;
+        }
         if (window.scrollY >= target - 2) stopY = Math.round(target);
         break;
       }
@@ -822,7 +879,7 @@ export function startContentReader({
   }
 
   function onScroll() {
-    if (flingUntil && !autoScrollFrame) limitFling();
+    if (flingUntil && !autoScrollFrame && window.scrollY !== lastScrollY) limitFling();
     if (window.scrollY !== lastScrollY) {
       upward = window.scrollY < lastScrollY;
       lastScrollY = window.scrollY;
@@ -847,9 +904,17 @@ export function startContentReader({
   }
 
   function onTouchStart(event) {
+    // A compositor may deliver one final inertial scroll after the new touch.
+    // Hold the last displayed position until this finger actually moves.
+    const braking = event.touches.length === 1 && (crossing !== null || stopY !== null);
     clearFling();
+    if (braking) {
+      stopY = lastScrollY;
+      flingUntil = performance.now() + GESTURE_GAP_MS;
+      if (window.scrollY > stopY) window.scrollTo({ top: stopY, behavior: "instant" });
+    }
     touchY = event.touches.length === 1 ? event.touches[0].clientY : null;
-    touchSample = touchY === null ? null : { y: touchY, time: event.timeStamp };
+    touchSample = touchY === null ? null : { y: touchY, time: event.timeStamp, braking };
   }
 
   function onTouchMove(event) {
@@ -857,9 +922,9 @@ export function startContentReader({
     const y = event.touches[0].clientY;
     const delta = touchSample.y - y;
     const elapsed = Math.max(8, event.timeStamp - touchSample.time);
-    touchSample = { y, time: event.timeStamp };
-    if (delta < 0) clearFling();
-    else if (delta >= FLING_SPEED * elapsed) flingUntil = performance.now() + GESTURE_GAP_MS;
+    if (touchSample.braking || delta < 0) clearFling();
+    touchSample = { y, time: event.timeStamp, movedAt: performance.now() };
+    if (delta >= FLING_SPEED * elapsed) flingUntil = performance.now() + GESTURE_GAP_MS;
     if (start && y - touchY > 12) {
       upward = true;
       schedule();
@@ -904,7 +969,9 @@ export function startContentReader({
   window.addEventListener("touchmove", onTouchMove, { passive: true, signal });
   window.addEventListener("touchend", onTouchEnd, { passive: true, signal });
   window.addEventListener("touchcancel", onTouchEnd, { passive: true, signal });
-  window.addEventListener("pointerdown", clearFling, { passive: true, signal });
+  window.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch") clearFling();
+  }, { passive: true, signal });
   window.addEventListener("keydown", onKeyDown, { signal });
   window.addEventListener("pagehide", (event) => {
     if (event.persisted) return;
