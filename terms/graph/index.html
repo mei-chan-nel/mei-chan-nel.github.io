@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../assets/site-analytics.js?v=2026101201" defer></script>
+    <title>グラフとは｜用語解説｜情報Ⅰ Study Atlas</title>
+    <meta name="description" content="グラフの役割、目的に応じた主なグラフの種類と使い分け（棒・折れ線・円・帯グラフ、ヒストグラム、箱ひげ図、散布図、階級区分図）、誤解を与えないための設計ルール、カラーユニバーサルデザインを高校「情報Ⅰ」向けに解説します。" />
+    <meta name="study-atlas-term-tag" content="グラフ" />
+    <meta name="theme-color" content="#102f35" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
+    <meta property="og:title" content="グラフとは｜用語解説｜情報Ⅰ Study Atlas" />
+    <meta property="og:description" content="グラフの役割、目的に応じた主なグラフの種類と使い分け（棒・折れ線・円・帯グラフ、ヒストグラム、箱ひげ図、散布図、階級区分図）、誤解を与えないための設計ルール、カラーユニバーサルデザインを高校「情報Ⅰ」向けに解説します。" />
+    <meta property="og:url" content="https://mei-chan-nel.com/terms/graph/" />
+    <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://mei-chan-nel.com/terms/graph/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../assets/site.css?v=2026121103" />
+    <link rel="stylesheet" href="../../assets/term-page.css?v=2026121104" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+    <script src="../../assets/manual-ads.js?v=2026080901" defer></script>
+    <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121306" />
+    <script src="../../assets/term-state.js?v=2026120204" defer></script>
+    <script src="../../assets/term-reader.js?v=2026121306" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../../" aria-label="情報Ⅰ Study Atlas トップ">
+          <span class="brand-mark" aria-hidden="true">I</span>
+          <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+        </a>
+        <nav class="global-nav" aria-label="メインナビゲーション">
+          <a href="../../">トップページ</a>
+          <a href="../../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../../mock-exams/">実戦演習</a>
+          <a href="../../lab/">ラボ</a>
+          <a href="../../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../" aria-current="page">用語一覧</a>
+          <a href="../../program-trace/">プログラムトレース</a>
+          <a href="../../archive/">解説動画</a>
+          <a href="../../LectureNote/">講義ノート</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="subpage term-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../">学習トップ</a><span aria-hidden="true">/</span><a href="../../terms/">用語一覧</a><span aria-hidden="true">/</span><span aria-current="page">グラフ</span>
+      </nav>
+
+      <div data-term-article>
+      <section class="page-hero compact-hero term-hero" aria-labelledby="term-heading">
+        <p class="eyebrow">TERM GUIDE · DATA</p>
+        <h1 id="term-heading">グラフ</h1>
+        <!-- term-learning:start -->
+        <a class="term-heading-link" href="../../terms/">用語一覧</a>
+        <div class="term-page-state" data-term-page-state hidden>
+          <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
+          <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
+        </div>
+        <p class="term-storage-message" data-term-storage-message role="status"></p>
+        <!-- term-learning:end -->
+      </section>
+
+      <div class="prose-content term-copy" id="term-explanation">
+        <section>
+          <h2>「グラフ」とは</h2>
+          <p><strong>グラフ</strong>とは、数値や分類などのデータを点・線・棒・面積・色といった視覚的な要素に置き換えて表した図である。データの量的な大小、時間に伴う変化、全体の内訳、分布の形、項目同士の関係などを直感的に読み取れるようにするために用いられる。</p>
+        </section>
+
+        <section>
+          <h2>1. データの可視化におけるグラフの役割</h2>
+          <p>情報デザインにおいて、数値や分類などのデータをグラフ・図・地図などで表し、そこに含まれる分布、比較、関係、時間変化などの特徴を捉えやすくすることを<strong>データの可視化</strong>という。</p>
+        </section>
+
+        <section>
+          <h2>2. 目的に応じた主なグラフの種類と使い分け</h2>
+          <p>グラフは「データの性質」と「何を伝えたいか」に応じて適切に選ぶ必要がある。目的に合わないグラフを選ぶと、特徴が読み取れなかったり、誤った解釈を招いたりする。</p>
+          <div class="term-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">グラフの種類</th>
+                  <th scope="col">主な目的</th>
+                  <th scope="col">特徴・使い分けのポイント</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">棒グラフ</th>
+                  <td>項目間の大小比較</td>
+                  <td>同じ尺度の棒の長さ（高さ）で数量を直接比較する。</td>
+                </tr>
+                <tr>
+                  <th scope="row">折れ線グラフ</th>
+                  <td>時系列の変化・推移</td>
+                  <td>横軸に時間をとり、順序を保って点を線で結ぶ。複数系列の推移比較にも向く。</td>
+                </tr>
+                <tr>
+                  <th scope="row">円グラフ・帯グラフ</th>
+                  <td>全体に対する構成比（割合）</td>
+                  <td>全体を100%とした内訳を示す。帯グラフは複数時点や複数グループの内訳比較にも適する。</td>
+                </tr>
+                <tr>
+                  <th scope="row">ヒストグラム</th>
+                  <td>連続量の度数分布</td>
+                  <td>データを一定の幅（階級）に区切り、各階級の個数（度数）を棒で表して分布の形を見る。</td>
+                </tr>
+                <tr>
+                  <th scope="row">箱ひげ図</th>
+                  <td>分布のばらつき・複数群の比較</td>
+                  <td>最小値・第1四分位数・中央値・第3四分位数・最大値（および外れ値）を1本の図で表す。</td>
+                </tr>
+                <tr>
+                  <th scope="row">散布図</th>
+                  <td>2変数の関係（相関）</td>
+                  <td>2つの量的データを縦軸・横軸にとり、点の散らばり方から関係性を調べる。</td>
+                </tr>
+                <tr>
+                  <th scope="row">階級区分図</th>
+                  <td>地理的な分布・偏り</td>
+                  <td>地図上の地域（都道府県など）を、値の範囲ごとに色分けして地域差を把握する。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="term-note-figure">
+            <img src="assets/01_graph_types_overview.svg" width="800" height="470" loading="lazy" decoding="async" alt="目的に応じた主なグラフの使い分けとして、棒グラフ（項目間の大小比較）、折れ線グラフ（時系列の変化・推移）、円・帯グラフ（全体に対する構成比）、ヒストグラム（連続量の度数分布）、箱ひげ図（分布のばらつき比較）、散布図（2変数の関係・相関）、階級区分図（地理的な分布・偏り）と選び方のチェックポイントをまとめた図。" />
+          </figure>
+
+          <h3>比較・推移・構成比の使い分け</h3>
+          <ul>
+            <li><strong>棒グラフ</strong>：学年別の平均値のように、独立した項目同士の大きさを直接比べたいときに用いる。複数項目を並べる並列棒グラフは、同じ尺度の上で棒の高さを比べられるため差が読み取りやすい。</li>
+            <li><strong>折れ線グラフ</strong>：1月から12月までの来館者数や、2000年から2025年までの人口推移のように、時間の順序をもつデータ（時系列データ）の増減や長期的な傾向を示すのに適している。2つの商品の月別売上高を別々の系列として描けば、変化の違いを比較できる。</li>
+            <li><strong>円グラフ・帯グラフ</strong>：ある時点における商品別売上高の割合など、合計すると全体（100%）になる内訳を示すときに使う。</li>
+          </ul>
+
+          <h3>分布を捉えるグラフ（ヒストグラムと箱ひげ図）</h3>
+          <ul>
+            <li>
+              <strong>ヒストグラム</strong>：100人のテスト得点のように連続的な数値を一定の区間（階級）に分け、各区間に含まれる人数（度数）を棒で表す。分布の山の位置や偏りを把握するのに適している。
+              <ul>
+                <li><strong>画像処理への応用</strong>：グレースケール画像の階調ヒストグラムでは、横軸に明るさ（階調）、縦軸に画素数をとる。たとえば、暗い側の「被写体の山」と明るい側の「背景の山」があり、その間に画素数の少ない「谷」がある場合、二つの山の間の谷を境目にして高階調側を指定すると、背景だけをきれいに選択・抽出しやすくなる。</li>
+              </ul>
+            </li>
+            <li><strong>箱ひげ図</strong>：最小値、第1四分位数、中央値、第3四分位数、最大値の5つの値を用いて、データの広がりや偏りを1本の図にまとめる。中央50%の広がり（四分位範囲）や外れ値も同時に確認できるため、4クラスの得点分布を同じ尺度で並べて比較する場面などで非常に有効である。平均点だけの棒グラフでは、中央値やばらつき、外れ値は読み取れない。</li>
+          </ul>
+
+          <h3>地域差を捉える図（階級区分図）</h3>
+          <p>都道府県別の人口増減率のように、数値の大きさだけでなく地理的な偏りを一目で把握したい場合は、値の範囲ごとに地域を色分けする<strong>階級区分図</strong>が適している。棒グラフは正確な値や順位の比較には向くが、地理的な位置関係は分かりにくい。</p>
+        </section>
+
+        <section>
+          <h2>3. 誤解を与えないための設計ルール</h2>
+          <p>グラフは見る人の印象を大きく左右する。値を正確に伝えるためには、視覚的な錯覚や誇張を避ける設計が求められる。</p>
+          <ul>
+            <li><strong>棒グラフの縦軸は原則0から始める</strong>：棒グラフは「棒の長さ」で数量を比較する図である。たとえば売上高98万円と100万円、あるいは事故件数95件と100件を比較するとき、縦軸を97万円や94件から始めると、わずかな差が実際より何倍も大きく見えてしまう。特に軸の省略を示さずに途中から始める表現は、誤解を与えるおそれが極めて高い。目盛は等間隔にし、原則として0を基準にする。</li>
+            <li><strong>尺度を統一する</strong>：複数のグループや項目を比較するときは、同じ尺度の軸を用いる。</li>
+            <li><strong>不要な3D表現や棒の幅の変更を避ける</strong>：3D円グラフでは手前に配置された項目が遠近感によって実際より大きく見え、割合の印象を歪める。3D棒グラフでは棒の正確な高さが読み取りにくくなる。また、一部の棒だけを立体化したり、件数に応じて棒の幅を変えたりすると、長さ以外の視覚要素（面積や奥行き）が加わり差を誇張してしまう。</li>
+            <li><strong>必要な情報を明記する</strong>：読み手が正確に判断できるよう、必要に応じて棒や点に実数値を併記し、項目名・単位・年度・出典を明示する。</li>
+          </ul>
+          <figure class="term-note-figure">
+            <img src="assets/02_misleading_graphs_and_fixes.svg" width="800" height="390" loading="lazy" decoding="async" alt="誤解を招くグラフ表現と改善例。棒グラフの縦軸を97万円から始めるとA店とB店の差が3倍に見えるが、0から開始して実数値を添えると正確に伝わる。また、3D円グラフでは手前のA（40%）がB（40%）より大きく見えるが、2D円グラフでは同じ割合だと正確に分かることを比較した図。" />
+          </figure>
+        </section>
+
+        <section>
+          <h2>4. 誰にでも伝わる表現とカラーユニバーサルデザイン</h2>
+          <p>発表資料や印刷物などでグラフを使う際は、「伝えたい要点を分かりやすく示す工夫」と「多様な見え方への配慮」の両立が重要である。</p>
+
+          <h3>プレゼンテーションでの強調とメリハリ</h3>
+          <p>複数の系列がある折れ線グラフなどで最も重要な系列へ聞き手の注意を向けたい場合は、次の工夫が効果的である。</p>
+          <ul>
+            <li><strong>強調を絞る</strong>：重要な系列だけを太い線や強調色（アクセントカラー）で示し、他の系列は灰色などの無彩色や控えめな表現にする。</li>
+            <li><strong>比較可能性を保つ</strong>：他の系列を消したり別のグラフに分けたりせず、同じグラフ・同じ尺度のまま残すことで、比較しやすさを維持する。</li>
+            <li><strong>直接ラベルを使う</strong>：系列名を凡例だけに頼らず、線の近くに直接表示すると視線移動が減り理解しやすい。なお、すべての点に数値ラベルを付けすぎると情報が過密になり、かえって読みにくくなる。</li>
+          </ul>
+
+          <h3>カラーユニバーサルデザイン（アクセシビリティ）</h3>
+          <p>色覚の多様性（色覚特性）がある人や、白黒印刷・低品質なプロジェクタ投影の環境でも正しく情報を読み取れるようにする配慮を<strong>カラーユニバーサルデザイン</strong>という。</p>
+          <ul>
+            <li><strong>色相だけに頼らない</strong>：補色（色相環で反対側の色）は対比に効果的だが、赤紫と緑、青紫と黄のように、補色関係にあっても見分けにくい人がいる組み合わせも存在する。</li>
+            <li><strong>複数の手掛かりを組み合わせる</strong>：色の違いだけでなく、十分な明度差、線種（実線・破線・点線）、異なる記号（マーカー）、直接ラベルを組み合わせる。</li>
+            <li><strong>判断の基準</strong>：「色を増やすこと」ではなく、「グレースケール（白黒）で表示しても系列が区別でき、意味が伝わるか」を基準に設計する。</li>
+          </ul>
+          <figure class="term-note-figure">
+            <img src="assets/03_color_universal_design_and_emphasis.svg" width="800" height="300" loading="lazy" decoding="async" alt="色覚の多様性・白黒印刷への配慮と強調の工夫。同じ線種・太さで色相だけを変えたNG例に対し、明度差・線種（実線・破線・点線）・記号（丸・三角・四角）・直接ラベルを併用し、重要な系列Aだけを太い強調色で示したOK例を比較する図。" />
+          </figure>
+        </section>
+      </div>
+
+      <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
+      </div>
+
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"グラフとは","description":"グラフの役割、目的に応じた主なグラフの種類と使い分け（棒・折れ線・円・帯グラフ、ヒストグラム、箱ひげ図、散布図、階級区分図）、誤解を与えないための設計ルール、カラーユニバーサルデザインを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/graph/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"グラフ","item":"https://mei-chan-nel.com/terms/graph/"}]}</script>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <a class="brand footer-brand" href="../../" aria-label="情報Ⅰ Study Atlas トップ"><span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span></a>
+        <nav aria-label="フッターナビゲーション">
+          <a href="../../">トップページ</a><a href="../../info1-quiz-app/app/">学習アプリ</a><a href="../../mock-exams/">実戦演習</a><a href="../../lab/">ラボ</a><a href="../../info1-quiz-app/questions/">問題を探す</a><a href="../">用語一覧</a><a href="../../program-trace/">プログラムトレース</a><a href="../../archive/">解説動画</a><a href="../../LectureNote/">講義ノート</a><a href="../../about.html">このサイトについて</a><a href="../../study-guide.html">使い方</a><a href="../../books/">書籍案内</a><a href="../../privacy.html">プライバシーポリシー</a><a href="../../sitemap.html">サイトマップ</a>
+        </nav>
+      </div>
+      <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+    </footer>
+    <script src="../../assets/site-header.js?v=20261101-nav-order"></script>
+  </body>
+</html>

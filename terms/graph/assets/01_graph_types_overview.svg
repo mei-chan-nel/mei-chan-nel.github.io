@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" style="width:100%; max-width:800px; height:auto; display:block; margin:16px auto; font-family:&#39;Hiragino Sans&#39;,&#39;Hiragino Kaku Gothic ProN&#39;,&#39;Yu Gothic&#39;,&#39;Meiryo&#39;,sans-serif;">
+  <rect width="800" height="470" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="400" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">目的に応じた主なグラフの使い分け</text>
+
+  
+  
+  <g transform="translate(16, 56)">
+    <rect width="180" height="190" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <path d="M0 8 a8 8 0 0 1 8 -8 h164 a8 8 0 0 1 8 8 v22 h-180 z" fill="#eff6ff" />
+    <text x="90" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">棒グラフ</text>
+    
+    <line x1="35" y1="112" x2="145" y2="112" stroke="#64748b" stroke-width="1.5" />
+    <line x1="35" y1="46" x2="35" y2="112" stroke="#64748b" stroke-width="1.5" />
+    <rect x="48" y="72" width="18" height="40" fill="#3b82f6" rx="2" />
+    <rect x="81" y="54" width="18" height="58" fill="#2563eb" rx="2" />
+    <rect x="114" y="84" width="18" height="28" fill="#93c5fd" rx="2" />
+    
+    <text x="90" y="136" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">項目間の大小比較</text>
+    <text x="90" y="156" text-anchor="middle" font-size="10.5" fill="#475569">同じ尺度の棒の長さで</text>
+    <text x="90" y="172" text-anchor="middle" font-size="10.5" fill="#475569">数量や平均値を比較する</text>
+  </g>
+
+  
+  <g transform="translate(212, 56)">
+    <rect width="180" height="190" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <path d="M0 8 a8 8 0 0 1 8 -8 h164 a8 8 0 0 1 8 8 v22 h-180 z" fill="#eff6ff" />
+    <text x="90" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">折れ線グラフ</text>
+    
+    <line x1="35" y1="112" x2="145" y2="112" stroke="#64748b" stroke-width="1.5" />
+    <line x1="35" y1="46" x2="35" y2="112" stroke="#64748b" stroke-width="1.5" />
+    <polyline points="45,95 72,78 99,84 126,56 140,64" fill="none" stroke="#2563eb" stroke-width="2.5" />
+    <circle cx="45" cy="95" r="3" fill="#2563eb" />
+    <circle cx="72" cy="78" r="3" fill="#2563eb" />
+    <circle cx="99" cy="84" r="3" fill="#2563eb" />
+    <circle cx="126" cy="56" r="3" fill="#2563eb" />
+    <circle cx="140" cy="64" r="3" fill="#2563eb" />
+    
+    <text x="90" y="136" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">時系列の変化・推移</text>
+    <text x="90" y="156" text-anchor="middle" font-size="10.5" fill="#475569">時間の順序を保って結び</text>
+    <text x="90" y="172" text-anchor="middle" font-size="10.5" fill="#475569">増減や傾向を捉える</text>
+  </g>
+
+  
+  <g transform="translate(408, 56)">
+    <rect width="180" height="190" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <path d="M0 8 a8 8 0 0 1 8 -8 h164 a8 8 0 0 1 8 8 v22 h-180 z" fill="#eff6ff" />
+    <text x="90" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">円・帯グラフ</text>
+    
+    <circle cx="62" cy="78" r="26" fill="#93c5fd" />
+    <path d="M62 78 L62 52 A26 26 0 0 1 87 86 Z" fill="#2563eb" />
+    <path d="M62 78 L87 86 A26 26 0 0 1 42 94 Z" fill="#60a5fa" />
+    <rect x="102" y="68" width="24" height="18" fill="#2563eb" />
+    <rect x="126" y="68" width="16" height="18" fill="#60a5fa" />
+    <rect x="142" y="68" width="12" height="18" fill="#93c5fd" />
+    <text x="128" y="100" text-anchor="middle" font-size="9" fill="#64748b">100%</text>
+    
+    <text x="90" y="136" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">全体に対する構成比</text>
+    <text x="90" y="156" text-anchor="middle" font-size="10.5" fill="#475569">全体を100%とした内訳や</text>
+    <text x="90" y="172" text-anchor="middle" font-size="10.5" fill="#475569">割合の比較に用いる</text>
+  </g>
+
+  
+  <g transform="translate(604, 56)">
+    <rect width="180" height="190" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <path d="M0 8 a8 8 0 0 1 8 -8 h164 a8 8 0 0 1 8 8 v22 h-180 z" fill="#eff6ff" />
+    <text x="90" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">ヒストグラム</text>
+    
+    <line x1="35" y1="112" x2="145" y2="112" stroke="#64748b" stroke-width="1.5" />
+    <line x1="35" y1="46" x2="35" y2="112" stroke="#64748b" stroke-width="1.5" />
+    <rect x="42" y="96" width="18" height="16" fill="#60a5fa" stroke="#ffffff" stroke-width="1" />
+    <rect x="60" y="72" width="18" height="40" fill="#3b82f6" stroke="#ffffff" stroke-width="1" />
+    <rect x="78" y="54" width="18" height="58" fill="#2563eb" stroke="#ffffff" stroke-width="1" />
+    <rect x="96" y="78" width="18" height="34" fill="#3b82f6" stroke="#ffffff" stroke-width="1" />
+    <rect x="114" y="100" width="18" height="12" fill="#93c5fd" stroke="#ffffff" stroke-width="1" />
+    
+    <text x="90" y="136" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">連続量の度数分布</text>
+    <text x="90" y="156" text-anchor="middle" font-size="10.5" fill="#475569">階級ごとの個数を示し</text>
+    <text x="90" y="172" text-anchor="middle" font-size="10.5" fill="#475569">山や谷など分布の形を見る</text>
+  </g>
+
+  
+  
+  <g transform="translate(16, 262)">
+    <rect width="180" height="190" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <path d="M0 8 a8 8 0 0 1 8 -8 h164 a8 8 0 0 1 8 8 v22 h-180 z" fill="#eff6ff" />
+    <text x="90" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">箱ひげ図</text>
+    
+    <line x1="32" y1="80" x2="132" y2="80" stroke="#2563eb" stroke-width="2" />
+    <line x1="32" y1="70" x2="32" y2="90" stroke="#2563eb" stroke-width="2" />
+    <line x1="132" y1="70" x2="132" y2="90" stroke="#2563eb" stroke-width="2" />
+    <rect x="58" y="64" width="48" height="32" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+    <line x1="80" y1="64" x2="80" y2="96" stroke="#1e40af" stroke-width="2.5" />
+    <circle cx="148" cy="80" r="3.5" fill="none" stroke="#dc2626" stroke-width="1.8" />
+    <text x="148" y="68" text-anchor="middle" font-size="8.5" fill="#dc2626">外れ値</text>
+    
+    <text x="90" y="136" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">分布のばらつき比較</text>
+    <text x="90" y="156" text-anchor="middle" font-size="10.5" fill="#475569">四分位数・中央値・外れ値を</text>
+    <text x="90" y="172" text-anchor="middle" font-size="10.5" fill="#475569">複数群で比較するのに最適</text>
+  </g>
+
+  
+  <g transform="translate(212, 262)">
+    <rect width="180" height="190" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <path d="M0 8 a8 8 0 0 1 8 -8 h164 a8 8 0 0 1 8 8 v22 h-180 z" fill="#eff6ff" />
+    <text x="90" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">散布図</text>
+    
+    <line x1="35" y1="112" x2="145" y2="112" stroke="#64748b" stroke-width="1.5" />
+    <line x1="35" y1="46" x2="35" y2="112" stroke="#64748b" stroke-width="1.5" />
+    <circle cx="48" cy="100" r="3" fill="#2563eb" />
+    <circle cx="58" cy="92" r="3" fill="#2563eb" />
+    <circle cx="70" cy="94" r="3" fill="#2563eb" />
+    <circle cx="78" cy="80" r="3" fill="#2563eb" />
+    <circle cx="92" cy="76" r="3" fill="#2563eb" />
+    <circle cx="104" cy="68" r="3" fill="#2563eb" />
+    <circle cx="116" cy="64" r="3" fill="#2563eb" />
+    <circle cx="130" cy="54" r="3" fill="#2563eb" />
+    
+    <text x="90" y="136" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">2変数の関係（相関）</text>
+    <text x="90" y="156" text-anchor="middle" font-size="10.5" fill="#475569">2つの量的データの関係を</text>
+    <text x="90" y="172" text-anchor="middle" font-size="10.5" fill="#475569">点の散らばり方で調べる</text>
+  </g>
+
+  
+  <g transform="translate(408, 262)">
+    <rect width="180" height="190" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <path d="M0 8 a8 8 0 0 1 8 -8 h164 a8 8 0 0 1 8 8 v22 h-180 z" fill="#eff6ff" />
+    <text x="90" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">階級区分図</text>
+    
+    <path d="M44,62 L76,54 L84,78 L50,84 Z" fill="#93c5fd" stroke="#ffffff" stroke-width="1.5" />
+    <path d="M76,54 L116,58 L112,84 L84,78 Z" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />
+    <path d="M116,58 L142,68 L134,98 L112,84 Z" fill="#1e40af" stroke="#ffffff" stroke-width="1.5" />
+    <path d="M50,84 L84,78 L94,106 L58,108 Z" fill="#60a5fa" stroke="#ffffff" stroke-width="1.5" />
+    <path d="M84,78 L112,84 L134,98 L94,106 Z" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5" />
+    
+    <text x="90" y="136" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">地理的な分布・偏り</text>
+    <text x="90" y="156" text-anchor="middle" font-size="10.5" fill="#475569">値の範囲ごとに地域を</text>
+    <text x="90" y="172" text-anchor="middle" font-size="10.5" fill="#475569">色分けして地域差を示す</text>
+  </g>
+
+  
+  <g transform="translate(604, 262)">
+    <rect width="180" height="190" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+    <text x="90" y="28" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#166534">選び方のチェック</text>
+    <line x1="20" y1="38" x2="160" y2="38" stroke="#bbf7d0" stroke-width="1" />
+    <text x="16" y="60" font-size="10.5" font-weight="bold" fill="#15803d">・時間の順序がある？</text>
+    <text x="24" y="76" font-size="10" fill="#334155">→ 折れ線グラフ</text>
+    <text x="16" y="98" font-size="10.5" font-weight="bold" fill="#15803d">・合計100%の内訳？</text>
+    <text x="24" y="114" font-size="10" fill="#334155">→ 円・帯グラフ</text>
+    <text x="16" y="136" font-size="10.5" font-weight="bold" fill="#15803d">・ばらつきや偏りは？</text>
+    <text x="24" y="152" font-size="10" fill="#334155">→ ヒストグラム／箱ひげ図</text>
+    <text x="16" y="174" font-size="9.5" fill="#475569">※独立した平均値は円にしない</text>
+  </g>
+</svg>

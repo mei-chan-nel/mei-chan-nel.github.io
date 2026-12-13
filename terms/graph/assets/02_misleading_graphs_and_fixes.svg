@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" style="width:100%; max-width:800px; height:auto; display:block; margin:16px auto; font-family:&#39;Hiragino Sans&#39;,&#39;Hiragino Kaku Gothic ProN&#39;,&#39;Yu Gothic&#39;,&#39;Meiryo&#39;,sans-serif;">
+  <rect width="800" height="390" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="400" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">誤解を招くグラフ表現と改善例</text>
+
+  
+  <g transform="translate(16, 52)">
+    <rect width="376" height="320" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="188" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">① 棒グラフの縦軸を途中から始める</text>
+
+    
+    <rect x="14" y="44" width="166" height="196" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+    <rect x="22" y="52" width="44" height="20" rx="4" fill="#dc2626" />
+    <text x="44" y="66" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">NG</text>
+    <text x="74" y="66" font-size="10.5" font-weight="bold" fill="#991b1b">97万円から開始</text>
+
+    
+    <line x1="56" y1="88" x2="56" y2="200" stroke="#475569" stroke-width="1.5" />
+    <line x1="56" y1="200" x2="164" y2="200" stroke="#475569" stroke-width="1.5" />
+    <text x="50" y="92" text-anchor="end" font-size="9.5" fill="#475569">101</text>
+    <text x="50" y="146" text-anchor="end" font-size="9.5" fill="#475569">99</text>
+    <text x="50" y="203" text-anchor="end" font-size="9.5" font-weight="bold" fill="#dc2626">97</text>
+    
+    <rect x="72" y="172" width="28" height="28" fill="#ef4444" />
+    <text x="86" y="216" text-anchor="middle" font-size="10" fill="#334155">A店</text>
+    
+    <rect x="118" y="116" width="28" height="84" fill="#dc2626" />
+    <text x="132" y="216" text-anchor="middle" font-size="10" fill="#334155">B店</text>
+    <text x="97" y="232" text-anchor="middle" font-size="10" font-weight="bold" fill="#b91c1c">差が3倍に見える！</text>
+
+    
+    <rect x="196" y="44" width="166" height="196" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1" />
+    <rect x="204" y="52" width="44" height="20" rx="4" fill="#059669" />
+    <text x="226" y="66" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">OK</text>
+    <text x="256" y="66" font-size="10.5" font-weight="bold" fill="#065f46">0から開始＋数値</text>
+
+    
+    <line x1="238" y1="88" x2="238" y2="200" stroke="#475569" stroke-width="1.5" />
+    <line x1="238" y1="200" x2="346" y2="200" stroke="#475569" stroke-width="1.5" />
+    <text x="232" y="92" text-anchor="end" font-size="9.5" fill="#475569">110</text>
+    <text x="232" y="149" text-anchor="end" font-size="9.5" fill="#475569">55</text>
+    <text x="232" y="203" text-anchor="end" font-size="9.5" font-weight="bold" fill="#059669">0</text>
+    
+    <rect x="254" y="100" width="28" height="100" fill="#3b82f6" />
+    <text x="268" y="95" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e40af">98</text>
+    <text x="268" y="216" text-anchor="middle" font-size="10" fill="#334155">A店</text>
+    
+    <rect x="300" y="98" width="28" height="102" fill="#2563eb" />
+    <text x="314" y="93" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e40af">100</text>
+    <text x="314" y="216" text-anchor="middle" font-size="10" fill="#334155">B店</text>
+    <text x="279" y="232" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">実際の差が正確に伝わる</text>
+
+    
+    <text x="188" y="266" text-anchor="middle" font-size="11" fill="#334155">棒グラフは「長さ」で比較するため、縦軸を途中から始めると</text>
+    <text x="188" y="284" text-anchor="middle" font-size="11" fill="#334155">わずかな差が誇張される。原則0を基準にし、目盛を等間隔にする。</text>
+    <text x="188" y="302" text-anchor="middle" font-size="10.5" fill="#64748b">（棒の幅を変えたり、一部だけ立体化することも差を誇張する）</text>
+  </g>
+
+  
+  <g transform="translate(408, 52)">
+    <rect width="376" height="320" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="188" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">② 不要な3D表現による遠近の錯視</text>
+
+    
+    <rect x="14" y="44" width="166" height="196" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+    <rect x="22" y="52" width="44" height="20" rx="4" fill="#dc2626" />
+    <text x="44" y="66" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">NG</text>
+    <text x="74" y="66" font-size="10.5" font-weight="bold" fill="#991b1b">3D円グラフ</text>
+
+    
+    <path d="M35,146 A62,32 0 0,0 159,146 L159,166 A62,32 0 0,1 35,166 Z" fill="#b91c1c" />
+    
+    <ellipse cx="97" cy="146" rx="62" ry="32" fill="#cbd5e1" />
+    <path d="M97,146 L97,114 A62,32 0 0,1 159,146 Z" fill="#94a3b8" />
+    
+    <path d="M97,146 L159,146 A62,32 0 0,1 45,162 Z" fill="#ef4444" />
+    <path d="M45,162 A62,32 0 0,0 159,146 L159,166 A62,32 0 0,1 45,182 Z" fill="#b91c1c" />
+    <text x="108" y="168" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">A (40%)</text>
+    <text x="80" y="135" text-anchor="middle" font-size="10" fill="#334155">B (40%)</text>
+    <text x="97" y="214" text-anchor="middle" font-size="10" font-weight="bold" fill="#b91c1c">手前のAがBより</text>
+    <text x="97" y="230" text-anchor="middle" font-size="10" font-weight="bold" fill="#b91c1c">ずっと大きく見える！</text>
+
+    
+    <rect x="196" y="44" width="166" height="196" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1" />
+    <rect x="204" y="52" width="44" height="20" rx="4" fill="#059669" />
+    <text x="226" y="66" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">OK</text>
+    <text x="256" y="66" font-size="10.5" font-weight="bold" fill="#065f46">2D円グラフ</text>
+
+    
+    <circle cx="279" cy="146" r="46" fill="#cbd5e1" />
+    
+    <path d="M279,146 L279,100 A46,46 0 0,1 306,183 Z" fill="#2563eb" />
+    
+    <path d="M279,146 L306,183 A46,46 0 0,1 235,132 Z" fill="#60a5fa" />
+    <text x="303" y="142" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">A</text>
+    <text x="303" y="154" text-anchor="middle" font-size="9" fill="#ffffff">40%</text>
+    <text x="262" y="164" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">B</text>
+    <text x="262" y="176" text-anchor="middle" font-size="9" fill="#ffffff">40%</text>
+    <text x="264" y="122" text-anchor="middle" font-size="9.5" fill="#334155">C 20%</text>
+    <text x="279" y="214" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">AとBが同じ割合と</text>
+    <text x="279" y="230" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">一目で正確に分かる</text>
+
+    
+    <text x="188" y="266" text-anchor="middle" font-size="11" fill="#334155">3D円グラフは手前が大きく見え、3D棒グラフは棒の高さが</text>
+    <text x="188" y="284" text-anchor="middle" font-size="11" fill="#334155">読み取りにくくなる。値の比較では平面（2D）で表現する。</text>
+    <text x="188" y="302" text-anchor="middle" font-size="10.5" fill="#64748b">（項目名・単位・年度・出典も忘れずに明記する）</text>
+  </g>
+</svg>

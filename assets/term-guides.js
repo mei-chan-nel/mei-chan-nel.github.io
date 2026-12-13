@@ -66,6 +66,9 @@ window.StudyAtlasTermGuides = Object.freeze({
   "アルゴリズム": {
     "url": "/terms/algorithm/"
   },
+  "グラフ": {
+    "url": "/terms/graph/"
+  },
   "コミュニケーション": {
     "url": "/terms/communication/"
   },

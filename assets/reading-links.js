@@ -36,6 +36,7 @@ export const termLectures = {
   filtering: "society-law-safety",
   firewall: "network-integrity",
   "foolproof-failsafe": "network-information-systems",
+  graph: "statistics-graphs",
   "hash-value": "network-signature",
   hexadecimal: "digital-conversion",
   html: "network-web-mail",
@@ -100,6 +101,7 @@ export const termLabs = {
   "digital-certificate": "crypto-communication",
   "digital-signature": "crypto-communication",
   encryption: "crypto-communication",
+  graph: "statistics/graph-reading",
   "hash-value": "crypto-communication",
   hexadecimal: "radix-conversion",
   image: "digital-image",
@@ -356,6 +358,7 @@ export const termVideos = {
   "quantization": 67,
   "email": 172,
   "digital-certificate": 226,
+  "graph": 57,
 };
 
 export const videoTerms = {
