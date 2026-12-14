@@ -31,6 +31,9 @@ export function mountCompactNav(header) {
     setOpen(false);
     toggle.focus();
   });
+  document.addEventListener("focusin", (event) => {
+    if (!menu.hidden && !bar.contains(event.target)) setOpen(false);
+  });
   document.addEventListener("click", (event) => {
     if (!menu.hidden && (!bar.contains(event.target) || event.target.closest("nav a"))) setOpen(false);
   });
