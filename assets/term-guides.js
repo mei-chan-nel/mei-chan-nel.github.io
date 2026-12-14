@@ -213,6 +213,9 @@ window.StudyAtlasTermGuides = Object.freeze({
   "暗号化": {
     "url": "/terms/encryption/"
   },
+  "構造化": {
+    "url": "/terms/structuring/"
+  },
   "標本化": {
     "url": "/terms/sampling/"
   },

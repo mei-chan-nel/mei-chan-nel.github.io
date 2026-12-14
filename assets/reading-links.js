@@ -359,6 +359,7 @@ export const termVideos = {
   "email": 172,
   "digital-certificate": 226,
   "graph": 57,
+  "structuring": 53,
 };
 
 export const videoTerms = {

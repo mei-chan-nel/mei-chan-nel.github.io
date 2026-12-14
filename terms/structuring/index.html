@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../assets/site-analytics.js?v=2026101201" defer></script>
+    <title>構造化とは｜用語解説｜情報Ⅰ Study Atlas</title>
+    <meta name="description" content="構造化の意味、関連用語（抽象化・量子化・暗号化・可視化）との違い、LATCHや排他性・網羅性による分類、視覚的階層とレイアウト設計、Webサイトの情報構造、図表・報告書の構成、アクセシビリティと情報デザインの進め方を高校「情報Ⅰ」向けに解説します。" />
+    <meta name="study-atlas-term-tag" content="構造化" />
+    <meta name="theme-color" content="#102f35" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
+    <meta property="og:title" content="構造化とは｜用語解説｜情報Ⅰ Study Atlas" />
+    <meta property="og:description" content="構造化の意味、関連用語（抽象化・量子化・暗号化・可視化）との違い、LATCHや排他性・網羅性による分類、視覚的階層とレイアウト設計、Webサイトの情報構造、図表・報告書の構成、アクセシビリティと情報デザインの進め方を高校「情報Ⅰ」向けに解説します。" />
+    <meta property="og:url" content="https://mei-chan-nel.com/terms/structuring/" />
+    <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://mei-chan-nel.com/terms/structuring/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../assets/site.css?v=2026121103" />
+    <link rel="stylesheet" href="../../assets/term-page.css?v=2026121104" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121307" />
+    <script src="../../assets/term-state.js?v=2026120204" defer></script>
+    <script src="../../assets/term-reader.js?v=2026121307" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../../" aria-label="情報Ⅰ Study Atlas トップ">
+          <span class="brand-mark" aria-hidden="true">I</span>
+          <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+        </a>
+        <nav class="global-nav" aria-label="メインナビゲーション">
+          <a href="../../">トップページ</a>
+          <a href="../../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../../mock-exams/">実戦演習</a>
+          <a href="../../lab/">ラボ</a>
+          <a href="../../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../" aria-current="page">用語一覧</a>
+          <a href="../../program-trace/">プログラムトレース</a>
+          <a href="../../archive/">解説動画</a>
+          <a href="../../LectureNote/">講義ノート</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="subpage term-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../">学習トップ</a><span aria-hidden="true">/</span><a href="../../terms/">用語一覧</a><span aria-hidden="true">/</span><span aria-current="page">構造化</span>
+      </nav>
+
+      <div data-term-article>
+      <section class="page-hero compact-hero term-hero" aria-labelledby="term-heading">
+        <p class="eyebrow">TERM GUIDE · DESIGN</p>
+        <h1 id="term-heading">構造化</h1>
+        <!-- term-learning:start -->
+        <a class="term-heading-link" href="../../terms/">用語一覧</a>
+        <div class="term-page-state" data-term-page-state hidden>
+          <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
+          <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
+        </div>
+        <p class="term-storage-message" data-term-storage-message role="status"></p>
+        <!-- term-learning:end -->
+      </section>
+
+      <div class="prose-content term-copy" id="term-explanation">
+        <section>
+          <h2>「構造化」とは</h2>
+          <p><strong>構造化（情報の構造化）</strong>とは、情報を意味のあるまとまり（要素）に分け、それぞれの役割・順序・階層・相互関係を整理することである。</p>
+          <p>長い文章や雑多なデータをそのまま並べるだけでは、読み手は全体像をつかみにくく、必要な情報を探すのに時間がかかる。構造化を行うことで「どの情報が同じまとまりに属するか」「どれが最も重要か」「どの順番で読めばよいか」が明確になり、内容の理解や探索が格段にしやすくなる。</p>
+          <p>なお、情報デザインや情報科学の分野では、構造化と混同しやすい用語がいくつかあるため、目的の違いを区別しておく必要がある。</p>
+          <div class="term-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">用語</th>
+                  <th scope="col">主な目的と内容</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">構造化</th>
+                  <td>情報の要素分け・分類・順序や階層の整理によって、全体像や関係性を把握しやすくすること</td>
+                </tr>
+                <tr>
+                  <th scope="row">抽象化</th>
+                  <td>細部や本質的でない要素を省き、重要な特徴だけを抜き出すこと</td>
+                </tr>
+                <tr>
+                  <th scope="row">量子化</th>
+                  <td>連続的なアナログの値を、一定の間隔で区切った段階的な数値に置き換えること</td>
+                </tr>
+                <tr>
+                  <th scope="row">暗号化</th>
+                  <td>第三者に内容を読み取られないよう、一定の規則でデータを変換すること</td>
+                </tr>
+                <tr>
+                  <th scope="row">可視化</th>
+                  <td>数値データや関係性を、グラフや図解など目に見える形に表現すること</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>構造化の本質は見た目の装飾ではなく、内容そのものの意味や関係を整理することにある。文字の大きさや色などの装飾は、整理された構造を視覚的に伝えるための手段として用いる。</p>
+        </section>
+
+        <section>
+          <h2>情報を分類・整理する考え方</h2>
+          <p>情報を整理する際には、目的に合った基準（観点）を選び、漏れや重複がないように分類することが重要である。</p>
+
+          <h3>LATCH（5つの整理の観点）</h3>
+          <p>情報を整理する代表的なフレームワークとして、<strong>LATCH（ラッチ）</strong>がある。頭文字が示す5つの観点を使い分けることで、目的に応じた構造を作れる。</p>
+          <div class="term-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">頭文字</th>
+                  <th scope="col">観点</th>
+                  <th scope="col">整理の基準と具体例</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">L</th>
+                  <td>Location（位置・場所）</td>
+                  <td>地理的な位置や空間的な配置で整理する（路線図、都道府県別一覧、館内マップなど）</td>
+                </tr>
+                <tr>
+                  <th scope="row">A</th>
+                  <td>Alphabet（五十音・アルファベット順）</td>
+                  <td>文字の並び順で整理する（辞書、索引、名簿など）</td>
+                </tr>
+                <tr>
+                  <th scope="row">T</th>
+                  <td>Time（時間）</td>
+                  <td>時系列や期間、曜日などで整理する（歴史年表、スケジュール表、新着順など）</td>
+                </tr>
+                <tr>
+                  <th scope="row">C</th>
+                  <td>Category（分類）</td>
+                  <td>性質・種類・条件などの共通点で分ける（スーパーの売り場、条件絞り込みなど）</td>
+                </tr>
+                <tr>
+                  <th scope="row">H</th>
+                  <td>Hierarchy（階層・順位・大小）</td>
+                  <td>数値の大小、重要度、評価順などで並べる（価格の安い順、ランキング、組織図など）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>実際の情報整理では、これらを単独で使うだけでなく、複数を組み合わせることも多い。たとえば「条件（温泉ありなど）で絞り込んでから、価格の安い順に並べる」という操作は、Category（分類）とHierarchy（順位・大小）の組み合わせにあたる。</p>
+
+          <h3>重複と漏れを防ぐ分類の原則</h3>
+          <p>アンケート結果や意見などを分類して集計する場合、次の2点を確認する必要がある。</p>
+          <ul>
+            <li><strong>重複を防ぐ（排他性）</strong>：一つの回答が複数の分類に二重計上されないよう、「主な理由を一つ選ぶ」といった明確な規則を定め、担当者全員で同じ基準を共有する。</li>
+            <li><strong>漏れを防ぐ（網羅性）</strong>：既存の分類に当てはまらない項目を勝手に集計から除外してはならない。「その他」の項目を設けて内容を記録しておき、「その他」が増えた場合は分類基準そのものを見直す。</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>視覚的階層とレイアウトの設計</h2>
+          <p>内容を構造化したら、次は読み手がひと目で構造を認識できるように<strong>視覚的階層</strong>（情報の優先度や親子関係を見た目で表す設計）を整える。</p>
+
+          <h3>重要度に応じた強弱の付け方</h3>
+          <p>情報の重要度と見た目の強さを一致させることで、視線の流れを自然に誘導できる。</p>
+          <ul>
+            <li><strong>段階的な差を付ける</strong>：タイトルや大見出しなど上位の要素ほど大きく太字にし、次に強調したい訴求点はその次、本文は標準サイズ、重要度の低い補足情報は小さく細い文字で控えめに表示する。すべての文字を同じ大きさ・太さにそろえたり、本文をタイトルより目立たせたりすると構造が崩れる。</li>
+            <li><strong>インデント（字下げ）で階層を示す</strong>：見出しの下に属する小見出しや本文にインデントを設定すると、上位と下位の包含関係（親子関係）が視覚的に分かりやすくなる。</li>
+            <li><strong>余白と行間を確保する</strong>：本文の行間や見出し前後の余白を適切に空けることで、情報のまとまり（かたまり感）が明確になる。行間を極端に詰めたり、見出し前後の空行を省いたりすると読みにくくなる。</li>
+          </ul>
+
+          <h3>一貫性の維持と優先情報の配置</h3>
+          <p>視覚的階層は、装飾を増やすほど分かりやすくなるわけではない。</p>
+          <ul>
+            <li><strong>同じ役割には同じデザインを使う</strong>：同じレベルの見出しには同じ書体・大きさ・太さ・余白を一貫して適用する。フォントや色を無秩序に増やしたり、同じ色の意味を画面ごとに変えたりすると、利用者はその都度ルールを再解釈しなければならなくなる。</li>
+            <li><strong>最優先情報を埋もれさせない</strong>：スマートフォン画面やポスターのように限られたスペースで緊急情報（避難情報など）を伝える場合は、「危険度」「対象地域」「取るべき行動」といった最優先事項を見出しと視覚的階層で整理し、すぐ目に入る位置に配置する。重要な行動指針を画面下部の長文の中に埋もれさせてはならない。</li>
+          </ul>
+          <figure class="term-note-figure">
+            <img src="assets/01_visual_hierarchy_comparison.svg" width="800" height="380" loading="lazy" decoding="async" alt="文字サイズや余白が均一なべた書きの避難情報と、見出し・インデント・文字の大小で視覚的階層を付けた避難情報の比較図。" />
+          </figure>
+        </section>
+
+        <section>
+          <h2>Webサイトの情報構造</h2>
+          <p>複数のページから成り立つWebサイトでは、ページ同士をどう結び付けるかによって全体構造が決まる。目的やコンテンツの性質に応じて、主に次の4つの構造が使い分けられる。</p>
+          <div class="term-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">構造の名称</th>
+                  <th scope="col">特徴</th>
+                  <th scope="col">代表的な具体例</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">階層構造</th>
+                  <td>トップページからカテゴリを段階的に下って目的のページへたどり着く構造。多くのサイトで採用される。</td>
+                  <td>学校の公式サイト（「学校案内」「行事」「進路」などで分類）、企業サイト</td>
+                </tr>
+                <tr>
+                  <th scope="row">直線的構造</th>
+                  <td>決められた順序に沿って1ページずつ前後に進む構造。手順を守らせる場面に適する。</td>
+                  <td>申込・問い合わせフォーム（入力→確認→完了）、オンライン教材のステップ解説</td>
+                </tr>
+                <tr>
+                  <th scope="row">網状構造</th>
+                  <td>ページ同士が相互にリンクで結ばれ、利用者が自由に行き来できる構造。全体像を把握しにくいため、検索機能と併用されることが多い。</td>
+                  <td>Wiki、オンライン百科事典</td>
+                </tr>
+                <tr>
+                  <th scope="row">ハブ＆スポーク型構造</th>
+                  <td>1つの中心ページ（ハブ）から放射状に各ページ（スポーク）が広がり、中心へ戻って別のコンテンツへ移動する構造。</td>
+                  <td>ポータル的なメニュー画面、各種アプリのホーム画面中心の設計</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="term-note-figure">
+            <img src="assets/02_website_information_structures.svg" width="800" height="492" loading="lazy" decoding="async" alt="階層構造、直線的構造、網状構造、ハブ＆スポーク型構造の4種類のページ遷移構造を比較した図解。" />
+          </figure>
+        </section>
+
+        <section>
+          <h2>目的に応じた文書・図表の構造化</h2>
+          <p>伝える対象や目的に合わせて、適切な枠組み（型）や表現形式を選ぶことも構造化の重要な側面である。</p>
+
+          <h3>実験・調査報告書の基本構成</h3>
+          <p>実験や調査の内容を第三者に正確に伝え、結論の根拠を評価してもらうためには、「目的 → 方法 → 結果 → 考察 → 結論」の順に構成するのが基本である。</p>
+          <ul>
+            <li><strong>結果と考察を明確に分ける</strong>：「結果」には観測・集計された客観的な事実のみを記し、「考察」にはその結果から何が読み取れるかという解釈を記す。両者を混同しないことが論理的な説得力につながる。</li>
+            <li><strong>再現可能な方法を残す</strong>：手順や条件（「方法」）を具体的に記述しておくことで、第三者が同じ検証を再現し、結論の妥当性を確認できる。</li>
+          </ul>
+
+          <h3>表（テーブル）による比較の構造化</h3>
+          <p>複数の対象（例：3つの企画案）について、単位の異なる複数の項目（例：費用・準備日数・必要人数）を正確な値のまま一枚で比較したい場合は、表を用いるのが最も適している。比較する項目を列、対象を行に並べる（またはその逆）ことで、同じ位置にある項目どうしを視線移動だけで直接比較できる。文章で順番に書き連ねたり、対象ごとに別々のグラフへ分けたりすると比較しにくくなる。</p>
+
+          <h3>インフォグラフィックスにおける関係の構造化</h3>
+          <p>原因・影響・対策といった複雑な関係を図解（インフォグラフィックス）で表す場合は、要素の配置と矢印の向き・意味を論理どおりに設計する必要がある。たとえば「気温上昇（原因）→ 熱中症搬送の増加（影響）→ 屋外活動の中止増加（さらなる影響）」という連鎖は因果の向きに沿った矢印で結び、「日陰・給水所の整備（対策）」からは、抑えたい対象へ向けて抑制を示す矢印を引く。要素をただ並べるだけだったり、矢印の向きを逆にしたりすると誤解を生む。</p>
+          <figure class="term-note-figure">
+            <img src="assets/03_infographic_causal_structure.svg" width="800" height="320" loading="lazy" decoding="async" alt="気温上昇が熱中症搬送の増加につながり、さらに屋外活動の中止増加を引き起こす因果の矢印と、日陰・給水所の整備がそれらの影響を抑制する矢印を示した関係図。" />
+          </figure>
+        </section>
+
+        <section>
+          <h2>Webにおける意味構造とアクセシビリティ</h2>
+          <p>Webページを構造化するときは、画面を目で見る人だけでなく、検索エンジンや読み上げソフト（スクリーンリーダーなどの支援技術）にも構造が伝わるように実装する必要がある。</p>
+          <ul>
+            <li><strong>意味に合ったHTML要素を使う</strong>：見出しを単なる「大きくて太い文字」として装飾するのではなく、見出し要素（h1〜h6）を階層どおりに使い、段落や一覧にも適切なタグを割り当てる。これにより文書構造が機械可読（コンピュータが処理可能な状態）になり、画面を見ない利用者でも支援技術を使って見出し間を素早く移動できる。</li>
+            <li><strong>画像への代替テキスト付与</strong>：情報を伝える画像には、その目的に合った代替テキスト（alt属性）を設定する（純粋な装飾のみで内容を持たない画像は除く）。</li>
+            <li><strong>色だけに依存しない</strong>：状態や区別を色だけで示すと、色覚特性やモノクロ表示、読み上げ環境では情報が欠落する。必ず文字や記号による説明を併用する。こうしたアクセシビリティへの配慮は、公共機関に限らずあらゆるWebサイトで求められる。</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>情報デザインの進め方</h2>
+          <p>構造化を含む情報デザインは、色や動きといった見た目の装飾から始めるのではなく、次の手順を反復して進める。</p>
+          <ol>
+            <li><strong>目的と利用者の整理</strong>：誰が、何の目的で情報を見るのか（例：受験生が「出願方法」「学費」「相談窓口」を短時間で見つけたい）を明確にする。</li>
+            <li><strong>情報の選択と構造化</strong>：必要な情報を選び、利用者の目的に沿って分類・優先順位付けを行う。</li>
+            <li><strong>視覚化と配置の設計</strong>：見出し、視覚的階層、ナビゲーションなどを用いて構造を分かりやすく表現する。</li>
+            <li><strong>検証と改善</strong>：実際の利用者が目的の情報にたどり着けるかを試し、見つかった課題をもとに構造や表現を修正する。</li>
+          </ol>
+          <p>作成者が説明したい順番ではなく、利用者が探したい順番・理解しやすい構造を起点に設計し、試行と修正を重ねることが、質の高い構造化につながる。</p>
+        </section>
+      </div>
+
+      <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
+      </div>
+
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"構造化とは","description":"構造化の意味、関連用語（抽象化・量子化・暗号化・可視化）との違い、LATCHや排他性・網羅性による分類、視覚的階層とレイアウト設計、Webサイトの情報構造、図表・報告書の構成、アクセシビリティと情報デザインの進め方を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/structuring/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"構造化","item":"https://mei-chan-nel.com/terms/structuring/"}]}</script>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <a class="brand footer-brand" href="../../" aria-label="情報Ⅰ Study Atlas トップ"><span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span></a>
+        <nav aria-label="フッターナビゲーション">
+          <a href="../../">トップページ</a><a href="../../info1-quiz-app/app/">学習アプリ</a><a href="../../mock-exams/">実戦演習</a><a href="../../lab/">ラボ</a><a href="../../info1-quiz-app/questions/">問題を探す</a><a href="../">用語一覧</a><a href="../../program-trace/">プログラムトレース</a><a href="../../archive/">解説動画</a><a href="../../LectureNote/">講義ノート</a><a href="../../about.html">このサイトについて</a><a href="../../study-guide.html">使い方</a><a href="../../books/">書籍案内</a><a href="../../privacy.html">プライバシーポリシー</a><a href="../../sitemap.html">サイトマップ</a>
+        </nav>
+      </div>
+      <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+    </footer>
+    <script src="../../assets/site-header.js?v=20261101-nav-order"></script>
+  </body>
+</html>

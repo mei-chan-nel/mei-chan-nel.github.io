@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" aria-labelledby="svg3-title svg3-desc" style="width:100%;height:auto;max-width:800px;display:block;margin:1.5em auto;font-family:&#39;Hiragino Kaku Gothic ProN&#39;,&#39;Hiragino Sans&#39;,&#39;Meiryo&#39;,&#39;Noto Sans JP&#39;,sans-serif;">
+  <title id="svg3-title">インフォグラフィックスにおける因果と対策の構造化</title>
+  <desc id="svg3-desc">気温上昇が熱中症搬送の増加につながり、さらに屋外活動の中止増加を引き起こす因果の矢印と、日陰・給水所の整備がそれらの影響を抑制する矢印を示した関係図。</desc>
+
+  <defs>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="320" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="400" y="32" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="bold">配置と矢印の向き・意味で「原因・影響・対策」を構造化する例</text>
+
+  
+  <g>
+    <rect x="36" y="58" width="196" height="76" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+    <rect x="48" y="68" width="44" height="20" rx="4" fill="#ea580c" />
+    <text x="70" y="82" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">原因</text>
+    <text x="134" y="114" text-anchor="middle" fill="#7c2d12" font-size="15" font-weight="bold">気温上昇</text>
+  </g>
+
+  
+  <line x1="232" y1="96" x2="294" y2="96" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrow-orange)" />
+  <text x="263" y="86" text-anchor="middle" fill="#c2410c" font-size="11" font-weight="bold">つながる</text>
+
+  
+  <g>
+    <rect x="302" y="58" width="196" height="76" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+    <rect x="314" y="68" width="52" height="20" rx="4" fill="#dc2626" />
+    <text x="340" y="82" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">影響①</text>
+    <text x="400" y="114" text-anchor="middle" fill="#7f1d1d" font-size="14.5" font-weight="bold">熱中症搬送の増加</text>
+  </g>
+
+  
+  <line x1="498" y1="96" x2="560" y2="96" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrow-red)" />
+  <text x="529" y="86" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="bold">影響する</text>
+
+  
+  <g>
+    <rect x="568" y="58" width="196" height="76" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+    <rect x="580" y="68" width="52" height="20" rx="4" fill="#dc2626" />
+    <text x="606" y="82" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">影響②</text>
+    <text x="666" y="114" text-anchor="middle" fill="#7f1d1d" font-size="14.5" font-weight="bold">屋外活動の中止増加</text>
+  </g>
+
+  
+  <line x1="485" y1="214" x2="404" y2="140" stroke="#059669" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow-green)" />
+  <line x1="581" y1="214" x2="662" y2="140" stroke="#059669" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow-green)" />
+
+  
+  <rect x="424" y="164" width="40" height="20" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1" />
+  <text x="444" y="178" text-anchor="middle" fill="#047857" font-size="11" font-weight="bold">抑制</text>
+
+  <rect x="602" y="164" width="40" height="20" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1" />
+  <text x="622" y="178" text-anchor="middle" fill="#047857" font-size="11" font-weight="bold">抑制</text>
+
+  
+  <g>
+    <rect x="413" y="214" width="240" height="76" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+    <rect x="425" y="224" width="44" height="20" rx="4" fill="#059669" />
+    <text x="447" y="238" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">対策</text>
+    <text x="533" y="270" text-anchor="middle" fill="#064e3b" font-size="15" font-weight="bold">日陰・給水所の整備</text>
+  </g>
+
+  
+  <g>
+    <rect x="36" y="214" width="320" height="76" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="52" y="236" fill="#334155" font-size="12" font-weight="bold">矢印の意味</text>
+    <line x1="52" y1="254" x2="96" y2="254" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrow-red)" />
+    <text x="108" y="258" fill="#475569" font-size="12">実線：原因から影響への因果関係</text>
+    <line x1="52" y1="276" x2="96" y2="276" stroke="#059669" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow-green)" />
+    <text x="108" y="280" fill="#475569" font-size="12">破線：対策による影響の抑制</text>
+  </g>
+</svg>
