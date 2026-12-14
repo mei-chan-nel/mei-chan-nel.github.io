@@ -45,8 +45,9 @@ async function checkAxe(page) {
   assert.deepEqual(violations,[]);
 }
 
-test('initial/focus/whitespace do not fetch; first input loads once and uses the latest input',async()=>{
+test('initial/focus/whitespace do not fetch on a metered connection; first input loads once and uses the latest input',async()=>{
   const {context,page,errors}=await setup();
+  await context.addInitScript(() => Object.defineProperty(navigator, "connection", {value: {saveData: true}}));
   let requests=0,release;
   const gate=new Promise(resolve=>{release=resolve});
   await page.route('**/data/term-search.json',async route=>{requests++;await gate;await route.fulfill({json:searchData})});
@@ -55,7 +56,9 @@ test('initial/focus/whitespace do not fetch; first input loads once and uses the
   await page.locator('#term-search').focus();
   await page.locator('#term-search').fill('　 ');
   assert.equal(requests,0);
+  const requested = page.waitForRequest('**/data/term-search.json');
   await page.locator('#term-search').fill('公開鍵');
+  await requested;
   await page.waitForFunction(()=>document.querySelector('#term-search-message').textContent.includes('読み込んで'));
   await page.locator('#term-search').fill('ビット');
   assert.equal(requests,1);
@@ -77,13 +80,20 @@ test('initial/focus/whitespace do not fetch; first input loads once and uses the
 
 test('failed/invalid search data keeps normal list usable and explicit retry succeeds',async()=>{
   const {context,page,errors}=await setup();
-  let requests=0;
-  await page.route('**/data/term-search.json',route=>{
+  let requests=0, release;
+  const pending = new Promise(resolve => {release = resolve;});
+  await page.route('**/data/term-search.json',async route=>{
     requests++;
-    return requests===1?route.fulfill({status:503,body:'offline'}):requests===2?route.fulfill({json:{}}):route.fulfill({json:searchData});
+    if (requests === 1) {
+      await pending;
+      return route.fulfill({status:503,body:'offline'});
+    }
+    return requests===2?route.fulfill({json:{}}):route.fulfill({json:searchData});
   });
   await page.goto(`${base}/terms/`);
   await page.locator('#term-search').fill('ビット');
+  await page.waitForFunction(()=>document.querySelector('#term-search-message').textContent.includes('読み込んで'));
+  release();
   await page.getByRole('button',{name:'検索データを再読み込み'}).waitFor();
   assert.equal((await visibleTags(page)).length,termCount);
   await page.getByRole('button',{name:'検索データを再読み込み'}).click();
@@ -137,7 +147,7 @@ test('recommendation defaults, score order, eight combinations, and defaults on 
   await page.waitForFunction(count=>document.querySelector('[data-term-count]').textContent===`${count}件`,unreadRecommendations.length);
   assert.equal(await page.getByRole('radio',{name:'未読',exact:true}).isChecked(),true);
   assert.equal(await page.locator('#term-search').inputValue(),'');
-  assert.equal(searchRequests,0);
+  assert.equal(searchRequests,1);
   assert.deepEqual(errors,[]);
   await context.close();
 });
@@ -705,6 +715,7 @@ for (const kind of ["lab", "app"]) {
         await gate;
         await route.abort();
       });
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(base + "/terms/binary/");
       const choice = page.locator(`.term-reading-status [data-reader-kind="${kind}"]`).first();
       await choice.click();
@@ -863,7 +874,10 @@ test("shared stats expire per question, deduplicate concurrent reads and survive
       minutes = 1380;
       const failed = await read(["a", "b"], {partial: true, fetchImpl: async () => Response.error()});
       if (failed.complete) throw Error("A failed refresh must not be marked complete");
-      await read(["a", "b", "c"]);
+      let cached;
+      const retry = read(["a", "b", "c"], {onCached: rows => { cached = rows; }});
+      await retry;
+      if (cached?.get("a")?.choices?.x !== 1) throw Error("A failed refresh removed the stale snapshot");
       return calls;
     });
     assert.deepEqual(calls, [["a", "b"], ["c"], ["a", "b"]]);
@@ -913,6 +927,61 @@ test("record index failure falls back to the catalog without starting a stats do
     assert.ok(await page.locator("#startButton").isEnabled());
     assert.deepEqual(errors, []);
   } finally {
+    await context.close();
+  }
+});
+
+test("first visit warms the catalog and recommendation inputs; a slow refresh never blocks the next card or search", async () => {
+  const {context, page, errors} = await setup();
+  const stats = [], json = [];
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  try {
+    await context.route(statsRoute, route => {
+      const ids = route.request().postDataJSON().p_ids;
+      stats.push(...ids);
+      const questions = Object.fromEntries(ids.map(id => [id, {attempts: 4, correct: 1}]));
+      return route.fulfill({json: {questions}, headers: {"access-control-allow-origin": "*"}});
+    });
+    page.on("request", request => {
+      const path = new URL(request.url()).pathname;
+      if (/completed_questions|term-search|term-question-tags|reader-questions/.test(path)) json.push(path);
+    });
+    await page.goto(base + "/");
+    await page.waitForFunction(() => localStorage.getItem("studyAtlasWarm:v1"));
+    await page.waitForLoadState("networkidle");
+    assert.ok(stats.length > 1000);
+    assert.equal(new Set(stats).size, stats.length);
+    assert.equal(json.length, 4);
+    const count = stats.length;
+    await page.goto(base + "/terms/");
+    await page.locator("#term-search").fill("ビット");
+    await page.locator(".term-search-excerpt:visible").first().waitFor();
+    await page.goto(base + "/terms/ai/");
+    await nextTermCard(page).waitFor({state: "attached"});
+    assert.equal(json.length, 4);
+    assert.equal(stats.length, count);
+    await page.evaluate(async () => {
+      const cache = await caches.open("study-atlas-reader-v1");
+      for (const req of await cache.keys()) {
+        const response = await cache.match(req);
+        await cache.put(req, new Response(await response.text(), {headers: {"x-study-checked": "1"}}));
+      }
+    });
+    await context.route("**/data/reader-questions.json*", async route => { await gate; await route.abort(); });
+    await context.route("**/data/term-search.json", async route => { await gate; await route.abort(); });
+    const checkingCards = page.waitForRequest("**/data/reader-questions.json*");
+    await page.goto(base + "/terms/binary/");
+    await checkingCards;
+    await page.locator('.term-reading-status [data-reader-kind="app"]').first().waitFor({state: "attached", timeout: 2000});
+    const checkingSearch = page.waitForRequest("**/data/term-search.json");
+    await page.goto(base + "/terms/");
+    await page.locator("#term-search").fill("ビット");
+    await checkingSearch;
+    await page.locator(".term-search-excerpt:visible").first().waitFor({timeout: 2000});
+    assert.deepEqual(errors, []);
+  } finally {
+    release();
     await context.close();
   }
 });

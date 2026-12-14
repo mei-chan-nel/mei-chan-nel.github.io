@@ -50,16 +50,20 @@
   controls.hidden = false;
 
   const tried = new Set();
-  const loadJSON = async (url) => {
-    const cache = tried.has(url) ? "no-cache" : "default";
-    tried.add(url);
-    const response = await fetch(url, { cache });
-    if (!response.ok) throw Error(`HTTP ${response.status}`);
-    return response.json();
+  const loadJSON = async name => {
+    const { readerData } = await import("./study-data.mjs");
+    const force = tried.has(name);
+    tried.add(name);
+    const data = await readerData(name, { force });
+    // A newly published term may not be present in yesterday's search index.
+    if (name === "search" && !force && terms.some(({ tag }) => !data[tag])) {
+      return readerData(name, { force: true });
+    }
+    return data;
   };
   const isObject = (data) => data && typeof data === "object" && !Array.isArray(data);
-  const loadSearch = model.lazyData(() => loadJSON("../data/term-search.json"), (data) => isObject(data) && terms.every(({ tag }) => typeof data[tag]?.title === "string" && typeof data[tag]?.body === "string"));
-  const loadTags = model.lazyData(() => loadJSON("../data/term-question-tags.json"), (data) => isObject(data) && Object.values(data).every((tags) => Array.isArray(tags) && tags.every((tag) => typeof tag === "string")));
+  const loadSearch = model.lazyData(() => loadJSON("search"), (data) => isObject(data) && terms.every(({ tag }) => typeof data[tag]?.title === "string" && typeof data[tag]?.body === "string"));
+  const loadTags = model.lazyData(() => loadJSON("tags"), (data) => isObject(data) && Object.values(data).every((tags) => Array.isArray(tags) && tags.every((tag) => typeof tag === "string")));
 
   let readFilterSnapshot = null;
   function render() {
@@ -78,7 +82,7 @@
     const searching = model.keywords(search.value).length > 0;
     const ready = searching && searchState === "ready";
     list.classList.toggle("is-searching", ready);
-    const fallback = view === "recommended" && recommendationState === "error";
+    const fallback = view === "recommended" && (recommendationState === "error" || (initialViewPending && !questionTags));
     if (filter === "read" || filter === "unread") {
       readFilterSnapshot ||= Object.fromEntries(terms.map(({tag})=>[tag, Boolean(states[tag]?.read)]));
     }

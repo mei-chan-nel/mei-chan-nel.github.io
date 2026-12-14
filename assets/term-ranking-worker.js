@@ -18,6 +18,11 @@ async function loadGlobal(index) {
   const { readQuestionStats } = await import("./question-stats.mjs");
   const { records, complete, savedAt } = await readQuestionStats([...index.keys()], {
     partial: true, signal: AbortSignal.timeout(6500),
+    onCached(snapshot) {
+      // A saved ranking wins over partial data. Otherwise this can guide the
+      // next card immediately, without saving a new freshness timestamp.
+      self.postMessage({ type: "global", complete: false, order: rankGlobal(index, snapshot) });
+    },
   });
   return { order: rankGlobal(index, records), complete, savedAt };
 }

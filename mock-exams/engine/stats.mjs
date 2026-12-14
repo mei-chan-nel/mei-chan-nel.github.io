@@ -115,17 +115,27 @@ const resultCache = new Map();
 const resultQueues = new Map();
 const maxAge = 23 * 3600000;
 
-export async function loadResultStats(exam, delivery, storage, request = fetch, now = Date.now) {
+export async function loadResultStats(exam, delivery, storage, request = fetch, now = Date.now, onCached) {
   validateExamIdentity(exam);
   const key = "studyAtlasExamStats:v1:" + exam.id + ":" + exam.version;
-  const run = async () => {
-    // On a cold cache fetch once, after delivery, so this response already includes it.
-    const ack = await delivery;
+  const snapshot = () => {
     let cached = resultCache.get(key);
     try {
       const raw = storage.getItem(key);
       if (raw && !cached) cached = JSON.parse(raw);
     } catch { /* The in-memory copy also works without storage. */ }
+    return cached;
+  };
+  if (onCached) {
+    const previous = snapshot();
+    if (Number.isFinite(previous?.savedAt) && previous.savedAt <= now()) {
+      try { onCached(validateRows(exam, previous.rows)); } catch { /* Ignore invalid snapshots. */ }
+    }
+  }
+  const run = async () => {
+    // Read again after delivery so another tab's updates are preserved.
+    const ack = await delivery;
+    let cached = snapshot();
     let rows;
     if (Number.isFinite(cached?.savedAt) && now() >= cached.savedAt && now() - cached.savedAt < maxAge) {
       try { rows = validateRows(exam, cached.rows); } catch { /* Replace invalid data. */ }

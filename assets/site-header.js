@@ -48,6 +48,25 @@
                               ? "home"
                               : "";
 
+  // Let the first paint and the requested page win, including when ads load slowly.
+  if (window.top === window && (activeSection === "home" ||
+      /\/(terms|archive|lecturenote|info1-quiz-app\/questions)\/(index\.html)?$/.test(pagePath))) {
+    const schedule = () => {
+      const start = () => {
+        if (navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType)) return;
+        if (document.hidden) {
+          document.addEventListener("visibilitychange", schedule, { once: true });
+          return;
+        }
+        import(siteUrl("assets/study-data.mjs")).then(module => module.warmStudyData()).catch(() => {});
+      };
+      if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 1800 });
+      else setTimeout(start, 300);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", schedule, { once: true });
+    else schedule();
+  }
+
   // Order matches the homepage: main content, supporting learning tools, then other pages.
   const navItems = [
     ["home", siteUrl(""), "トップページ"],

@@ -397,7 +397,10 @@ test("result statistics share one read per edition for 23 hours and add only con
   await load(null, {...exam, version: 2});
   assert.equal(reads, 2);
   time++;
-  assert.deepEqual(await load(), []);
+  let stale;
+  const next = loadResultStats(exam, null, storage, read, now, previous => { stale = previous; });
+  assert.deepEqual(stale, rows);
+  assert.deepEqual(await next, []);
   assert.equal(reads, 3);
 });
 

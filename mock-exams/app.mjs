@@ -1697,7 +1697,7 @@ function renderResults({ record = false } = {}) {
       delivery = sendUnsentUnits(activeExam, current, store).catch(() => null);
     } catch { /* Never submit a result that could not be saved. */ }
   }
-  loadResultStats(activeExam, delivery, store.storage).then(update).catch(() => {});
+  loadResultStats(activeExam, delivery, store.storage, fetch, Date.now, update).then(update).catch(() => {});
 }
 
 function resumeGraded() {

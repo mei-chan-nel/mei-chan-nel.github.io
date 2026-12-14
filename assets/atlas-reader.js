@@ -1,7 +1,8 @@
+import { readerData } from "./study-data.mjs";
 import "./video-embeds.js?v=2026121102";
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026121005";
-import { extractArticle, fetchReadingResource, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121307";
+import { extractArticle, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121307";
 import { createReadingSelection } from "./reading-selection.js?v=2026121306";
 import { createReaderCourse } from "./reader-course.js?v=2026121002";
 import { mountReaderFrame, warmReaderFrame } from "./reader-lab.js?v=2026121311";
@@ -169,15 +170,9 @@ export async function startAtlasReading({
   loadStyle("./atlas-reader.css?v=2026121306");
   const entryUrl = new URL(location.href);
   const [loadedFields, loadedVideoCurriculum, readerQuestions] = await Promise.all([
-    fields ?? fetchReadingResource(new URL("../LectureNote/sections.json", import.meta.url), {
-      format: "json", timeout: 2500,
-    }).catch(() => ({})),
-    videoCurriculum ?? fetchReadingResource(new URL("../data/video-curriculum.json?v=2026121102", import.meta.url), {
-      format: "json", timeout: 2500,
-    }).catch(() => null),
-    fetchReadingResource(new URL("../data/reader-questions.json?v=2026121306", import.meta.url), {
-      format: "json", timeout: 2500,
-    }).catch(() => null),
+    fields ?? readerData("sections", {timeout: 2500}).catch(() => ({})),
+    videoCurriculum ?? readerData("videos", {timeout: 2500}).catch(() => null),
+    readerData("questions", {timeout: 2500}).catch(() => null),
   ]);
   fields = loadedFields;
   videoCurriculum = loadedVideoCurriculum;
@@ -202,9 +197,7 @@ export async function startAtlasReading({
 
   // The lecture suggestions and ranking worker use exactly the same tag index.
   let tagRequest;
-  const loadQuestionTags = () => tagRequest ??= fetchReadingResource(
-    new URL("../data/term-question-tags.json", import.meta.url), { format: "json", timeout: 8000 },
-  ).catch(() => {
+  const loadQuestionTags = () => tagRequest ??= readerData("tags").catch(() => {
     tagRequest = null;
     return null;
   });

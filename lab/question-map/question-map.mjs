@@ -32,7 +32,7 @@ async function load(cache = "default") {
     const read = async mode => {
       let questionSource;
       const data = await Promise.all(files.map(async file => {
-        const response = await fetch(new URL(file, dataRoot), { cache: mode, signal: controller.signal });
+        const response = await fetch(new URL(file, dataRoot), { cache: mode, mode: "same-origin", signal: controller.signal });
         if (!response.ok) throw new Error(`${file} を読み込めません（HTTP ${response.status}）。`);
         const text = await response.text();
         if (file === "completed_questions.json") questionSource = text;
@@ -529,6 +529,13 @@ async function loadGlobal() {
   $("#score-status").textContent = "全体成績を取得中…";
   try {
     const { rates, expiresAt } = await loadQuestionStats(state.model.points.map(p => p.id), {
+      onCached(previous) {
+        state.globalRecords = previous;
+        if (state.scoreSource === "global") {
+          updateScore();
+          $("#score-status").textContent = "保存済みの成績を表示中。最新の成績を確認しています…";
+        }
+      },
       signal: controller.signal, onProgress: (done, total) => {
         if (state.scoreSource === "global") $("#score-status").textContent = `全体成績を取得中… ${done}/${total}`;
       },

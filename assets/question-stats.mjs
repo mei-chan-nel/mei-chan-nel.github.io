@@ -88,22 +88,42 @@ async function fetchBatch(ids, fetchImpl, signal, priority) {
 // A worker and its parent page can request overlapping sets in different
 // orders. Recheck the database *inside* the origin lock, then fetch only gaps.
 export async function readQuestionStats(questionIds, {
-  detail = false, partial = false,
+  detail = false, partial = false, onCached,
   signal = AbortSignal.timeout(8000), onProgress = () => {}, fetchImpl = fetch,
 } = {}) {
   const ids = [...new Set(questionIds.map(String))];
   const requested = new Set(ids);
+  const snapshot = () => memoryRows ? [...memoryRows.values()] : readRows(ids).catch(() => []);
+  // A refresh in another tab can hold the network lock. Paint the local
+  // snapshot before waiting, then recheck the missing IDs inside the lock.
+  if (onCached) {
+    const rows = await snapshot();
+    const now = Date.now();
+    const records = new Map();
+    let savedAt = now;
+    for (const row of rows) {
+      if (!requested.has(row.id) || !validCounts(row.counts) ||
+          !Number.isFinite(row.savedAt) || row.savedAt > now) continue;
+      records.set(row.id, row.counts);
+      savedAt = Math.min(savedAt, row.savedAt);
+    }
+    const expiresAt = savedAt + STATS_AGE;
+    if (records.size === ids.length && expiresAt > now) {
+      return { records, complete: true, savedAt, expiresAt };
+    }
+    if (records.size) onCached(records);
+  }
   const run = async () => {
     const records = new Map();
     const expired = [];
-    const rows = memoryRows ? [...memoryRows.values()] : await readRows(ids).catch(() => []);
+    const rows = await snapshot();
     const now = Date.now();
     let oldest = now;
     for (const { id, savedAt, counts } of rows) {
       const age = now - savedAt;
-      if (!Number.isFinite(savedAt) || age < 0 || age >= STATS_AGE || !validCounts(counts)) {
+      if (!Number.isFinite(savedAt) || age < 0 || !validCounts(counts)) {
         expired.push(id);
-      } else if (requested.has(id)) {
+      } else if (age < STATS_AGE && requested.has(id)) {
         oldest = Math.min(oldest, savedAt);
         records.set(id, counts);
       }
