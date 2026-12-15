@@ -240,6 +240,9 @@ window.StudyAtlasTermGuides = Object.freeze({
   "著作権": {
     "url": "/terms/copyright/"
   },
+  "著作物": {
+    "url": "/terms/copyrighted-work/"
+  },
   "補数": {
     "url": "/terms/complement/"
   },

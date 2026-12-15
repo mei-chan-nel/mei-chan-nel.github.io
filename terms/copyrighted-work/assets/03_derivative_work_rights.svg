@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 326" width="100%" style="max-width: 760px; height: auto; display: block; margin: 0 auto;" role="img" aria-labelledby="fig3-title fig3-desc">
+  <title id="fig3-title">二次的著作物と権利の重なり</title>
+  <desc id="fig3-desc">小説を原作とするアニメなどの二次的著作物を第三者が利用する場合、二次的著作物の著作者だけでなく原作者の権利も残っているため、利用態様に応じて両方の許諾が必要になることを示す図</desc>
+
+  <defs>
+    <marker id="arrow-fig3-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-fig3-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  
+  <rect x="0" y="0" width="760" height="326" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+
+  
+  <text x="380" y="34" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="16" font-weight="bold" fill="#0f172a">二次的著作物における権利の重なり（小説原作のアニメの例）</text>
+  <line x1="24" y1="48" x2="736" y2="48" stroke="#cbd5e1" stroke-width="1" />
+
+  
+  <rect x="28" y="68" width="186" height="108" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <rect x="28" y="68" width="186" height="32" rx="10" fill="#2563eb" />
+  <rect x="28" y="90" width="186" height="10" fill="#2563eb" />
+  <text x="121" y="90" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="13.5" font-weight="bold" fill="#ffffff">原著作物</text>
+  <text x="121" y="126" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="14" font-weight="bold" fill="#1e293b">原作小説</text>
+  <text x="121" y="152" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#1e40af">権利者：原作者</text>
+
+  
+  <line x1="218" y1="122" x2="284" y2="122" stroke="#475569" stroke-width="2" marker-end="url(#arrow-fig3-gray)" />
+  <text x="251" y="106" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="11.5" font-weight="bold" fill="#334155">アニメ化</text>
+  <text x="251" y="142" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="10.5" fill="#64748b">（翻訳・翻案等）</text>
+
+  
+  <rect x="292" y="68" width="186" height="108" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <rect x="292" y="68" width="186" height="32" rx="10" fill="#16a34a" />
+  <rect x="292" y="90" width="186" height="10" fill="#16a34a" />
+  <text x="385" y="90" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="13.5" font-weight="bold" fill="#ffffff">二次的著作物</text>
+  <text x="385" y="126" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="14" font-weight="bold" fill="#1e293b">アニメ作品</text>
+  <text x="385" y="152" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#166534">権利者：アニメ制作側</text>
+
+  
+  <rect x="550" y="68" width="182" height="108" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+  <rect x="550" y="68" width="182" height="32" rx="10" fill="#ea580c" />
+  <rect x="550" y="90" width="182" height="10" fill="#ea580c" />
+  <text x="641" y="90" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="13.5" font-weight="bold" fill="#ffffff">第三者</text>
+  <text x="641" y="126" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="13.5" font-weight="bold" fill="#1e293b">アニメを利用したい</text>
+  <text x="641" y="152" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="11.5" fill="#9a3412">（公開・複製・転載など）</text>
+
+  
+  <line x1="546" y1="122" x2="486" y2="122" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrow-fig3-red)" />
+  <text x="516" y="108" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" font-weight="bold" fill="#dc2626">① 許諾</text>
+
+  
+  <path d="M 641 180 L 641 226 L 121 226 L 121 184" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow-fig3-red)" />
+  <rect x="220" y="212" width="320" height="26" rx="13" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+  <text x="380" y="230" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" font-weight="bold" fill="#b91c1c">② 原作者の許諾も関係する（原作の権利は消滅しない）</text>
+
+  
+  <rect x="28" y="256" width="704" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="380" y="278" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">ポイント：二次的著作物には制作側の著作権が生じるが、原著作者も同一の種類の権利を持つ</text>
+  <text x="380" y="298" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#475569">第三者が利用する際は、利用態様に応じて「アニメ制作側」と「原作者」の両方の権利処理が必要になる。</text>
+</svg>

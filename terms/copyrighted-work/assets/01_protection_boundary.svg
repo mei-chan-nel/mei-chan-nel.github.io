@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 404" width="100%" style="max-width: 760px; height: auto; display: block; margin: 0 auto;" role="img" aria-labelledby="fig1-title fig1-desc">
+  <title id="fig1-title">著作権の保護対象と対象外の境界</title>
+  <desc id="fig1-desc">具体的な表現は著作権の保護対象になり得るが、アイデア・事実・アルゴリズム・通信プロトコル・プログラム言語そのものは原則として保護対象外であることを対比した図</desc>
+
+  
+  <rect x="0" y="0" width="760" height="404" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+
+  
+  <text x="380" y="34" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="16" font-weight="bold" fill="#0f172a">著作権の保護境界：「具体的な表現」と「アイデア・事実・規約」</text>
+  <line x1="24" y1="48" x2="736" y2="48" stroke="#cbd5e1" stroke-width="1" />
+
+  
+  <rect x="24" y="64" width="340" height="316" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+  <rect x="24" y="64" width="340" height="44" rx="10" fill="#2563eb" />
+  <rect x="24" y="96" width="340" height="12" fill="#2563eb" />
+  <text x="194" y="92" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">○ 保護対象になり得る（具体的な表現）</text>
+  <text x="194" y="128" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#1e40af">思想・感情を創作的に外部へ表現したもの</text>
+
+  
+  <rect x="42" y="142" width="304" height="68" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+  <text x="56" y="168" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="14" font-weight="bold" fill="#1e293b">文章・絵・音楽・写真・講演</text>
+  <text x="56" y="192" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#475569">原稿なしで話した講演も表現であれば対象</text>
+
+  
+  <rect x="42" y="220" width="304" height="68" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+  <text x="56" y="246" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="14" font-weight="bold" fill="#1e293b">ソースプログラム・HTMLソース</text>
+  <text x="56" y="270" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#475569">ソフトウェアやWebページとして記述したコード</text>
+
+  
+  <rect x="42" y="298" width="304" height="68" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+  <text x="56" y="324" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="14" font-weight="bold" fill="#1e293b">操作マニュアル・取扱説明書・仕様書</text>
+  <text x="56" y="348" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#475569">文章や図で創作的に表現されたドキュメント</text>
+
+  
+  <rect x="396" y="64" width="340" height="316" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2" />
+  <rect x="396" y="64" width="340" height="44" rx="10" fill="#dc2626" />
+  <rect x="396" y="96" width="340" height="12" fill="#dc2626" />
+  <text x="566" y="92" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">× 原則として保護対象外</text>
+  <text x="566" y="128" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#991b1b">アイデア・事実・表現のための道具や約束事</text>
+
+  
+  <rect x="414" y="142" width="304" height="68" rx="8" fill="#ffffff" stroke="#fecaca" stroke-width="1.5" />
+  <text x="428" y="168" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="14" font-weight="bold" fill="#1e293b">アイデア・自然法則・単なる事実</text>
+  <text x="428" y="192" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#475569">頭の中の構想、歴史的事実、バスの到着時刻</text>
+
+  
+  <rect x="414" y="220" width="304" height="68" rx="8" fill="#ffffff" stroke="#fecaca" stroke-width="1.5" />
+  <text x="428" y="246" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="14" font-weight="bold" fill="#1e293b">アルゴリズム・一般的な処理手順</text>
+  <text x="428" y="270" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#475569">問題を解くための解法や抽象的な考え方</text>
+
+  
+  <rect x="414" y="298" width="304" height="68" rx="8" fill="#ffffff" stroke="#fecaca" stroke-width="1.5" />
+  <text x="428" y="324" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="14" font-weight="bold" fill="#1e293b">プログラム言語・通信プロトコル</text>
+  <text x="428" y="348" font-family="system-ui, -apple-system, &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#475569">言語の文法、規約、インタフェースの考え方</text>
+</svg>

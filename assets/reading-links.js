@@ -20,6 +20,7 @@ export const termLectures = {
   compression: "digital-image",
   confidentiality: "network-security",
   copyright: "society-copyright",
+  "copyrighted-work": "society-copyright",
   cpu: "digital-computer",
   credibility: "society-media",
   "data-science": "statistics-investigation",
@@ -360,6 +361,7 @@ export const termVideos = {
   "digital-certificate": 226,
   "graph": 57,
   "structuring": 53,
+  "copyrighted-work": 16,
 };
 
 export const videoTerms = {
