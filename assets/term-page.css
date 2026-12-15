@@ -219,6 +219,13 @@
 .term-search-excerpt { grid-column: 1 / -1; margin: -2px 0 14px; color: var(--ink-soft); font-size: .8rem; line-height: 1.7; overflow-wrap: anywhere; }
 .term-page-state { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 
+/* Measure the actual controls, including wrapped labels, without exposing
+   inactive buttons to focus. With scripting off the static list stays compact. */
+@media screen and (min-width: 768px) and (scripting: enabled) {
+  .term-controls[hidden] { display: grid; visibility: hidden; }
+  .term-page-state[hidden] { display: flex; visibility: hidden; }
+}
+
 .term-controls fieldset:first-child { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: var(--paper-deep); margin-bottom: 22px; }
 .term-controls fieldset label { justify-content: center; text-align: center; }
 .term-controls fieldset:first-child label { border: 0; border-radius: 9px; font-weight: 700; padding: 10px 8px; }

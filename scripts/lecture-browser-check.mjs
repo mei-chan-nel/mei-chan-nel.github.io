@@ -40,6 +40,65 @@ function scrollPast(boundary) {
   });
 }
 
+test("desktop reader keeps the first paint stable with late scripts and a cold reader stylesheet", async () => {
+  const context = await createContext({ viewport: { width: 1440, height: 900 } });
+  try {
+    await context.addInitScript(() => {
+      window.layoutShifts = [];
+      new PerformanceObserver(list => {
+        for (const entry of list.getEntries()) {
+          if (!entry.hadRecentInput) window.layoutShifts.push(entry.value);
+        }
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    const page = await context.newPage();
+    // Warm the data independently of the first visit to an article.
+    await page.goto(base + "/LectureNote/");
+    await page.evaluate(async () => {
+      const { readerData } = await import("/assets/study-data.mjs");
+      await Promise.all(["sections", "videos", "questions"].map(name => readerData(name)));
+    });
+    await page.route(/\/(lecture|term-index|term-reader|video-reader)\.js\?/, async route => {
+      await new Promise(resolve => setTimeout(resolve, 250));
+      await route.continue();
+    });
+    await page.route("**/atlas-reader.css*", async route => {
+      await new Promise(resolve => setTimeout(resolve, 400));
+      await route.continue();
+    });
+    for (const path of [lesson("digital-image"), "/terms/", "/terms/rgb/", "/archive/network-security.html"]) {
+      await page.goto(base + path, { waitUntil: "domcontentloaded" });
+      await page.locator(path === "/terms/" ? "[data-term-controls]" : ".atlas-reader-stream").waitFor();
+      await page.waitForFunction(() => document.fonts.status === "loaded");
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+      const shifts = await page.evaluate(() => window.layoutShifts);
+      assert.ok(shifts.reduce((sum, v) => sum + v, 0) < 0.01, path + " shifts: " + shifts);
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+test("desktop static navigation survives a failed reader stylesheet", async () => {
+  const context = await createContext({ viewport: { width: 1280, height: 800 } });
+  try {
+    const page = await context.newPage();
+    await page.route("**/atlas-reader.css*", route => route.abort());
+    await Promise.all([
+      page.waitForEvent("requestfailed", request => request.url().includes("/atlas-reader.css")),
+      page.goto(base + lesson("digital-image"), { waitUntil: "networkidle" }),
+    ]);
+    assert.equal(await page.locator(".atlas-reader-stream").count(), 0);
+    assert.ok(await page.locator(".section-heading").isVisible());
+    assert.ok(await page.locator(".section-sidebar").isVisible());
+    for (const direction of ["previous", "next"]) {
+      assert.ok(await page.locator(`[data-lecture-edge="${direction}"] a`).isVisible());
+    }
+  } finally {
+    await context.close();
+  }
+});
+
 test("all 57 static lessons and 5 tables of contents work with JavaScript disabled", async () => {
   const context = await createContext({ javaScriptEnabled: false });
   try {

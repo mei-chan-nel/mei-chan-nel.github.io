@@ -982,8 +982,10 @@ function absoluteSrcset(value, url) {
 }
 
 export function preserveDocumentLinks(url) {
+  // Reassigning a live stylesheet's href can briefly drop all its rules.
+  // The reader resolves loaded styles by CSSStyleSheet.href across history changes.
   for (const node of document.querySelectorAll(
-    "a[href], link[rel=stylesheet][href], img[src], source[src], [srcset], video[poster], video[src], track[src], form[action]",
+    "a[href], img[src], source[src], [srcset], video[poster], video[src], track[src], form[action]",
   )) {
     for (const name of URL_ATTRIBUTES) {
       const value = node.getAttribute(name);

@@ -1208,6 +1208,35 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
   font-size: 0.875rem;
 }
 .lecture-reader-edge[hidden] { display: none; }
+
+/* Keep the first lesson in its final column while the reader loads.
+   The static links stay available at the end if initialization fails. */
+@media screen and (min-width: 768px) and (scripting: enabled) {
+  .lecture-content:not(.atlas-reader-stream):has(> [data-lecture-unit]) {
+    display: flex;
+    flex-direction: column;
+  }
+  .lecture-content:not(.atlas-reader-stream) > [data-lecture-unit] { order: -1; }
+}
+
+@media screen and (min-width: 1081px) {
+  .page-layout:has(> .lecture-content > [data-lecture-unit]) > .section-sidebar {
+    grid-area: 1 / 1;
+    z-index: 1;
+  }
+  .lecture-content:not(.atlas-reader-stream):has(> [data-lecture-unit]) {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  .lecture-content:not(.atlas-reader-stream) > :is([data-lecture-unit], .lecture-reader-edge) {
+    margin-inline-start: 300px;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1080px) and (scripting: enabled) {
+  /* The reader uses a contents dialog instead of an inline sidebar here. */
+  .page-layout:has(> .lecture-content > [data-lecture-unit]) > .section-sidebar { order: 1; }
+}
+
 .lecture-reader-edge a { color: var(--accent); text-underline-offset: 0.15em; }
 .lecture-reader-edge button {
   padding: 3px 10px;

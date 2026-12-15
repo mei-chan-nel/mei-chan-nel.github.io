@@ -2,14 +2,14 @@ import { readerData } from "./study-data.mjs";
 import "./video-embeds.js?v=2026121102";
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026121005";
-import { extractArticle, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121307";
+import { extractArticle, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026121601";
 import { createReadingSelection } from "./reading-selection.js?v=2026121306";
 import { createReaderCourse } from "./reader-course.js?v=2026121002";
 import { mountReaderFrame, warmReaderFrame } from "./reader-lab.js?v=2026121311";
 import { createTermTools } from "./term-reading.js?v=2026121310";
 
-const TERM_STYLE = "./term-page.css?v=2026121104";
-const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=46";
+const TERM_STYLE = "./term-page.css?v=2026121601";
+const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=47";
 const TERM = "[data-term-article]";
 const LECTURE = "[data-lecture-unit]";
 const VIDEO = "[data-video-article]";
@@ -28,11 +28,11 @@ function loadStyle(path, before, preload = false) {
   const links = document.head.querySelectorAll('link[rel="stylesheet"], link[rel="preload"][as="style"]');
   let link;
   for (const existing of links) {
-    if (new URL(existing.href).pathname !== url.pathname) continue;
+    if (new URL(existing.sheet?.href ?? existing.href).pathname !== url.pathname) continue;
     if (existing.rel === "stylesheet") {
-      const ready = existing.sheet ? Promise.resolve() : new Promise((resolve) => {
-        existing.addEventListener("load", () => resolve(), { once: true });
-        existing.addEventListener("error", () => resolve(), { once: true });
+      const ready = existing.sheet ? Promise.resolve(true) : new Promise((resolve) => {
+        existing.addEventListener("load", () => resolve(true), { once: true });
+        existing.addEventListener("error", () => resolve(false), { once: true });
       });
       styleLoads.set(url.pathname, ready);
       return ready;
@@ -47,8 +47,8 @@ function loadStyle(path, before, preload = false) {
     link.rel = "preload";
   } else {
     ready = new Promise((resolve) => {
-      link.addEventListener("load", () => resolve(), { once: true });
-      link.addEventListener("error", () => resolve(), { once: true });
+      link.addEventListener("load", () => resolve(true), { once: true });
+      link.addEventListener("error", () => resolve(false), { once: true });
     });
     styleLoads.set(url.pathname, ready);
     link.rel = "stylesheet";
@@ -57,7 +57,7 @@ function loadStyle(path, before, preload = false) {
   if (before) before.before(link);
   else if (!link.isConnected) document.head.append(link);
   if (!preload && link.sheet) {
-    ready = Promise.resolve();
+    ready = Promise.resolve(true);
     styleLoads.set(url.pathname, ready);
   }
   return ready;
@@ -167,7 +167,9 @@ export async function startAtlasReading({
   const registry = window.StudyAtlasTermGuides;
   if (!stream || !registry) return false;
 
-  loadStyle("./atlas-reader.css?v=2026121306");
+  // Start CSS and data together. A warm data cache can win this race, in
+  // which case moving the sidebar first puts the lesson in the 270px column.
+  const readerStyle = loadStyle("./atlas-reader.css?v=2026121306");
   const entryUrl = new URL(location.href);
   const [loadedFields, loadedVideoCurriculum, readerQuestions] = await Promise.all([
     fields ?? readerData("sections", {timeout: 2500}).catch(() => ({})),
@@ -244,6 +246,8 @@ export async function startAtlasReading({
       : selection.lectures.get(element.dataset.lectureUnit);
   if (!first) return false;
 
+  // Keep the static article and navigation intact if the reader CSS fails.
+  if (matchMedia("(min-width: 768px)").matches && !(await readerStyle)) return false;
   preserveDocumentLinks(entryUrl);
   const firstArticle = { ...first, canonicalUrl: first.url, url: entryUrl.href, title: document.title, element };
   if (type === "term") firstArticle.body = element.querySelector(".term-copy");
@@ -254,8 +258,8 @@ export async function startAtlasReading({
   if (type === "lecture") {
     // Site styles supply the shared term presentation. Keep the lecture rules later in the cascade.
     const lectureStyle = [...document.head.querySelectorAll('link[rel="stylesheet"]')]
-      .find((link) => new URL(link.href).pathname === "/LectureNote/lecture-note.css");
-    loadStyle("./site.css?v=2026121103", lectureStyle);
+      .find((link) => new URL(link.sheet?.href ?? link.href).pathname === "/LectureNote/lecture-note.css");
+    loadStyle("./site.css?v=2026121601", lectureStyle);
   }
 
   const course = selection.lectures.size ? createReaderCourse({

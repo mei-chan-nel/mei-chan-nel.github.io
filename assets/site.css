@@ -157,6 +157,22 @@ img { max-width: 100%; }
 .resource-card > span { margin-top: auto; font-size: .84rem; font-weight: 800; }
 
 .archive-page { max-width: 1120px; }
+
+/* Match the reader columns before its module and data arrive. */
+@media screen and (min-width: 768px) {
+  .archive-page:not(.atlas-reader-stream) > [data-video-article] {
+    display: flow-root;
+    max-width: var(--atlas-prose);
+    margin-inline: auto;
+  }
+}
+@media screen and (min-width: 1081px) {
+  .subpage:not(.atlas-reader-stream):has(> :is([data-video-article], [data-term-article])) > .breadcrumb,
+  .term-page:not(.atlas-reader-stream) > [data-term-article] {
+    max-width: 1040px;
+    margin-inline: auto;
+  }
+}
 .archive-stats { margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .archive-stats div { min-width: 145px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
 .archive-stats dt { color: var(--ink-soft); font-size: .68rem; font-weight: 800; }

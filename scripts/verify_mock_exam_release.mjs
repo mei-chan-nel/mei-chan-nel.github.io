@@ -64,6 +64,8 @@ try {
     "terms/dns/index.html",
     "LectureNote/network-dns.html",
     "LectureNote/lecture.js",
+    "LectureNote/lecture-note.css",
+    "terms/index.html",
     "program-trace/video-program-data.js",
     "mock-exams/index.html",
     "mock-exams/app.mjs",

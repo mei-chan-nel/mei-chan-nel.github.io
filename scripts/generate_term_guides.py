@@ -20,8 +20,8 @@ DEFAULT_TAG_LIST_PATH = ROOT / "data" / "term-tag-list.json"
 SITE_ORIGIN = "https://mei-chan-nel.com"
 TAG_META = "study-atlas-term-tag"
 FEATURE_VERSION = "2026120204"
-TERM_READER_VERSION = "2026121307"
-TERM_PAGE_STYLE_VERSION = "2026121104"
+TERM_READER_VERSION = "2026121601"
+TERM_PAGE_STYLE_VERSION = "2026121601"
 TERM_SEARCH_VERSION = "2026121310"
 
 
@@ -86,7 +86,7 @@ def enhance_term_page(text: str) -> str:
         text, closed = re.subn(r'(      <div class="manual-ad-slot manual-ad-slot--article"[^\n]*</div>)', r'\1\n      </div>', text, count=1)
         if opened != 1 or closed != 1:
             raise ValueError("Term page requires an article heading and ad slot")
-    text = re.sub(r'assets/site\.css\?v=\d+', 'assets/site.css?v=2026121103', text)
+    text = re.sub(r'assets/site\.css\?v=\d+', 'assets/site.css?v=2026121601', text)
     text = text.replace("rgb-mixer.js?v=2026101501", "rgb-mixer.js?v=2026120102")
     text = re.sub(r'assets/term-page\.css\?v=\d+', f'assets/term-page.css?v={TERM_PAGE_STYLE_VERSION}', text)
     text = re.sub(r'\n\s*<link rel="modulepreload" href="../../assets/atlas-reader\.js\?v=\d+" />', '', text)
@@ -280,7 +280,7 @@ def render_term_list(tags: list[str], pages: list[TermPage]) -> str:
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="{SITE_ORIGIN}/terms/" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../assets/site.css?v=2026121103" />
+    <link rel="stylesheet" href="../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../assets/term-page.css?v={TERM_PAGE_STYLE_VERSION}" />
     <script src="../assets/term-state.js?v={FEATURE_VERSION}" defer></script>
     <script src="../assets/term-index.js?v={TERM_SEARCH_VERSION}" defer></script>
