@@ -29,10 +29,11 @@ async function load(cache = "default") {
   try {
     const files = ["completed_questions.json", "map_points.json", "map_terms.json", "map_metadata.json"];
     const catalog = window.StudyAtlasQuestionData;
+    const questionUrl = catalog?.url || new URL(files[0], dataRoot);
     const read = async mode => {
       let questionSource;
       const data = await Promise.all(files.map(async file => {
-        const response = await fetch(new URL(file, dataRoot), { cache: mode, mode: "same-origin", signal: controller.signal });
+        const response = await fetch(file === files[0] ? questionUrl : new URL(file, dataRoot), { cache: mode, mode: "same-origin", signal: controller.signal });
         if (!response.ok) throw new Error(`${file} を読み込めません（HTTP ${response.status}）。`);
         const text = await response.text();
         if (file === "completed_questions.json") questionSource = text;
@@ -51,7 +52,7 @@ async function load(cache = "default") {
       }
     };
     const model = catalog?.withCache
-      ? await catalog.withCache(new URL(files[0], dataRoot), read, cache === "no-cache")
+      ? await catalog.withCache(questionUrl, read, cache === "no-cache")
       : await read(cache);
     state.model = model;
     buildTerrain();

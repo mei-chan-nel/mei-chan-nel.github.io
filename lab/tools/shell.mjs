@@ -71,7 +71,7 @@ export function renderPage({
 <link rel="stylesheet" href="${local}lab.css?v=3" />${help ? `\n<link rel="stylesheet" href="${local}help/help.css?v=2026110907" />\n<script type="module" src="${local}help/launcher.mjs?v=2026110907"></script>` : ""}
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs })}</script>
 ${styles.map((path) => `<link rel="stylesheet" href="./${path}" />`).join("\n")}
-${slug === "question-map" ? `<script defer src="${prefix}info1-quiz-app/app/question-data.js?v=2026121401"></script>\n` : ""}${scripts.map((path) => `<script type="module" src="./${path}"></script>`).join("\n")}
+${slug === "question-map" ? `<script defer src="${prefix}info1-quiz-app/app/question-data.js?v=249a5ca49d"></script>\n` : ""}${scripts.map((path) => `<script type="module" src="./${path}"></script>`).join("\n")}
 <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
 <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
 <meta property="og:image:type" content="image/png" />
