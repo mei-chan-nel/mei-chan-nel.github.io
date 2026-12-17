@@ -52,4 +52,4 @@ LAB_PLAYWRIGHT_MODULE=<playwrightの絶対パス> LAB_AXE_MODULE=<axe.min.jsの�
 
 `LAB_CHROMIUM_PATH`、`LAB_TEST_ORIGIN`、`LAB_HELP_REPORT_DIR` で実行環境を指定できます。結果の既定出力先は `work/lab-help-browser` です。活動確認だけの再実行には `LAB_HELP_CASES=radix-conversion,statistics/sampling` のように指定できます。
 
-自動ブラウザーテストの外部通信は置き換えています。実際のChatGPTへの受信と複数ターンの回答品質を証明するものではありません。[検証報告](../../docs/LAB_CHATGPT_REPORT.md)と[質問文例](../../docs/LAB_CHATGPT_PROMPTS.md)に確認状況と実対話で見る点を記載しています。
+自動ブラウザーテストの外部通信は置き換えています。実際のChatGPTへの受信と複数ターンの回答品質を証明するものではありません。検証観点と実対話で見る点は[質問文例](../../docs/LAB_CHATGPT_PROMPTS.md)に記載しています。

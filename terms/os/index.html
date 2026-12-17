@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">OS</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,31 +70,69 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「OS」とは</h2>
-          <p><strong>OS（Operating System：オペレーティングシステム）</strong>は、<strong>コンピュータのハードウェアを管理し、アプリケーションが動作するための共通の環境を提供する基本ソフトウェア</strong>である。<br>Windows、macOS、Linux、Android、iOSなどが代表的なOSである。</p>
-          <p>コンピュータでは、Webブラウザ、文書作成ソフト、ゲームなど、さまざまなアプリケーションが動作する。しかし、それぞれのアプリケーションがCPUやメモリ、ディスク、プリンタなどを勝手に操作すると、複数のアプリケーションが同じ資源を取り合ったり、互いのデータを書き換えたりするおそれがある。<br>そこで、アプリケーションとハードウェアの間にOSが入り、コンピュータ全体を管理する。</p>
-          <h3>OSの主な役割</h3>
-          <p>OSには、主に次のような役割がある。</p>
-          <p><strong>CPUの管理</strong><br>複数のアプリケーションが動いているとき、それぞれの処理にCPUを使う時間を割り当てる。CPUを短い時間ずつ切り替えて利用させることで、複数の処理を並行して進められる。</p>
-          <p><strong>メモリの管理</strong><br>各アプリケーションに必要な主記憶（メモリ）の領域を割り当てる。また、あるアプリケーションが別のアプリケーションのメモリを勝手に書き換えないように管理する。</p>
-          <p><strong>ファイルや補助記憶装置の管理</strong><br>SSDやHDDなどに保存されたデータを、ファイルやフォルダとして管理する。アプリケーションはOSの機能を利用して、ファイルの保存や読み込みを行う。</p>
-          <p><strong>入出力装置の管理</strong><br>キーボード、マウス、ディスプレイ、プリンタなどの周辺機器を管理する。個々の機器を制御するためには、<strong>デバイスドライバ</strong>と呼ばれるソフトウェアが使われる。デバイスドライバは、OSからの要求を、それぞれの機器に適した命令へと橋渡しする。</p>
-          <p>このように、OSはCPU、メモリ、補助記憶装置、入出力装置などの<strong>コンピュータ資源（リソース）を管理し、必要なアプリケーションへ割り当てる</strong>役割を担っている。</p>
-          <h3>基本ソフトウェアと応用ソフトウェア</h3>
-          <p>ソフトウェアは、役割によって大きく<strong>基本ソフトウェア</strong>と<strong>応用ソフトウェア（アプリケーションソフトウェア）</strong>に分けることができる。<br>OSは基本ソフトウェアの代表例である。コンピュータのハードウェアを管理し、ほかのソフトウェアが動作するための基盤を提供する。<br>一方、文書作成、表計算、画像編集、Webページの閲覧など、<strong>利用者の具体的な目的のために使うソフトウェア</strong>を応用ソフトウェアという。</p>
-          <p>たとえばWebブラウザがファイルを保存するとき、ブラウザ自身がSSDを直接制御するのではなく、OSに「このデータを保存したい」と要求する。OSが実際のファイルや記憶装置を管理するため、アプリケーションはハードウェアの細かな仕組みをすべて知る必要がない。</p>
-          <h3>OSによって動作するアプリケーションが異なる</h3>
-          <p>OSはアプリケーションに共通の実行環境を提供するが、<strong>どのOSでもすべてのアプリケーションがそのまま動作するわけではない</strong>。<br>アプリケーションは、Windows用、macOS用、Android用、iOS用など、それぞれのOSが提供する機能や仕組みに合わせて作られている。そのため、同じアプリケーションでもOSごとに別のバージョンが用意されることがある。</p>
-          <p>また、安全性や安定性を保つため、アプリケーションがOSの内部やハードウェアを制限なく直接操作できるようにはなっていない。OSが間に入って利用できる資源や操作を管理することで、複数のアプリケーションを安全に動作させている。</p>
-          <h3>OSの更新</h3>
-          <p>OSには、機能の追加だけでなく、発見された不具合や<strong>セキュリティ上の問題を修正する更新</strong>も提供される。そのため、OSを長期間更新せずに使用すると、既に知られている弱点が残ったままになることがある。<br>パソコンだけでなくスマートフォンでもOSは重要な役割を担っており、適切に更新して利用することがセキュリティ対策の一つになる。</p>
-          <p>つまり、OSは単にコンピュータを起動するためのソフトウェアではなく、<strong>CPU・メモリ・ファイル・周辺機器などを一元的に管理し、アプリケーションとハードウェアの間を取り持つ、コンピュータ全体の土台となるソフトウェア</strong>である。</p>
+          <p><strong>OS（Operating System：オペレーティングシステム）</strong>とは、コンピュータのハードウェア資源を一元的に管理し、応用ソフトウェア（アプリケーション）が動作するための共通の土台（プラットフォーム）を提供する<strong>基本ソフトウェア</strong>である。パソコン向けの Windows・macOS・Linux、スマートフォン・タブレット向けの iOS・Android などが代表例である。</p>
+          <p>もしOSがなければ、アプリケーション開発者が世界中の多様なCPU・メモリ・SSD・周辺機器ごとの制御命令を個別に書かなければならず、さらに複数アプリを同時に動かしたときメモリ領域が衝突してシステムが破損してしまう。OSはハードウェアとアプリの間に入り、統一された窓口（<strong>API</strong>：Application Programming Interface）を提供して機器の違いを吸収（<strong>抽象化</strong>）する役割を担っている。</p>
+        </section>
+
+        <section>
+          <h2>ソフトウェアの分類と電源投入からの起動の流れ</h2>
+          <p>ソフトウェアは役割によって、OSなどコンピュータ全体の制御を担う<strong>基本ソフトウェア</strong>と、文書作成・表計算・Web閲覧・画像編集・ゲームのように利用者が具体的な作業に使う<strong>応用ソフトウェア（アプリケーションソフトウェア）</strong>に大別される（さらに両者の間で共通機能を提供するデータベース管理システム等をミドルウェアと呼ぶこともある）。</p>
+          <p>またOSと混同されやすい仕組みに<strong>ファームウェア（BIOS／UEFI）</strong>がある。電源を入れた直後にはまだ補助記憶上のOSを読み込めていないため、まずROM上に記録されたファームウェアがハードウェアの接続確認と初期化を行い、起動ドライブからOSを主記憶へ読み込んで制御を引き継ぐ。</p>
+          <p class="term-formula">電源ON → ROMのファームウェア（UEFI/BIOS）が機器を点検 → 補助記憶からOSを主記憶へ読み込み → OS起動・アプリ実行待機</p>
+        </section>
+
+        <section>
+          <h2>OSが担う5つの資源管理機能</h2>
+          <p>OSの本質的な働きは、画面の見た目（GUI：グラフィカルユーザインタフェース）を提供することだけでなく、背後でシステム全体の資源を安全に配分・調停する制御機能にある。パソコンやスマートフォンではアイコンやウィンドウを操作する <strong>GUI</strong> が主流である一方、サーバ管理やプログラム開発の現場では文字コマンドで正確・連続的に指示を出す <strong>CUI（キャラクタユーザインタフェース）</strong> で運用されることも多い。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>OSが担う主な資源管理と機能</caption>
+              <thead>
+                <tr><th scope="col">管理領域</th><th scope="col">具体的な役割</th><th scope="col">仕組みの補足</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">プロセス（CPU）管理</th><td>同時実行中の各アプリへCPU時間を割り振る</td><td>割り込み信号を活用し数ミリ秒単位で処理を切り替え（タイムシェアリング）、並行動作を実現</td></tr>
+                <tr><th scope="row">メモリ管理</th><td>アプリごとに主記憶領域を配分し衝突や書換えを防ぐ</td><td>保護境界を管理し、主記憶不足時には補助記憶と連携して仮想記憶も制御</td></tr>
+                <tr><th scope="row">ファイル管理</th><td>補助記憶上のデータをファイルと階層ディレクトリとして整理</td><td>SSDやHDDの物理構造を隠し共通の保存・読込操作を提供</td></tr>
+                <tr><th scope="row">入出力（デバイス）管理</th><td>キーボード・ディスプレイ・プリンタ等の周辺機器を制御</td><td>機器専用の変換ソフトである<strong>デバイスドライバ</strong>を通じて連携</td></tr>
+                <tr><th scope="row">利用者・セキュリティ管理</th><td>アカウント認証、読み書き権限制御、通信制限</td><td>複数利用者のデータ保護やパーソナルファイアウォールを提供</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>私たちが音楽を再生しながら表計算ソフトを操作し、裏でWebブラウザがファイルを受信できる（マルチタスク）のは、OSがキーボード入力やタイマーからの<strong>割り込み（インタラプト）</strong>を受け止めながら、複数のアプリへごく短い時間ずつ公平にCPU利用権を割り当て、互いに他の作業メモリを壊さないよう隔離しているためである。</p>
+        </section>
+
+        <section>
+          <h2>用途に応じた主なOSの種類と特徴</h2>
+          <p>コンピュータの使われ方や求められる性能条件によって、適した設計のOSが選ばれている。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>身近な機器で使われる主なOSの特徴</caption>
+              <thead>
+                <tr><th scope="col">主な用途・機器</th><th scope="col">代表的なOS</th><th scope="col">特徴と重視される点</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">パソコン</th><td>Windows ／ macOS ／ ChromeOS</td><td>文書作成や動画編集、クラウド教材利用など汎用的な対話操作に適する</td></tr>
+                <tr><th scope="row">スマートフォン・タブレット</th><td>iOS ／ iPadOS ／ Android</td><td>タッチ操作やカメラ・位置情報連携、省電力とアプリ権限管理に優れる</td></tr>
+                <tr><th scope="row">Web・業務サーバ</th><td>Linux ／ Windows Server</td><td>長期間無停止の安定稼働（可用性）と多数の同時接続処理を重視</td></tr>
+                <tr><th scope="row">組込み機器（家電・自動車）</th><td>リアルタイムOS（TRON系等）</td><td>ブレーキ制御や産業機械など、定められた時間内に必ず処理を完了する</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>またOSには、WindowsやmacOSのように開発元が著作権を保持してソースコードを非公開で提供する製品だけでなく、Linuxのようにソースコードが公開されて世界中の技術者による改良やサーバ・組込み分野での自由な応用が進められているオープンソースOSも重要な役割を担っている。</p>
+        </section>
+
+        <section>
+          <h2>OS依存性とセキュリティアップデート（サポート期限）</h2>
+          <p>OSごとに提供するAPIや命令体系が異なるため、Windows向けに作られた応用ソフトはそのままではmacOSやiOS上で動作しない。そのため同じ用途のソフトでもOS別に提供されたり、OSの差を吸収しやすいWebブラウザ上で動くWebアプリとして開発されたりする。</p>
+          <p>さらにOSの更新（アップデート）には新機能の追加だけでなく、見つかった設計上の弱点（脆弱性）を修正して不正アクセスやマルウェア感染を防ぐ極めて重要な役割がある。提供元によるサポート期間が終了（EOS）した古いOSは新たな脆弱性への修正プログラムが配布されなくなるため、ネットワークへ接続したまま利用し続けると重大なセキュリティ事故につながる危険が高い。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"OSとは","description":"OSの役割、資源管理、基本ソフトウェアと応用ソフトウェアの関係、更新の意味を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/os/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/n051507ff8647"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"OSとは","description":"OSの役割、資源管理、基本ソフトウェアと応用ソフトウェアの関係、更新の意味を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/os/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"OS","item":"https://mei-chan-nel.com/terms/os/"}]}</script>
     </main>
 

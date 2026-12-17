@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">フィッシング</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,33 +70,71 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「フィッシング」とは</h2>
-          <p><strong>フィッシング</strong>とは、実在する企業や学校、金融機関などを装い、偽のWebサイトへ誘導して、<strong>ID・パスワード・クレジットカード番号などの重要な情報を入力させ、盗み取ろうとする手口</strong>で、<strong>ソーシャルエンジニアリング</strong>の一種である。</p>
-          <p>例えば、次のようなメッセージが届くことがある。</p>
-          <ul><li><p>「あなたのアカウントが停止されます。すぐに確認してください」</p></li><li><p>「不正なログインを検出しました」</p></li><li><p>「荷物を配達できませんでした」</p></li><li><p>「キャンペーンに当選しました」</p></li></ul>
-          <p>このように、<strong>不安をあおったり、お得な情報があるように見せたりして、リンクを開かせる</strong>のが典型的な手口である。リンク先は本物のWebサイトによく似せて作られており、そこで入力したIDやパスワードなどが攻撃者に送られる。</p>
-          <h3>本物らしく見えても信用しない</h3>
-          <p>フィッシングでは、企業のロゴや正式な名称が使われることもある。また、送信者名だけを本物らしく表示したり、本物によく似たURLを使ったりすることもある。そのため、<strong>見た目だけで本物かどうかを判断するのは危険</strong>である。</p>
-          <p>Webブラウザに<strong>鍵のマーク</strong>が表示されていても、それだけで正規のWebサイトとは限らない。鍵のマークは、基本的には「そのWebサイトとの通信がHTTPSによって暗号化されている」ことを示すものであり、<strong>そのサイトを運営している相手が、自分の利用したい正規の企業であることまで保証するものではない</strong>。</p>
-          <h3>不審なメッセージが届いたら</h3>
-          <p>メールやSMS、SNSなどで重要な情報の入力を求められても、<strong>メッセージ内のリンクからすぐにアクセスしない</strong>ことが大切である。</p>
-          <p>確認する必要がある場合には、</p>
-          <ul><li><p>普段利用している公式アプリを開く</p></li><li><p>あらかじめ登録したブックマークからアクセスする</p></li><li><p>正しいことが分かっているURLを自分で入力する</p></li></ul>
-          <p>など、<strong>メッセージとは別の経路から公式サイトを確認する</strong>と安全性が高まる。</p>
-          <p>また、万一パスワードを盗まれた場合の被害を広げないために、<strong>サービスごとに異なるパスワードを使うこと</strong>や、パスワード以外の確認方法も組み合わせる<strong>多要素認証</strong>を利用することも有効である。</p>
-          <h3>偽のウイルス警告にも注意</h3>
-          <p>Webページを見ていると突然、</p>
-          <p>「このPCはウイルスに感染しています」<br>「今すぐ電話してください」<br>「このセキュリティツールをインストールしてください」</p>
-          <p>などと表示されることがある。</p>
-          <p>これは、利用者をだまして電話をかけさせたり、不正なソフトウェアをインストールさせたりする<strong>サポート詐欺</strong>と呼ばれる手口の一例である。<br>典型的なフィッシングとは方法が少し異なるが、<strong>本物らしい表示によって利用者をだまし、危険な行動へ誘導する</strong>という点では共通している。</p>
-          <p>このような警告が突然表示されても、画面に書かれた電話番号へ連絡したり、指示されたソフトウェアをインストールしたりしてはいけない。学校や会社のPCであれば、<strong>表示された指示には従わず、ブラウザを終了して管理者や担当者へ連絡する</strong>のが適切である。</p>
-          <p>フィッシングなどの詐欺では、「急いで対応しなければならない」と思わせることがよくある。<strong>リンク先や画面の指示をそのまま信用せず、別の方法で本物か確かめること</strong>が重要である。</p>
+          <p><strong>フィッシング（phishing）</strong>とは、実在する銀行・通販サイト・宅配業者・学校・公的機関などを装ったメールやSMS、偽のWebサイトを用いて利用者を誘導し、<strong>ID・パスワード・クレジットカード番号・認証コードなどの重要な情報を入力させて盗み取る詐欺手口</strong>である。</p>
+          <p>技術的な脆弱性を突くのではなく「アカウント停止」「不正ログイン検知」「不在荷物の再配達」といった文面で焦りや不安をあおり、人間の心理的な隙を突く<strong>ソーシャルエンジニアリング</strong>の代表例である。偽サイトや偽装メッセージを使って他人の識別符号を不正に求める行為そのものが不正アクセス禁止法で禁止されており、盗んだ情報を用いた不正ログインも違法となる。</p>
+        </section>
+
+        <section>
+          <h2>攻撃の流れと関連するネット詐欺の違い</h2>
+          <p>攻撃者は正規企業のロゴや文面を精巧に模倣し、確認を急がせて偽の入力画面へ誘導する。近年はID・パスワードだけでなく、SMSなどで届くワンタイムパスワード（確認コード）まで偽サイトへ即座に入力させ、裏側で即時に正規サイトへログイン・送金を完了する手口（リアルタイムフィッシング）も増えている。</p>
+          <p class="term-formula">偽メール・SMS送信 → 緊急性を煽り偽URLを開かせる → 偽画面でID・パスワード・認証コードを入力させる → 不正侵入・不正送金</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>フィッシングと類似する詐欺手口の整理</caption>
+              <thead>
+                <tr><th scope="col">手口名</th><th scope="col">主な誘導経路と仕組み</th><th scope="col">狙いと被害の特徴</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">フィッシング（メール型）</th><td>偽装メール内のリンクから偽のログイン・決済画面へ誘導</td><td>ID・パスワード・クレジットカード番号などの窃取</td></tr>
+                <tr><th scope="row">スミッシング（SMS型）</th><td>スマートフォンのSMS（ショートメッセージ）で偽URLを送信</td><td>宅配や金融機関を装い認証情報や不正アプリ導入を誘導</td></tr>
+                <tr><th scope="row">サポート詐欺</th><td>Web閲覧中に偽の感染警告画面と警告音を突然表示</td><td>表示した番号へ電話させ、遠隔操作ソフト導入や金銭支払いを要求</td></tr>
+                <tr><th scope="row">ワンクリック詐欺</th><td>リンクを押しただけで「登録完了・高額請求」画面を表示</td><td>契約自体は成立していないが慌てた相手から振込や連絡を待つ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>URL・ドメイン名とブラウザ鍵マークの性質</h2>
+          <p>フィッシングサイトは見た目だけでは正規ページと見分けにくいが、アドレスバーに表示される本当の<strong>ドメイン名</strong>には相違が現れる。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>正規URLと偽装URLの例の比較</caption>
+              <thead>
+                <tr><th scope="col">偽装パターン</th><th scope="col">正規ドメインの例</th><th scope="col">偽装URLに見られる特徴</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">紛らわしい一文字違い</th><td><code>example.co.jp</code></td><td><code>examp1e.co.jp</code> や <code>example-login.com</code> のように数字やハイフンを混ぜる</td></tr>
+                <tr><th scope="row">サブドメインの悪用</th><td><code>bank.example.jp</code></td><td><code>example.jp.fake-site.net</code> のように末尾側を別のドメインにする</td></tr>
+                <tr><th scope="row">無関係な文字列への誘導</th><td><code>service.example.ne.jp</code></td><td>企業名と関係のない英数字や短縮URLで本当の接続先を隠す</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>ここで注意したいのは、ブラウザのアドレス欄にHTTPSの鍵マークが表示されていても「正規の運営会社が運営する安全なサイトである」とは限らない点である。鍵マークが保証しているのは「利用者のブラウザとその接続先サーバ間の通信経路が暗号化されていること」と「その偽ドメインに対する電子証明書があること」に過ぎず、詐欺業者が自分で取得した偽ドメインに証明書を設定すれば鍵マーク自体は表示できてしまう。</p>
+        </section>
+
+        <section>
+          <h2>被害を防ぐ確認行動と技術的対策</h2>
+          <p>巧妙化する偽サイトを防ぐには、URLを見比べる注意力だけに頼らず、侵入経路そのものを断つ行動習慣と認証技術を組み合わせることが有効である。</p>
+          <ul>
+            <li><p><strong>通知リンクからログイン画面を開かない</strong><br />メールの差出人表示名は偽装できるため、案内メッセージ内のURLを直接開かず、普段使っている公式アプリや事前に自分で登録したブックマークから正規サイトへアクセスして事実関係を確かめる。</p></li>
+            <li><p><strong>送信ドメイン認証と迷惑メール対策</strong><br />受信するメール側でも、正規の送信元サーバから送られたかや改ざんされていないかを検証する仕組み（<strong>SPF・DKIM・DMARC</strong>）が導入されており、差出人を偽ったメールの隔離や警告表示に役立っている。</p></li>
+            <li><p><strong>パスワードの独立管理とパスワードマネージャの活用</strong><br />1つのサービスで情報が漏れても他へ連鎖侵入（パスワードリスト攻撃）されないよう使い回しを避ける。ブラウザやパスワードマネージャの自動入力機能は登録ドメインと完全に一致しない偽サイトでは動作しないため、異常に気づく手がかりになる。</p></li>
+            <li><p><strong>多要素認証とパスキー（FIDO認証）</strong><br />パスワードに加えて端末認証や生体情報を組み合わせる方式のうち、ブラウザが接続先ドメインを厳格に検証して署名を行うパスキー（FIDO認証）は、偽サイト側では認証自体が成立せずフィッシング耐性が高い。</p></li>
+            <li><p><strong>サポート詐欺への対処</strong><br />偽の警告画面と警告音が出ても書かれた連絡先へ電話したり遠隔操作を許可したりせず、キーボード操作などでブラウザを終了して管理者へ報告する。</p></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>誤って情報を入力してしまった場合の初動対応</h2>
+          <p>もし偽サイトと気づかずにログイン情報を入力してしまった場合は、同じパスワードを使い回していた可能性のある他のサービスを含めて速やかにパスワードを変更し、不審なログイン履歴がないかを確認する。クレジットカード番号や銀行口座の認証情報を入力したときは、直ちにカード会社や金融機関の専用窓口へ連絡して利用停止や再発行などの手続を取ることで二次被害を抑えられる。あわせて学校や職場、公的相談窓口へ情報を共有しておくことも他の利用者の被害防止につながる。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"フィッシングとは","description":"フィッシングの典型的な手口と、偽の警告や不審なメッセージに接したときの安全な対処を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/phishing/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/n5a9b4f246d7d"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"フィッシングとは","description":"フィッシングの典型的な手口と、偽の警告や不審なメッセージに接したときの安全な対処を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/phishing/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"フィッシング","item":"https://mei-chan-nel.com/terms/phishing/"}]}</script>
     </main>
 

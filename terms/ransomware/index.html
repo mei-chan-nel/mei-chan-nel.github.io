@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">ランサムウェア</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,25 +70,68 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「ランサムウェア」とは</h2>
-          <p><strong>ランサムウェア（ransomware）</strong>は、コンピュータやサーバーのデータを暗号化して使えなくし、元に戻すことと引き換えに金銭を要求するマルウェアである。</p>
-          <ul><li><p>ransom：身代金</p></li><li><p>software：ソフトウェア</p></li></ul>
-          <p>を組み合わせた名称である。</p>
-          <p>近年は、暗号化する前に情報を盗み、「支払わなければ公開する」と脅す二重恐喝も多く見られる。</p>
+          <p><strong>ランサムウェア（ransomware）</strong>とは、感染したパソコンやサーバ内のデータを勝手に暗号化して開けなくしたり端末の画面をロックしたりしたうえで、<strong>元の状態へ戻す（復号する）ことと引き換えに金銭（身代金）を要求するマルウェア（悪意あるソフトウェア）</strong>である。英語の ransom（身代金）と software（ソフトウェア）を組み合わせた名称である。</p>
+          <p>システム内のファイルや業務データベースを利用不能に追い込むため、情報セキュリティの3要素のうち特に<strong>可用性</strong>を直ちに損なう脅威として知られている。さらに現在主流の手口ではデータの窃取も同時に行われるため、個人情報や機密情報の流出による<strong>機密性</strong>の侵害も重なる重大インシデントへ発展しやすい。</p>
+        </section>
+
+        <section>
+          <h2>侵入経路と攻撃の流れ・二重恐喝の広がり</h2>
+          <p>かつてのランサムウェアはメールの添付ファイルを開かせて個人端末のファイルを暗号化するものが中心だったが、近年の標的型ランサムウェアは企業・病院・学校などの組織ネットワーク全体を狙う組織的な犯罪へと変化している。</p>
+          <ol>
+            <li><p><strong>初期侵入</strong><br />修正プログラムが適用されていないVPN機器やリモートデスクトップ（RDP）の脆弱性・認証情報の使い回しを突いてネットワークへ侵入するほか、フィッシングメールの添付ファイルや偽サイト経由で入り込む。</p></li>
+            <li><p><strong>横展開（ラテラルムーブメント）と情報窃取</strong><br />すぐには暗号化を始めず、数日〜数週間かけて組織内部の管理権限を奪い、ファイルサーバやバックアップ領域を探索して顧客データや営業秘密を外部へ盗み出す。</p></li>
+            <li><p><strong>一斉暗号化と二重恐喝（ダブルエクストーション）</strong><br />組織内の多数の端末・サーバ・共有バックアップを一気に暗号化して業務を麻痺させた後、「身代金を払わなければ復号せず、さらに盗み出した機密情報を公開・売却する」と脅迫する（暗号化を行わず情報暴露だけで金銭を迫る「ノーウェアランサム」も発生している）。</p></li>
+          </ol>
+          <p class="term-formula"><strong>脆弱なVPN・フィッシング等から侵入</strong> → <strong>権限奪取と情報窃取</strong> → <strong>本番データと共有バックアップを一斉暗号化</strong> → <strong>復旧と情報非公開を盾に金銭要求</strong></p>
+        </section>
+
+        <section>
           <h2>日本で相次いだ大規模ランサムウェア被害</h2>
           <p>近年、日本国内でも、企業の事業活動を長期間停止させる大規模なランサムウェア被害が相次いでいる。代表的な事例を時系列で確認する。</p>
           <h3>2024年6月：ニコニコ動画</h3>
-          <p>2024年6月8日、KADOKAWAグループが大規模なサイバー攻撃を受け、ニコニコ動画をはじめとする複数のサービスが停止した。<br>攻撃にはランサムウェアが含まれており、サービスの停止だけでなく、個人情報や社内情報の流出も発生した。ニコニコ動画の主要サービスが再開したのは、約2か月後の8月5日である。</p>
+          <p>2024年6月8日、KADOKAWAグループが大規模なサイバー攻撃を受け、ニコニコ動画をはじめとする複数のサービスが停止した。<br />攻撃にはランサムウェアが含まれており、サービスの停止だけでなく、個人情報や社内情報の流出も発生した。ニコニコ動画の主要サービスが再開したのは、約2か月後の8月5日である。</p>
           <h3>2025年9月：アサヒグループ</h3>
-          <p>2025年9月29日、アサヒグループの国内システムに障害が発生した。<br>サイバー攻撃の影響により、商品の受注や出荷を行うシステムが停止し、一部の業務を手作業で処理する事態となった。その後の調査では、個人情報が流出した可能性も明らかになっている。</p>
+          <p>2025年9月29日、アサヒグループの国内システムに障害が発生した。<br />サイバー攻撃の影響により、商品の受注や出荷を行うシステムが停止し、一部の業務を手作業で処理する事態となった。その後の調査では、個人情報が流出した可能性も明らかになっている。</p>
           <h3>2025年10月：アスクル</h3>
-          <p>2025年10月19日、アスクルがランサムウェアに感染し、法人向け通販サービスのASKULや、個人向け通販サービスのLOHACOなどが一時停止した。<br>商品の注文や出荷に影響が出ただけでなく、顧客や取引先に関する情報の流出も発生した。システムは一度に全面復旧したのではなく、安全性を確認しながら段階的に復旧が進められた。</p>
+          <p>2025年10月19日、アスクルがランサムウェアに感染し、法人向け通販サービスのASKULや、個人向け通販サービスのLOHACOなどが一時停止した。<br />商品の注文や出荷に影響が出ただけでなく、顧客や取引先に関する情報の流出も発生した。システムは一度に全面復旧したのではなく、安全性を確認しながら段階的に復旧が進められた。</p>
+        </section>
+
+        <section>
+          <h2>段階的な防御策と多層防御の必要性</h2>
+          <p>ランサムウェアに対抗するには、侵入を許さない予防と、万一侵入されても広がりを抑えて業務を再建できる復旧体制を組み合わせた<strong>多層防御</strong>が欠かせない。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>ランサムウェア対策の3段階と具体策</caption>
+              <thead>
+                <tr><th scope="col">対策段階</th><th scope="col">主な施策</th><th scope="col">狙いと運用上の注意点</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">侵入予防</th><td>OS・VPN・機器の迅速な更新、多要素認証、メール警戒</td><td>被害の多くが既知の脆弱性放置や漏えいパスワードから起きている</td></tr>
+                <tr><th scope="row">検知・封じ込め</th><td>EDR導入、ファイアウォールによる不要ポート遮断、LANの分離</td><td>正規管理ツールの悪用も監視し、他サーバへ暗号化が広がるのを防ぐ</td></tr>
+                <tr><th scope="row">確実な復旧準備</th><td>オフライン・書き換え不可な世代別バックアップの維持</td><td>共有フォルダ上のバックアップは本番データと一緒に暗号化されやすいため分離保管する</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>ウイルス対策ソフトで既知の悪意あるファイルを検知するだけでは、VPNの認証情報を使った正規ログイン風の侵入やOS標準管理ツールの悪用を見抜けない場合がある。ソフトウェア更新、アクセス権限の最小化、ネットワーク分離、監視体制を重ねることで被害リスクを下げられる。</p>
+        </section>
+
+        <section>
+          <h2>「3-2-1ルール」による安全なバックアップの条件</h2>
+          <p>ランサムウェア対策として知られる<strong>3-2-1ルール</strong>とは、「大切なデータのコピーを合計<strong>3つ</strong>持ち（原本1とバックアップ2）、<strong>2種類以上</strong>の異なる記憶媒体（例：NASと外付けHDDやクラウド）に保存し、そのうち少なくとも<strong>1つ</strong>をネットワークから切り離した別場所・オフライン（エアギャップ）へ保管する」という考え方である。</p>
+          <p>パソコン内の別ドライブや常時接続された共有フォルダ、挿しっぱなしのUSBメモリは、OSから通常の書き込み先として認識されるため、感染した瞬間に本番ファイルと同じように暗号化されて失われる。普段は電源やケーブルを外して保管するか、一定期間書換えや削除を禁止する世代管理（イミュータブル設定）を併用し、実際に元通り復元できるかを定期的に検証しておく必要がある。</p>
+        </section>
+
+        <section>
+          <h2>感染疑い時の初動対応と身代金要求への対処</h2>
+          <p>もしランサムウェアへの感染が疑われた場合、最初に取るべき行動は、<strong>該当端末のLANケーブルを抜く・Wi-Fiをオフにするなどして直ちにネットワークから遮断すること</strong>である。その際、メモリ上に残る侵入経路や攻撃手口の調査手がかりを失わないよう、自己判断で再起動や初期化を行ってはならない。あわせて組織の管理者や警察、IPA・JPCERT/CCなどの専門機関へ速やかに相談する。</p>
+          <p>また警察やセキュリティ関係機関は、<strong>原則として身代金を支払わないこと</strong>を求めている。金銭を支払っても復号鍵が確実に渡される保証はなく、データの一部しか戻らない事例が多いほか、支払った事実が知られれば「要求に応じる組織」として再攻撃を受けたり、犯罪組織の活動資金を拡大させたりする結果につながるためである。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ランサムウェアとは","description":"ランサムウェアの被害の仕組みと、重要なデータのバックアップなど基本的な対策を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/ransomware/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/n100999231c2f"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ランサムウェアとは","description":"ランサムウェアの被害の仕組みと、重要なデータのバックアップなど基本的な対策を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/ransomware/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"ランサムウェア","item":"https://mei-chan-nel.com/terms/ransomware/"}]}</script>
     </main>
 

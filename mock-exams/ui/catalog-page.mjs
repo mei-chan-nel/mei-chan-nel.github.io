@@ -142,7 +142,7 @@ export function catalogMarkup(
         </div>
         <div id="exam-list">${cards}</div>
       </section>
-      <dialog id="catalog-exam-dialog" aria-labelledby="catalog-exam-dialog-title">
+      <dialog id="catalog-exam-dialog" aria-labelledby="catalog-exam-dialog-title" data-nosnippet>
         <header><h2 id="catalog-exam-dialog-title"></h2><button type="button" class="exam-dialog-close" autofocus>閉じる</button></header>
         <p id="catalog-exam-confirm" hidden>${catalogView.mode === "section" ? "演習" : "受験"}を始めますか？</p>
       </dialog>

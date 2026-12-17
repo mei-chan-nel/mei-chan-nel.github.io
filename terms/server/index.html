@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">サーバ</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,25 +70,65 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「サーバ」とは</h2>
-          <p><strong>サーバ</strong>とは、ネットワークを通じて、ほかのコンピュータに情報や機能などの<strong>サービスを提供するコンピュータやソフトウェア</strong>のことである。</p>
-          <p>たとえば、Webサイトを見るときには、Webブラウザからの要求に応じて<strong>Webサーバ</strong>がWebページのデータを送り返す。このように、サービスを提供する側を<strong>サーバ</strong>、サービスを利用する側を<strong>クライアント</strong>という。</p>
-          <p>サーバには、Webページを提供する<strong>Webサーバ</strong>、メールを扱う<strong>メールサーバ</strong>、ファイルを保存・共有する<strong>ファイルサーバ</strong>などがある。</p>
-          <h3>サーバとセキュリティ</h3>
-          <p>多くの人が利用するサーバが停止したり、攻撃を受けたりすると、サービスを利用できなくなったり、保存されている情報が漏えい・改ざんされたりするおそれがある。そのため、サーバではさまざまなセキュリティ対策が必要である。</p>
-          <p>情報セキュリティでは、特に次の三つの性質が重要である。</p>
-          <ul><li><p><strong>機密性</strong>：許可された人だけが情報を利用できること</p></li><li><p><strong>完全性</strong>：情報が勝手に書き換えられたり壊されたりしていないこと</p></li><li><p><strong>可用性</strong>：必要なときに情報やサービスを利用できること</p></li></ul>
-          <p>たとえば、サーバを<strong>二重化</strong>して同じ役割を持つサーバを複数用意しておけば、一方が故障しても、もう一方へ切り替えてサービスを続けられる可能性が高くなる。これは<strong>可用性を高める対策</strong>である。</p>
-          <p>また、火災、水害、停電などの<strong>物理的な脅威</strong>によって機器が停止することもある。このため、バックアップを取ったり、複数の場所にサーバを配置したりすることもある。</p>
-          <p>さらに、サーバに大量の要求を送り付けて処理能力を圧迫し、サービスを利用しにくくする<strong>DoS攻撃</strong>も、可用性を損なう攻撃の一つである。</p>
-          <p>サーバで使用しているソフトウェアに<strong>脆弱性</strong>が見つかった場合には、そのまま放置せず、影響を確認して修正プログラムを適用する必要がある。更新によるトラブルにも備えて、事前にバックアップを取ったり、動作を確認したりすることも重要である。</p>
-          <p>このようにサーバでは、<strong>攻撃を防ぐことだけでなく、故障や災害が起きてもサービスを続けられるようにすること</strong>も、重要なセキュリティ対策である。</p>
+          <p><strong>サーバ（server）</strong>とは、ネットワークを通じて他のコンピュータからの要求（リクエスト）を受け取り、<strong>情報の提供、データ保存、計算処理などの機能（サービス）を提供するコンピュータまたはソフトウェア</strong>のことである。</p>
+          <p>専用のデータセンターに設置される大型機器を指すだけでなく、手元のパソコン上でWebページ配信ソフトウェアを動かした場合も機能としてはWebサーバとなる。これに対して、Webブラウザやメールアプリのように処理を依頼して結果を受け取る側を<strong>クライアント（client）</strong>と呼び、役割を分けて連携する仕組みを<strong>クライアントサーバシステム</strong>という。</p>
+        </section>
+
+        <section>
+          <h2>役割ごとに分かれた主なサーバの種類</h2>
+          <p>サーバは提供する機能ごとに役割が分かれている。大規模システムでは機能ごとに専用マシンを分け、小規模環境では1台の物理コンピュータや仮想マシンの中で複数のサーバソフトを同時に動かすこともある。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>主なサーバの種類と担当する機能</caption>
+              <thead>
+                <tr><th scope="col">サーバの種類</th><th scope="col">主な役割・処理内容</th><th scope="col">身近な利用場面の例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Webサーバ</th><td>HTTP／HTTPSの要求を受けHTML・画像・スクリプト等を返送</td><td>Webサイトや学習アプリのページを表示するとき</td></tr>
+                <tr><th scope="row">DNSサーバ</th><td>ドメイン名とIPアドレスの対応を変換する（名前解決）</td><td>URLから接続先サーバのIPアドレスを見つけるとき</td></tr>
+                <tr><th scope="row">メールサーバ</th><td>SMTP・POP・IMAP等で電子メールの配送・受信保管を行う</td><td>メールソフトやWebメールで送受信するとき</td></tr>
+                <tr><th scope="row">ファイルサーバ</th><td>共有ファイルや提出課題を一元保管し権限に応じて共有</td><td>学校の教材フォルダや組織内の共有ドライブ</td></tr>
+                <tr><th scope="row">データベースサーバ</th><td>大量の構造化データを検索・集計・更新し整合性を保つ</td><td>会員登録、在庫照会、学習履歴の管理</td></tr>
+                <tr><th scope="row">DHCPサーバ</th><td>LANへ接続した端末へIPアドレス等を自動配布する</td><td>Wi-Fiへスマートフォンやパソコンをつないだとき</td></tr>
+                <tr><th scope="row">プロキシサーバ</th><td>内部端末に代わって外部へ代理接続し検査やキャッシュを行う</td><td>学校内でのURLフィルタリングや回線負荷軽減</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>1つのWebページが表示されるまでのサーバ連携</h2>
+          <p>私たちがブラウザへURLを入力してページを開く裏側でも、複数のサーバが順番に連携している。たとえばWebサーバが正常に稼働していても、最初に問い合わせるDNSサーバへ到達できなければドメイン名からIPアドレスを得られずWeb閲覧も行えない。</p>
+          <p class="term-formula"><strong>1. ブラウザがDNSサーバへ問い合わせ、ドメイン名をIPアドレスへ変換</strong><br />↓<br /><strong>2. 得られたIPアドレスに向けてTCPでWebサーバへ接続・要求を送信</strong><br />↓<br /><strong>3. Webサーバが必要に応じてデータベースサーバからデータを取得</strong><br />↓<br /><strong>4. 整形したHTML・画像等の応答データをクライアントへ返送</strong></p>
+          <p>このように1つの画面表示の背後では、名前解決・通信仲介・画面生成・データ保管という異なる役割の協調が成り立っている。</p>
+        </section>
+
+        <section>
+          <h2>可用性と安全性を高めるサーバ運用の対策</h2>
+          <p>クライアントサーバシステムは、機能を1か所へ集約して管理や更新を行いやすい反面、<strong>中心となるサーバが停止したり不正侵入を受けたりすると多数の利用者が同時に影響を受ける</strong>という課題がある。そのため情報セキュリティ3要素（機密性・完全性・可用性）を保つ対策が重要になる。</p>
+          <ul>
+            <li><p><strong>冗長化（二重化）と負荷分散・CDN活用</strong><br />同じ機能を持つサーバを複数台並べて運用し、1台が故障しても即座に待機系へ切り替えたり、ロードバランサでアクセスを複数台へ振り分けたりして停止を防ぐ。さらに画像や公開ページなど変化の少ないデータを全国各地の中継サーバに一時保管して配信する CDN（コンテンツデリバリネットワーク）を組み合わせると、本体サーバの負荷を大きく軽減できる。</p></li>
+            <li><p><strong>電源保護と遠隔地バックアップ</strong><br />停電時に短時間電力を供給して安全な終了や発電機切替へつなぐ<strong>無停電電源装置（UPS）</strong>の導入や、地震・水害に備えて異なる地域の施設・クラウドへデータを複製保管する対策が基本となる。</p></li>
+            <li><p><strong>DoS／DDoS攻撃と脆弱性・アクセスログ管理</strong><br />大量のリクエストを送り付けて処理能力や回線帯域を埋め尽くす<strong>DoS／DDoS攻撃</strong>に対しては、ファイアウォールやWAFなどで境界防御を行う。使用ソフトウェアの脆弱性情報は継続的に確認して修正プログラムを計画的に適用し、アクセス記録（ログ）を保存して不審な接続兆候を早期に把握できる運用を整える。</p></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>オンプレミスとクラウドの比較</h2>
+          <p>サーバの計算基盤をどこに用意するかによって、導入費や拡張の柔軟性が変わる。</p>
+          <p>学校内や社内に物理機器を設置して管理する<strong>オンプレミス</strong>は、通信遅延を抑えながら機器やデータを手元で直接制御できる一方、初期購入費や故障時の保守・増設の手間がかかる。現在では1台の高性能な物理サーバ上に仮想マシンを複数作成する<strong>サーバ仮想化</strong>により、設置台数を減らしながら役割ごとの環境分離も進められている。これに対してインターネット経由で必要な分だけ計算資源や記憶容量を利用する<strong>クラウドサーバ</strong>は、初期投資を抑えつつ、課題の一斉提出や合格発表などの急激なアクセス増に合わせて処理能力を柔軟に増減（スケーリング）しやすい。</p>
+        </section>
+
+        <section>
+          <h2>クライアントサーバ型とP2P型の構造の違い</h2>
+          <p>ネットワーク上の機器同士の役割分担には、中心サーバを置く構成とは異なる方式も存在する。<strong>クライアントサーバ型</strong>は権限や最新データをサーバへ集中できるためセキュリティ統制やデータ整合性を保ちやすいのに対し、<strong>ピアツーピア（P2P）型</strong>は特定の中心サーバを介さず端末同士が対等に直接通信するため単一障害点を減らせるものの、全体のデータ統一やアクセス管理が難しくなるという特徴がある。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"サーバとは","description":"サーバの役割と、情報セキュリティの可用性を高めるサーバの二重化について高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/server/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/n3b65c2ee03ef"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"サーバとは","description":"サーバの役割と、情報セキュリティの可用性を高めるサーバの二重化について高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/server/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"サーバ","item":"https://mei-chan-nel.com/terms/server/"}]}</script>
     </main>
 

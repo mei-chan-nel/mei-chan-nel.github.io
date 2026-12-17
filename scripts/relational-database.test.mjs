@@ -458,7 +458,10 @@ test("Lab, metadata and sitemap expose the new material", async () => {
     /id="data-database"[\s\S]*href="\.\/relational-database\/"/,
   );
   assert.match(html, /og:image/);
-  assert.match(html, /after-interactive-lab-main/);
+  assert.doesNotMatch(
+    html,
+    /after-interactive-lab-main|manual-ad-slot|pagead2\.googlesyndication\.com/,
+  );
   assert.match(
     sitemap,
     /https:\/\/mei-chan-nel.com\/lab\/relational-database\//,

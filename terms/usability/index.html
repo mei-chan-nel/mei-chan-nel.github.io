@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">ユーザビリティ</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,26 +70,63 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「ユーザビリティ」とは</h2>
-          <p><strong>ユーザビリティ</strong>とは、製品やシステムを利用するときの<strong>使いやすさ</strong>に関する考え方である。単に画面がきれいであることではなく、利用者が目的をきちんと達成でき、無駄な手間をかけず、満足して利用できることが重要である。</p>
-          <p>ユーザビリティを考えるときは、主に次の三つの観点がある。</p>
-          <ul><li><p><strong>有効さ</strong>：利用者が目的を正しく達成できるか</p></li><li><p><strong>効率</strong>：目的を達成するまでに、余分な時間や手間がかからないか</p></li><li><p><strong>満足度</strong>：利用者が不満や戸惑いを感じずに利用できるか</p></li></ul>
-          <p>例えば、Webサイトで目的の情報をすぐに見つけられるように見出しやメニューを整理したり、よく使うボタンを見つけやすい場所に配置したりすると、ユーザビリティが高められる。</p>
-          <p>また、操作方法が分からないときに適切なヘルプを表示する、入力ミスがあった場所と修正方法を具体的に示す、処理中には進捗状況を表示するといった工夫もある。利用者が「今どうなっているのか」「次に何をすればよいのか」を理解しやすくすることで、操作中の迷いや誤りを減らせる。</p>
-          <p>ユーザビリティを高めるには、むやみに機能を増やしてはいけない。多くの機能があっても、必要な機能を見つけにくかったり、操作方法が分かりにくかったりすれば、使いやすいシステムとはいえない。<strong>利用者の目的や行動を考え、実際に使いやすいように設計し、必要に応じて改善していくこと</strong>が大切である。</p>
-          <h3>アクセシビリティ</h3>
-          <p>ユーザビリティと似た言葉に、<strong>アクセシビリティ</strong>がある。</p>
-          <p>アクセシビリティとは、年齢や障害の有無、利用している機器や利用環境などにかかわらず、<strong>できるだけ多くの人が情報やサービスを利用できるようにすること</strong>である。</p>
-          <p>例えば、Webページでは次のような工夫がある。</p>
-          <ul><li><p>画像の内容を文字でも伝えられるようにする</p></li><li><p>動画の音声に字幕を付ける</p></li><li><p>文字と背景の色に十分な違いを付けて読みやすくする</p></li><li><p>色だけに頼らず、文字や記号でも情報を伝える</p></li><li><p>マウスを使わなくてもキーボードで操作できるようにする</p></li></ul>
-          <p>ユーザビリティとアクセシビリティは関係の深い考え方だが、着目する点が少し異なる。</p>
-          <figure class="term-note-figure"><img src="https://assets.st-note.com/img/1786141192-IwMVQKye6Eg9TSNBnLHR7PqJ.png?width=1200" alt="" width="620" height="238" loading="lazy"></figure>
+          <p><strong>ユーザビリティ（usability）</strong>とは、Webサイト、ソフトウェア、情報機器、日用品などを利用するときに<strong>「想定された利用者が、特定の利用状況において、本来の目的を有効に、効率よく、満足して達成できる度合い（使いやすさ・利用品質）」</strong>を表す概念である。</p>
+          <p>単に「見た目が華やかでおしゃれであること」や「機能が数え切れないほど多く付いていること」が優れているという意味ではない。必要な機能が見つけやすく、迷わず操作を終えられ、誤操作が起きにくいことこそが優れたユーザビリティの本質である。</p>
+        </section>
+
+        <section>
+          <h2>ISO 9241-11 が定める3要素と操作の質</h2>
+          <p>国際規格 ISO 9241-11 では、システムの使いやすさを次の3つの観点から捉えている。</p>
+          <ol>
+            <li><p><strong>有効さ（Effectiveness）</strong><br />利用者がやりたかった作業を「正確に・途中で失敗せずに完了できるか」の度合いである。たとえばオンラインの座席予約システムで、希望の日時・人数・座席を間違えずに購入完了できれば有効さが高いといえる。</p></li>
+            <li><p><strong>効率（Efficiency）</strong><br />目的を達成するまでにかかる「時間・クリック数・入力の手間・頭で考える負担」がどれだけ少ないかを表す。不要な確認欄が多すぎたり同じ住所を二度入力させたりすると効率は下がる。</p></li>
+            <li><p><strong>満足度（Satisfaction）</strong><br />利用している間の不快感や不安が少なく、「分かりやすい」「また使いたい」と感じられる主観的な快適さである。</p></li>
+          </ol>
+          <p>さらにWebデザインの実務では、これらと関連付けて「初めて使ったときの習得しやすさ」「慣れた後の操作効率」「久しぶりでも使い方を思い出しやすい記憶しやすさ」「誤操作の発生率の低さと回復のしやすさ」「利用時の満足感」の5側面から品質を点検することも多い。</p>
+        </section>
+
+        <section>
+          <h2>UI設計におけるユーザビリティ向上の具体例</h2>
+          <p>情報デザインやWebアプリ制作では、分厚い紙のマニュアルを読み込まなくても直感的に操作を進められる工夫が重視される。</p>
+          <ul>
+            <li><p><strong>視覚的な手がかりと一貫性・ラベル併用</strong>：押せるボタンに明確な枠や立体感を付け（シグニファイア）、画面が移り変わっても「次へ」「戻る」「保存」の位置・色・語句の表現ルールを統一して操作の学習負担を下げる。またアイコンだけに頼ると人によって意味を取り違えるため、簡潔な文字ラベルを添える工夫が推奨される。</p></li>
+            <li><p><strong>情報構造の整理と画面サイズへの適応</strong>：メニュー項目を論理的なカテゴリへ整理し、パンくずリストや進捗バーで「いま全体のどこにいるか」を示すと大きなサイトでも迷いにくくなる。あわせてパソコン、タブレット、スマートフォンのどの画面幅でも読みやすく操作しやすい配置へ自動調整するレスポンシブ設計も使いやすさを支えている。</p></li>
+            <li><p><strong>適切なフィードバックとオンラインヘルプ</strong>：処理中に「送信中です…」などの進行状況を示したり、保存完了時に明瞭な通知を出したりして不安をなくす。迷いやすい項目の近くには簡潔なオンラインヘルプや入力例を配置する。</p></li>
+            <li><p><strong>入力補助と手順の分割（認知負荷の軽減）</strong>：郵便番号の7桁から都道府県や市区町村を自動補完したり、ハイフンあり・なしのどちらも自動で整形したりすれば手間と入力ミスが減る。1画面に全機能を詰め込むとかえって探しにくくなるため、手順を段階表示に分ける設計が有効になる。</p></li>
+            <li><p><strong>誤操作予防とやり直しの容易さ</strong>：「送信・確定」ボタンと「入力内容をリセット」ボタンの視覚的な大きさや色を分けて押し間違いを防ぎ、エラー時は間違い箇所へ焦点を移して「半角数字8文字以上で入力してください」と具体的に示す。またスマートフォン向け画面では指で誤タップしない十分なボタン間隔を取り、「元に戻す（Undo）」や削除前確認を用意する工夫はフールプルーフの原則とも重なる。</p></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>アクセシビリティ・ユニバーサルデザインとの関係</h2>
+          <p>使いやすい情報デザインを考えるうえでは、ユーザビリティと関連設計概念の役割の違いを押さえておく必要がある。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>使いやすさに関わる3つの設計概念の比較</caption>
+              <thead>
+                <tr><th scope="col">概念</th><th scope="col">中心となる視点</th><th scope="col">主な配慮と対象</th><th scope="col">具体例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">ユーザビリティ</th><td>特定文脈での使いやすさと効率</td><td>想定利用者が目的を無駄なく正確に達成できる設計</td><td>見つけやすい検索導線、分かりやすい入力エラー表示、一貫した配置</td></tr>
+                <tr><th scope="row">アクセシビリティ</th><td>利用のしやすさと到達可能性</td><td>高齢者や障害のある人など多様な環境・身体条件への配慮</td><td>画像の代替テキスト、音声字幕、十分なコントラスト比、キーボード操作対応</td></tr>
+                <tr><th scope="row">ユニバーサルデザイン</th><td>最初からすべての人に向ける設計思想</td><td>年齢・体格・言語・能力を問わず使える標準デザイン</td><td>ピクトグラムの併用、利き手を選ばない形状、段階的な情報提示</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>どれほど操作手順が合理的でも、色だけで状態を区別した画面では色覚特性のある利用者に意図が伝わらない。アクセシビリティによって誰もが到達できる基盤を整えたうえで、目的に対する操作体験を磨くことで総合的な使いやすさが実現する。</p>
+        </section>
+
+        <section>
+          <h2>利用者による検証と反復的な改善プロセス</h2>
+          <p>制作者が頭の中で「分かりやすいはずだ」と想定した設計には思い込みが残りやすい。そのため実際の利用者に課題を試してもらい操作や視線・迷った場面を観察する<strong>ユーザビリティテスト</strong>や、専門家が設計原則に沿って見直す<strong>ヒューリスティック評価</strong>を行い、発見された課題をもとに改善を重ねる進め方が定着している。テストでは操作を完了できた割合（完了率）や所要時間、誤操作の箇所を記録し、次の改訂へ反映させる循環が品質の維持につながる。</p>
+          <p class="term-formula"><strong>UI設計</strong> → <strong>利用者テスト・観察</strong> → <strong>迷いやエラー箇所の特定</strong> → <strong>UI改善</strong></p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ユーザビリティとは","description":"ユーザビリティの意味と、オンラインヘルプなどを使ってソフトウェアを理解・操作しやすくする方法を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/usability/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/nb823b9ffea0f"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ユーザビリティとは","description":"ユーザビリティの意味と、オンラインヘルプなどを使ってソフトウェアを理解・操作しやすくする方法を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/usability/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"ユーザビリティ","item":"https://mei-chan-nel.com/terms/usability/"}]}</script>
     </main>
 

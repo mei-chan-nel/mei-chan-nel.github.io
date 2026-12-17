@@ -13,7 +13,6 @@ const site = "https://mei-chan-nel.com";
 const base = site + "/LectureNote/";
 const checkOnly = process.argv.includes("--check");
 const analytics = '<script src="../assets/site-analytics.js?v=2026101201" defer></script>';
-const ads = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>\n  <script src="../assets/manual-ads.js?v=2026120101" defer></script>';
 const escape = (text) => text.replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
 const href = (id) => `./${id}.html`;
 const number = (index) => String(index + 1).padStart(2, "0");
@@ -79,7 +78,7 @@ function render(fieldId, field, pageId, options) {
     field: fieldId, label: escape(field.label), canonical, title: escape(title),
     description: escape(section ? `「${section.title}」を学ぶ高校情報Ⅰの講義ノート。${field.description}` : field.description),
     type: section ? "article" : "website",
-    head: section ? `  ${analytics}\n  ${ads}` : "",
+    head: section ? `  ${analytics}` : "",
     nav, content, scripts, breadcrumb: inlineJson(breadcrumb),
   };
   const rendered = template.replace(/\{\{(\w+)\}\}/g, (_, token) => tokens[token]);
@@ -133,7 +132,6 @@ ${edge("previous", orderedSections[(position - 1 + orderedSections.length) % ord
                 </div>
               </header>
 ${body}
-              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
             </section>
 ${supplement ? supplement + "\n" : ""}          </div>
 ${edge("next", orderedSections[(position + 1) % orderedSections.length], fieldId)}

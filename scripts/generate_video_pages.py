@@ -21,9 +21,6 @@ OG_IMAGE_URL = f"{SITE_ORIGIN}assets/og/study-atlas-home-og.png"
 OG_IMAGE_ALT = "情報Ⅰ Study Atlasの学習マップと「知識を、ひろげ、つなげる」のメッセージ"
 OG_IMAGE_WIDTH = 1734
 OG_IMAGE_HEIGHT = 907
-ADSENSE_CLIENT = "ca-pub-6257644709224446"
-ADSENSE_SCRIPT = f'''    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>'''
-MANUAL_ADS_SCRIPT = '''    <script src="../assets/manual-ads.js?v=2026120101" defer></script>'''
 EXPECTED_COURSE = [231, 233, 235, 236, 241, 242, 248, 252, 255, 260, 263, 265, 270, 272, 276, 278, 281, 282, 285, 292, 301, 310, 315, 318, 324, 325, 330]
 # Keep the approved order and question allocation independent of the editable curriculum.
 EXPECTED_GENRE_NUMBERS = {
@@ -107,9 +104,8 @@ def breadcrumb_data(items: list[tuple[str, str]]) -> dict[str, object]:
     }
 
 
-def head(title: str, description: str, canonical_path: str, *, ads: bool = False, video_script: bool = False) -> str:
+def head(title: str, description: str, canonical_path: str, *, video_script: bool = False) -> str:
     canonical = f"{SITE_ORIGIN}{canonical_path}"
-    ad_scripts = f"\n{ADSENSE_SCRIPT}\n{MANUAL_ADS_SCRIPT}" if ads else ""
     video_embed_script = (
         '\n    <script src="../assets/video-embeds.js?v=2026121102" defer></script>'
         '\n    <script type="module" src="../assets/video-reader.js?v=2026121601"></script>'
@@ -142,7 +138,7 @@ def head(title: str, description: str, canonical_path: str, *, ads: bool = False
     <meta name="twitter:image:alt" content="{OG_IMAGE_ALT}" />
     <link rel="canonical" href="{e(canonical)}" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../assets/site.css?v=2026121601" />{ad_scripts}{video_embed_script}
+    <link rel="stylesheet" href="../assets/site.css?v=2026121601" />{video_embed_script}
   </head>"""
 
 
@@ -311,12 +307,6 @@ def question_card(question: dict[str, object], section_id: str, meta: str) -> st
         </article>'''
 
 
-VIDEO_END_AD = (
-    '<div class="manual-ad-slot manual-ad-slot--article" '
-    'data-manual-ad="article" data-ad-placement="video-end" hidden></div>'
-)
-
-
 def render_video_cards(questions: list[dict[str, object]], section_id: str, meta_builder, headings=None) -> str:
     parts: list[str] = []
     for index, question in enumerate(questions, start=1):
@@ -424,14 +414,13 @@ def genre_page(genre: dict[str, object]) -> str:
         (str(genre["field_label"]), f"{SITE_ORIGIN}archive/#{genre['field_id']}"),
         (str(genre["label"]), f"{SITE_ORIGIN}{path}"),
     ]))
-    return f'''{head(title, description, path, ads=True, video_script=True)}
+    return f'''{head(title, description, path, video_script=True)}
 {header("archive")}
     <main id="main-content" class="subpage archive-page">
       {breadcrumb([("学習トップ", "../"), ("解説動画", "./"), (str(genre["field_label"]), f"./#{genre['field_id']}"), (str(genre["label"]), None)])}
       <div data-video-article="{e(genre['id'])}">
         {video_heading(genre['label'], genre['field_id'], genre['field_label'])}
         <section class="video-question-list" aria-label="{e(genre['label'])}の問題">{cards}</section>
-        {VIDEO_END_AD}
       </div>
     </main>
     {schema}
@@ -460,14 +449,13 @@ def course_page(course: dict[str, object]) -> str:
         ("学習トップ", SITE_ORIGIN), ("解説動画", f"{SITE_ORIGIN}archive/"),
         ("プログラミング", f"{SITE_ORIGIN}archive/#programming"), (str(course["label"]), f"{SITE_ORIGIN}{path}"),
     ]))
-    return f'''{head(title, description, path, ads=True, video_script=True)}
+    return f'''{head(title, description, path, video_script=True)}
 {header("archive")}
     <main id="main-content" class="subpage archive-page">
       {breadcrumb([("学習トップ", "../"), ("解説動画", "./"), ("プログラミング", "./#programming"), (str(course["label"]), None)])}
       <div data-video-article="{e(course['id'])}">
         {video_heading(course['label'], "programming", "プログラミング", course=True)}
         <section class="video-question-list" aria-label="{e(course['label'])}の問題">{cards}</section>
-        {VIDEO_END_AD}
       </div>
     </main>
     {schema}

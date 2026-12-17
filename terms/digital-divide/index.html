@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">デジタルデバイド</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,18 +70,79 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「デジタルデバイド」とは</h2>
-          <p><strong>デジタルデバイド（digital divide）</strong>とは、<strong>情報通信技術（ICT）を利用できる人と、十分に利用できない人との間に生じる格差</strong>のことである。</p>
-          <p>たとえば、行政手続や授業、求人への応募などがインターネット上で行われるようになると、パソコンやスマートフォンを持っていない人、十分な通信環境がない人、機器の操作に慣れていない人は、必要な情報やサービスを利用しにくくなる。その結果、単に「インターネットを使えるかどうか」だけでなく、<strong>学習、仕事、行政サービスなどの機会にも差が生じる</strong>ことがある。</p>
-          <p>デジタルデバイドが生じる原因には、次のようなものがある。</p>
-          <ul><li><p><strong>機器の差</strong>：パソコンやスマートフォンを持っているか</p></li><li><p><strong>通信環境の差</strong>：高速なインターネット回線を利用できるか</p></li><li><p><strong>知識・技能の差</strong>：情報機器やサービスを使いこなせるか</p></li><li><p><strong>年齢・所得・地域などによる差</strong>：利用できる環境や学習機会に違いがあるか</p></li></ul>
-          <p>そのため、デジタルデバイドを小さくするには、通信環境を整備するだけでなく、<strong>端末を利用しやすくする、操作方法を学ぶ機会を設ける、必要に応じて対面など別の利用方法も用意する</strong>といった取組が重要である。</p>
+          <p><strong>デジタルデバイド（digital divide）</strong>とは、パソコンやスマートフォン、インターネットなどの<strong>情報通信技術（ICT）を利用できる人と、十分に利用できない人との間に生じる格差</strong>のことである。日本語では「情報格差」ともいう。</p>
+          <p>現代の社会では、行政への申請手続、学校の授業や連絡、求人への応募、医療予約、キャッシュレス決済、防災情報の入手までがオンラインを前提に進められている。そのため、ICT環境や操作技能を十分に持たない人は、単に機器を使えないというだけでなく、<strong>学習・就労・生活支援・社会参加といった機会そのものから取り残されるおそれ</strong>がある。</p>
+        </section>
+
+        <section>
+          <h2>アクセス面の格差と活用能力面の格差</h2>
+          <p>デジタルデバイドは、情報機器の普及に伴って次の2つの段階に分けて捉えられる。</p>
+          <ul>
+            <li><p><strong>第1段階（アクセス面の格差）</strong><br />そもそもパソコンやスマートフォンを所有しているか、高速で安定したインターネット回線へ接続できるかという「利用環境の有無」による差である。世帯の経済事情や居住地域の通信インフラ整備状況が直接影響する。</p></li>
+            <li><p><strong>第2段階（活用能力面の格差）</strong><br />機器や回線を持っていても、目的に合わせて情報を検索し、信憑性を見極め、安全に設定・運用できるかという「使いこなし方の差」である。メディアリテラシや操作経験の差によって、誤情報を見抜けなかったり、オンライン専用の学習支援や生活サービスを活用できなかったりする状態が生じる。</p></li>
+          </ul>
+          <p class="term-formula"><strong>機器・回線を持っているか</strong>（アクセス格差）<br />↓<br /><strong>安全かつ主体的に使いこなせるか</strong>（活用格差）</p>
+        </section>
+
+        <section>
+          <h2>デジタルデバイドが生じる主な要因</h2>
+          <p>情報格差は個人の意欲や努力だけの問題ではなく、経済・地域・世代・身体条件など複数の背景が重なって生じる構造的な課題である。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>デジタルデバイドの主な要因と生活への影響</caption>
+              <thead>
+                <tr><th scope="col">要因の区分</th><th scope="col">具体的な背景</th><th scope="col">生活・学習への影響例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">経済的要因</th><td>端末や通信回線の購入費・月額通信料を負担しにくい</td><td>オンライン授業やデジタル教材に参加できず学習機会に差が生じる</td></tr>
+                <tr><th scope="row">地理的・インフラ要因</th><td>山間部・離島・過疎地域などで光回線や高速モバイル通信網が未整備</td><td>動画授業、遠隔医療、災害時の即時避難情報を安定して受信できない</td></tr>
+                <tr><th scope="row">年齢・世代間要因</th><td>高齢者がスマートフォンやWeb手続の操作・用語に慣れていない</td><td>Web予約限定の公的手続や割引・予約サービスを利用しにくい</td></tr>
+                <tr><th scope="row">身体的・言語的要因</th><td>視覚・聴覚・肢体の障害や日本語表記に機器・画面が対応していない</td><td>音声読み上げや字幕、やさしい日本語がなく重要な情報に届かない</td></tr>
+                <tr><th scope="row">教育機会の要因</th><td>操作手順、セキュリティ判断、検索手法を身近に学ぶ場が乏しい</td><td>詐欺被害への不安などからオンライン利用そのものを避けてしまう</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>また、先進国と発展途上国のあいだに見られる通信インフラや教育環境の差は<strong>国際間のデジタルデバイド</strong>、同じ国内における都市部と地方の差は<strong>地域間のデジタルデバイド</strong>として位置づけられる。</p>
+        </section>
+
+        <section>
+          <h2>社会のデジタル化で不利益が表面化する場面</h2>
+          <p>ICTを活用した便利な仕組みが急速に広まるほど、利用できない人へのしわ寄せが表面化しやすくなる。</p>
+          <ul>
+            <li><p><strong>行政・防災分野</strong>：災害時の避難情報や給付金申請をWebサイトやSNSだけで案内すると、端末を持たない高齢者や通信圏外の住民へ必要な情報が届かず、生命や生活に直結する問題となる。</p></li>
+            <li><p><strong>教育分野</strong>：休校や遠隔学習において、家庭に高速回線や十分な台数の端末がない生徒が授業へ参加し続けられなくなる。</p></li>
+            <li><p><strong>医療・商業分野</strong>：病院の予約や飲食店の注文、交通機関の乗車券購入を専用アプリのみに限定すると、操作に不慣れな人や障害のある人がサービスを利用できなくなる。</p></li>
+          </ul>
+          <p>システムの効率化を進めるときは、従来の利用者を排除する設計になっていないかを常に点検する必要がある。</p>
+        </section>
+
+        <section>
+          <h2>情報格差を小さくするための取組</h2>
+          <p>デジタルデバイドの解消には、機器の配布だけでなく、通信基盤・教育支援・代替手段を組み合わせた継続的な対策が求められる。</p>
+          <ol>
+            <li><p><strong>通信インフラと端末環境の整備</strong><br />光回線・5G網・公衆無線LANの整備を進めるとともに、学校における1人1台端末の配備や貸与制度によって物理的なアクセス条件を整える。</p></li>
+            <li><p><strong>学習機会と相談体制の確保</strong><br />高等学校の「情報Ⅰ」を通じた情報活用能力の育成に加え、自治体や地域での操作教室、家族や支援員による相談窓口を設けて操作や安全面への不安を和らげる。</p></li>
+            <li><p><strong>アクセシビリティと複数手段（マルチチャネル）の維持</strong><br />文字拡大、音声読み上げ、分かりやすい画面設計を取り入れると同時に、窓口・電話・紙の申込書といった従来の手段も残し、利用者が状況に応じて選べるようにする。</p></li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>関連概念との関係と支援の評価</h2>
+          <p>設計や情報保障に関わる用語は、対象とする範囲の違いで整理すると理解しやすい。</p>
+          <ul>
+            <li><p><strong>ユーザビリティ</strong>：特定の利用者がシステムや道具を迷わず効率よく快適に使えるかという「使いやすさ」の品質を表す。</p></li>
+            <li><p><strong>アクセシビリティ</strong>：年齢、障害の有無、利用環境にかかわらず多様な人が情報や機能へ到達できるかという「利用のしやすさ」への配慮を表す。</p></li>
+            <li><p><strong>ユニバーサルデザイン</strong>：特別な調整を行わなくても最初からできるだけ多くの人が利用できるようにする設計思想である。</p></li>
+            <li><p><strong>デジタルデバイド</strong>：機器・回線・技能・環境などの差によって生じる<strong>人と人や地域間の情報格差および社会参加の機会の不平等そのもの</strong>を指す課題である。</p></li>
+          </ul>
+          <p>学校や自治体で情報機器を配備しても、通信容量の不足、故障時や卒業後の維持費負担、難解な画面用語、偽サイトや詐欺への不安が残っていれば格差は十分に縮まらない。端末の普及台数だけでなく、利用環境の継続性や人的サポートの有無まで含めて改善の度合いを評価することが重要である。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"デジタルデバイドとは","description":"デジタルデバイドの意味と、情報機器・情報サービスを利用する機会の格差を小さくする方法を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/digital-divide/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/nafed2ba9b86e"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"デジタルデバイドとは","description":"デジタルデバイドの意味と、情報機器・情報サービスを利用する機会の格差を小さくする方法を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/digital-divide/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"デジタルデバイド","item":"https://mei-chan-nel.com/terms/digital-divide/"}]}</script>
     </main>
 

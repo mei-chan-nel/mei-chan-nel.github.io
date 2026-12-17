@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">TCP</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,37 +70,84 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「TCP」とは</h2>
-          <p><strong>TCP（Transmission Control Protocol）</strong>は、ネットワーク上で<strong>データをできるだけ確実に相手へ届けるためのプロトコル</strong>である。<br><strong>プロトコル</strong>とは、コンピュータ同士が通信するときの<strong>「決まりごと」</strong>のことである。</p>
-          <p>インターネットで使われているプロトコルの詰め合わせをTCP/IPという。<br>TCP/IPの通信では、役割ごとに4つの階層に分けて考える。</p>
-          <ul><li><p><strong>アプリケーション層</strong>：Webやメールなど、それぞれのサービスで使う通信を決める層</p></li><li><p><strong>トランスポート層</strong>：データをどのように相手へ受け渡すかを決める層</p></li><li><p><strong>インターネット層</strong>：データをどのコンピュータまで届けるかを決める層</p></li><li><p><strong>ネットワークインターフェース層</strong>：実際のネットワークを使ってデータを送受信する層</p></li></ul>
-          <p>TCPは、このうち<strong>トランスポート層</strong>で使われるプロトコルである。</p>
-          <h3>TCPは何をしているのか</h3>
-          <p>インターネットでは、送ったデータ（パケット）が必ずそのまま相手に届くとは限らない。途中でデータの一部が失われたり、送った順番とは違う順番で届いたりすることがある。</p>
-          <p>TCPは、そのような場合に備えて、次のような処理を行う。</p>
-          <ul><li><p>データが相手に届いたかを確認する</p></li><li><p>届かなかったデータがあれば、もう一度送る</p></li><li><p>データが違う順番で届いた場合は、正しい順番に並べ直す</p></li><li><p>相手が受け取れる量に合わせて、送るデータの量を調整する</p></li></ul>
-          <p>このような仕組みによって、TCPは<strong>信頼性の高い通信</strong>を実現している。</p>
-          <h3>HTTP・TCP・IPの役割の違い</h3>
-          <p>Webページを見るときには、HTTP、TCP、IPなど複数のプロトコルが協力して通信を行う。</p>
-          <p><strong>HTTP</strong>は、アプリケーション層のプロトコルである。WebブラウザとWebサーバの間で、どのように要求や応答をやり取りするかを決める。例えば、ブラウザが「このWebページを送ってください」と要求し、Webサーバがページのデータを返す、といったやり取りに使われる。</p>
-          <p><strong>IP</strong>は、インターネット層のプロトコルである。宛先のIPアドレスをもとにして、複数のネットワークを越えてパケットを目的のコンピュータまで届ける役割を持っている。</p>
-          <p>大まかには、</p>
-          <p><strong>HTTP → TCP → IP</strong></p>
-          <p>という関係で通信していると考えることができる。</p>
-          <p>それぞれの役割を簡単にまとめると、</p>
-          <ul><li><p><strong>HTTP</strong>：「どのような内容をやり取りするか」</p></li><li><p><strong>TCP</strong>：「データを正しい順序で確実に受け渡す」</p></li><li><p><strong>IP</strong>：「どの宛先へデータを届けるか」</p></li></ul>
-          <p>という違いがある。</p>
-          <h3>TCPとUDPの違い</h3>
-          <p>TCPと同じトランスポート層には、<strong>UDP（User Datagram Protocol）</strong>というプロトコルもある。</p>
-          <p>TCPは、データが届いたかを確認したり、届かなかったデータを再送したりする。一方、UDPは、このような処理を基本的には行わない。</p>
-          <p>TCPは、データをできるだけ正確に届けたい通信に向いている。一方、音声や動画のリアルタイム配信などでは、少しデータが欠けることよりも、通信が遅れることのほうが困る場合がある。そのような通信では、正確性は劣るけれどスピードの速いUDPが使われることがある。</p>
-          <p>TCPは<strong>「届いたことを確認し、届かなければ再送し、順序も整えるプロトコル」</strong>である。<br>そして、HTTPはWebのやり取り、IPは宛先まで届ける役割だと区別すると、TCP/IPの階層の違いも理解しやすくなる。</p>
+          <p><strong>TCP（Transmission Control Protocol）</strong>とは、インターネット標準の通信規約群（TCP/IP）において<strong>「送ったデータを欠損や順序違いなく確実に相手アプリケーションへ届ける」ためのトランスポート層のプロトコル</strong>である。なおプロトコルとは、機器やソフトウェア同士が支障なく通信するために定めた約束事（手順・形式の規約）を指している。</p>
+          <p>Web閲覧（HTTP）、転送制御（TCP）、経路選択（IP）、LAN伝送（イーサネット）など階層化された通信規約のまとまり全体を「TCP/IP」と呼び、その中のトランスポート層で信頼性を担う個別のプロトコルがTCPである。</p>
+        </section>
+
+        <section>
+          <h2>TCP/IP 4階層モデルとIPとの役割分担</h2>
+          <p>インターネット通信の役割は、通常次の4つの階層に分けて整理される。下位のインターネット層を担うIP（Internet Protocol）は、宛先のIPアドレスを見てネットワーク間をバケツリレーする役割を受け持つが、途中でパケットが失われても再送しない（ベストエフォート型）。その上に位置するTCPが欠損の補完や順序の並べ替えを引き受け、確実な通信を実現している。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>TCP/IP 4階層モデルとTCPの位置づけ</caption>
+              <thead>
+                <tr><th scope="col">階層</th><th scope="col">主な役割</th><th scope="col">代表的なプロトコル・識別情報</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">アプリケーション層</th><td>利用者が使うサービス（Web閲覧・メール等）のやり取り</td><td>HTTP、HTTPS、SMTP、POP、DNS</td></tr>
+                <tr><th scope="row">トランスポート層</th><td>通信相手アプリの識別とデータの確実な受け渡し</td><td><strong>TCP</strong>、UDP（識別子：ポート番号）</td></tr>
+                <tr><th scope="row">インターネット層</th><td>複数ネットワークを越えて宛先機器までパケットを運ぶ</td><td>IP（IPv4／IPv6、識別子：IPアドレス）</td></tr>
+                <tr><th scope="row">ネットワークインターフェース層</th><td>同一LANなど隣接機器間の物理信号・フレーム伝送</td><td>イーサネット、Wi-Fi（識別子：MACアドレス）</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>信頼性の高い通信を支える制御の仕組み</h2>
+          <p>インターネット上のデータはパケット（分割された塊）となって別々の経路を通るため、途中で紛失したり到着順が前後したりすることがある。TCPは次の仕組みを組み合わせて元のデータを正確に復元する。</p>
+          <ul>
+            <li><p><strong>コネクション確立（3ウェイハンドシェイク）と終了</strong><br />データ送信を始める前に「接続要求（SYN）→ 承諾と応答（SYN/ACK）→ 最終確認（ACK）」の3回のやり取りを行い、双方の準備状態を確認してから通信を始める（なお大量のSYN要求だけを送り続けてサーバの待機資源を枯渇させる手口はSYNフラッド攻撃と呼ばれる）。通信を終える際も双方から終了確認（FINとACK）を交わして安全に回線を閉じる。</p></li>
+            <li><p><strong>シーケンス番号・確認応答（ACK）と再送制御</strong><br />分割した各セグメントに通し番号（<strong>シーケンス番号</strong>）を付け、受信側が受け取った番号を <strong>ACK</strong> として返信する。一定時間 ACK が返ってこない場合は紛失とみなして自動再送する。</p></li>
+            <li><p><strong>順序制御・フロー制御・輻輳制御</strong><br />別の順序で届いたデータもシーケンス番号をもとに正しい並びへ組み立て直し、受信側の処理余力に合わせて送信量を調整（フロー制御）する。さらにネットワーク途中の混雑（輻輳）を検知すると送信ペースを抑え、回線全体がパンクするのを防ぐ（輻輳制御）。</p></li>
+          </ul>
+          <p class="term-formula">データ分割（①②③） → 経路上で②が紛失 → 受信側が①③受信後に②の欠落を通知 → ②を再送し①②③へ復元</p>
+        </section>
+
+        <section>
+          <h2>TCPとUDPの特徴比較と使い分け</h2>
+          <p>同じトランスポート層のプロトコルには、確実性より速度と軽量さを優先する<strong>UDP（User Datagram Protocol）</strong>もあり、用途によって使い分けられている。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>TCPとUDPの比較</caption>
+              <thead>
+                <tr><th scope="col">比較項目</th><th scope="col">TCP</th><th scope="col">UDP（User Datagram Protocol）</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">接続確立・確認応答・再送</th><td>あり（データの完全性と順序を保証）</td><td>なし（送信後の到達確認や再送を行わない）</td></tr>
+                <tr><th scope="row">遅延と処理負荷</th><td>確認待ちや再送制御により通信負荷がある</td><td>制御が簡素で遅延が少なく高速</td></tr>
+                <tr><th scope="row">適した用途</th><td>Webページ表示、ファイル転送、メール送受信</td><td>音声通話、ライブ動画配信、オンライン対戦、DNS名前解決</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Webページのデータは1文字欠けても正しく表示できないためTCPが使われ、通話や生配信のように再送を待って遅れるより多少の欠落があっても途切れず流し続けたい通信ではUDPが選ばれる。</p>
+        </section>
+
+        <section>
+          <h2>ポート番号によるアプリケーションの識別</h2>
+          <p>1台のコンピュータ上でWebブラウザ、メールアプリ、オンライン会議など複数の通信ソフトが同時に動くため、機器宛てのIPアドレスだけではどのソフトウェアへデータを渡すべきか区別できない。そこでTCPやUDPのヘッダには、サービスの窓口を識別する<strong>ポート番号（0〜65535）</strong>が記載される。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>代表的なウェルノウンポート番号</caption>
+              <thead>
+                <tr><th scope="col">ポート番号</th><th scope="col">プロトコル名</th><th scope="col">主な用途</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">80番 ／ 443番</th><td>HTTP ／ HTTPS（TCP）</td><td>Webページの閲覧（平文通信 ／ TLS暗号化通信）</td></tr>
+                <tr><th scope="row">25番 ／ 587番</th><td>SMTP（TCP）</td><td>電子メールの送信およびサーバ間転送</td></tr>
+                <tr><th scope="row">22番</th><td>SSH（TCP）</td><td>暗号化された安全なリモート接続・ファイル転送</td></tr>
+                <tr><th scope="row">53番</th><td>DNS（主にUDP・一部TCP）</td><td>ドメイン名とIPアドレスを対応付ける名前解決</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>サーバ側は外部から常に待ち受けるため決まったウェルノウンポート番号（0〜1023番）を使うのに対し、接続を開始するクライアント端末側は空いている動的ポート番号（エフェメラルポート）を一時的に割り当てて通信を行う。このように「IPアドレスとポート番号の組」で通信相手とアプリを特定する考え方（ソケット）により、同じWebブラウザで複数のタブを同時に開いても応答が混線しないようになっている。ネットワーク境界のファイアウォールも、このTCP／UDPの種別とポート番号の組み合わせを参照して通信の許可や遮断を制御している。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TCPとは","description":"TCPの役割と、TCP/IPの階層モデル、HTTP・IPとの関係、UDPとの違いを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/tcp/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/n35ee6ffc9a46"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TCPとは","description":"TCPの役割と、TCP/IPの階層モデル、HTTP・IPとの関係、UDPとの違いを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/tcp/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"TCP","item":"https://mei-chan-nel.com/terms/tcp/"}]}</script>
     </main>
 

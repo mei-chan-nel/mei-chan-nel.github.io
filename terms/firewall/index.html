@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">ファイアウォール</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,42 +70,73 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「ファイアウォール」とは</h2>
-          <p><strong>ファイアウォール（Firewall）</strong>とは、コンピュータやネットワークに届く通信を確認し、<strong>通してよい通信だけを通す仕組み</strong>である。</p>
-          <p>火事が広がるのを防ぐ「防火壁（firewall）」という意味である。コンピュータの世界では、インターネットから送られてくる不審な通信を防ぐ「壁」のような役割をする。</p>
-          <h3>ファイアウォールは何をしているのか</h3>
-          <p>インターネットに接続すると、コンピュータはさまざまな機器と通信する。<br>例えば、Webサイトを見るときには、コンピュータからWebサーバへ情報を求める通信を送り、Webサーバからページのデータを受け取る。<br>しかし、インターネットから届く通信が、すべて安全とは限らない。中には、コンピュータへ不正に接続しようとする通信もある。<br>そこでファイアウォールは、あらかじめ決められたルールに従って通信を確認する。</p>
-          <figure class="term-note-figure"><blockquote><p>・必要な通信は通す<br>・不要な通信や不審な通信は止める</p></blockquote></figure>
-          <p>つまり、ファイアウォールの主な役割は、<strong>ネットワーク通信を許可または遮断すること</strong>である。</p>
-          <h3>建物の入口に例えると</h3>
-          <p>ファイアウォールは、建物の入口にいる警備員のようなものである。<br>警備員は、建物に入ろうとする人を確認する。</p>
-          <figure class="term-note-figure"><blockquote><p>・入ってよい人は通す<br>・入ってはいけない人は止める</p></blockquote></figure>
-          <p>ファイアウォールも同じように、コンピュータへ届く通信を確認する。<br>ただし、ファイアウォールが確認するのは人ではなく、通信の送信元や宛先、通信の種類などである。<br>たとえば、次の通信などを遮断する。</p>
-          <figure class="term-note-figure"><blockquote><p>・外部から送られてくる不要な通信<br>・許可していない相手からの通信<br>・外部に公開していないサービスへのアクセス<br>・決められたルールに反する通信</p></blockquote></figure>
-          <h3>ファイアウォールの設置場所</h3>
-          <p>ファイアウォールは、主に次のような場所にある。</p>
-          <h3>ルータのファイアウォール</h3>
-          <p>家庭や学校では、LANとインターネットの間にルータが置かれている。<br>多くのルータにはファイアウォールの機能があり、インターネットからLANへ送られてくる不要な通信を制限している。</p>
-          <figure class="term-note-figure"><blockquote><p>・<strong>ルータ</strong>：通信をどこへ送るか決める<br>・<strong>ファイアウォール</strong>：通信を通してよいか決める</p></blockquote></figure>
-          <p>実際には、1台の機器が両方の役割を担当していることがある。</p>
-          <h3>パソコンのファイアウォール</h3>
-          <p>WindowsなどのOSにも、ファイアウォールの機能がある。<br>これを<strong>パーソナルファイアウォール</strong>という。<br>パーソナルファイアウォールは、外部からそのパソコンへ送られてくる不要な通信を制限する。<br>パソコンをインターネットへ直接接続するときや、公共のWi-Fiを利用するときにも重要な機能である。</p>
-          <h3>ファイアウォールだけでは安全といえない</h3>
-          <p>ファイアウォールを使っていても、すべての危険を防げるわけではない。<br>例えば、ファイアウォールには次のようなことはできない。</p>
-          <figure class="term-note-figure"><blockquote><p>・すべてのマルウェアを必ず発見して削除する<br>・ソフトウェアの欠陥そのものを修正する<br>・利用者が入力したパスワードの誤りを直す<br>・ファイルを必ず暗号化して保存する<br>・利用者が偽のWebサイトにだまされるのを完全に防ぐ</p></blockquote></figure>
-          <p>ファイアウォールは、主に<strong>ネットワーク通信を制御する仕組み</strong>である。<br>そのため、コンピュータを安全に利用するには、次のような対策も必要である。</p>
-          <figure class="term-note-figure"><blockquote><p>・OSやアプリを更新する<br>・マルウェア対策ソフトを利用する<br>・推測されにくいパスワードを使う<br>・不審なリンクや添付ファイルを開かない<br>・大切なデータをバックアップする</p></blockquote></figure>
-          <h3>プロキシサーバとの違い</h3>
-          <p>ファイアウォールと間違えやすいものに、<strong>プロキシサーバ</strong>がある。<br>プロキシサーバは、利用者に代わってWebサイトなどへアクセスし、通信を中継する仕組みである。<br>一方、ファイアウォールは、決められたルールに従って、通信を通すか止めるかを判断する。</p>
-          <figure class="term-note-figure"><blockquote><p>・<strong>プロキシサーバ</strong>：通信を代わりに中継する<br>・<strong>ファイアウォール</strong>：通信を許可または遮断する</p></blockquote></figure>
-          <p>どちらにも通信を管理する機能があるが、基本的な役割は異なる。</p>
-          <h2><br></h2>
+          <p><strong>ファイアウォール（Firewall）</strong>とは、外部ネットワークと内部LANやコンピュータとの境界に立ち、通信データの制御情報（IPアドレス、ポート番号、プロトコルなど）をあらかじめ定めたルールと照合して<strong>許可された通信だけを通し、不要・不正な通信を遮断するセキュリティ機構（防火壁）</strong>である。</p>
+          <p>設置場所によって大きく2種類がある。インターネットと学校・社内・家庭内ネットワークの境界（ルータや専用装置）に配置するものを<strong>ネットワークファイアウォール</strong>、各パソコンや端末のOS標準機能として動作するものを<strong>パーソナルファイアウォール</strong>と呼び、公衆無線LANへ接続したときなどは端末側の設定が直接の防御壁になる。</p>
+        </section>
+
+        <section>
+          <h2>通信の許可・遮断を判定する方式とルール</h2>
+          <p>ファイアウォールは通過する通信を主に次の方式で監視・制御している。</p>
+          <ul>
+            <li><p><strong>パケットフィルタリング型</strong><br />通過するパケットのヘッダ情報（送信元・宛先のIPアドレス、TCP／UDPの種別、ポート番号、通信方向）をルール一覧の上から順番に照合し、最初に合致した規則（ファーストマッチ）で許可または遮断を決める方式である。</p></li>
+            <li><p><strong>ステートフルインスペクション型</strong><br />「内部の端末から送り出した要求に対する正当な応答パケットか」という通信セッションの状態まで記録・確認し、無関係な外部からの一方的な送り付けを遮断する方式である。</p></li>
+          </ul>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>校内ネットワーク境界におけるフィルタリングルールの例</caption>
+              <thead>
+                <tr><th scope="col">順番</th><th scope="col">方向（送信元 → 宛先）</th><th scope="col">プロトコル・宛先ポート</th><th scope="col">処理（動作）と意図</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>外部 → 公開Webサーバ</td><td>TCP 443番（HTTPS）</td><td><strong>許可</strong>：外部利用者が公開Webページを閲覧できるようにする</td></tr>
+                <tr><th scope="row">2</th><td>外部 → 内部事務LAN</td><td>すべて（Any）</td><td><strong>遮断</strong>：外部から校務・名簿サーバへの直接接続を拒否する</td></tr>
+                <tr><th scope="row">3</th><td>内部端末 → 外部</td><td>TCP 443番 ／ UDP 53番</td><td><strong>許可</strong>：内部端末からの暗号化Web閲覧とDNS名前解決を許可する</td></tr>
+                <tr><th scope="row">4</th><td>その他すべて</td><td>すべて（Any）</td><td><strong>遮断（デフォルト拒否）</strong>：明示的に許可していない通信は原則通さない</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>多くの運用では、明示的に許可された必要な通信以外をすべて止める原則（ホワイトリスト方式・デフォルト拒否）を末尾へ置き、その上に例外許可や特定の危険な接続の拒否を順に記述する。また外部から内部への不正接続を防ぐだけでなく、すでにマルウェアに感染した内部端末が外部の攻撃者サーバ（C2サーバ）へ勝手に接続しようとする「外向き（アウトバウンド）通信」も監視・制限することで被害拡大を抑えられる。外出先で公衆無線LANへ接続する場面では組織のネットワークファイアウォールが働かないため、各端末のパーソナルファイアウォールを有効に保っておくことが重要になる。</p>
+        </section>
+
+        <section>
+          <h2>DMZ（非武装地帯）を用いたネットワーク分離</h2>
+          <p>外部へ公開するWebサーバやメールサーバは、世界中の不特定多数からアクセスを受けるため攻撃の標的になりやすい。万一その公開サーバが乗っ取られても、内部の顧客名簿や成績データまで直接到達されないよう、外部ネットワークと内部ネットワークの中間に<strong>DMZ（非武装地帯）</strong>という隔離区画を設ける設計がよく採られる。</p>
+          <p class="term-formula">インターネット ⇄ ファイアウォール① ⇄ 【DMZ：公開Webサーバ等】 ⇄ ファイアウォール② ⇄ 内部LAN（機密データ）</p>
+          <p>この構成ではインターネットからDMZへの必要な通信だけを許可し、インターネットから内部LANへの直接通信およびDMZから内部LANへの不要な接続をファイアウォールで遮断できるため、侵入を受けた際の影響範囲をDMZ内部へ封じ込められる。</p>
+        </section>
+
+        <section>
+          <h2>周辺の通信制御・防御技術との違い</h2>
+          <p>ネットワークの安全運用では、役割の異なる複数の装置やソフトウェアが連携して機能している。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>通信管理・セキュリティに関わる主な仕組みの比較</caption>
+              <thead>
+                <tr><th scope="col">名称</th><th scope="col">主な役割と目的</th><th scope="col">監視・判断の対象</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">ファイアウォール</th><td>定めたルールに基づく通信の許可と遮断</td><td>IPアドレス・ポート番号・プロトコル・通信方向</td></tr>
+                <tr><th scope="row">ルータ</th><td>異なるネットワーク間の最適経路選択と中継</td><td>宛先IPアドレス・経路制御表（簡易ファイアウォールを兼任も多い）</td></tr>
+                <tr><th scope="row">プロキシサーバ</th><td>内部端末の代理として外部Webへ接続・中継</td><td>HTTP/Web通信の代理転送、キャッシュによる高速化、アクセス記録</td></tr>
+                <tr><th scope="row">Webフィルタリング</th><td>有害サイトや不適切な閲覧先への接続制限</td><td>WebサイトのURLやページ内容のカテゴリ</td></tr>
+                <tr><th scope="row">WAF</th><td>Webアプリケーションを狙う攻撃からの保護</td><td>HTTPリクエストの中身（SQLインジェクション等の攻撃文字列）</td></tr>
+                <tr><th scope="row">IDS ／ IPS</th><td>不正侵入の兆候検知と通知（IDS）または自動遮断（IPS）</td><td>通信パターンや既知の攻撃シグネチャ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>ファイアウォールだけでは防げない脅威と多層防御</h2>
+          <p>ファイアウォールは通信の入口と出口でIPアドレスやポート番号による通行制限を行う仕組みであるため、許可されたWeb閲覧（443番）やメール受信の経路を通じて利用者が自ら開いたフィッシングサイトへの誘導、メール添付のマルウェアファイル、あるいはすでに公開されたサーバソフトウェアの脆弱性を突く攻撃内容そのものを見分けて止めることはできない。</p>
+          <p>またテレワークやクラウド利用が広がった現在では、「組織の内側ならすべて安全」とみなす従来の境界型防御だけでは不十分とされ、認証状態や端末の安全性を毎回検証しながら細かくアクセスを制限する<strong>ゼロトラスト</strong>の考え方や、社内LAN内でも部門や用途ごとに通信区間を分ける内部セグメント分離も重視されている。ファイアウォールで不要なポートを閉じつつ、WAFやIDS/IPSによる通信検査、OSやアプリの迅速な更新、EDR、多要素認証、バックアップを重ねる<strong>多層防御</strong>の整備が重要となる。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ファイアウォールとは","description":"ファイアウォールの役割と設置場所、ルータやプロキシサーバとの違い、単独では十分でない理由を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/firewall/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/n98cb438fcc41"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ファイアウォールとは","description":"ファイアウォールの役割と設置場所、ルータやプロキシサーバとの違い、単独では十分でない理由を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/firewall/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"ファイアウォール","item":"https://mei-chan-nel.com/terms/firewall/"}]}</script>
     </main>
 

@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">SNS</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,19 +70,72 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「SNS」とは</h2>
-          <p><strong>SNS（Social Networking Service）</strong>とは、インターネット上で利用者どうしがつながり、<strong>情報を発信・共有したり、互いに交流したりできるサービス</strong>である。</p>
-          <p>SNSでは、文章や写真、動画などを投稿するだけでなく、他の利用者の投稿にコメントを付けたり、反応を示したり、別の利用者へ共有したりできる。このように、情報を一方向に受け取るだけではなく、<strong>利用者自身が情報の受け手にも発信者にもなれる</strong>ことが大きな特徴である。</p>
-          <p>また、多くのSNSでは、利用者どうしのつながりや、過去に閲覧・反応した内容などをもとに、表示する投稿を選ぶ<strong>推薦の仕組み</strong>が利用されている。そのため、同じSNSを利用していても、表示される情報が利用者ごとに異なる場合がある。</p>
-          <p>一方で、SNSに公開した情報は、他の利用者によって<strong>保存・複製・転載される可能性</strong>がある。元の投稿を削除しても、すでに保存された画像や転載された情報まで必ず消えるとは限らない。公開範囲を限定していても、閲覧した人が別の場所へ情報を伝える可能性がある。</p>
-          <p>さらに、実名を公開していなくても、写真、投稿内容、投稿時刻、位置情報、交友関係など、複数の情報を組み合わせることで個人が推測されることがある。そのため、SNSへ投稿するときには、<strong>「誰に見られるか」だけでなく、「保存されたり他の場所へ広がったりしても問題ないか」まで考えてから発信すること</strong>が大切である。</p>
-          <p>SNSは、多くの人と簡単に情報を共有できる便利な仕組みだが、その便利さは情報が短時間で広く伝わることにもつながる。情報の出所や信頼性を確かめること、個人情報や他者の権利に配慮することなど、情報を適切に扱う姿勢が求められる。</p>
+          <p><strong>SNS（Social Networking Service：ソーシャル・ネットワーキング・サービス）</strong>とは、インターネット上で登録利用者同士がつながり、<strong>文章・写真・動画などの情報を発信して共有したり、コメントやリアクションを通じて相互に交流したりできるウェブサービス</strong>である。</p>
+          <p>新聞・テレビ・出版物などのマスメディアが、限られた専門組織から裏付けや編集作業を経て一方向に情報を届けるのに対し、SNSはすべての利用者が受け手であると同時に発信者にもなれる<strong>双方向性</strong>と、人間関係や興味関心を通じた<strong>即時性・拡散性</strong>を大きな特徴としている。</p>
+        </section>
+
+        <section>
+          <h2>SNSの情報伝達とアルゴリズムの仕組み</h2>
+          <p>SNSでは、フォロー関係と自動推薦の仕組みが組み合わさって情報が画面へ届く。</p>
+          <ul>
+            <li><p><strong>タイムラインとフォロー関係</strong><br />友人・団体・情報発信者をフォローすることで自分の画面（タイムライン）に新着情報が集まり、返信・リアクション・ダイレクトメッセージなどを通じて即座に対話が生まれる。</p></li>
+            <li><p><strong>リポストやシェアによる連鎖的拡散</strong><br />他者の投稿を自分のフォロワーへワンタッチで再共有できるため、災害時の安否確認や有益な知見が素早く広がる一方で、未確認の噂や文脈を切り取った投稿も短時間のうちに広域へ拡散する。</p></li>
+            <li><p><strong>推薦アルゴリズムによる表示の最適化</strong><br />現在のSNSでは投稿の時系列順だけでなく、閲覧時間や反応履歴をAIが分析して「その利用者が反応しそうな投稿」を優先表示する仕組みが主流となっている。</p></li>
+          </ul>
+          <p>こうした最適化の結果、自分の好みや立場に近い情報ばかりに囲まれる状態が<strong>フィルターバブル</strong>、同じ意見を持つ仲間内で共有を重ねることで主張が先鋭化・確信化していく現象が<strong>エコーチェンバー現象</strong>と呼ばれる。</p>
+        </section>
+
+        <section>
+          <h2>SNSとソーシャルメディアの違い</h2>
+          <p>日常会話では「SNS」と「ソーシャルメディア」を同じ意味で用いることも多いが、仕組み上の包含関係には違いがある。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>SNSとソーシャルメディアの比較</caption>
+              <thead>
+                <tr><th scope="col">用語</th><th scope="col">意味・対象範囲</th><th scope="col">代表的なサービス例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">ソーシャルメディア</th><td>利用者の参加・共有・対話で成り立つインターネット媒体全般（広義）</td><td>SNS全般に加え、動画共有サイト、ブログ、電子掲示板、Q&amp;Aサイト、百科事典サイト等</td></tr>
+                <tr><th scope="row">SNS</th><td>アカウント間のつながり構築と相互交流を中心とするサービス（狭義）</td><td>短文投稿サービス、写真共有サービス、メッセージングアプリ、実名・ビジネス交流網等</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>SNS利用に伴う主なリスクと法的責任</h2>
+          <h3>1. 情報の残存性と非公開投稿の流出リスク</h3>
+          <p>インターネット上に公開した情報には、一度外へ出ると完全に消し去ることが難しい<strong>残存性（デジタルタトゥー）</strong>がある。たとえ投稿直後に削除しても、すでに誰かが保存したスクリーンショットや複製データが転載サイトへ残るおそれがある。「鍵付き（非公開）アカウントや24時間で消える投稿だから安全」と考えて不適切な動画や他人の悪口を載せても、閲覧できた誰か1人が画面を保存して転送すれば不特定多数へ広がってしまう。</p>
+          <h3>2. モザイクアプローチによる個人特定</h3>
+          <p>本名や住所を直接書いていなくても、写真に写った電柱の表示・店舗の外観・マンホールの模様、瞳に映り込んだ景色、画像ファイル内の撮影日時・GPS位置情報（Exif）、普段の投稿時間帯や行事予定などの断片情報を複数組み合わせることで居住地や本人が特定される危険がある。</p>
+          <h3>3. 著作権・肖像権侵害と名誉毀損・侮辱</h3>
+          <p>友人が写った写真を無断で公開する行為や、雑誌・番組映像・イラストを許可なく転載する行為は、肖像権や著作権の侵害となる。また匿名アカウントであっても、被害者がプロバイダ責任制限法に基づく発信者情報開示請求を行えば投稿者が特定され、損害賠償責任や侮辱罪・名誉毀損罪などの法的措置の対象となる。</p>
+          <h3>4. 善意による未確認情報の拡散</h3>
+          <p>災害時に見られる「拡散希望」付きの救助要請や募金情報のなかには、すでに解決した古い情報や虚偽投稿が含まれている場合がある。善意のリポストであっても現場や通信回線の混乱を助長する結果になり得るため、公的機関や公式発表での裏付けなしに広げない慎重さが求められる。</p>
+        </section>
+
+        <section>
+          <h2>アカウント保護とプライバシー設定の基本</h2>
+          <p>自身の発言内容だけでなく、第三者によるアカウント乗っ取りを防ぐ技術的な自衛も欠かせない。乗っ取られると自分の名前でスパム投稿や詐欺サイトへのURLが送信され、周囲にも被害が広がる。</p>
+          <ul>
+            <li><p><strong>パスワードの独立管理と多要素認証</strong>：他サービスと同じパスワードを使い回さず、ログイン時に確認コードや認証アプリを併用する<strong>多要素認証</strong>を有効にする。</p></li>
+            <li><p><strong>公開範囲・位置情報・自動同期の見直し</strong>：写真への位置情報自動付与をオフにし、電話帳の自動同期や公開範囲の設定を定期的に見直して意図しない相手へ生活圏が伝わらないようにする。</p></li>
+            <li><p><strong>外部アプリ連携の整理</strong>：外部サービスや診断サイトとアカウントを連携したままにすると権限を悪用されるおそれがあるため、不要になった連携許可は速やかに解除する。</p></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>情報社会における発信と受信の基本原則</h2>
+          <p>SNSでは不特定多数の目に触れ続ける前提と、真偽を見極めるリテラシの両面が求められる。</p>
+          <p class="term-formula"><strong>発信するとき：「世界に公開され、将来も記録が残ってよい内容か」</strong><br /><strong>受け取るとき：「一次情報・根拠・発信日時が確かか」</strong></p>
+          <p>投稿を受け取る際はフォロワー数や「いいね」の多さを根拠に信用せず、原典となる一次情報へ当たることが基本となる。また企業や学校・部活動などでは、機密漏えいやトラブルを防ぐ行動基準として<strong>ソーシャルメディアポリシー</strong>を定めている場合が多く、組織の一員としての立場も踏まえた節度ある利用が重要である。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"SNSとは","description":"ソーシャル・ネットワーキング・サービス（SNS）の一般的な性質と、利用者同士の発信・共有・交流について高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/sns/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/n0c35f23f7721"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"SNSとは","description":"ソーシャル・ネットワーキング・サービス（SNS）の一般的な性質と、利用者同士の発信・共有・交流について高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/sns/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"SNS","item":"https://mei-chan-nel.com/terms/sns/"}]}</script>
     </main>
 

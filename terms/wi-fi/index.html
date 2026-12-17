@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">Wi-Fi</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,18 +70,75 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「Wi-Fi」とは</h2>
-          <p><strong>Wi-Fi（ワイファイ）</strong>とは、無線LAN規格（IEEE 802.11）に対応した機器について、<strong>Wi-Fi Allianceが相互接続性などを認証するブランド</strong>である。<br>日常的には、無線LANによる通信そのものをWi-Fiと呼ぶこともある。</p>
-          <p>Wi-Fiでは、スマートフォンやパソコンなどの端末が<strong>アクセスポイント</strong>を介してネットワークに接続する。アクセスポイントを識別するネットワーク名を<strong>SSID</strong>といい、端末に表示される接続先一覧などで利用される。</p>
-          <p>Wi-Fiでは主に<strong>2.4 GHz帯</strong>や<strong>5 GHz帯</strong>などの電波が使われる。一般に2.4 GHz帯は障害物があっても比較的届きやすい一方、他の機器との電波干渉を受けやすく、5 GHz帯は干渉が比較的少なく高速通信に向く一方、壁などによって減衰しやすいという特徴がある。</p>
-          <p>また、電波は周囲にも届くため、通信内容の盗聴や第三者による不正接続への対策が必要である。そのため、通信データの<strong>暗号化</strong>や、正しい利用者だけを接続させる<strong>認証</strong>を行う。家庭などではパスワードとして設定する。</p>
-          <p>このようにWi-Fiを利用するときは、<strong>SSIDで接続先を識別すること、周波数帯の特徴を理解すること、認証や暗号化によって安全性を確保すること</strong>が重要である。</p>
+          <p><strong>Wi-Fi（ワイファイ）</strong>とは、無線LANの国際標準規格である <strong>IEEE 802.11シリーズ</strong> に準拠した機器について、<strong>業界団体の Wi-Fi Alliance が「異なるメーカーの機器同士でも支障なく相互接続できること」を認定して与えるブランド名</strong>である。現在では家庭や学校で無線LAN通信を行う仕組み全般を日常的にWi-Fiと呼ぶことも定着している。</p>
+          <p>有線LANケーブルを引き回さずにスマートフォン、ノートパソコン、タブレット、プリンタ、家電などをネットワークへ接続できるため、学校での1人1台端末環境や外出先でのモバイル利用に欠かせない通信基盤となっている。</p>
+        </section>
+
+        <section>
+          <h2>接続を構成する機器と通信開始の流れ</h2>
+          <p>一般的なWi-Fi接続は、主に次の要素で構成されている。</p>
+          <ul>
+            <li><p><strong>アクセスポイント（AP：親機）</strong>：電波を送受信して無線端末と有線LANやルータの間を橋渡しする基地局装置である。家庭用の無線LANルータの多くは、このアクセスポイント機能を内部に備えている。</p></li>
+            <li><p><strong>ステーション（端末・子機）</strong>：スマートフォンやパソコンなど、無線LAN機能を備えたクライアント端末である。</p></li>
+            <li><p><strong>SSID（Service Set Identifier）</strong>：周囲にある複数の無線ネットワークから接続先を取り違えないよう割り当てられる識別名である。教室や集合住宅内に複数の親機があっても、利用者は一覧から目的のSSIDを選んで接続する。</p></li>
+          </ul>
+          <p class="term-formula"><strong>端末でSSIDを選ぶ</strong> → <strong>パスフレーズで認証・暗号鍵を共有する</strong> → <strong>DHCPでIPアドレスを受け取る</strong> → <strong>通信開始</strong></p>
+        </section>
+
+        <section>
+          <h2>周波数帯の特徴（2.4 GHz帯・5 GHz帯・6 GHz帯）</h2>
+          <p>Wi-Fiが利用する主な電波の周波数帯には 2.4 GHz帯・5 GHz帯・6 GHz帯があり、障害物への強さと電波干渉の少なさにそれぞれ異なる特性がある。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>Wi-Fiで使われる主な周波数帯の特徴比較</caption>
+              <thead>
+                <tr><th scope="col">比較項目</th><th scope="col">2.4 GHz帯</th><th scope="col">5 GHz帯</th><th scope="col">6 GHz帯（Wi-Fi 6E以降）</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">電波の届きやすさ</th><td>遠くまで届き壁や床などの障害物を回り込みやすい</td><td>障害物に遮られると減衰しやすい</td><td>直進性が極めて強く壁を通過しにくい</td></tr>
+                <tr><th scope="row">電波干渉の起きやすさ</th><td>電子レンジやBluetooth機器と帯域が重なり混雑しやすい</td><td>専用チャネル中心のため干渉が少ない</td><td>対応端末専用のため非常に安定している</td></tr>
+                <tr><th scope="row">屋外での利用制限</th><td>屋内外を問わず広く利用できる</td><td>気象・航空レーダーとの干渉回避のため一部チャネルで屋外制限がある</td><td>国内法令上、主に屋内中心で運用される</td></tr>
+                <tr><th scope="row">適した利用場面</th><td>親機から離れた別室、スマート家電・IoT機器</td><td>オンライン授業、動画視聴、同一フロアでの高速通信</td><td>近距離での大容量・低遅延通信</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>電子レンジを使用するとWi-Fiが途切れやすくなる現象の多くは、同じ2.4 GHz帯の電波が互いに干渉しているためであり、5 GHz帯のSSIDへ切り替えると安定する場合がある。</p>
+        </section>
+
+        <section>
+          <h2>暗号化規格の進化と認証による不正接続防止</h2>
+          <p>有線LANケーブルと異なり、無線の電波は壁を越えて隣室や建物の外まで届く。暗号化を行わずに通信すると周囲から内容を盗聴されたり、他人の回線へ勝手に接続して不正アクセスの踏み台にされたりする危険が生じる。</p>
+          <ul>
+            <li><p><strong>WEP（旧規格・使用禁止）</strong>：初期に導入された暗号化方式だが、鍵の設計上の欠陥により現在では数分で解読されるため使用してはならない。</p></li>
+            <li><p><strong>WPA / WPA2</strong>：WEPを置き換えるために策定され、強固な共通鍵暗号（AES）を用いるWPA2が長く標準規格として普及した。</p></li>
+            <li><p><strong>WPA3（現行推奨規格）</strong>：パスワードを総当たりで推測する辞書攻撃への耐性を高め、同じWi-Fiへ接続した他の利用者同士による盗聴も防ぎやすくした規格である。</p></li>
+          </ul>
+          <p>なお、端末固有の物理アドレスを登録して接続を制限する「MACアドレスフィルタリング」は簡易的な抑止にはなるが、通信上のMACアドレスは偽装され得るため、必ずWPA2またはWPA3の暗号化と併用する必要がある。</p>
+        </section>
+
+        <section>
+          <h2>公衆無線LAN（フリーWi-Fi）利用時の危険と安全対策</h2>
+          <p>駅や空港、商業施設などで提供されるフリーWi-Fiは便利である一方、不特定多数が同じネットワークを共有するため注意が欠かせない。</p>
+          <ol>
+            <li><p><strong>暗号化されていないアクセスポイントへの注意</strong>：鍵マークの表示されないオープンな無線ネットワークでは電波自体が暗号化されていない。Webサイト側がHTTPS（TLS暗号化）に対応していればブラウザとサーバ間の通信内容は暗号化されるため、URLが <code>https://</code> で始まっているかを確認することが重要である。</p></li>
+            <li><p><strong>なりすましアクセスポイント（中間者攻撃）</strong>：正規の店舗名などに似せた偽のSSIDを攻撃者が用意し、誤って接続した利用者の通信を盗み見たり偽サイトへ誘導したりする手口がある。</p></li>
+            <li><p><strong>重要な操作での使い分け</strong>：金融機関の取引や各種パスワード入力を行う場面では、暗号化のない公衆無線LANを避けてモバイルデータ通信（4G/5G）や信頼できるVPNを利用し、端末の「未確認ネットワークへの自動接続」をオフに設定しておくことが望ましい。</p></li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>規格の世代と接続不具合の切り分け</h2>
+          <p>IEEE 802.11シリーズの規格は、<code>IEEE 802.11ac</code> が「Wi-Fi 5」、<code>IEEE 802.11ax</code> が「Wi-Fi 6 / 6E」、<code>IEEE 802.11be</code> が「Wi-Fi 7」のように世代番号で表記され、世代が進むにつれて最大通信速度や多数端末同時接続時の処理効率が向上している。</p>
+          <p>なお、Wi-Fiはあくまで端末と親機を結ぶ無線の通信方式であり、IPアドレスの自動割り当てを行うDHCPや、Webサイトのドメイン名をIPアドレスへ変換するDNSとは異なる役割（上位のネットワーク層とは別の層）を担っている。そのため接続トラブルが起きたときは、親機までの問題か、それより先の問題かを分けて確認すると原因を特定しやすい。</p>
+          <p class="term-formula"><strong>アクセスポイントへ接続できない</strong> → SSID・パスフレーズ・2.4 GHz/5 GHzの切替えを確認<br /><strong>アクセスポイントへは接続済みだがWebが開けない</strong> → ルータの上位回線・DHCPによるIP取得・DNS設定を確認</p>
+          <p>学校の教室などで数十台の端末を一斉に1台の親機へつなぐと通信が極端に遅くなることがある。これは周囲の端末同士で同じ無線チャネルを分け合って送信の順番待ちが生じるためであり、5 GHz帯で重複しないチャネルを割り当てたりアクセスポイントを複数台に分散配置したりする設計が安定通信につながる。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Wi-Fiとは","description":"Wi-Fiの意味と、IEEE 802.11系無線LAN機器の認証ブランドとしての位置付けを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/wi-fi/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/nb5bfd8dd7ee9"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Wi-Fiとは","description":"Wi-Fiの意味と、IEEE 802.11系無線LAN機器の認証ブランドとしての位置付けを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/wi-fi/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"Wi-Fi","item":"https://mei-chan-nel.com/terms/wi-fi/"}]}</script>
     </main>
 

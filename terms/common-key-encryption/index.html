@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">共通鍵暗号方式</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,24 +70,73 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「共通鍵暗号方式」とは</h2>
-          <p><strong>共通鍵暗号方式</strong>とは、データを暗号化するときと、元のデータに戻すときに、<strong>同じ鍵を使う暗号方式</strong>である。</p>
-          <p>たとえば、AさんがBさんに秘密のメッセージを送りたいとする。</p>
-          <ol><li><p>Aさんは、Bさんとあらかじめ共有している鍵を使ってメッセージを暗号化する。</p></li><li><p>Aさんは、共有した鍵を使って暗号化したデータをBさんに送る。</p></li><li><p>Bさんは、Aさんと共有している<strong>同じ鍵</strong>を使って復号する。</p></li></ol>
-          <p>このように、送信者と受信者が共通して持つ鍵を使うことから、<strong>共通鍵暗号方式</strong>と呼ばれる。</p>
-          <h3>共通鍵は秘密にしておく必要がある</h3>
-          <p>共通鍵暗号方式では、暗号化に使う鍵を知っていれば、暗号化されたデータを復号することもできる。そのため、共通鍵を第三者に知られないように管理することが重要である。<br>鍵を第三者に盗まれてしまうと、暗号化した通信を読まれる可能性がある。<br>したがって、共通鍵暗号方式には、<strong>通信相手とどのように安全に鍵を共有するか</strong>という課題がある。また、多くの相手と個別に秘密の通信をする場合には、相手ごとに鍵を用意する必要があり、鍵の管理も複雑になる。</p>
-          <h3>公開鍵暗号方式との違い</h3>
-          <p>共通鍵暗号方式とよく比較されるのが、<strong>公開鍵暗号方式</strong>である。</p>
-          <p>共通鍵暗号方式では、暗号化と復号に<strong>同じ鍵</strong>を使う。一方、公開鍵暗号方式では、<strong>公開鍵（暗号化のための鍵）と秘密鍵（復号のための鍵）という異なる二つの鍵</strong>を使う。</p>
-          <p>共通鍵暗号方式は、公開鍵暗号方式と比べて一般に暗号化や復号の処理が速いため、大量のデータを暗号化するのに適している。一方で、あらかじめ相手と鍵を安全に共有しなければならない点が課題である。</p>
-          <p>実際の通信では、両者の長所を組み合わせることもある。たとえば、通信内容そのものは処理の速い共通鍵暗号方式で暗号化し、その<strong>共通鍵を公開鍵暗号方式で安全に送る</strong>方法がある。このような方法を<strong>ハイブリッド暗号方式</strong>という。</p>
+          <p><strong>共通鍵暗号方式（対称鍵暗号方式・秘密鍵暗号方式）</strong>とは、元の読めるデータ（<strong>平文</strong>）を第三者に読めない形（<strong>暗号文</strong>）へ変換する<strong>暗号化</strong>と、暗号文を元の平文へ戻す<strong>復号</strong>の両方に、<strong>まったく同じ1つの鍵（共通鍵）を使用する暗号方式</strong>である。</p>
+          <p>暗号化に使う鍵と復号に使う鍵が対称で共通しているためこの名称がついている。公開鍵暗号方式に登場する「秘密鍵」と区別するため、「共通鍵暗号方式」と表記されることが多い。現在広く利用されている代表的な規格に AES がある。</p>
+        </section>
+
+        <section>
+          <h2>通信の手順と暗号化の仕組み</h2>
+          <p>AさんがBさんへ秘密のデータを共通鍵暗号方式で送るとき、通信は次の手順で行われる。</p>
+          <ol>
+            <li><p><strong>鍵の事前共有</strong><br />通信を始める前に、AさんとBさんの間だけで安全な経路（直接の手渡しや別の安全な通信手順など）を使って同じ共通鍵を共有しておく。</p></li>
+            <li><p><strong>暗号化と送信</strong><br />Aさんは手元の共通鍵を使って平文を暗号文へ変換し、インターネットなどのネットワーク経由でBさんへ送信する。</p></li>
+            <li><p><strong>復号</strong><br />暗号文を受け取ったBさんは、あらかじめ共有していた<strong>同じ共通鍵</strong>を使って復号し、元の平文を取り出す。</p></li>
+          </ol>
+          <p class="term-formula"><strong>AとBが同じ共通鍵を持つ</strong><br />↓<br /><strong>A：共通鍵で暗号化して送信</strong> → <strong>B：同じ共通鍵で復号</strong></p>
+          <p>途中の経路で悪意ある第三者が暗号文を盗聴（傍受）しても、共通鍵を知らなければ現実的な時間内に元の文章へ戻すことはできない。</p>
+          <p>身近な文字ずらし暗号（シーザー暗号）を例にとると仕組みが直感的に分かる。AさんとBさんが「アルファベットを3文字右へずらす（鍵＝3）」という規則を共有していれば、Aさんは「INFO」を「LQIR」に変えて送り、Bさんは「LQIR」に同じ「3」を逆向きに適用して「INFO」を取り出せる。現代の <strong>AES</strong> では、128ビットや256ビット（2¹²⁸〜2²⁵⁶通り）という極めて多い鍵候補とビット単位の複雑な変換を組み合わせており、全通りを試す総当たり攻撃（ブルートフォース攻撃）でも解読できない強度を保っている。</p>
+        </section>
+
+        <section>
+          <h2>処理の高速性と鍵配送・鍵管理の課題</h2>
+          <h3>長所：処理が高速で大データの保護に適する</h3>
+          <p>共通鍵暗号方式の計算はビットの置換や排他的論理和などを繰り返す高速な処理で構成されており、公開鍵暗号方式と比べて<strong>暗号化・復号にかかる負荷が格段に小さい</strong>。そのため、スマートフォンやパソコンのストレージ全体の暗号化や、動画・ファイルなど大容量通信データ本体の保護に広く使われている。</p>
+          <h3>課題1：鍵配送問題（どうやって安全に鍵を渡すか）</h3>
+          <p>共通鍵が1つ第三者に漏れると、それを使った通信や保存データが解読されてしまう。しかし通信を始めるためにネットワーク上でそのまま共通鍵を送れば途中で盗まれる危険がある。面識のない相手とオンラインで通信する際、事前に鍵を直接手渡しすることも現実的ではない。</p>
+          <h3>課題2：通信相手が増えると必要な鍵の本数が急増する</h3>
+          <p>もしグループ全員で同じ共通鍵を1本だけ共有すると、ある2人のやり取りを同じ鍵を持つ他の全員が復号できてしまう。相手ごとの1対1の秘密通信を守るには、ペアごとに専用の共通鍵が必要になり、参加人数を <i>n</i> 人としたときの総数は <strong><i>n</i>(<i>n</i> − 1) / 2 本</strong> となる。</p>
+          <ul>
+            <li><p><i>n</i> ＝ 4人：4 × 3 ÷ 2 ＝ <strong>6本</strong></p></li>
+            <li><p><i>n</i> ＝ 10人：10 × 9 ÷ 2 ＝ <strong>45本</strong></p></li>
+            <li><p><i>n</i> ＝ 100人：100 × 99 ÷ 2 ＝ <strong>4,950本</strong></p></li>
+          </ul>
+          <p>人数が増えるにつれて必要な鍵数が急激に増大し、生成・配布・更新の管理が煩雑になる。</p>
+        </section>
+
+        <section>
+          <h2>公開鍵暗号方式・ハイブリッド暗号方式との比較</h2>
+          <p>鍵配送の難しさと処理速度の速さを補い合うため、実際のネットワーク通信では公開鍵暗号方式と組み合わせた運用が定着している。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>暗号方式の比較</caption>
+              <thead>
+                <tr><th scope="col">方式</th><th scope="col">暗号化と復号の鍵</th><th scope="col">処理速度</th><th scope="col">鍵配送・管理</th><th scope="col">主な用途</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">共通鍵暗号方式</th><td>同じ鍵（共通鍵）</td><td>非常に高速</td><td>相手ごとに別鍵が必要・事前共有が課題</td><td>端末ストレージの暗号化、大容量データ本体</td></tr>
+                <tr><th scope="row">公開鍵暗号方式</th><td>異なる2つの鍵（公開鍵・秘密鍵）</td><td>比較的遅い</td><td>公開鍵は配布でき1人1組の鍵ペアで多人数に対応</td><td>少量の重要データ、鍵交換、デジタル署名</td></tr>
+                <tr><th scope="row">ハイブリッド暗号方式</th><td>本文は共通鍵、鍵交換に公開鍵</td><td>高速かつ安全</td><td>通信ごとに一時的な共通鍵を安全に共有</td><td>HTTPS（TLS）などWeb通信の標準</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>現代のネットワーク通信における活用</h2>
+          <p>ブラウザでHTTPSのWebサイトへ接続するときは、まず電子証明書による本人確認と公開鍵暗号（または鍵交換プロトコル）を用いて<strong>「その接続限りの使い捨ての共通鍵（セッション鍵）」</strong>を安全に共有する。その直後から、Webページのデータやフォーム入力などの本体のやり取りはすべて<strong>高速な共通鍵暗号方式</strong>で送受信される。</p>
+          <p>このように同じ共通鍵を長期間使い続けず通信ごとに新しいセッション鍵を生成・破棄する運用により、万一ある時点の鍵が漏えいしても過去の通信や別の接続までまとめて解読される危険を抑えている。またWi-FiのWPA2・WPA3（AES）や、クラウドストレージ・USBメモリのデータ保護など、実用上の高速な暗号処理の中核として現在も不可欠な技術となっている。</p>
+        </section>
+
+        <section>
+          <h2>共通鍵暗号が担う範囲と改ざん検知の組み合わせ</h2>
+          <p>共通鍵暗号方式が主に担うのは「許可のない第三者に内容を読まれない」という<strong>機密性</strong>の確保である。通信途中の暗号文を悪意ある第三者が破壊したり別のデータと差し替えたりする行為（完全性の侵害）まで共通鍵暗号単独で防げるわけではないため、実務ではハッシュ関数やデジタル署名（認証付き暗号を含む）を組み合わせてデータの正当性を検証している。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"共通鍵暗号方式とは","description":"共通鍵暗号方式の仕組みと、暗号化・復号に同じ鍵を使う特徴を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/common-key-encryption/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/n380d134af65c"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"共通鍵暗号方式とは","description":"共通鍵暗号方式の仕組みと、暗号化・復号に同じ鍵を使う特徴を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/common-key-encryption/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"共通鍵暗号方式","item":"https://mei-chan-nel.com/terms/common-key-encryption/"}]}</script>
     </main>
 

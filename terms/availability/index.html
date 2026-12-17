@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">可用性</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,30 +70,76 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「可用性」とは</h2>
-          <p><strong>可用性（Availability）</strong>とは、情報セキュリティにおいて、<strong>必要なときに情報やシステムを利用できる状態を保つ性質</strong>のことである。</p>
-          <p>例えば、学校の学習システムに正しいIDとパスワードを持つ生徒がアクセスしようとしても、サーバの故障や停電によって利用できなければ、可用性が保たれているとはいえない。情報が漏れていなくても、内容が正しくても、「使いたいときに使えない」ことは情報セキュリティ上の問題となる。</p>
-          <p>情報セキュリティでは、特に次の三つを基本的な性質として考える。</p>
-          <ul><li><p><strong>機密性（Confidentiality）</strong>：許可された人だけが情報を利用できること</p></li><li><p><strong>完全性（Integrity）</strong>：情報が正確で、勝手に改ざん・破壊されていないこと</p></li><li><p><strong>可用性（Availability）</strong>：必要なときに情報やシステムを利用できること</p></li></ul>
-          <p>この三つを、それぞれの英語の頭文字から<strong>CIA</strong>と呼ぶこともある。</p>
-          <p>例えば、成績データについて考えると、関係のない生徒から見えないようにすることは<strong>機密性</strong>、点数が勝手に書き換えられないようにすることは<strong>完全性</strong>、教員が必要なときに成績処理システムを利用できるようにすることは<strong>可用性</strong>に関係する。</p>
-          <h3>可用性が損なわれる原因</h3>
-          <p>可用性は、システムや情報が利用できなくなるさまざまな原因によって損なわれる。</p>
-          <p>例えば、</p>
-          <ul><li><p>サーバや記憶装置などの機器故障</p></li><li><p>通信回線の障害</p></li><li><p>停電</p></li><li><p>地震・火災・水害などの災害</p></li><li><p>ソフトウェアの不具合</p></li><li><p>サイバー攻撃によるサービス停止</p></li><li><p>ランサムウェアによるデータの暗号化</p></li><li><p>誤操作によるデータ削除</p></li></ul>
-          <p>などがある。</p>
-          <h3>可用性を高める「冗長化」</h3>
-          <p>可用性を高める代表的な方法が、<strong>冗長化</strong>である。<br>冗長化とは、重要な装置や通信経路などを一つだけにせず、<strong>予備となるものを用意して、一部が故障しても全体を利用し続けられるようにすること</strong>である。</p>
-          <p>例えば、サーバを2台用意しておけば、1台が故障しても、もう1台へ処理を切り替えられる可能性がある。同様に、通信回線を複数用意しておけば、一方の回線に障害が発生しても別の回線を利用できる。</p>
-          <p>さらに災害への備えで、<strong>異なる地域や拠点にシステムを分散させる</strong>こともある。一つの拠点が被災しても、別の拠点へ切り替えられれば、サービスを継続できる可能性が高くなる。</p>
-          <h3>バックアップと可用性</h3>
-          <p><strong>バックアップ</strong>とは、データが失われた場合に備えて、<strong>データの複製を別に保存しておくこと</strong>である。<br>記憶装置が故障して元のデータが失われても、バックアップから復元できれば、再び情報を利用できる。そのためバックアップは、情報やシステムを利用できる状態へ復旧するための重要な対策である。</p>
+          <p><strong>可用性（Availability）</strong>とは、情報セキュリティにおいて、<strong>正当な権限を持つ利用者が、必要とするタイミングでいつでも情報や情報システムにアクセスし利用できる状態を保つ性質</strong>のことである。</p>
+          <p>機密情報が外部へ一切漏れず、データの書き換えも起きていなくても、システム障害やサイバー攻撃によってサービスが停止すれば「使える状態」が失われているため、可用性が損なわれたことになる。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>情報セキュリティの3要素（CIA）の位置づけ</caption>
+              <thead>
+                <tr><th scope="col">要素</th><th scope="col">守る対象</th><th scope="col">校務・成績システムでの例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">機密性（C）</th><td>許可された人だけが閲覧・利用できる状態</td><td>関係のない第三者に成績を見られない</td></tr>
+                <tr><th scope="row">完全性（I）</th><td>情報が正確で改ざん・破損されていない状態</td><td>評価や評定のデータが不正に書き換えられない</td></tr>
+                <tr><th scope="row">可用性（A）</th><td>必要なときにシステムや情報を利用できる状態</td><td>成績処理期間中にアクセス集中や故障で停止しない</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>可用性が損なわれる主な原因と脅威</h2>
+          <p>あらゆる機器や部品には寿命があり、災害や通信障害を完全にゼロにすることはできない。そのため可用性とは「部品が一度も壊れないこと」だけではなく、「一部が壊れたり攻撃を受けたりしても業務を止めない、あるいは速やかに復旧できること」を含めて捉えられる。</p>
+          <ul>
+            <li><p><strong>サイバー攻撃による妨害</strong>：大量の通信や処理要求を送り付けてサーバや回線を過負荷状態にする<strong>DoS攻撃・DDoS攻撃</strong>、業務ファイルやデータベースを勝手に暗号化して利用不能にする<strong>ランサムウェア</strong>などがある。</p></li>
+            <li><p><strong>機器故障・ソフトウェア不具合</strong>：記憶装置（SSDやHDD）や電源装置の故障、ネットワークケーブルの断線、OS更新時の不具合などが挙げられる。</p></li>
+            <li><p><strong>自然災害・人為的ミス</strong>：地震・水害・大規模停電のほか、管理者による誤った設定変更やバックアップ未取得のままのデータ削除も可用性を失わせる原因となる。</p></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>稼働率の考え方と直列・並列システムの計算</h2>
+          <p>システムがどれだけ停止せずに動いているかを表す基本指標が<strong>稼働率</strong>である。1台の装置の稼働率は、正常に動いている平均時間（<strong>MTBF</strong>：平均故障間隔）と、故障から復旧までにかかる平均時間（<strong>MTTR</strong>：平均修復時間）を用いて次のように表す。</p>
+          <p class="term-formula">1台の稼働率 ＝ MTBF ÷ （MTBF ＋ MTTR）</p>
+          <p>たとえば平均して90時間連続で動作し、故障時の復旧に平均10時間かかる装置であれば、稼働率は <code>90 ÷ (90 + 10) ＝ 0.9（90%）</code> となる。稼働率を高めるには、故障しにくい部品を採用してMTBFを大きくするか、保守体制や自動切替を整えてMTTRを小さくする必要がある。</p>
+          <h3>直列システムと並列システムでの変化</h3>
+          <p>複数の装置を組み合わせたときの全体の稼働率は、接続の構造によって大きく変わる。どちらか1台でも止まると全体が止まる<strong>直列システム</strong>では各稼働率の積になり、どちらか1台でも動いていれば継続できる<strong>並列システム（二重化）</strong>では「両方同時に停止する確率」を1から引いて求める。</p>
+          <p class="term-formula">直列（AとBの両方が必要）：稼働率 ＝ Aの稼働率 × Bの稼働率</p>
+          <p class="term-formula">並列（AかBの一方で継続）：稼働率 ＝ 1 − （1 − Aの稼働率）×（1 − Bの稼働率）</p>
+          <p>稼働率 0.9 の装置を2台つなぐ場合、直列なら <code>0.9 × 0.9 ＝ 0.81（81%）</code> へ下がるのに対し、並列の二重化構成なら <code>1 − (1 − 0.9) × (1 − 0.9) ＝ 1 − 0.01 ＝ 0.99（99%）</code> まで向上する。またWebサーバを並列2台（稼働率 0.99）にしても、後段のデータベースサーバが単一機（稼働率 0.9）のままで直列に接続されていれば、全体稼働率は <code>0.99 × 0.9 ＝ 0.891（89.1%）</code> に抑えられる。そのためシステム全体の可用性を引き上げるには、単一障害点となる部分を残さずバランスよく冗長化することが重要になる。</p>
+        </section>
+
+        <section>
+          <h2>可用性を高める代表的な技術と設計手法</h2>
+          <p>大規模なWebサービスや学校・企業の基幹システムでは、障害の発生を抑えつつ復旧を早めるため複数の対策が組み合わされる。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>可用性向上に関する主な設計・運用手法の比較</caption>
+              <thead>
+                <tr><th scope="col">手法</th><th scope="col">主な目的</th><th scope="col">仕組みと具体例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">冗長化・フェールオーバー</th><td>無停止継続とMTTRの短縮</td><td>サーバや回線を二重化し、主系が故障した際すぐ待機系へ自動切替する</td></tr>
+                <tr><th scope="row">負荷分散（ロードバランシング）</th><td>アクセス集中による停止防止</td><td>ロードバランサで大量の処理要求を複数台のサーバへ振り分ける</td></tr>
+                <tr><th scope="row">RAID（ディスクの冗長化）</th><td>記憶装置の故障耐性確保</td><td>複数台のSSDやHDDを組み合わせて記録し、1台故障しても運用を続ける</td></tr>
+                <tr><th scope="row">UPSと遠隔地バックアップ</th><td>電源断・災害・感染からの復旧</td><td>無停電電源装置で瞬停に備え、別拠点やオフライン媒体へ世代保存する</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>バックアップは定期的に取得するだけでなく、実際に障害を想定して元の状態へ復元できるかを点検しておくことが運用上欠かせない。</p>
+        </section>
+
+        <section>
+          <h2>復旧目標の指標（RPO・RTO・SLA）と関連設計</h2>
+          <p>システム設計では「止めない対策」と併せて、「万一停止した際にどこまでを許容範囲とするか」をあらかじめ数値で定義する。過去どの時点の状態まで戻すかを示す目標を<strong>RPO（目標復旧時点）</strong>、停止からどれだけの時間内に業務を再開するかを示す目標を<strong>RTO（目標復旧時間）</strong>といい、稼働率99.9％以上や障害復旧目安について提供者と利用者の間で合意する水準を<strong>SLA（サービス品質保証）</strong>と呼ぶ。</p>
+          <p>また故障が起きても被害を安全な側へ抑える<strong>フェイルセーフ</strong>、一部機能を制限しながら最低限の稼働を続ける<strong>フェイルソフト（縮退運転）</strong>、二重化によって故障時もそのまま稼働を維持する<strong>フォールトトレラント</strong>などの設計思想も、用途や停止許容度に応じて可用性の設計と密接に結び付いている。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"可用性とは","description":"情報セキュリティの三要素の一つである可用性について、障害の原因、冗長化、バックアップとの関係を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/availability/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/n8f2748fcbc91"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"可用性とは","description":"情報セキュリティの三要素の一つである可用性について、障害の原因、冗長化、バックアップとの関係を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/availability/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"可用性","item":"https://mei-chan-nel.com/terms/availability/"}]}</script>
     </main>
 

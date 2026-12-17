@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">LAN</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,31 +70,80 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「LAN」とは</h2>
-          <p><strong>LAN（Local Area Network）</strong>とは、家庭、学校、会社の建物内など、<strong>比較的限られた範囲にあるコンピュータやプリンタなどを接続したネットワーク</strong>である。</p>
-          <p>例えば、家庭のパソコンやスマートフォンを同じネットワークに接続したり、学校の教室にあるコンピュータから校内のプリンタへデータを送ったりするときにLANが利用されている。</p>
-          <p>LANには、有線で接続する方法と無線で接続する方法がある。有線LANではLANケーブルなどを使い、無線LANではWi-Fiなどを利用して電波で通信する。</p>
-          <h3>LANを構成する主な機器</h3>
-          <p>コンピュータなどをLANに接続するためには、いくつかの機器が使われる。</p>
-          <p><strong>ネットワークインターフェース</strong>は、コンピュータなどをネットワークへ接続するための部分である。有線LANではLANケーブルを接続する端子を備えたネットワークインターフェースが使われ、無線LANではWi-Fiによる通信機能が使われる。現在では、これらがコンピュータ本体に内蔵されていることが一般的である。</p>
-          <p>有線LANでは、機器同士の通信に<strong>LANケーブル</strong>が使われる。一般的なLANでは、ツイストペアケーブルと呼ばれるケーブルが広く利用されている。</p>
-          <p>複数の機器を有線LANで接続するときには、<strong>スイッチングハブ</strong>が使われる。スイッチングハブは、接続されている機器を把握し、受け取ったデータを必要な機器へ転送する。そのため、同じLAN内で複数のコンピュータやプリンタなどを接続できる。</p>
-          <p>スマートフォンやノートパソコンなどを無線でLANへ接続するときには、<strong>無線アクセスポイント</strong>が使われる。無線アクセスポイントは、Wi-Fiなどを利用する無線端末とLANとの間をつなぐ。</p>
-          <p>一方、異なるネットワーク同士を接続する装置が<strong>ルータ</strong>である。ルータは宛先のIPアドレスなどを基に、パケットをどのネットワークへ送るかを判断する。家庭や学校のLANからインターネットへ通信するときにも、通常はルータを経由する。</p>
-          <p>家庭で「無線LANルータ」や「Wi-Fiルータ」と呼ばれている機器には、<strong>ルータ、無線アクセスポイント、スイッチングハブ</strong>などの機能が一つにまとめられていることがある。そのため、実際には1台の機器でも、内部では複数の役割を担当している。</p>
-          <h3>IPアドレスの設定</h3>
-          <p>LANに接続したコンピュータには、通信相手を識別するためのIPアドレスなどの設定が必要である。</p>
-          <p>これらを端末ごとに手作業で設定する代わりに、<strong>DHCP</strong>という仕組みを利用すると、IPアドレスなどの設定情報を端末へ自動的に割り当てることができる。</p>
-          <p>家庭用のルータなどには、DHCPサーバの機能が組み込まれていることも多く、パソコンやスマートフォンをLANへ接続すると自動的にIPアドレスが設定される。</p>
-          <h3>LANとWAN</h3>
-          <p>LANに対して、離れた地域や拠点にあるネットワーク同士を結ぶ広域のネットワークを<strong>WAN（Wide Area Network）</strong>という。</p>
-          <p>例えば、一つの学校や大学の構内に作られたネットワークはLANと考えられる。一方、東京の本社と大阪の支社のLANを通信事業者の回線などで接続する場合、その拠点間を結ぶネットワークはWANと考えられる。</p>
+          <p><strong>LAN（Local Area Network：構内情報通信網）</strong>とは、家庭、学校の教室や校舎内、企業のオフィス内など<strong>比較的限られたエリアにあるコンピュータ、スマートフォン、プリンタ、サーバなどを相互に接続したネットワーク</strong>である。</p>
+          <p>インターネット回線（外部ネットワーク）につながっていなくても、同じ室内の複数台のパソコンとプリンタ・共有サーバを接続してファイル共有を行える構成であれば、それ自体がLANとして成り立つ。有線ケーブルを用いる<strong>有線LAN</strong>（標準規格：イーサネット／IEEE 802.3）と、電波を用いる<strong>無線LAN</strong>（Wi-Fi／IEEE 802.11）を組み合わせて構築するのが一般的である。</p>
+        </section>
+
+        <section>
+          <h2>LANを構成する主な機器と役割</h2>
+          <p>LANの中では、用途に応じて役割の異なる機器や伝送媒体が連携している。</p>
+          <ul>
+            <li><p><strong>ネットワークインターフェース（NIC）</strong><br />コンピュータがネットワークへ信号を送受信するための窓口（LANポートや無線LANモジュール）であり、機器固有の物理アドレスである<strong>MACアドレス</strong>を持つ。</p></li>
+            <li><p><strong>LANケーブルと伝送媒体</strong><br />有線LANでは外部ノイズの影響を減らすため8本の銅線を2本ずつ撚り合わせたツイストペアケーブル（UTP／STP）が広く使われ、建物の幹線など高速・長距離な区間には光ファイバも用いられる。</p></li>
+            <li><p><strong>スイッチングハブ（L2スイッチ）</strong><br />同じLAN内の有線機器同士を結び、接続先のMACアドレスを学習して宛先のポートだけへデータを中継する。</p></li>
+            <li><p><strong>無線アクセスポイント（AP）</strong><br />無線端末と有線LANの間を電波で橋渡しする基地局装置である。</p></li>
+            <li><p><strong>ルータ</strong><br />LANと外部ネットワーク（WANやインターネット）の境界に位置し、宛先IPアドレスを見て異なるネットワーク同士のパケットを転送する。家庭用の「Wi-Fiルータ」はルータ・アクセスポイント・スイッチングハブ・DHCPサーバの機能を1台に統合した複合機器である。</p></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>有線LANと無線LANの比較と使い分け</h2>
+          <p>家庭や学校、職場では、通信の安定性と持ち運びの自由度を踏まえて有線接続と無線接続を使い分けている。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>有線LAN（イーサネット）と無線LAN（Wi-Fi）の特徴比較</caption>
+              <thead>
+                <tr><th scope="col">比較項目</th><th scope="col">有線LAN（ケーブル接続）</th><th scope="col">無線LAN（アクセスポイント経由）</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">通信の安定性と速度</th><td>電波干渉を受けにくく高速で遅延が少ない</td><td>障害物や周囲の電波干渉により速度や遅延が変動しやすい</td></tr>
+                <tr><th scope="row">取り回しと機動性</th><td>ケーブル配線やポート数の制約を受ける</td><td>スマートフォンやノートPCを持ち歩きながら自由に接続できる</td></tr>
+                <tr><th scope="row">盗聴への備え</th><td>ケーブルへ物理接続されない限り傍受されにくい</td><td>電波が壁を越えて届くためWPA2・WPA3による暗号化と認証が必須</td></tr>
+                <tr><th scope="row">主な適した用途</th><td>PC教室の据置機、職員室サーバ、大容量通信端末</td><td>1人1台タブレット端末、来客用ネットワーク、移動するIoT機器</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>安全な運用という観点では、暗号化の徹底に加えて、来客や部外者が利用するゲストネットワークと校務・業務用の内部ネットワークを論理的に切り離す構成（VLANなど）も広く取り入れられている。</p>
+        </section>
+
+        <section>
+          <h2>LANとWAN・インターネットの関係</h2>
+          <p>構内のネットワークであるLANに対し、離れた拠点同士を結ぶ広域のネットワークを<strong>WAN（Wide Area Network）</strong>と呼ぶ。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>LANとWANの比較</caption>
+              <thead>
+                <tr><th scope="col">比較項目</th><th scope="col">LAN（Local Area Network）</th><th scope="col">WAN（Wide Area Network）</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">範囲・規模</th><td>家庭、学校、同一建物・敷地内などの限定範囲</td><td>異なる拠点・都市・遠隔地を広域に結ぶ範囲</td></tr>
+                <tr><th scope="row">回線と管理主体</th><td>利用者自身・学校・組織がケーブルや機器を整備し管理</td><td>通信事業者が提供する公衆網や専用線を利用</td></tr>
+                <tr><th scope="row">主な中継機器</th><td>スイッチングハブ、アクセスポイント、構内ルータ</td><td>ルータ、通信事業者の光回線・基幹網設備</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>本社のLANと支社のLANを通信事業者の回線で結んだネットワークがWANであり、世界中の無数のLANとWANが相互に接続し合って形成された最大のネットワーク網がインターネットである。</p>
+        </section>
+
+        <section>
+          <h2>同一LAN内と外部ネットワークで通信が届く仕組み</h2>
+          <p>同じ教室内のプリンタへ送るときと外部のWebサーバへ送るときでは、中継に関わる識別情報と機器が異なる。同一LAN内での直接通信には機器固有の<strong>MACアドレス</strong>が使われ、別のネットワークへ越えていくときには<strong>IPアドレス</strong>をもとにルータが経路を選ぶ。</p>
+          <p class="term-formula">同一LAN内の通信：送信元端末 → スイッチングハブ（MACアドレスで転送先ポートを判別） → 同一LAN内の端末</p>
+          <p class="term-formula">外部への通信：送信元端末 → デフォルトゲートウェイ（ルータ） → IPアドレスをもとに経路選択 → 外部LAN・WAN</p>
+          <p>教室内の他端末へは接続できるのにインターネット上のWebサイトだけ開けないときは、LAN内のケーブルやスイッチングハブは正常で、境界のルータやDNS設定・上位回線に問題があると切り分けられる。</p>
+        </section>
+
+        <section>
+          <h2>DHCPによる自動設定と固定IPの使い分け</h2>
+          <p>LAN内で通信を行うには、各端末にIPアドレス・サブネットマスク・デフォルトゲートウェイ・DNSサーバの情報を設定する必要がある。学校のように多数の端末が接続する環境ですべてを手入力すると、設定ミスやアドレスの重複（競合）が起きやすい。</p>
+          <p>そこで多くのLANでは、<strong>DHCP（Dynamic Host Configuration Protocol）</strong>を用いて接続時に空いているプライベートIPアドレス等を自動的に貸し出す（リースする）仕組みが採用されている。一方で共有サーバやネットワークプリンタのように常に決まった番号で待ち受ける必要がある機器には、固定IPアドレスを手動で割り振るかDHCP側で固定予約を設定して運用する。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"LANとは","description":"LANの意味と、ネットワーク機器、IPアドレス、WANとの違いを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/lan/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/n259155d96b3a"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"LANとは","description":"LANの意味と、ネットワーク機器、IPアドレス、WANとの違いを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/lan/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"LAN","item":"https://mei-chan-nel.com/terms/lan/"}]}</script>
     </main>
 

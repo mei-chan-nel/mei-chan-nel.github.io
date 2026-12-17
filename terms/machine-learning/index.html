@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">機械学習</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,22 +70,64 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「機械学習」とは</h2>
-          <p><strong>機械学習</strong>とは、コンピュータが多くのデータを調べ、そこに含まれる特徴やパターンを見つけて、予測や分類などに利用する技術である。AIを実現するための代表的な方法の一つである。</p>
-          <p>例えば、犬と猫の画像を見分ける機械学習では、コンピュータに犬と猫の画像を数多く与える。コンピュータは、それらの画像から、耳の形、顔の輪郭、毛並みなど、分類に役立つ特徴を学習する。その後、初めて見る画像に対しても、学習した特徴をもとに犬か猫かを判断する。</p>
-          <p>このように、機械学習では、人間がすべての判断規則を細かくプログラムするのではなく、コンピュータがデータから判断の手掛かりを見つける。ただし、コンピュータが人間のように内容を理解しているとは限らない。学習したデータに見られる傾向をもとに、可能性の高い答えを計算している。</p>
-          <p>機械学習は、次のような場面で利用されている。</p>
-          <ul><li><p>写真に写っている人物や物体を判別する画像認識</p></li><li><p>音声を文字に変換する音声認識</p></li><li><p>過去の売上から将来の需要を予測するシステム</p></li><li><p>利用履歴をもとに商品や動画を推薦するシステム</p></li><li><p>迷惑メールや不正な取引を見つけるシステム</p></li></ul>
-          <p>機械学習の結果は、学習に使ったデータの内容に大きく左右される。データが少なかったり、特定の種類に偏っていたり、誤った情報が含まれていたりすると、適切な判断ができないことがある。</p>
-          <p>例えば、特定の年代の人のデータばかりを使って学習すると、それ以外の年代について正しく予測できない可能性がある。また、過去の採用結果に偏りがあれば、そのデータを学習したAIも同じような偏りを受け継ぐことがある。そのため、データの入手元や作成方法、種類のバランス、正解を示すラベルが適切かどうかを確認することが重要である。</p>
-          <p>さらに、採用や融資、医療など、人に大きな影響を与える場面では、AIの判断だけに任せるのではなく、人間が結果を確認したり、判断に疑問がある場合に訂正を求められる仕組みを設けたりする必要がある。</p>
-          <p>機械学習は、大量のデータから人間だけでは見つけにくい傾向を発見できる便利な技術である。一方で、その結果が常に正しいとは限らない。どのようなデータを使って学習したのか、結果に偏りがないかを確かめながら利用することが大切である。</p>
+          <p><strong>機械学習（machine learning）</strong>とは、大量のデータからそこに潜む特徴・規則性・パターンをコンピュータ自身が統計的に学習することで、<strong>未知のデータに対する分類や数値予測などを行えるようにする技術</strong>である。AI（人工知能）を実現する最も代表的なアプローチとして位置づけられている。</p>
+          <p>従来のプログラム（ルールベース処理）では、「赤い領域が何割以上ならりんご」「特定の語句が3回含まれれば迷惑メール」といった判断基準をすべて人間が明示的に記述しなければならなかった。これに対して機械学習では、多数のデータ例からコンピュータが判断のための数理モデルとパラメータを自動的に調整・獲得する点に大きな違いがある。</p>
+        </section>
+
+        <section>
+          <h2>3つの主要な学習手法と深層学習</h2>
+          <p>課題の性質や用意できるデータの形式（正解ラベルの有無）に応じて、主に次の3種類の学習手法が使い分けられる。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>機械学習の主な3つの学習手法の比較</caption>
+              <thead>
+                <tr><th scope="col">手法</th><th scope="col">学習データの与え方</th><th scope="col">主な目的・できること</th><th scope="col">身近な活用例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">教師あり学習</th><td>入力データと「正解（ラベル・数値）」の組を与える</td><td>分類（カテゴリ判定）、回帰（連続数値予測）</td><td>画像識別、迷惑メール判定、来客数や気温の予測</td></tr>
+                <tr><th scope="row">教師なし学習</th><td>正解ラベルを与えずデータそのものだけを与える</td><td>クラスタリング（似たグループ分け）、異常検知</td><td>購買履歴に基づく顧客分類、普段と違う通信の検知</td></tr>
+                <tr><th scope="row">強化学習</th><td>環境内で試行錯誤し良い結果に「報酬」を与える</td><td>長期的に報酬が最大になる行動方針の獲得</td><td>囲碁・将棋のゲームAI、ロボット制御、配送最適化</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>教師あり学習の課題は、予測する答えが離散的なグループである<strong>分類</strong>（例：手書き数字が0〜9のどれか当てる、迷惑メールかを仕分ける）と、連続した数値である<strong>回帰</strong>（例：駅からの分数や面積から家賃を予測する、最高気温から出荷数を予測する）に分けられる。また多層のニューラルネットワークを用いる<strong>深層学習（ディープラーニング）</strong>の発展により、画像や音声のどこに着目すべきかという特徴自体も自動で抽出できるようになった。</p>
+        </section>
+
+        <section>
+          <h2>モデル構築の手順とデータ分割</h2>
+          <p>収集したばかりの生データには表記ゆれ・欠損値・外れ値が混じるため、分析前に整えるデータクレンジングと、予測の手がかりにする項目（<strong>特徴量</strong>）の設計が精度を大きく左右する。</p>
+          <p class="term-formula">問題設定 → データ収集・前処理 → モデル学習（訓練データ） → 評価（テストデータ） → 運用と再学習</p>
+          <p>手元の全データで学習したモデルを同じデータだけで評価すると「問題の答えを暗記した状態」になってしまい実力を測れない。そこで通常はデータを学習用の<strong>訓練データ</strong>と評価用の<strong>テストデータ</strong>（さらに調整用の検証データ）へ分割し、未学習データに対する予測力を確かめる。また現実の流行や不正手口が時間とともに変化すると予測性能が低下する（ドリフト）ため、運用開始後も定期的な点検と新しいデータによる再学習が欠かせない。</p>
+        </section>
+
+        <section>
+          <h2>過学習（オーバーフィッティング）と汎化性能</h2>
+          <p>モデルの複雑さや学習回数を増やしていく際、訓練データに含まれる細かなノイズや偶然の偏りまで過剰に覚え込んでしまうことがある。その結果、<strong>訓練データでの誤差は下がり続けているのに、未使用のテストデータでの誤差がある地点から逆に悪化し始める</strong>現象が生じる。これを<strong>過学習（オーバーフィッティング）</strong>という。</p>
+          <p class="term-formula"><strong>訓練データでモデルを学習</strong> → <strong>未知のテストデータで予測精度を検証</strong></p>
+          <p>機械学習では、学習に用いたデータだけでなく未知のデータに対しても安定して正しく判断できる力（<strong>汎化性能</strong>）を高く保つことが設計の重要な目標となる。そのため、訓練データを複数のグループへ分けて交代しながら検証を繰り返す<strong>交差検証（クロスバリデーション）</strong>や、モデルが極端な曲線や複雑な規則になり過ぎないよう抑える調整（正則化）、特徴量の見直し、データ数の拡充などを組み合わせて過学習を防いでいる。</p>
+        </section>
+
+        <section>
+          <h2>不均衡データにおける評価指標の選び方</h2>
+          <p>モデルの良さを評価する際、「全体のうち何％が正解だったか（正解率・Accuracy）」だけで判断すると実態を見誤る場面がある。たとえば1,000件中990件が正常で10件だけが不正取引という不均衡データでは、モデルが機械的に「すべて正常」と答えるだけで正解率は99％になるが、本来見つけたい不正取引は1件も検出できない。</p>
+          <p>そのため実際のシステムでは、誤って異常と判定する割合と、本当の異常を見逃す割合とのバランスを見極めながら、適合率や再現率といった目的に適した評価指標を組み合わせて精度を比較する。</p>
+        </section>
+
+        <section>
+          <h2>データバイアスと社会利用における責任</h2>
+          <p>機械学習モデルは人間のように文章や画像の意味を常識と結び付けて理解しているわけではなく、訓練データの統計的傾向を計算しているにすぎない。したがって学習データに偏りがあると、判断結果も特定の方向へ歪む。</p>
+          <ul>
+            <li><p><strong>サンプリングの偏りと量不足</strong>：特定の年代や地域・利用環境のデータばかりで学習させると、それ以外の利用者に適用したとき極端に精度が低下する。</p></li>
+            <li><p><strong>過去の偏見やラベル誤りの再生産</strong>：過去の採用・融資・審査データに偏った判断履歴が含まれていると、機械学習もそれを基準として学習し、特定の属性を不利に扱い続ける危険がある。</p></li>
+            <li><p><strong>人間による確認と説明可能性</strong>：医療診断や採用・融資など個人の人生や権利に直結する用途では、AIの出力をそのまま自動決定に直結させず、人間が最終判断し根拠を検証できる仕組み（Human-in-the-loop）が不可欠となる。</p></li>
+          </ul>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"機械学習とは","description":"機械学習の意味と、データからパターンや規則を学習して予測・判断に利用する仕組みを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/machine-learning/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/nce86da87147c"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"機械学習とは","description":"機械学習の意味と、データからパターンや規則を学習して予測・判断に利用する仕組みを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/machine-learning/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"機械学習","item":"https://mei-chan-nel.com/terms/machine-learning/"}]}</script>
     </main>
 

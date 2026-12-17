@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">電子証明書</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,28 +70,69 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「電子証明書」とは</h2>
-          <p>電子証明書は、<strong>公開鍵が誰のものなのかを証明するためのデータ</strong>である。</p>
-          <p>公開鍵暗号方式では、公開鍵を使って暗号化やデジタル署名の確認を行う。しかし、公開鍵を手に入れただけでは、<strong>その公開鍵が本当に目的の相手のものなのか</strong>は分からない。<br>そこで、公開鍵とその持ち主を結び付けるために電子証明書が使われる。<br></p>
-          <h3>認証局</h3>
-          <p>電子証明書を発行する機関を<strong>認証局（CA：Certification Authority）</strong>という。<br>認証局は、公開鍵の持ち主について確認した上で、</p>
-          <p><strong>「この公開鍵は、この人・組織のものです」</strong></p>
-          <p>という電子証明書を発行する。</p>
-          <p>さらに、認証局は発行した電子証明書に<strong>デジタル署名</strong>を付ける。この署名は、認証局の<strong>秘密鍵</strong>を使って作られる。<br>電子証明書を受け取った側は、認証局の<strong>公開鍵</strong>を使って署名を確認する。これによって、その証明書が信頼できる認証局から発行されたものであり、途中で書き換えられていないことを確認できる。<br>なお、信頼できる認証局の公開鍵はブラウザやOSにあらかじめ登録されている。</p>
-          <p>つまり、基本的な流れは、</p>
-          <p><strong>認証局が持ち主と公開鍵を確認する<br>→ 認証局が電子証明書を発行する<br>→ 認証局が秘密鍵でデジタル署名する<br>→ 利用者が認証局の公開鍵で署名を確認する</strong></p>
-          <p>となる。<br></p>
-          <h3>Webサイトでも使われる</h3>
-          <p>電子証明書は、HTTPSを使ったWebサイトでも利用されている。<br>ブラウザはWebサイトから電子証明書を受け取り、信頼できる認証局が発行したものかなどを確認する。証明書に問題がある場合には、ブラウザに警告が表示されることがある。<br></p>
-          <h3>ポイント</h3>
-          <p>電子証明書については、次の対応を覚えておくと問題を解きやすくなる。</p>
-          <ul><li><p><strong>電子証明書</strong>：公開鍵とその持ち主を結び付ける</p></li><li><p><strong>認証局</strong>：電子証明書を発行する</p></li><li><p><strong>認証局の秘密鍵</strong>：電子証明書にデジタル署名する</p></li><li><p><strong>認証局の公開鍵</strong>：そのデジタル署名を確認する</p></li></ul>
+          <p><strong>電子証明書（デジタル証明書）</strong>とは、ネットワーク上でやり取りされる<strong>公開鍵が「確かに記載された本人・正規組織のもの」であることを、信頼できる第三者機関が電子的に証明するデータ</strong>である。</p>
+          <p>公開鍵暗号方式やデジタル署名では、誰でも受け取れる公開鍵を用いて暗号化や署名検証を行う。しかしインターネット上では、攻撃者が正規の相手になりすまして偽の公開鍵を送り付ける危険がある。現実世界で運転免許証やパスポートが「この氏名と顔写真の持ち主は公的機関が確認済み」と保証するのと同様に、電子証明書は公開鍵に所有者情報と発行機関の保証を結び付ける身分証の役割を果たしている。</p>
+        </section>
+
+        <section>
+          <h2>公開鍵のすり替え防止と認証局（CA）による発行・検証</h2>
+          <p>もし電子証明書が存在せず、Webサーバから公開鍵のデータだけが送られてくる仕組みであれば、通信経路に割り込んだ攻撃者（中間者攻撃）が正規サーバの公開鍵を自分の偽公開鍵へすり替えることができてしまう。利用者が偽の公開鍵でパスワードや決済情報を暗号化して送れば、攻撃者は手元の秘密鍵で復号して内容を盗み見られる。</p>
+          <p class="term-formula">証明書なし：差し替えられた偽の公開鍵を正規のものと区別できない<br />証明書あり：認証局（CA）が保証した本物の公開鍵かを検証し、偽の差し替えを拒否できる</p>
+          <p>電子証明書の審査・発行・管理を担う信頼された第三者機関を<strong>認証局（CA：Certification Authority）</strong>という。発行から検証までは次の順に進む。</p>
+          <ol>
+            <li><p><strong>申請と実在・所有確認</strong><br />Webサイトの運営者などは、自身の公開鍵と組織名・ドメイン名を認証局へ申請する。認証局はドメインの管理権や組織の実在を審査する。</p></li>
+            <li><p><strong>証明書データの作成とCAによるデジタル署名</strong><br />審査が通ると認証局は「所有者情報・ドメイン名・対象の公開鍵・有効期限・発行認証局名」などをまとめた電子証明書を作成し、データ全体に対して<strong>認証局自身の秘密鍵</strong>でデジタル署名を施す。</p></li>
+            <li><p><strong>ブラウザ等への証明書送信と署名検証</strong><br />利用者がHTTPSでWebサイトへ接続すると、Webサーバは自身の電子証明書を送信する。利用者のOSやブラウザには主要認証局（ルート認証局）の<strong>公開鍵（ルート証明書）</strong>があらかじめ組み込まれており、その公開鍵で証明書の署名を検証することで、無改ざん（完全性）と正当な所有者の鍵であることを確定する。</p></li>
+          </ol>
+          <p>なお実際の運用では、ルート認証局の秘密鍵を守るため、ルート認証局から信頼を引き継いだ「中間認証局（中間CA）」が個別のサイト証明書を発行する階層構造（信頼の連鎖・トラストチェーン）が採られている。</p>
+        </section>
+
+        <section>
+          <h2>電子証明書に関わる2種類の鍵ペアと記載情報</h2>
+          <p>電子証明書のやり取りでは「Webサイトの運営者（証明書所有者）の鍵ペア」と「証明書を発行した認証局（CA）の鍵ペア」という2組の鍵が登場する。それぞれの用途と保管場所は厳密に分かれている。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>電子証明書に登場する鍵と主体の対応表</caption>
+              <thead>
+                <tr><th scope="col">登場する鍵</th><th scope="col">何のために使うか</th><th scope="col">保管場所と配布範囲</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">認証局（CA）の秘密鍵</th><td>電子証明書自体にデジタル署名を作成する</td><td>認証局が外部へ一切出さず厳重保管</td></tr>
+                <tr><th scope="row">認証局（CA）の公開鍵</th><td>受け取った電子証明書の署名を検証する</td><td>利用者のOSやブラウザにあらかじめ内蔵済み</td></tr>
+                <tr><th scope="row">サイト運営者の公開鍵</th><td>証明書内に記載され、接続者が鍵交換等に利用する</td><td>電子証明書を通じて接続してきた相手へ公開</td></tr>
+                <tr><th scope="row">サイト運営者の秘密鍵</th><td>送信されたデータの復号や、自分が本人である証明に使う</td><td>Webサーバ側だけが外部に出さず厳重保管</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>秘密鍵は所有者以外に渡してはならないため、電子証明書の中にWebサーバや認証局の秘密鍵が入ることはない。また認証局が行うのは「その公開鍵の所有者を保証して証明書へ署名すること」であり、利用者とWebサイトがHTTPSで行う日々の通信内容そのものを認証局が復号して監視するわけではない。</p>
+        </section>
+
+        <section>
+          <h2>有効期限・失効管理と審査レベルの種類</h2>
+          <p>電子証明書は暗号技術の安全性と所有者情報の最新性を保つため、必ず<strong>有効期限</strong>が設けられている。秘密鍵の漏えいや組織の閉鎖・ドメイン譲渡などが起きた場合には期限前でも証明書を無効化（<strong>失効</strong>）する必要があり、ブラウザは失効リスト（CRL）やオンライン照会（OCSP）を参照して無効な証明書を除外している。</p>
+          <p>審査範囲の違いにより、ドメインの使用権だけを確認する型（DV）、ドメインに加えて組織の法的実在も確認する型（OV・EV）などの区分が存在する。</p>
+        </section>
+
+        <section>
+          <h2>ブラウザの警告表示とドメイン確認の必要性</h2>
+          <p>HTTPSサイトへ接続した際にブラウザが「この接続ではプライバシーが保護されません」等の警告を表示するのは、電子証明書の有効期限切れ、接続先URLと証明書内ドメイン名の不一致、あるいは信頼された認証局が発行していない自己署名証明書が使われているためである。</p>
+          <p>一方でフィッシングサイトの運営者であっても、本物に似せた紛らわしい正規ドメインを別途取得すれば、認証局からその偽ドメインに対する正規の電子証明書を発行できてしまう。したがって「電子証明書があり鍵マークが表示されていること」だけで正規サイトとは断定できず、<strong>アドレス欄のドメイン名そのものが正しい接続先であるか</strong>を確かめる必要がある。</p>
+        </section>
+
+        <section>
+          <h2>サーバ証明書以外の主な活用領域</h2>
+          <p>電子証明書はWebサーバの認証（SSL/TLSサーバ証明書）だけでなく、さまざまな場面で本人性と完全性の保証に使われている。</p>
+          <ul>
+            <li><p><strong>クライアント証明書</strong>：個人の電子署名や本人確認に用いられる証明書である。マイナンバーカードに搭載された公的個人認証サービス（署名用・利用者証明用電子証明書）によるオンライン行政手続や、企業ネットワークへの安全なリモートアクセス認証などで活用されている。</p></li>
+            <li><p><strong>コードサイニング証明書</strong>：配布されるプログラムやアプリの作成元と、公開後に第三者によって改ざんされていないことを利用者の端末が確認するために使われている。</p></li>
+          </ul>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"電子証明書とは","description":"電子証明書の役割と、認証局が所有者情報と公開鍵の対応を確認する仕組みを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/digital-certificate/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/n02b03be17a16"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"電子証明書とは","description":"電子証明書の役割と、認証局が所有者情報と公開鍵の対応を確認する仕組みを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/digital-certificate/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"電子証明書","item":"https://mei-chan-nel.com/terms/digital-certificate/"}]}</script>
     </main>
 

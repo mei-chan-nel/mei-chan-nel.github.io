@@ -17,7 +17,7 @@ test('Studio shares are noindex before scripts, editor/guide are indexable, with
     const page = await readFile(new URL(`program-trace/studio/${name}`, portal), 'utf8');
     assert.equal((page.match(/class="site-header"/gu) ?? []).length, 1); assert.equal((page.match(/class="site-footer"/gu) ?? []).length, 1);
     assert.match(page, /src="\.\.\/\.\.\/assets\/site-header\.js[^>]+ defer/u);
-    assert.match(page, /data-manual-ad="display"/u); assert.equal((page.match(/<h1\b/gu) ?? []).length, 1);
+    assert.doesNotMatch(page, /data-manual-ad|adsbygoogle|manual-ads/u); assert.equal((page.match(/<h1\b/gu) ?? []).length, 1);
     assert.match(page, new RegExp(`name="robots" content="${name === 'share.html' ? 'noindex' : 'index'}, follow"`, 'u'));
     assert.doesNotMatch(page, /%%[A-Z]+%%/u);
   }

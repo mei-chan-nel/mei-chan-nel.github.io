@@ -20,12 +20,22 @@ class FakeElement {
     this.style = {};
     this.dataset = {};
     this.hidden = true;
+    this.parentElement = null;
     this.children = [];
     this.attributes = new Map();
     if (kind) this.dataset.manualAd = kind;
   }
 
+  appendChild(child) {
+    child.parentElement = this;
+    this.children.push(child);
+    return child;
+  }
+
   replaceChildren(...children) {
+    for (const child of children) {
+      child.parentElement = this;
+    }
     this.children = children;
   }
 
@@ -41,10 +51,20 @@ class FakeElement {
     return this.attributes.has(name);
   }
 
+  closest(selector) {
+    if (selector !== "[hidden]") return null;
+    let current = this;
+    while (current) {
+      if (current.hidden || current.hasAttribute("hidden")) return current;
+      current = current.parentElement;
+    }
+    return null;
+  }
 }
 
-const runManualAds = ({ kinds = ["display"], configured = false, adsbygoogle = [] } = {}) => {
+const runManualAds = ({ kinds = ["display"], configured = false, adsbygoogle = [], setupContainers } = {}) => {
   const containers = kinds.map((kind) => new FakeElement("div", kind));
+  if (setupContainers) setupContainers(containers);
   const listeners = new Map();
   const observers = [];
   const warnings = [];
@@ -126,6 +146,29 @@ test("configured display and in-article units use official responsive attributes
 
   result.initialize();
   assert.equal(result.window.adsbygoogle.length, 2);
+});
+
+test("slots inside a hidden ancestor defer initialization until revealed", () => {
+  const ancestor = new FakeElement("section");
+  ancestor.hidden = true;
+  const result = runManualAds({
+    kinds: ["display"],
+    configured: true,
+    setupContainers: ([container]) => ancestor.appendChild(container),
+  });
+  const [container] = result.containers;
+  assert.equal(container.hidden, true);
+  assert.equal(container.dataset.adState, "deferred-hidden");
+  assert.equal(container.dataset.adInitialized, undefined);
+  assert.equal(container.children.length, 0);
+  assert.equal(result.window.adsbygoogle.length, 0);
+
+  ancestor.hidden = false;
+  result.initialize();
+  assert.equal(container.hidden, false);
+  assert.equal(container.dataset.adInitialized, "true");
+  assert.equal(container.children.length, 1);
+  assert.equal(result.window.adsbygoogle.length, 1);
 });
 
 test("a blocked or failed push hides only its wrapper without escaping an exception", () => {

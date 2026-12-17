@@ -1,7 +1,13 @@
-User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: *
 Allow: /
+Disallow: /docs/
+Disallow: /scripts/
+Disallow: /tools/
+Disallow: /projects/
+Disallow: /lab/tools/
+Disallow: /mock-exams/exams/*/source/
+Disallow: /mock-exams/connection-check.html
+Disallow: /info1-quiz-app/docs/
+Disallow: /info1-quiz-app/scripts/
 
 Sitemap: https://mei-chan-nel.com/sitemap.xml

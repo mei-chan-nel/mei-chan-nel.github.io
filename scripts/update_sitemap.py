@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import json
 from pathlib import Path
-from normalize_site_metadata import normalize_tree
+import subprocess
+from normalize_site_metadata import normalize_paths, normalize_tree
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,7 +38,7 @@ def lecture_page_paths(*, sections_only: bool = False) -> list[str]:
     return ["LectureNote/index.html", *(f"LectureNote/{field}.html" for field in fields), *section_paths]
 
 
-def read_portal_urls() -> list[str]:
+def read_portal_url_paths() -> list[tuple[str, Path]]:
     paths = [
         "index.html",
         "study-guide.html",
@@ -71,15 +73,22 @@ def read_portal_urls() -> list[str]:
         path.relative_to(ROOT).as_posix()
         for path in sorted((ROOT / "terms").glob("*/index.html"))
     )
-    for relative in paths:
+    entries: list[tuple[str, Path]] = []
+    for relative in dict.fromkeys(paths):
         if not isinstance(relative, str) or not relative:
             raise ValueError(f"Invalid portal path in {report_path}: {relative!r}")
-        if not (ROOT / relative).is_file():
+        target = ROOT / relative
+        if not target.is_file():
             raise ValueError(f"Public portal path does not exist: {relative}")
-    return [public_url(path) for path in dict.fromkeys(paths)]
+        entries.append((public_url(relative), target))
+    return entries
 
 
-def read_app_urls(app_root: Path) -> list[str]:
+def read_portal_urls() -> list[str]:
+    return [url for url, _ in read_portal_url_paths()]
+
+
+def read_app_url_paths(app_root: Path) -> list[tuple[str, Path]]:
     report_path = app_root / "docs" / "reports" / "question-library-build.json"
     if not report_path.is_file():
         raise ValueError(f"Question-library build report not found: {report_path}")
@@ -87,13 +96,72 @@ def read_app_urls(app_root: Path) -> list[str]:
     paths = [*report.get("learning_pages", []), report.get("related_app_page", "")]
     if not paths or any(not isinstance(path, str) or not path for path in paths):
         raise ValueError(f"Invalid public page list in {report_path}")
-    for relative in paths:
+    entries: list[tuple[str, Path]] = []
+    for relative in dict.fromkeys(paths):
         target = app_root / relative
         if target.is_dir():
             target = target / "index.html"
         if not target.is_file():
             raise ValueError(f"Public app path does not exist: {relative}")
-    return [app_public_url(relative) for relative in paths]
+        entries.append((app_public_url(relative), target))
+    return entries
+
+
+def read_app_urls(app_root: Path) -> list[str]:
+    return [url for url, _ in read_app_url_paths(app_root)]
+
+
+def build_git_lastmod_index(repo_root: Path) -> tuple[set[str], dict[str, str]]:
+    dirty: set[str] = set()
+    committed: dict[str, str] = {}
+    try:
+        status_proc = subprocess.run(
+            ["git", "status", "--porcelain", "-z"],
+            cwd=repo_root,
+            capture_output=True,
+            check=True,
+        )
+        tokens = status_proc.stdout.decode("utf-8", errors="replace").split("\0")
+        idx = 0
+        while idx < len(tokens):
+            entry = tokens[idx]
+            idx += 1
+            if len(entry) < 4:
+                continue
+            code = entry[:2]
+            rel_path = entry[3:]
+            dirty.add(rel_path)
+            if "R" in code or "C" in code:
+                if idx < len(tokens):
+                    dirty.add(tokens[idx])
+                    idx += 1
+    except Exception:
+        pass
+    try:
+        log_proc = subprocess.run(
+            ["git", "log", "--format=COMMIT:%cs", "--name-only"],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        current_date = ""
+        for line in log_proc.stdout.splitlines():
+            if line.startswith("COMMIT:"):
+                current_date = line.removeprefix("COMMIT:").strip()
+            elif line and current_date and line not in committed:
+                committed[line] = current_date
+    except Exception:
+        pass
+    return dirty, committed
+
+
+def resolve_lastmod(target: Path, repo_root: Path, dirty: set[str], committed: dict[str, str]) -> str:
+    rel = target.resolve().relative_to(repo_root.resolve()).as_posix()
+    if rel not in dirty and rel in committed:
+        return committed[rel]
+    mtime = target.stat().st_mtime
+    return datetime.fromtimestamp(mtime, tz=timezone.utc).strftime("%Y-%m-%d")
 
 
 def main() -> int:
@@ -104,21 +172,44 @@ def main() -> int:
     if not app_root.is_dir():
         raise SystemExit(f"App repository not found: {app_root}")
 
-    portal_urls = read_portal_urls()
-    urls = list(dict.fromkeys([*portal_urls, *read_app_urls(app_root)]))
+    normalized_pages = normalize_paths(
+        path
+        for path in ROOT.rglob("*.html")
+        if not path.is_relative_to(ROOT / "mock-exams" / "exams")
+    )
+    normalized_pages.extend(normalize_tree(app_root))
+
+    portal_entries = read_portal_url_paths()
+    app_entries = read_app_url_paths(app_root)
+
+    portal_dirty, portal_committed = build_git_lastmod_index(ROOT)
+    app_dirty, app_committed = build_git_lastmod_index(app_root)
+
+    url_rows: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for url, path in portal_entries:
+        if url in seen:
+            continue
+        seen.add(url)
+        url_rows.append((url, resolve_lastmod(path, ROOT, portal_dirty, portal_committed)))
+    portal_count = len(url_rows)
+    for url, path in app_entries:
+        if url in seen:
+            continue
+        seen.add(url)
+        url_rows.append((url, resolve_lastmod(path, app_root, app_dirty, app_committed)))
+
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-        *(f"  <url><loc>{url}</loc></url>" for url in urls),
+        *(f"  <url><loc>{url}</loc><lastmod>{lastmod}</lastmod></url>" for url, lastmod in url_rows),
         "</urlset>",
         "",
     ]
     OUTPUT_PATH.write_text("\n".join(lines), encoding="utf-8")
-    normalized_pages = normalize_tree(ROOT)
-    normalized_pages.extend(normalize_tree(app_root))
     print(
-        f"portal_urls={len(portal_urls)} app_urls={len(urls) - len(portal_urls)} "
-        f"total={len(urls)} normalized_pages={len(normalized_pages)}"
+        f"portal_urls={portal_count} app_urls={len(url_rows) - portal_count} "
+        f"total={len(url_rows)} normalized_pages={len(normalized_pages)}"
     )
     return 0
 

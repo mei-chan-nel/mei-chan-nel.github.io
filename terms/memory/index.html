@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">主記憶装置・補助記憶装置</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,31 +70,69 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「主記憶装置・補助記憶装置」とは</h2>
-          <p>コンピュータで使われる記憶装置は、役割によって大きく、<strong>主記憶装置</strong>と<strong>補助記憶装置</strong>に分けられる。</p>
-          <h3>主記憶装置</h3>
-          <p>主記憶装置は、CPUが処理するときに、<strong>実行中のプログラムや使用中のデータを一時的に置く装置</strong>である。メインメモリとも呼ばれ、一般的にはRAMが使われる。</p>
-          <p>CPUがプログラムを実行するときは、SSDなどに保存されているプログラムやデータを主記憶装置へ読み込んでから処理する。主記憶装置は高速に読み書きできるため、CPUは必要な命令やデータをすばやく利用できる。</p>
-          <p>ただし、一般的なRAMは<strong>揮発性メモリ</strong>であり、コンピュータの電源を切ると記憶していた内容が失われる。</p>
-          <h3>補助記憶装置</h3>
-          <p>補助記憶装置は、プログラムや文書、画像などのデータを<strong>長期間保存するための装置</strong>である。ストレージとも呼ばれ、SSDやハードディスク、USBメモリなどが該当する。</p>
-          <p>補助記憶装置は、電源を切っても記憶している内容が失われない<strong>不揮発性</strong>の記憶装置である。一般に、主記憶装置よりも読み書きは遅いものの、より多くのデータを保存できる。</p>
-          <h3>キャッシュメモリ（参考）</h3>
-          <p>キャッシュメモリは、CPUと主記憶装置の間にある、<strong>主記憶装置よりもさらに高速な記憶装置</strong>である。多くの場合、CPUの内部やその近くに置かれている。</p>
-          <p>CPUの処理速度は非常に速いため、必要なデータを毎回主記憶装置から読み出していると、データが届くまでCPUが待つ時間が生じる。そこで、よく使われる命令やデータをキャッシュメモリに一時的に保存しておき、同じデータが必要になったときにすばやく取り出せるようにする。</p>
-          <p>キャッシュメモリは主記憶装置より高速だが、容量は小さく、価格も高くなる。そのため、主記憶装置の代わりにすべてのプログラムやデータを保存するのではなく、近いうちに使われそうなデータの一部だけを保持する。</p>
-          <h3>プログラムが実行される流れ</h3>
-          <p>例えば、補助記憶装置に保存されている文書作成ソフトを起動すると、次のように処理される。</p>
-          <ol><li><p>補助記憶装置から、プログラムや必要なデータを主記憶装置へ読み込む。</p></li><li><p>CPUが主記憶装置上の命令やデータを使って処理する。</p></li><li><p>よく使われる命令やデータの一部が、キャッシュメモリに置かれる。</p></li><li><p>作成した文書を保存すると、主記憶装置上のデータが補助記憶装置へ書き込まれる。</p></li></ol>
-          <p>このように、それぞれの記憶装置は次の役割を分担している。</p>
-          <ul><li><p><strong>キャッシュメモリ</strong>：よく使う命令やデータを置き、CPUの待ち時間を減らす</p></li><li><p><strong>主記憶装置</strong>：実行中のプログラムや使用中のデータを一時的に置く</p></li><li><p><strong>補助記憶装置</strong>：プログラムやデータを電源を切った後も長期間保存する</p></li></ul>
-          <p>主記憶装置は「現在の作業をする場所」、補助記憶装置は「データを保存しておく場所」、キャッシュメモリは「すぐ使うものを手元に置く場所」と考えると、違いを理解しやすくなる。</p>
+          <p>コンピュータの五大装置のうち「記憶装置」には複数の階層があり、役割に応じて<strong>主記憶装置（メインメモリ）</strong>と<strong>補助記憶装置（ストレージ）</strong>、さらにCPUとの仲立ちをする<strong>キャッシュメモリ</strong>に分かれている。処理速度が速い記憶素子ほどビット単価が高く大容量にしにくいため、小容量・超高速の領域をCPUの近くに置き、大容量・低単価の領域を外側へ配置する<strong>記憶階層</strong>が採られている。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>記憶階層の比較（CPUに近い順）</caption>
+              <thead>
+                <tr><th scope="col">記憶装置の種類</th><th scope="col">代表例</th><th scope="col">読み書き速度</th><th scope="col">容量と単価</th><th scope="col">電源断後の保持（揮発性）</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">レジスタ（CPU内部）</th><td>演算用レジスタ等</td><td>極めて高速（CPUと同期）</td><td>極めて小さい（数バイト〜KB級）</td><td>揮発性（電源断で消える）</td></tr>
+                <tr><th scope="row">キャッシュメモリ</th><td>SRAM（L1・L2・L3）</td><td>非常に高速（数ナノ秒）</td><td>小さい（数MB〜数十MB）</td><td>揮発性</td></tr>
+                <tr><th scope="row">主記憶装置（メインメモリ）</th><td>DRAM</td><td>高速（数十ナノ秒）</td><td>中程度（数GB〜数十GB）</td><td>揮発性</td></tr>
+                <tr><th scope="row">補助記憶装置（ストレージ）</th><td>SSD、HDD、USBメモリ</td><td>比較的遅い（マイクロ〜ミリ秒）</td><td>大容量・低単価（数百GB〜TB級）</td><td><strong>不揮発性</strong>（電源断でも保持）</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>主記憶装置（RAM・ROM）と補助記憶装置（SSD・HDD）</h2>
+          <p>主記憶装置は、CPUが今まさに実行しているOSやアプリのプログラムおよび作業データを展開する「作業机」に例えられる。大部分には読み書き自在な<strong>RAM（Random Access Memory）</strong>、特に回路構造が単純で高集積にしやすい<strong>DRAM</strong>（一定間隔で電荷を補充するリフレッシュ動作が必要）が用いられる。一方、電源投入直後にOSを起動するための設定プログラム（UEFI/BIOSなど）のように消えては困る領域には<strong>ROM（Read Only Memory）</strong>系メモリが使われる。</p>
+          <p>これに対して補助記憶装置は、ファイルやソフトウェアを電源オフ後も長期保管する「本棚・倉庫」に当たる。フラッシュメモリを使った<strong>SSD</strong>は、磁気円盤を回転させる<strong>HDD</strong>に比べて読み書きが速く耐衝撃性に優れる一方、特定の記憶素子だけが劣化しないよう書き込み位置を分散する制御（ウェアレベリング）が行われ、大容量あたりの価格ではHDDが有利になる場面がある。また持ち運びや長期保存にはUSBメモリや光学ディスク、さらにはネットワーク経由のクラウドストレージも組み合わせて用いられる。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>主な半導体メモリ・補助記憶媒体の特性比較</caption>
+              <thead>
+                <tr><th scope="col">名称</th><th scope="col">揮発性</th><th scope="col">主な用途と特徴</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">SRAM</th><td>揮発性</td><td>キャッシュメモリ用。リフレッシュ不要で極めて高速だが高価で小容量</td></tr>
+                <tr><th scope="row">DRAM</th><td>揮発性</td><td>主記憶（メインメモリ）用。リフレッシュが必要だが大容量化しやすい</td></tr>
+                <tr><th scope="row">ROM / UEFI</th><td>不揮発性</td><td>電源投入直後にOSを呼び出す初期化プログラムなどを記録</td></tr>
+                <tr><th scope="row">フラッシュメモリ（SSD等）</th><td>不揮発性</td><td>駆動部品がなく耐衝撃性・静音性・ランダムアクセス性能に優れる</td></tr>
+                <tr><th scope="row">磁気ディスク（HDD）</th><td>不揮発性</td><td>回転円盤へ磁気記録する。容量単価が安いが振動や衝撃に弱い</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>プログラム実行時のデータの流れと保存の意味</h2>
+          <p>補助記憶装置に保存された文書やアプリを実行するとき、データは補助記憶に置かれたまま直接CPUで演算されるのではなく、段階的に高速な記憶領域へ移されて処理される。</p>
+          <p class="term-formula">補助記憶装置（SSD/HDD） → 主記憶装置（RAM）へ展開 → キャッシュメモリ → CPUのレジスタで演算</p>
+          <p>編集中の文章や開いたアプリの状態は揮発性の主記憶装置上に置かれている。作業途中で保存操作をしないまま電源が切れると未保存データが消えるのはこのためであり、ファイルを保存するとは主記憶上の内容を不揮発性の補助記憶装置へ書き出すことを意味する。また端末の仕様で「メモリ 16GB・ストレージ 512GB」とある場合、複数アプリを同時に快適に動かす余裕を決めるのは主記憶（メモリ）の容量であり、写真や動画を多く保管できる量を表すのが補助記憶（ストレージ）の容量である。</p>
+        </section>
+
+        <section>
+          <h2>キャッシュメモリによる処理待ち時間の短縮</h2>
+          <p>CPUは1秒間に何十億回もの命令を処理できるため、毎回主記憶装置へ取りに行くと大きな待ち時間が発生する。そこで「直前に参照したデータや、その近くに配置されたデータは再び使われやすい」という性質（局所性）を活かし、高速なSRAM製の<strong>キャッシュメモリ</strong>に一時保持して参照を高速化する仕組みが組み込まれている。</p>
+          <p>現代のCPUでは、極めて高速で小容量な1次キャッシュ（L1）、やや容量の大きい2次キャッシュ（L2）、複数のコアで共有される3次キャッシュ（L3）と多段階のキャッシュを備え、段階的に主記憶との速度差を吸収している。キャッシュ内に目的データが見つかる割合（ヒット率）が高いほど実効アクセス時間は短くなり、たとえばキャッシュへのアクセス時間が 10ns、主記憶が 100ns、ヒット率が 80％（0.8）の場合、平均待ち時間は <code>10 × 0.8 ＋ 100 × 0.2 ＝ 28ns</code> のように大幅に縮まる。</p>
+        </section>
+
+        <section>
+          <h2>仮想記憶とキャッシュメモリの目的の違い</h2>
+          <p>複数のアプリを同時に開いて主記憶装置の容量が足りなくなりそうなとき、OSは補助記憶装置の一部を主記憶装置の延長領域として割り当てる<strong>仮想記憶</strong>（スワッピング／ページング）を行う。ただし補助記憶は主記憶よりアクセスが遅いため、主記憶が極端に不足して仮想記憶との入れ替えばかりが続く状態（<strong>スラッシング</strong>）に陥ると動作が極端に重くなる。</p>
+          <p class="term-formula"><strong>キャッシュメモリ</strong>：主記憶より速い領域を置き「速度差」を補う仕組み<br /><strong>仮想記憶</strong>：主記憶の外側の領域を借り「容量不足」を補う仕組み</p>
+          <p>このように同じように主記憶を補助する仕組みでも、速度向上を目的とするキャッシュメモリと、容量拡張を目的とする仮想記憶では役割が対照的である。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"主記憶装置・補助記憶装置とは","description":"主記憶装置と補助記憶装置の役割、データの保存方法、キャッシュメモリとの関係を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/memory/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/nc8971878d644"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"主記憶装置・補助記憶装置とは","description":"主記憶装置と補助記憶装置の役割、データの保存方法、キャッシュメモリとの関係を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/memory/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"主記憶装置・補助記憶装置","item":"https://mei-chan-nel.com/terms/memory/"}]}</script>
     </main>
 

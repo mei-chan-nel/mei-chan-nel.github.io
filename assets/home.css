@@ -137,6 +137,85 @@
   outline-offset: 3px;
 }
 
+.home-overview-section {
+  padding-bottom: 1.5rem;
+}
+.home-overview-lead {
+  padding: clamp(1rem, 2vw, 1.35rem);
+  border: 1px solid var(--atlas-line);
+  border-radius: var(--atlas-radius);
+  background: var(--atlas-soft);
+}
+.home-overview-lead p {
+  margin: 0;
+  color: var(--atlas-ink);
+  font-size: .98rem;
+  line-height: 1.85;
+}
+.home-overview-lead p + p {
+  margin-top: .75rem;
+}
+.home-domain-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.home-domain-card,
+.home-overview-paths {
+  padding: clamp(1rem, 2vw, 1.3rem);
+  border: 1px solid var(--atlas-line);
+  border-radius: var(--atlas-radius);
+  background: var(--atlas-surface);
+  box-shadow: var(--atlas-shadow);
+}
+.home-domain-card h3,
+.home-overview-paths h3 {
+  margin: 0 0 .5rem;
+  color: var(--atlas-ink);
+  font-size: 1.02rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.home-domain-card p,
+.home-overview-paths li {
+  margin: 0;
+  color: var(--atlas-muted);
+  font-size: .93rem;
+  line-height: 1.78;
+}
+.home-domain-links {
+  margin-top: .65rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .85rem;
+  font-size: .88rem;
+}
+.home-overview-section a:not(.home-action-card):not(.home-other-card) {
+  color: var(--atlas-action);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.home-overview-section a:not(.home-action-card):not(.home-other-card):hover {
+  color: var(--atlas-accent);
+}
+.home-overview-paths {
+  margin-top: 1rem;
+}
+.home-overview-paths ul {
+  margin: .5rem 0 0;
+  padding-left: 1.25rem;
+}
+.home-overview-paths li + li {
+  margin-top: .45rem;
+}
+.home-overview-foot {
+  margin: .85rem 0 0;
+  color: var(--atlas-muted);
+  font-size: .92rem;
+  line-height: 1.75;
+}
+
 @media screen and (min-width: 64rem) {
   .home-page { --home-width: var(--atlas-frame); }
 }
@@ -149,6 +228,6 @@
   .hero { grid-template-columns: 1fr; padding: 2rem 0; }
   .hero-lead { margin-top: .9rem; }
   .hero-visual { display: none; }
-  .home-action-grid, .home-misc-grid { grid-template-columns: 1fr; gap: .65rem; }
+  .home-action-grid, .home-misc-grid, .home-domain-grid { grid-template-columns: 1fr; gap: .65rem; }
   .home-other-grid { gap: .5rem; }
 }

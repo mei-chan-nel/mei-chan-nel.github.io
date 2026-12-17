@@ -435,7 +435,7 @@ def render_page(article: dict, body) -> str:
     <link rel="stylesheet" href="../../assets/site.css?v=2026121103" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026113001" />
     <script async src="{ADSENSE_LOADER}" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -476,7 +476,7 @@ def render_page(article: dict, body) -> str:
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
 
-      <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{term}とは","description":"{escape(article["description"])}","url":"{canonical}","inLanguage":"ja","isPartOf":{{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"{SITE_ORIGIN}/"}},"sameAs":"{note_url}"}}</script>
+      <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{term}とは","description":"{escape(article["description"])}","url":"{canonical}","inLanguage":"ja","isPartOf":{{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"{SITE_ORIGIN}/"}}}}</script>
       <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"学習トップ","item":"{SITE_ORIGIN}/"}},{{"@type":"ListItem","position":2,"name":"用語一覧","item":"{SITE_ORIGIN}/terms/"}},{{"@type":"ListItem","position":3,"name":"{term}","item":"{canonical}"}}]}}</script>
     </main>
 

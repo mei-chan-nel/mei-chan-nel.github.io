@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">IoT</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,34 +70,78 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「IoT」とは</h2>
-          <p><strong>IoT（Internet of Things）</strong>とは、身の回りのさまざまなモノをインターネットなどのネットワークにつなぎ、情報を収集したり、離れた場所から状態を確認したり、機器を制御したりする仕組みである。<br>日本語では「モノのインターネット」と呼ばれることがある。</p>
-          <p>従来、インターネットにつながるものといえば、主にパソコンやスマートフォンだった。<br>IoTでは、それだけでなく、家電、自動車、工場の機械、電力メータ、農業設備など、さまざまなモノがネットワークにつながる。</p>
-          <p>たとえば、次のようなものがある。</p>
-          <ul><li><p>エアコンを外出先からスマートフォンで操作する</p></li><li><p>工場の機械の温度や振動を測定し、異常がないか遠隔で監視する</p></li><li><p>電力メータが使用量を自動的に電力会社へ送信する</p></li><li><p>農地の水位や温度を測定し、必要に応じて水門や散水装置を自動で動かす</p></li><li><p>自動車の位置情報などを集め、交通状況の把握に利用する</p></li></ul>
-          <h3>センサで現実世界の情報を集める</h3>
-          <p>IoTでは、現実世界の状態をコンピュータで扱えるデータとして取り込むために、<strong>センサ</strong>がよく利用される。</p>
-          <p>センサは、温度、湿度、明るさ、位置、水位、加速度など、さまざまな状態を測定する装置である。</p>
-          <p>たとえば農業用のIoTシステムでは、<br><strong>水位をセンサで測定 → ネットワークを通してデータを送信 → 水位が低ければ水門を開く<br></strong>といった処理ができる。</p>
-          <h3>アクチュエータで現実世界に働きかける</h3>
-          <p>センサが「状態を測る」装置であるのに対して、コンピュータからの指示を受けて、モータを回したり、弁を開閉したりする装置を<strong>アクチュエータ</strong>という。</p>
-          <p>したがって、<br><strong>センサ → 現実世界の状態を取得する<br>アクチュエータ → 現実世界に働きかける<br></strong>という違いがある。</p>
-          <p>たとえば水田の水位を自動調整するシステムなら、水位を測るのが<strong>センサ</strong>、水門を動かすのが<strong>アクチュエータ</strong>である。</p>
-          <h3>集めたデータを活用する</h3>
-          <p>IoTでは、単にモノをインターネットにつなぐだけではない。モノから集めたデータをサーバやクラウドなどへ送り、蓄積・分析して利用することも重要である。</p>
-          <p>たとえば工場の機械から温度や振動のデータを継続的に集めれば、故障の兆候を発見して、故障する前に点検することもできる。</p>
-          <p>このように、<br><strong>情報を集める → ネットワークで送る → データを処理する → 必要に応じて機器を制御する<br></strong>という流れが、IoTの代表的な仕組みである。</p>
-          <h3>RFIDとIoT</h3>
-          <p>モノを識別するために、<strong>RFID（Radio Frequency Identification）</strong>がIoTと組み合わせて利用されることもある。</p>
-          <p>RFIDでは、モノに取り付けた<strong>RFIDタグ</strong>と読取装置との間で電波を使って情報をやり取りする。一般的な印刷バーコードとは異なり、条件が合えば、直接見えていないタグを読み取ったり、複数のタグをまとめて読み取ったりできる。</p>
-          <p>たとえば倉庫の商品にRFIDタグを付ければ、多数の商品を効率よく識別し、在庫管理システムに情報を送ることができる。</p>
-          <p>RFIDはモノを識別したり情報を読み取ったりする技術であり、その情報をネットワークを通して収集・活用することで、IoTシステムの一部として利用できる。</p>
+          <p><strong>IoT（Internet of Things：モノのインターネット）</strong>とは、これまでネットワークに接続されていなかった家電、自動車、工場設備、農業機械、建築インフラ、ウェアラブル端末など<strong>身の回りのあらゆる「モノ」に通信機能とセンサを持たせ、相互にデータをやり取りして状態監視や自動制御を行う仕組み</strong>である。</p>
+          <p>パソコンやスマートフォンのように従来から通信を主目的としていた端末ではなく、本来は単独で動いていたさまざまな日常のモノや社会設備がネットワークにつながる点にIoTの大きな特徴がある。</p>
+        </section>
+
+        <section>
+          <h2>センシングから制御までの4段階の仕組み</h2>
+          <p>IoTシステムは、物理的な現実世界とコンピュータ上のデジタル世界を次の4段階で結び付けて機能する。</p>
+          <ol>
+            <li><p><strong>取得（センシング）</strong><br />温度・湿度・照度・振動・加速度・水位・GPS位置などを計測する<strong>センサ</strong>が、現実世界の連続的な物理量（アナログ量）を電気信号からA/D変換（標本化・量子化・符号化）してデジタルデータへ変換する。計測の頻度（標本化周期）を細かくするほど精密な変化を捉えられる一方、データ量と消費電力も増えるため用途に合わせた調整が求められる。</p></li>
+            <li><p><strong>伝送（ネットワーク）</strong><br />取得したデータを無線または有線の通信経路を通じてゲートウェイやクラウドサーバへ送信する。</p></li>
+            <li><p><strong>蓄積・分析</strong><br />継続的に集まった実測データをビッグデータとして蓄積し、統計解析や機械学習を用いて異常の前兆検知（予知保全）や最適な制御判断を導き出す。</p></li>
+            <li><p><strong>制御（フィードバック）</strong><br />分析結果に基づく指令を返し、モータ・弁・ヒーター・警報器などを実際に動かす<strong>アクチュエータ</strong>を通じて現実世界へ働きかける。</p></li>
+          </ol>
+          <p class="term-formula">現実世界の物理現象 → センサによる計測とA/D変換 → ネットワーク伝送 → 分析・判断 → アクチュエータで制御</p>
+        </section>
+
+        <section>
+          <h2>環境や目的に応じた通信規格の使い分け</h2>
+          <p>IoT機器を運用するときは、「通信距離」「送受信するデータ量」「電源を確保できるか」という条件を組み合わせて通信規格を選ぶ。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>IoTで用いられる主な無線通信・識別技術</caption>
+              <thead>
+                <tr><th scope="col">規格・技術</th><th scope="col">特徴</th><th scope="col">主な利用例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Wi-Fi</th><td>高速・大容量だが比較的消費電力が大きい</td><td>常時電源のある見守りカメラ、スマート家電、決済端末</td></tr>
+                <tr><th scope="row">Bluetooth（BLE）</th><td>数m〜数十mの近距離向けで消費電力が小さい</td><td>スマートウォッチ、ワイヤレス機器、近距離温湿度計</td></tr>
+                <tr><th scope="row">LPWA（低消費電力広域通信）</th><td>小容量だが数km〜数十kmの長距離を電池1本で数年稼働</td><td>農地・河川の水位監視、スマート水道メータ</td></tr>
+                <tr><th scope="row">RFID / NFC</th><td>電波で非接触ICタグを一括・非視認読み取りできる</td><td>倉庫の在庫一括検品、交通系ICカード、セルフレジ</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>たとえば商用電源を確保できない山林や河川の水位計では、1日に数回だけ数値データをLPWAで送信して数年単位の電池駆動を実現する一方、連続映像を送る防犯カメラでは有線LANやWi-Fiと常時電源を組み合わせる。またICタグのRFIDでは、電池を内蔵せず読み取り機からの電波を電力に変えて応答するパッシブ方式が商品タグや交通系ICカードで広く使われ、広範囲検知が必要な用途では電池内蔵のアクティブ方式が選ばれる。膨大な数の機器をネットワーク識別するうえでは、枯渇対策を含めたIPv4とIPv6のアドレス運用も関わる。</p>
+        </section>
+
+        <section>
+          <h2>エッジコンピューティングと処理の分散</h2>
+          <p>IoTでは必ずしもすべての生データを常時インターネット上のクラウドへ送信するわけではない。自動運転車の緊急ブレーキ判定や製造ラインの不良検出のように通信遅延が許されない用途、あるいは高精細映像をすべて送ると通信帯域や電力が逼迫する環境では、現場側の機器や中継装置（IoTゲートウェイ）で一次分析を完結させる<strong>エッジコンピューティング</strong>が採用される。</p>
+          <p>またセンサ機器とサーバ間の通信では、Web閲覧で用いるHTTPよりも通信手順が軽量で小さなデータ送受信を繰り返しやすいため、省電力端末に適した <strong>MQTT</strong> などの通信プロトコルが選ばれることも多い。必要な集計結果や異常通知だけを効率よく送信することで、遅延の縮小、電池寿命の延長、不要な生データの外部持ち出し防止につながる。</p>
+          <p class="term-formula">要求条件の確認（通信頻度・データ量・電源有無） → 通信規格選定とエッジ／クラウドの役割分担 → 省電力と安全性の両立</p>
+        </section>
+
+        <section>
+          <h2>身近な産業と暮らしにおける活用分野</h2>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>分野別のIoT導入例と活用効果</caption>
+              <thead>
+                <tr><th scope="col">分野</th><th scope="col">主なセンサ（計測）</th><th scope="col">アクチュエータや連携による活用効果</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">スマートホーム</th><td>人感・室温・照度・開閉</td><td>外出先からの空調操作、就寝検知による自動消灯、防犯通知</td></tr>
+                <tr><th scope="row">スマート農業</th><td>土壌水分・日射・温湿度</td><td>ハウスの天窓自動開閉、適量の灌水・施肥、生育状況の予測</td></tr>
+                <tr><th scope="row">医療・見守り</th><td>心拍・歩数・転倒・開閉</td><td>ウェアラブル健康管理、離れた家族の生活変化の自動通知</td></tr>
+                <tr><th scope="row">製造・社会インフラ</th><td>振動・電流・GPS・交通量</td><td>機械の異常振動に基づく予知保全、バス到着予測、橋梁の劣化監視</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>セキュリティ・プライバシーと機器管理</h2>
+          <p>IoT機器は画面やキーボードがないまま長期間稼働し続けることが多く、初期パスワードのままインターネットへ接続されたカメラやルータが乗っ取られてDDoS攻撃の踏み台（ボットネット）へ悪用される被害が問題になっている。設置時のパスワード変更、ファームウェアの継続的な更新、通信の暗号化と機器認証、ファイアウォールによる不要な外部通信の制限が不可欠である。</p>
+          <p>また室内の音声・映像や位置情報・健康データを継続記録するため、取得されたデータがどの範囲で保管・利用されるかを把握してプライバシーに配慮するとともに、不要になって譲渡または廃棄する際は必ず保存データやWi-Fi接続設定・認証情報を初期化する必要がある。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"IoTとは","description":"IoTの意味と、センサで情報を集め、ネットワークで送り、アクチュエータで現実世界に働きかける仕組みを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/iot/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/n5ba582db08e0"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"IoTとは","description":"IoTの意味と、センサで情報を集め、ネットワークで送り、アクチュエータで現実世界に働きかける仕組みを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/iot/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"IoT","item":"https://mei-chan-nel.com/terms/iot/"}]}</script>
     </main>
 

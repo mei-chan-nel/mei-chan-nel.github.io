@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">完全性</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,21 +70,67 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「完全性」とは</h2>
-          <p><strong>完全性（Integrity）とは、情報が正確であり、勝手に書き換えられたり、誤って変更されたりしていない状態を保つこと</strong>である。</p>
-          <p>情報セキュリティでは、特に重要な性質として、次の三つが挙げられる。</p>
-          <figure class="term-note-figure"><img src="https://assets.st-note.com/img/1786999451-258NTflWGB4zsRir3xhHdqDY.png?width=1200" alt="" width="620" height="157" loading="lazy"></figure>
-          <p>この三つを、それぞれの英語の頭文字から<strong>CIA</strong>（Confidentiality・Integrity・Availability）と呼ぶことがある。</p>
-          <p>「悪意のある改ざん」だけでなく、例えば、入力ミスによって顧客名簿に誤った情報が登録されたり、通信途中の障害によってデータの一部が変化したりする場合も、情報の正確さが失われているため、完全性が損なわれた状態といえる。</p>
-          <p>完全性を守るためには、<strong>利用者ごとに書き換えられる範囲を制限する</strong>、<strong>変更履歴を記録する</strong>、<strong>ハッシュ値を利用してデータが変化していないか確認する</strong>などの方法がある。</p>
-          <p>また、<strong>デジタル署名</strong>を利用すると、署名後に文書やファイルが変更されていないかを確認できる。そのため、デジタル署名は情報の完全性を確認するための代表的な技術の一つである。</p>
-          <p>例えば、Webページの内容を第三者が無断で書き換えた場合、情報そのものが変更されているので<strong>完全性</strong>が損なわれる。一方、そのページの非公開情報を盗み見られた場合は<strong>機密性</strong>、サーバが停止してページを閲覧できなくなった場合は<strong>可用性</strong>が損なわれたと考える。</p>
+          <p><strong>完全性（Integrity）</strong>とは、情報セキュリティにおいて<strong>情報が正確かつ完全な状態にあり、許可されていない相手による不正な書換え（改ざん）や、誤操作・故障・通信エラーによる意図しない変更・破壊を受けないよう保たれている性質</strong>のことである。</p>
+          <p>どれほど秘密保持が厳重で他人に盗み見られていなくても、記録されている数値や文章が途中で変わってしまっていれば、正確な業務や判断を行えない。そのため完全性は、情報の信頼性を支える基本要件として重視されている。</p>
+        </section>
+
+        <section>
+          <h2>情報セキュリティの3要素（CIA）における役割</h2>
+          <p>情報セキュリティでは、守るべき基本特性として<strong>機密性（Confidentiality）</strong>・<strong>完全性（Integrity）</strong>・<strong>可用性（Availability）</strong>の3つを定義しており、英語の頭文字を取って<strong>CIA</strong>と呼ぶ。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>情報セキュリティの3要素（CIA）の比較</caption>
+              <thead>
+                <tr><th scope="col">要素</th><th scope="col">守る内容</th><th scope="col">損なわれる主な事例</th><th scope="col">代表的な対策</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">機密性（C）</th><td>許可された人だけが情報を見られる状態</td><td>盗聴、不正アクセスによる個人情報流出、メールの誤送信</td><td>暗号化、アクセス権設定、多要素認証</td></tr>
+                <tr><th scope="row">完全性（I）</th><td>情報が正確で改ざん・破損されていない状態</td><td>Webサイトの書換え、金額や成績の不正変更、通信途中のビット反転</td><td>デジタル署名、ハッシュ値検証、操作ログ・権限管理</td></tr>
+                <tr><th scope="row">可用性（A）</th><td>必要なときにいつでも情報・システムを使える状態</td><td>DDoS攻撃によるサーバ停止、停電、記憶装置の故障</td><td>冗長化、バックアップ、無停電電源装置（UPS）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="term-formula"><strong>非公開データを見られる・持ち出される</strong> → 機密性の侵害<br /><strong>データの中身が書換わる・一部欠ける</strong> → <strong>完全性の侵害</strong><br /><strong>システムやファイルが使えなくなる</strong> → 可用性の侵害</p>
+          <p>たとえば名簿ファイルが第三者に流出したら機密性、成績や振込先の数値が書換えられたら完全性、ランサムウェアによってファイルが開けなくなったら可用性（情報窃取を伴う場合は機密性も同時）が損なわれたことになる。</p>
+        </section>
+
+        <section>
+          <h2>完全性が損なわれる3つの原因</h2>
+          <p>完全性の侵害は、外部の攻撃者による悪意ある行動だけでなく、日常の運用ミスや物理的なトラブルによっても発生する。</p>
+          <ul>
+            <li><p><strong>外部からの悪意ある改ざん</strong>：Webサイトの中身を勝手に書換えて偽サイトへ誘導したり、送金データやプログラムをすり替えたり、マルウェアが設定ファイルを変更したりする被害である。</p></li>
+            <li><p><strong>人為的ミス（ヒューマンエラー）</strong>：担当者が誤って別の顧客のデータで上書きしたり、複数人が同時に編集して一方の変更内容を消してしまったりする事例である。</p></li>
+            <li><p><strong>ハードウェア障害や通信ノイズ</strong>：ネットワーク伝送中に電気ノイズなどが混入して「0」が「1」へ反転するビット化けや、記憶装置の劣化によってファイルの一部が破損する現象である。</p></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>誤り検出と改ざん検知に用いられる技術</h2>
+          <p>データに異常が起きていないかを確かめる仕組みには、偶然の通信誤りを拾う軽量な検査から、悪意ある変更を見抜く暗号学的な技術まで段階がある。</p>
+          <ol>
+            <li><p><strong>パリティチェックとチェックディジット</strong><br />7ビットのデータ <code>1010011</code>（1が4個）に対し「全体で1の個数が常に偶数になるよう検査ビットを1つ加える」といった単純な規則（偶数パリティ）を用いると、1ビット反転したときにすぐ異変を検出できる。また書籍のISBNや商品コード末尾に付加する<strong>チェックディジット</strong>は、数字の入力誤りや打ち間違いを自動検知する。</p></li>
+            <li><p><strong>ハッシュ関数とハッシュ値照合</strong><br />任意のデータから固定長の規則性のない値（ハッシュ値）を作る一方向性ハッシュ関数（SHA-256など）では、元データが1文字や1ビットでも変わると計算結果がまったく別物になる。配布ソフトウェアなどに公式ハッシュ値を添えておき、受信側で同じ計算をして一致すれば途中の破損や書換えがないと確認できる。</p></li>
+            <li><p><strong>デジタル署名と電子証明書</strong><br />攻撃者が書換えたデータに合わせてハッシュ値自体を計算し直し、すり替えるおそれがある場面では、ハッシュ値を送信者の秘密鍵で保護する<strong>デジタル署名</strong>と<strong>電子証明書</strong>を組み合わせる。これにより「途中で改ざんされていないこと（完全性）」と「正当な発信者が作成したこと（真正性）」を同時に検証できる。</p></li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>権限管理とデータ整合性・履歴記録</h2>
+          <p>技術的な検証に加えて、日常のシステム運用で不要な変更や破損を防ぐ設計も欠かせない。データベースや共有フォルダでは「閲覧のみ許可する利用者」と「編集・削除を許可する担当者」を明確に分け、業務上必要な最小限の範囲だけ権限を付与する（<strong>最小権限の原則</strong>）。</p>
+          <p>さらにデータベースでは、IDの重複や存在しないコードの登録を防ぐ制約（主キー制約・外部キー制約）や、送金処理のように複数テーブルを同時に更新する場面で途中に異常が起きたら全体を更新前へ戻す処理（ロールバックを含むトランザクション制御）によってデータの矛盾を防いでいる。あわせて「誰が・いつ・どの項目をどの値からどの値へ変更したか」という更新履歴（監査ログ）を消去できない形で保存しておけば、正規の更新を妨げずに無許可の変更や誤入力を後から追跡・復旧できる。</p>
+        </section>
+
+        <section>
+          <h2>機密性を守る暗号化との役割の違い</h2>
+          <p>データの保護策としてまず思い浮かぶ技術に暗号化があるが、暗号化が主に担うのは「許可のない第三者に内容を読ませない」という<strong>機密性</strong>の確保である。暗号鍵を持たない攻撃者であっても、暗号文の一部を破壊したり過去の暗号文と差し替えたりすれば、復号後の正しい内容が失われて完全性は崩れる。</p>
+          <p>そのため実際の安全な情報システムでは、秘匿のために暗号化を施したうえで、改ざんや欠損がないかをハッシュ検証やデジタル署名で確認する多層的な組み合わせが採用されている。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"完全性とは","description":"情報セキュリティの三要素の一つである完全性について、改ざんや不正な書換えの例を使って高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/integrity/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/n083c8ed31b51"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"完全性とは","description":"情報セキュリティの三要素の一つである完全性について、改ざんや不正な書換えの例を使って高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/integrity/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"完全性","item":"https://mei-chan-nel.com/terms/integrity/"}]}</script>
     </main>
 

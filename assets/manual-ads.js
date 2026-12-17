@@ -48,7 +48,14 @@
     return ad;
   };
 
+  const hasHiddenAncestor = (element) => Boolean(element?.parentElement?.closest?.("[hidden]"));
+
   const initializeSlot = (container) => {
+    if (hasHiddenAncestor(container)) {
+      container.hidden = true;
+      container.dataset.adState = "deferred-hidden";
+      return;
+    }
     if (container.dataset.adInitialized === "true") return;
     container.dataset.adInitialized = "true";
 

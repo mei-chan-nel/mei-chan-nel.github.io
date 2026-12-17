@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">人工知能（AI）</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,33 +70,69 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「人工知能（AI）」とは</h2>
-          <p><strong>人工知能、AI（Artificial Intelligence）</strong>とは、画像の認識、文章の理解、予測、判断、生成など、<strong>人間の知的な活動の一部をコンピュータで実現する技術の総称</strong>である。</p>
-          <p>AIには厳密に一つに定まった定義があるわけではないが、現在では、特に大量のデータから規則性や特徴を学習して処理を行う<strong>機械学習</strong>を用いたものが広く利用されている。</p>
-          <p>例えば、大量の道路標識の画像と、その画像がどの標識であるかという正解データをAIに与えて学習させると、新しく撮影した画像についても「これは一時停止の標識である」「これは制限速度の標識である」と分類できるようになる。</p>
-          <h3>機械学習</h3>
-          <p><strong>機械学習</strong>とは、コンピュータに一つ一つの判断方法を人間が直接プログラムするのではなく、<strong>多くのデータから規則性や特徴を学習させる方法</strong>である。</p>
-          <p>例えば、迷惑メールを判定する場合、人間が「この単語があれば必ず迷惑メール」とすべての条件を決めるのではなく、多数の迷惑メールと通常のメールを学習させ、その特徴から新しいメールを分類する。</p>
-          <h3>AIと単純な自動処理の違い</h3>
-          <p>コンピュータが自動的に何かを処理していても、すべてがAIというわけではない。<br>例えば、</p>
-          <ul><li><p>指定した時刻になったら照明を点灯する</p></li><li><p>入力された数値を決められた式で合計する</p></li><li><p>温度が30℃を超えたら換気扇を動かす</p></li></ul>
-          <p>といった処理は、あらかじめ人間が設定した条件や計算式に従って動いているだけなので、通常はAIとは呼ばない。<br>一方、</p>
-          <ul><li><p>画像から人物や物体を判別する</p></li><li><p>過去のデータから売上や需要を予測する</p></li><li><p>音声を認識して文章に変換する</p></li><li><p>質問に応じて文章や画像を生成する</p></li></ul>
-          <p>などは、AIの代表的な利用例である。</p>
-          <h3>生成AI</h3>
-          <p>AIの中でも、文章、画像、音声、プログラムなどの<strong>新しい内容を生成するAI</strong>を<strong>生成AI（Generative AI）</strong>という。</p>
-          <p>生成AIは、大量のデータから学習した特徴やパターンをもとに、入力された指示に応じて文章などを生成する。ただし、生成された内容が常に正しいとは限らない。</p>
-          <p>生成AIが、<strong>根拠のない情報や事実と異なる内容を、もっともらしく生成する現象</strong>を<strong>ハルシネーション</strong>という。そのため、生成AIから得た情報をレポートなどに利用するときは、信頼できる資料で事実を確認することが重要である。</p>
-          <h3>AIを利用するときの注意</h3>
-          <p>AIは便利な技術だが、その判断や出力を無条件に信用することはできない。<br>学習に使ったデータに偏りがあると、AIの判断にも偏りが生じ、特定の人や集団に不公平な結果をもたらすことがある。また、個人情報や未公開の情報を外部の生成AIへ入力すると、プライバシーや情報管理上の問題につながる場合がある。<br>そのためAIを利用するときは、<strong>出力の正確さ、安全性、公平性、プライバシーなどを確認し、必要に応じて人間が判断すること</strong>が大切である。</p>
-          <p>なお、AIが自ら能力を向上させ、人間の知能を大きく上回ることで社会や技術の発展が急激に変化する仮説上の転換点を<strong>シンギュラリティ（技術的特異点）</strong>という。これは将来について議論されている概念であり、現在すでに起こった出来事を表す言葉ではない。</p>
-          <p><strong>AI → 機械学習 → データから特徴を学習して分類・予測などを行う<br></strong>という関係を押さえておくとよい。</p>
+          <p><strong>人工知能・AI（Artificial Intelligence）</strong>とは、画像や音声の認識、文章の意味理解と生成、将来予測、最適な判断など、<strong>人間の知的な活動の一部をコンピュータで実現する技術やソフトウェアの総称</strong>である。</p>
+          <p>現在実用化されている将棋AI・画像診断支援AI・翻訳や対話のシステムは、特定の領域で高い性能を発揮する<strong>特化型AI</strong>であり、人間のようにあらゆる文脈を自律的に理解し意識を持って振る舞う仮説上の汎用AI（AGI）とは区別される。なお、AIの能力が人間を総合的に上回り技術や社会が大きく変化するとされる転換点は<strong>シンギュラリティ（技術的特異点）</strong>と呼ばれる。</p>
+        </section>
+
+        <section>
+          <h2>ルールベース処理・機械学習・ディープラーニングの発展</h2>
+          <p>同じ「コンピュータの自動処理」であっても、人間が書いた単純な「もし〜なら〜する」という規則だけで動く仕組みは一般にAIの学習技術と区別される。AI研究は専門家の知見を規則として書き出す初期の知識ベース（エキスパートシステム）の段階から、大量データと高性能計算機の普及を背景としたデータ学習型へと発展してきた。</p>
+          <p class="term-formula">ルールベース（人が判断規則を記述） → 機械学習（データから規則を統計的に獲得） → ディープラーニング（特徴量も自動抽出） → 生成AI</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>自動処理とAI関連技術の比較</caption>
+              <thead>
+                <tr><th scope="col">区分</th><th scope="col">判断基準の作り方</th><th scope="col">主な処理の例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">通常の自動プログラム</th><td>人間が条件や数式をすべて明示的に記述する</td><td>指定時刻の自動点灯、合計値計算、室温30℃以上で換気扇を回す制御</td></tr>
+                <tr><th scope="row">機械学習</th><td>大量のデータ例から統計的な特徴や規則を自動で学習する</td><td>迷惑メール判定、売上・需要予測、購買履歴に基づくおすすめ表示</td></tr>
+                <tr><th scope="row">深層学習（ディープラーニング）</th><td>多層のニューラルネットワークで注目すべき特徴自体も自動抽出する</td><td>写真内の物体・顔認識、高精度な音声認識、自然言語処理</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>これら3つの技術は独立して並んでいるのではなく、最も広い概念である<strong>AI（人工知能）</strong>の中にデータから学ぶ<strong>機械学習</strong>が含まれ、さらにその中の一手法として<strong>ディープラーニング（深層学習）</strong>が位置づけられるという包含関係（AI ⊃ 機械学習 ⊃ ディープラーニング）にある。また学習時には、訓練データへ過剰適合して未知データで誤る過学習を防ぎつつ、データの質と量をバランスよく揃える設計が重視されている。</p>
+        </section>
+
+        <section>
+          <h2>AIの主な活用領域と得意・不得意</h2>
+          <p>ビッグデータと深層学習の結び付きにより、AIは多様な分野で活用が広がっている一方、用途ごとの限界を踏まえた人間の関与が不可欠になっている。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>主なAIの活用分野と運用上の留意点</caption>
+              <thead>
+                <tr><th scope="col">活用分野</th><th scope="col">具体的な利用例</th><th scope="col">精度や安全性で留意すべき点</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">画像・音声認識</th><td>医用画像の病変検出補助、手書き文字のOCR、文字起こし</td><td>未学習の角度や雑音に弱い場合があり最終判断は人間が行う</td></tr>
+                <tr><th scope="row">予測・推薦</th><td>来客数の需要予測、異常検知、動画や商品の推薦表示</td><td>急激な環境変化への遅れやフィルターバブルへの配慮が必要</td></tr>
+                <tr><th scope="row">文書要約・生成</th><td>記事の要点整理、外国語翻訳、プログラムのひな形作成</td><td>事実と異なる記述（ハルシネーション）をもっともらしく生成し得る</td></tr>
+                <tr><th scope="row">自動制御</th><td>運転支援システム、工場ロボットの搬送最適化</td><td>フェイルセーフなどの安全設計と責任の所在の明確化が必須</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>生成AIの仕組みとハルシネーション</h2>
+          <p>AIの中でも、文章・画像・音楽・音声・プログラムコードなど新しいコンテンツを作り出す技術を<strong>生成AI（Generative AI）</strong>と呼ぶ。文章を扱う生成AI（大規模言語モデル：LLM）は、膨大な文書データから言葉のつながりの確率パターンを学習しており、入力された指示文（<strong>プロンプト</strong>）に対して文脈上もっとも次に出現しやすい単語を予測しながら文章を組み立てる。</p>
+          <p>現在では文字だけでなく画像・音声・動画を同時に扱うマルチモーダルな生成AIも普及しており、前提条件・出力形式・制約・想定読者をプロンプトへ具体的に記述することで目的に沿った回答を得やすくなっている。一方で生成AIはデータベースから検証済みの事実をそのまま取り出しているわけではないため、<strong>事実に反する内容や存在しない文献・年号をもっともらしく出力する現象（ハルシネーション）</strong>が起き得る。学習や調査で用いる際は、回答をそのまま提出・転載せず、公的統計や原典などの一次情報と照合し、計算結果やコードも自分で検算・実行する必要がある。</p>
+        </section>
+
+        <section>
+          <h2>AI活用における倫理・権利・セキュリティ上の課題</h2>
+          <ul>
+            <li><p><strong>学習データのバイアス（偏り）と説明可能性</strong>：元になる訓練データに偏りがあると、採用・融資・評価などの場面で特定の集団に不公平な結果が出力されることがある。人の権利や人生に直結する用途ではAI任せにせず、判断根拠を人間が確認して最終決定する仕組み（Human-in-the-loop）が欠かせない。</p></li>
+            <li><p><strong>個人情報・機密情報の入力管理</strong>：外部のクラウド型生成AIへ入力した内容が記録・再利用され意図しない漏えいへつながるおそれを防ぐため、氏名・住所・社外秘資料・校務データなどを安易に入力しない配慮が求められる。</p></li>
+            <li><p><strong>著作権・肖像権・環境負荷と利用者の責任</strong>：生成物を公開・配布する際は既存の著作物と類似していないか、他者の声や姿を無断生成していないかを確かめる必要がある。生成物であることを示す電子透かしや来歴記録の技術開発、大量の電力を消費する計算資源の効率化も進められているが、AIの出力を利用した結果に対する最終責任は利用する人間側が負う。</p></li>
+          </ul>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"人工知能（AI）とは","description":"人工知能（AI）の基本的な考え方、機械学習、生成AI、利用時の注意点を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/ai/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/na31dfd2f4a36"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"人工知能（AI）とは","description":"人工知能（AI）の基本的な考え方、機械学習、生成AI、利用時の注意点を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/ai/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"人工知能（AI）","item":"https://mei-chan-nel.com/terms/ai/"}]}</script>
     </main>
 

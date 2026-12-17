@@ -132,7 +132,7 @@ def group_pieces(pieces,units,fields):
  return groups
 
 def document(body,title):
- d=html.fromstring('<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title></title><link rel="stylesheet" href="../../../booklet.css"><link rel="stylesheet" href="past-exam.css"></head><body></body></html>');d.find('head/title').text=title;d.find('body').extend(body);return d
+ d=html.fromstring('<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, follow"><title></title><link rel="stylesheet" href="../../../booklet.css"><link rel="stylesheet" href="past-exam.css"></head><body></body></html>');d.find('head/title').text=title;d.find('body').extend(body);return d
 
 def write_material(d,path,screen):
  d=copy.deepcopy(d)

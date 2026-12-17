@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">16進数</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,7 +70,7 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「16進数」とは</h2>
-          <p>16進数は、<strong>0～9、A～Fの16種類の記号を使って数を表す位取り記数法</strong>である。</p>
+          <p><strong>16進数</strong>は、<strong>0～9、A～Fの16種類の記号を使って数を表す位取り記数法</strong>である。10進数では「10」になった時点で次の桁へ繰り上がるのに対し、16進数では1桁で0から15までを表し、16に達したところで次の桁へ繰り上がる。そのため <code>10₁₆</code> は10進数の10ではなく <strong>16</strong> を表し、10進数の10は16進数では <code>A₁₆</code> と記述する。基数が混在する計算では下付き文字で進数を区別して扱う。</p>
           <div class="term-table-wrap">
             <table class="term-scale-table" style="display: table; min-width: 0; max-width: 30rem; table-layout: fixed; margin-inline: auto;">
               <caption>10進数・16進数・2進数の対応表</caption>
@@ -97,37 +97,59 @@
               </tbody>
             </table>
           </div>
-          <h3>16進数を10進数に変換する</h3>
-          <p><strong>10進数では、右から順に1の位（10⁰）、10の位（10¹）、100の位（10²）……</strong>となる。<br>たとえば、10進数で2026＝2×10³＋0×10²＋2×10¹＋6×10⁰というふうに桁どりして理解ができる。</p>
-          <p>16進数では1の位（16⁰）、16の位（16¹）、256（16²）の位……となる。</p>
-          <p>例えば、</p>
-          <p>82₁₆＝8×16¹＋2×16⁰のことで、10進数では130である。</p>
-          <p>同様に、3C₁₆では16進数でCは10進数の12なので、</p>
-          <p>3C₁₆＝3×16¹＋12×16⁰＝60₁₀となる。</p>
-          <h3>16進数と2進数の関係</h3>
-          <p>16進数から2進数へ変換するときは、16進数を10進数に直してから2進数にするとよい。<br>たとえば、6D₁₆＝6×16¹＋D×16⁰＝6×16＋13×1＝109であり、2進数にすると1101101₂である。</p>
-          <p>16＝2⁴なので、<strong>16進数1桁は2進数4ビットとちょうど対応する</strong>ので、<br>6D₁₆＝6×16¹＋D×16⁰＝6×2⁴＋13×2⁰＝110₂×2⁴＋1101₂×2⁰＝1100000₂＋1101₂＝1101101₂とも計算できる。<br></p>
-          <h3>2進数を16進数に変換する</h3>
-          <p>逆に、2進数から16進数へ変換するときは、<strong>右端から4ビットずつ区切る</strong>。</p>
-          <p>例えば、</p>
-          <p>101101100011₂</p>
-          <p>を4ビットずつ区切ると、</p>
-          <p>1011｜0110｜0011</p>
-          <p>となる。</p>
-          <p>それぞれ、を16進数にする。いきなり16進数にするのが難しい場合は、一度10進数にしてから16進数にするとよい。</p>
-          <p>1011₂＝1×2³＋0×2²＋1×2¹＋1×2⁰＝8＋2＋1＝11₁₀＝B₁₆<br>0110₂＝6₁₀＝6₁₆<br>0011₂＝3₁₀＝3₁₆</p>
-          <p>なので、これを順番に並べて、</p>
-          <p><strong>101101100011₂＝B63₁₆</strong></p>
-          <p>となる。</p>
-          <p>左端が4ビットに満たない場合は、左側に0を補って考えてよい。<br>例えば、1011011₂なら0101｜1011₂として、5B₁₆と変換できる。</p>
-          <p>このように16進数は、長くなりやすい2進数を短く表せる。特に、<strong>2進数4ビット＝16進数1桁</strong>という対応を理解しておくと、2進数と16進数の相互変換を素早く行うことができる。</p>
+        </section>
+
+        <section>
+          <h2>16進数と10進数の相互変換</h2>
+          <h3>16進数から10進数への変換</h3>
+          <p>10進数では右から順に 1の位（10⁰）、10の位（10¹）、100の位（10²）の重みを持つ。同じように16進数では、右から順に 1の位（16⁰）、16の位（16¹）、256の位（16²）の重みを持つため、各桁の値に桁の重みを掛けて足し合わせる。</p>
+          <p class="term-formula">82₁₆ ＝ 8 × 16¹ ＋ 2 × 16⁰ ＝ 128 ＋ 2 ＝ 130₁₀<br />3C₁₆ ＝ 3 × 16¹ ＋ 12 × 16⁰ ＝ 48 ＋ 12 ＝ 60₁₀</p>
+          <h3>10進数から16進数への変換</h3>
+          <p>10進数の整数を16進数へ直すときは、16で繰り返し割り算を行って余りを逆順に並べる。たとえば <code>250₁₀</code> なら <code>250 ÷ 16 ＝ 15 余り 10</code> となり、商 15（＝F）と余り 10（＝A）を並べて <strong>FA₁₆</strong> が得られる。同様に <code>130₁₀</code> は <code>130 ÷ 16 ＝ 8 余り 2</code> より <code>82₁₆</code> となる。</p>
+          <h3>小数を含む16進数の変換</h3>
+          <p>小数点以下の位取りも整数部と同じ規則に従う。小数第1位は 16⁻¹（1/16＝0.0625）、小数第2位は 16⁻²（1/256）の重みを持つ。たとえば <strong>2.4₁₆</strong> を10進数に変換すると、<code>2 × 16⁰ ＋ 4 × 16⁻¹ ＝ 2 ＋ 4/16 ＝ 2 ＋ 0.25 ＝ 2.25₁₀</code> となる。</p>
+        </section>
+
+        <section>
+          <h2>2進数との直接変換（4ビット対応）</h2>
+          <p>16 ＝ 2⁴ であるため、<strong>16進数の1桁は2進数の4ビットと1対1で対応</strong>している。たとえば <code>6D₁₆</code> を2進数へ変換するときは、10進数 <code>6×16＋13＝109</code> を経由して求める方法に加え、6を <code>0110₂</code>、D（13）を <code>1101₂</code> と4ビットずつ並べて <strong>01101101₂（1101101₂）</strong> と直接求められる。</p>
+          <p>逆に2進数から16進数へ変換するときは、桁の重みの基準である右端（2⁰の位）から4ビットずつ区切り、左端が4ビットに満たない場合は先頭へ0を補う。</p>
+          <p class="term-formula">101101100011₂ → 1011｜0110｜0011 → 11（B）, 6, 3 → <strong>B63₁₆</strong></p>
+          <p>また <code>1011011₂</code> のように7ビットの数は、左端に0を1つ補って <code>0101｜1011₂</code> とすると <strong>5B₁₆</strong> に変換できる。小数部分を含む2進数を16進数に直すときは、小数点を基準に右方向へも4ビットずつ区切り、右端に足りない桁があれば0を補う（例：<code>0.11₂ → 0.1100₂ ＝ 0.C₁₆</code>）。異なる基数が混ざった式を計算する際は、このように一度すべて2進数か10進数に揃えてから比較や演算を行うと間違いにくい。</p>
+        </section>
+
+        <section>
+          <h2>情報量の表し方と8進数との違い</h2>
+          <p>コンピュータの内部データは0と1のビット列で表現されている。16進数 <i>n</i> 桁で表せる数値の個数は <code>16ⁿ</code> 通り（値の範囲は <code>0 〜 16ⁿ − 1</code>）である。2桁なら <code>16² ＝ 256</code> 通り（0〜255）、4桁なら <code>16⁴ ＝ 65,536</code> 通りを表現できる。2桁で表現できる最大値 <code>FF₁₆（255₁₀）</code> に 1 を足すと <code>100₁₆（256₁₀）</code> へ繰り上がるため、8ビットの符号なし整数では <code>00</code> から <code>FF</code> までがちょうど1バイト分に収まる。</p>
+          <p class="term-formula">16進数 7F₁₆ → 7（0111₂）と F（1111₂）を連結 → 01111111₂（10進数 127）</p>
+          <p>2進数3ビット（2³＝8）を1桁にまとめる8進数と比べ、16進数は4ビット単位であるため、コンピュータの基本単位である8ビット（1バイト）をちょうど2桁（<code>00</code>〜<code>FF</code>）で表せる点に実務上の大きな利点がある。</p>
+        </section>
+
+        <section>
+          <h2>IT・Web分野における16進数の活用例</h2>
+          <p>8ビットや32ビット、128ビットといった長いビット列を2進数のまま人間が読み書きすると見誤りやすいため、現場の表記では16進数が広く採用されている。文字コードのASCIIでは数字の <code>0</code> が <code>30₁₆（48）</code>、大文字の <code>A</code> が <code>41₁₆（65）</code>、小文字の <code>a</code> が <code>61₁₆（97）</code> のように規則的な16進数で定められており、バイナリデータの確認にも役立つ。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>身近なシステムにおける16進数の活用例</caption>
+              <thead>
+                <tr><th scope="col">利用分野</th><th scope="col">表記の例</th><th scope="col">16進数が使われる理由と意味</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Webの色指定（カラーコード）</th><td><code>#1E90FF</code>、<code>#FF8000</code></td><td>光の三原色（R・G・B）の各0〜255段階（8ビット）を各2桁で表し、6桁で約1,677万色（256³通り）を示す</td></tr>
+                <tr><th scope="row">MACアドレス</th><td><code>00:1A:2B:3C:4D:5E</code></td><td>48ビットの機器識別番号を8ビット（2桁）×6組で見やすく整理する</td></tr>
+                <tr><th scope="row">IPv6アドレス</th><td><code>2001:0db8:85a3::8a2e</code></td><td>128ビットという膨大なアドレスを4桁（16ビット）ごとに8ブロックへ区切り短く表記する</td></tr>
+                <tr><th scope="row">文字コード・バイナリ表示</th><td><code>U+3042</code>（「あ」）、<code>41₁₆</code>（「A」）</td><td>文字番号やファイルのバイト列（ダンプ表示）を1バイト＝2桁で正確に示す</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="term-formula">カラーコード #1E90FF → 赤 R＝1E₁₆（30）・緑 G＝90₁₆（144）・青 B＝FF₁₆（255）</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"16進数とは","description":"16進数の仕組みと、10進数・2進数との相互変換を、位取りと計算例を使って高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/hexadecimal/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/n46d38970c944"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"16進数とは","description":"16進数の仕組みと、10進数・2進数との相互変換を、位取りと計算例を使って高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/hexadecimal/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"16進数","item":"https://mei-chan-nel.com/terms/hexadecimal/"}]}</script>
     </main>
 

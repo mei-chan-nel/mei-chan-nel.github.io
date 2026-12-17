@@ -69,8 +69,6 @@ export function renderPage({
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="${prefix}assets/site.css?v=2026121103" />
 <link rel="stylesheet" href="${local}lab.css?v=3" />${help ? `\n<link rel="stylesheet" href="${local}help/help.css?v=2026110907" />\n<script type="module" src="${local}help/launcher.mjs?v=2026110907"></script>` : ""}
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-<script src="${prefix}assets/manual-ads.js?v=2026120101" defer></script>
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs })}</script>
 ${styles.map((path) => `<link rel="stylesheet" href="./${path}" />`).join("\n")}
 ${slug === "question-map" ? `<script defer src="${prefix}info1-quiz-app/app/question-data.js?v=2026121401"></script>\n` : ""}${scripts.map((path) => `<script type="module" src="./${path}"></script>`).join("\n")}
@@ -92,7 +90,6 @@ ${links(nav, prefix)}
 <nav class="breadcrumb" aria-label="パンくずリスト"><a href="${prefix}">学習トップ</a><span aria-hidden="true">/</span>${slug ? `<a href="${local}">ラボ</a><span aria-hidden="true">/</span>${depth > 1 ? `<a href="../">統計・データ分析</a><span aria-hidden="true">/</span>` : ""}<span aria-current="page">${name}</span>` : '<span aria-current="page">ラボ</span>'}</nav>
 ${body}
 </main>
-<div class="manual-ad-slot manual-ad-slot--display" data-manual-ad="display" data-ad-placement="after-interactive-lab-main" hidden></div>
 <footer class="site-footer"><div class="footer-grid"><div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div><nav aria-label="フッターナビゲーション">
 ${links(footer, prefix)}
 </nav></div><p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p></footer>

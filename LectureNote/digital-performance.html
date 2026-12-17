@@ -25,8 +25,6 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./lecture-note.css?v=47">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-  <script src="../assets/manual-ads.js?v=2026120101" defer></script>
 </head>
 <body data-field="digital">
   <a class="skip-link" href="#lecture-content">本文へ移動</a>
@@ -79,7 +77,6 @@
             <div class="table-wrap"><table class="lecture-table"><thead><tr><th>誤差</th><th>発生する状況</th><th>具体例</th></tr></thead><tbody><tr><td><span class="lecture-emphasis" data-term-tags="演算誤差">桁あふれ</span></td><td>固定ビット数で表せる範囲を超える</td><td>16ビット符号なし整数で60,000＋10,000を計算すると上限65,535を超える</td></tr><tr><td><span class="lecture-emphasis" data-term-tags="演算誤差">丸め誤差</span></td><td>有限桁へ丸める</td><td>π＝3.141592…を3.1416として計算する</td></tr><tr><td><span class="lecture-emphasis" data-term-tags="演算誤差">打切り誤差</span></td><td>無限に続く計算を途中で止める</td><td>1＋1/2＋1/4＋…を有限項までで打ち切る</td></tr><tr><td><span class="lecture-emphasis" data-term-tags="演算誤差">桁落ち</span></td><td>ほぼ等しい値の差で有効桁が減る</td><td>1.0001−1.0000のような近い数の差で上位桁が消える</td></tr><tr><td><span class="lecture-emphasis" data-term-tags="演算誤差">情報落ち</span></td><td>絶対値が大きく異なる値の計算で小さい値が反映されない</td><td>非常に大きな値へ小さな値を足しても、有限桁では変化が残らない</td></tr></tbody></table></div>
             <p>2進浮動小数点では0.1を有限桁で正確に表せないため、Pythonの <code>0.1 + 0.2</code> が <code>0.30000000000000004</code> となる例があります。金額のように10進での正確さが必要な場合は整数の最小単位で保持する、10進型を使う、比較時に小さな許容誤差を設けるなど、目的に合う方法を選びます。</p></div>
 <!-- lecture-body:end -->
-              <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" data-ad-placement="lecture-section-end" hidden></div>
             </section>
           </div>
           <div class="lecture-reader-edge" data-lecture-edge="next">

@@ -21,7 +21,6 @@
     <h2>上限とエラー</h2><p>500行・50KB、1回の実行は10,000ステップまでです。配列は1つあたり1,000要素（セル）・全体で5,000要素、出力は1,000回までです。範囲外の添字・未代入の変数・0での除算などは該当する行を示して停止します。設定を変更して実行し直せます。</p>
   </article>
 </main>
-<div class="manual-ad-slot manual-ad-slot--display" data-manual-ad="display" data-ad-placement="after-program-studio-guide-main" hidden></div>
 <!--site-footer-->
 </body>
 </html>

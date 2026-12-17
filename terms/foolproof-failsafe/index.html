@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">フールプルーフ・フェイルセーフ</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,41 +70,68 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「フールプルーフ・フェイルセーフ」とは</h2>
-          <p>機械や情報システムを安全に使うためには、<strong>人が操作を間違えること</strong>や、<strong>機械が故障すること</strong>をあらかじめ想定して設計することが大切である。</p>
-          <p>その代表的な考え方が、<strong>フールプルーフ</strong>と<strong>フェイルセーフ</strong>である。</p>
-          <h3>フールプルーフ</h3>
-          <p><strong>フールプルーフ（foolproof）</strong>は、利用者が誤った操作をしても、事故や故障につながりにくいようにする考え方である（バカにも安全）。</p>
-          <p>例えば、電子レンジは扉が開いたままでは加熱を始められない。利用者が誤って扉を開けた状態でスタートボタンを押しても、危険な動作が起こらないようになっている。</p>
-          <p>ほかにも、</p>
-          <ul><li><p>間違った向きでは差し込めないコネクタ</p></li><li><p>必要な項目を入力しなければ次の画面へ進めない入力フォーム</p></li><li><p>危険な操作をするときに確認画面を表示するシステム</p></li></ul>
-          <p>などがフールプルーフの例である。</p>
-          <p>つまり、</p>
-          <p><strong>「人は間違えるものだから、間違えても危険にならないようにする」</strong></p>
-          <p>という考え方である。</p>
-          <h3>フェイルセーフ</h3>
-          <p><strong>フェイルセーフ（fail-safe）</strong>は、機械やシステムに故障や異常が起きたとき、安全な状態になるようにする考え方である（壊れても安全）。</p>
-          <p>例えば、工場で動いているロボットの安全確認用センサが故障したとする。このとき、</p>
-          <p>「センサが壊れているので、人がいるかどうか分からないが、そのままロボットを動かす」</p>
-          <p>のでは危険である。</p>
-          <p>そこで、センサの故障を検知したら<strong>ロボットを停止させる</strong>ようにする。</p>
-          <p>鉄道でも、信号装置に異常が発生した場合には、列車を進ませるのではなく、停止を指示する側にする設計がある。</p>
-          <p>つまり、</p>
-          <p><strong>「故障することはあるので、故障したときには安全な側へ動かす」</strong></p>
-          <p>という考え方である。</p>
-          <h3>二つの違い</h3>
-          <p>フールプルーフとフェイルセーフは、どちらも事故を防ぐための考え方だが、主に想定している原因が異なる。</p>
-          <p>考え方主に想定するもの設計の考え方フールプルーフ人の操作ミス間違った操作をしても危険になりにくくするフェイルセーフ機械やシステムの故障・異常故障したとき安全な状態にする</p>
-          <p>覚えるときは、</p>
-          <p><strong>フールプルーフ → 人が間違えても安全</strong><br><strong>フェイルセーフ → 機械が壊れても安全</strong></p>
-          <p>と区別すると分かりやすい。</p>
-          <p>実際の機器では、両方の考え方を組み合わせて安全性を高めることもある。</p>
+          <p>情報システム、Webサービス、家電製品、交通機関などを安全に設計するうえで欠かせない基本原則は、<strong>「人間はどれほど注意しても操作ミスをする」</strong>ことと<strong>「機械やソフトウェアはいつか故障や異常を起こす」</strong>ことの2つを最初から設計の前提に組み込んでおく点にある。</p>
+          <p>この2つの異なるリスクそれぞれに対応する安全設計の代表例が<strong>フールプルーフ</strong>と<strong>フェイルセーフ</strong>である。</p>
+        </section>
+
+        <section>
+          <h2>フールプルーフ（人為的ミスの防止・無害化）</h2>
+          <p><strong>フールプルーフ（foolproof）</strong>とは、利用者がうっかり誤った操作をしたり、勘違いして不適切な手順を踏んだりしても、<strong>システム側が誤操作を受け付けない、または事故・データ消失につながらないようにする設計思想</strong>である。端的にいえば「<strong>人が間違えても安全</strong>」を保つ工夫といえる。</p>
+          <h3>日常機器・ハードウェアでの例</h3>
+          <ul>
+            <li><p><strong>電子レンジの扉スイッチ</strong>：扉が開いたままの状態ではスタートボタンを押しても加熱が始まらない安全機構（インターロック）を備える。</p></li>
+            <li><p><strong>端子や電池の形状工夫</strong>：電源プラグやメモリーカードなどの差し込み口を非対称にし、逆向きには物理的に挿入できないようにする。</p></li>
+            <li><p><strong>ATMのカード・通帳取り忘れ防止</strong>：現金の受け取りより先にカードや通帳を引き抜かないと次の手順へ進まない設計にする。</p></li>
+          </ul>
+          <h3>ソフトウェア・Webシステムでの例</h3>
+          <ul>
+            <li><p><strong>削除確認や取り消し機能</strong>：「学習記録をすべて削除しますか？」という二重確認を出したり、いったんゴミ箱へ移して「元に戻す（Undo）」操作ができるようにしたりする。</p></li>
+            <li><p><strong>入力チェックと警告</strong>：メールアドレスの再入力欄で一致しないときに知らせる、大文字固定（Caps Lock）が有効な状態で警告を表示する、必須項目が未入力の間は送信ボタンを押せないようにする。</p></li>
+          </ul>
+          <p>ただし、あらゆる操作で毎回同じ確認ダイアログを出すと、利用者が内容を読まずに反射的に「OK」を押す習慣がつきやすい。そのため元に戻せない重要な削除や送金操作に絞って対象ファイル名や金額を確認させ、通常の削除は取り消し機能で救済するなど、メリハリのある設計が効果的である。</p>
+        </section>
+
+        <section>
+          <h2>フェイルセーフ（故障・異常時の安全側への制御）</h2>
+          <p><strong>フェイルセーフ（fail-safe）</strong>とは、機械の部品破損、センサの断線、停電、過熱、プログラム異常などが起きたとき、<strong>被害を拡大させず「安全な側の状態」へ自動的に移行または停止するよう作る設計思想</strong>である。端的にいえば「<strong>機械が壊れても安全</strong>」を保つ工夫である。</p>
+          <ul>
+            <li><p><strong>鉄道信号機・踏切</strong>：制御回線や電源に異常が生じたとき、通行可能か不明のまま放置せず、自動的に列車を止める「赤信号（停止指示）」や遮断機降下側へ切り替わるように作る。</p></li>
+            <li><p><strong>工場の産業用ロボット</strong>：作業者の接近を検知する安全センサが故障して反応しなくなった場合、人がいないことを確認できないため直ちに稼働を緊急停止する。</p></li>
+            <li><p><strong>電気ストーブ・建物の非常扉</strong>：転倒や過熱を検知したら自動通電遮断を行い、停電時には閉じ込めを防ぐため自動ドアのロックを解除して手動で開けられる構造にする。</p></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>高信頼・安全設計に関わる4つの設計概念の比較</h2>
+          <p>大規模サーバや交通管制、航空機など「異常時にすぐ止めて済むもの」だけでなく「止まること自体が大きな危険や損失につながるシステム」では、<strong>フェイルソフト</strong>や<strong>フォールトトレラント</strong>も併用される。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>安全・高信頼設計に関わる4つの概念の比較</caption>
+              <thead>
+                <tr><th scope="col">考え方</th><th scope="col">主に想定する原因</th><th scope="col">設計の基本方針</th><th scope="col">代表的な具体例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">フールプルーフ</th><td>利用者の誤操作・勘違い</td><td>誤操作できない構造にし、間違えても事故にしない</td><td>削除前確認、電子レンジの扉スイッチ、逆差し防止形状</td></tr>
+                <tr><th scope="row">フェイルセーフ</th><td>機器の故障・障害・停電</td><td>被害を防ぐため、システムを安全な側へ停止・退避させる</td><td>異常時に赤へ固定される信号機、過熱時の自動電源遮断</td></tr>
+                <tr><th scope="row">フェイルソフト</th><td>機器や機能の部分的な故障</td><td>一部機能を縮小・切り離しながらも、最低限の稼働を続ける</td><td>複数基のエンジンのうち1基が止まっても残りで着陸まで飛行する</td></tr>
+                <tr><th scope="row">フォールトトレラント</th><td>機器の故障（高い可用性要求）</td><td>部品や回線をあらかじめ多重化し、一部が壊れても通常稼働を維持する</td><td>予備サーバ（二重化）やRAID構成による無停止自動切替</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>原因と用途に応じた設計の組み合わせと実装手順</h2>
+          <p class="term-formula"><strong>人のうっかりミスへの対策</strong> → <strong>フールプルーフ</strong><br /><strong>機械・部品・回線の異常への対策</strong> → <strong>フェイルセーフ ／ フェイルソフト</strong></p>
+          <p>製造現場で「ポカヨケ」と呼ばれる仕組みに代表されるように、現代のシステム設計では利用者の注意力や精神論に頼るのではなく、物理形状・状態監視・手順制御を組み合わせることで事故そのものを起こしにくくする姿勢が重視されている。危険を洗い出す段階では、「人為ミスに起因する危険にはフールプルーフを、部品や回線の故障に起因する危険にはフェイルセーフまたはフェイルソフトを組み込む」という対応付けで対策を重ねていく。</p>
+          <p>現実の自動車や医療システム、Webサービスでは、人の操作ミスを防ぐフールプルーフと、故障時に安全を確保するフェイルセーフの両方を併用するのが一般的である。鉄道や工場設備のように「安全のために停止すること」が最善になりやすい対象ではフェイルセーフを優先する一方、飛行中の航空機や手術室の機器のように途中の全停止自体が致命的になり得る環境では、フォールトトレラントによる二重化や、機能を制限しつつ稼働を保つフェイルソフト（縮退運転）を優先して設計が組み立てられる。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"フールプルーフ・フェイルセーフとは","description":"フールプルーフとフェイルセーフの意味、具体例、二つの考え方の違いを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/foolproof-failsafe/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/n98d99b90b906"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"フールプルーフ・フェイルセーフとは","description":"フールプルーフとフェイルセーフの意味、具体例、二つの考え方の違いを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/foolproof-failsafe/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"フールプルーフ・フェイルセーフ","item":"https://mei-chan-nel.com/terms/foolproof-failsafe/"}]}</script>
     </main>
 

@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">不正アクセス禁止法</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,22 +70,71 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「不正アクセス禁止法」とは</h2>
-          <p>不正アクセス禁止法は、正式には<strong>「不正アクセス行為の禁止等に関する法律」</strong>といい、ネットワークを通じてコンピュータやオンラインサービスを不正に利用する行為などを禁止する法律である。</p>
-          <p>代表的な不正アクセスは、<strong>他人のIDとパスワードを無断で使い、その人になりすましてログインする行為</strong>である。IDやパスワードのように、正しい利用者であることを確かめるための情報を、法律では<strong>識別符号</strong>と呼ぶ。</p>
-          <p>例えば、友人から聞き出したパスワードを使ってSNSにログインしたり、フィッシングによって盗んだ認証情報でオンラインサービスを利用したりする行為が該当する。ログイン後に情報を盗んだり書き換えたりしなくても、他人の認証情報を使ってアクセス制御を通過した時点で、不正アクセス行為に当たる可能性がある。</p>
-          <p>また、不正アクセスは、他人のIDとパスワードを使う場合だけではない。プログラムの弱点である<strong>脆弱性</strong>を悪用するなどして、本来は利用できない機能を利用できる状態にする行為も含まれる。</p>
-          <p>不正アクセス禁止法では、不正にログインする行為に加えて、次のような行為も禁止されている。</p>
-          <ul><li><p>不正アクセスに使う目的で、他人のIDやパスワードを取得する</p></li><li><p>他人のIDやパスワードを、不正アクセスを行おうとする人に教える</p></li><li><p>不正に取得されたIDやパスワードを、不正アクセスに使う目的で保管する</p></li><li><p>正規の企業などを装い、偽サイトやメールでIDやパスワードの入力を求める</p></li></ul>
-          <p>このうち、正規のWebサイトやメールを装って認証情報を入力させようとする手口が<strong>フィッシング</strong>である。実際にパスワードを入手できなかった場合でも、利用者をだます目的で偽サイトを公開したり、偽のメールを送ったりする行為自体が規制の対象になる。</p>
-          <p>不正アクセスを防ぐためには、パスワードを他人に教えない、サービスごとに異なるパスワードを使う、多要素認証を利用するなどの対策が重要である。</p>
-          <h2><br></h2>
+          <p><strong>不正アクセス禁止法</strong>（正式名称：<strong>不正アクセス行為の禁止等に関する法律</strong>）とは、インターネットや組織内ネットワークを通じて、<strong>他人のコンピュータやオンラインサービスへ権限なく侵入する行為や、侵入を助ける周辺行為を処罰・防止するための日本の法律</strong>である。</p>
+          <p>この法律が保護対象としているのは、サービスの提供者（法律上の<strong>アクセス管理者</strong>）が不正な利用を防ぐために設けている<strong>アクセス制御機能の信頼性</strong>である。IDやパスワードなどによる認証の仕組みをくぐり抜けてネットワーク上の秩序を乱す行為を広く規制している。</p>
+        </section>
+
+        <section>
+          <h2>法律上の「不正アクセス行為」に当たる2つの類型</h2>
+          <h3>1. 他人の識別符号を用いたなりすましログイン</h3>
+          <p>コンピュータの利用者を識別してアクセス許可を与えるために使われる番号・記号・文字列などを、法律では<strong>識別符号</strong>という。ユーザID・パスワード、暗証番号、ワンタイムパスワード、生体認証のために登録された符号などが該当する。</p>
+          <p>アクセス管理者の承諾を得ずに他人の識別符号をネットワーク越しに入力し、本来制限されているコンピュータを利用可能な状態にした時点で不正アクセス行為が成立する。画面を開いて中を見ただけで、データの書換えや削除を行わなかった場合でも違反となる。</p>
+          <h3>2. セキュリティホール（脆弱性）を突いた突破</h3>
+          <p>他人のパスワードを入力しなくても、プログラムの欠陥や設定不備といった<strong>脆弱性（セキュリティホール）</strong>を悪用する命令・データをネットワーク経由で送信し、アクセス制御を迂回して本来利用できない機能を動かせる状態にすることも、同じく不正アクセス行為に該当する。</p>
+          <p class="term-formula"><strong>他人の識別符号で無断ログイン</strong> ／ <strong>脆弱性を悪用して制御突破</strong><br />↓<br />（改ざんや消去の有無にかかわらず）<strong>不正アクセス行為として処罰対象</strong></p>
+        </section>
+
+        <section>
+          <h2>侵入以外でも禁止されている周辺行為</h2>
+          <p>不正アクセス禁止法は、実際に他人のアカウントへ侵入する行為だけでなく、そこへつながる準備や協力・勧誘行為まで段階的に禁止している。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>不正アクセス禁止法が禁止する主な行為の整理</caption>
+              <thead>
+                <tr><th scope="col">禁止行為の区分</th><th scope="col">具体的な行為の例</th><th scope="col">違反が成立する時点</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">不正アクセス行為</th><td>他人のID・パスワードによる無断ログイン、脆弱性を突いた侵入</td><td>データを改ざんしなくてもアクセス制御を通過した時点で成立</td></tr>
+                <tr><th scope="row">不正アクセス助長行為</th><td>他人のID・パスワードを本人の許可なく第三者へ教える、ネットへ公開する</td><td>受け取った相手が実際にログインしなくても提供した時点で成立</td></tr>
+                <tr><th scope="row">識別符号の不正取得・保管</th><td>不正アクセスに悪用する目的で、他人のID・パスワードを入手・保存する</td><td>名簿リストを悪用前に手元へ保管した段階で成立</td></tr>
+                <tr><th scope="row">識別符号の不正入力要求</th><td>正規銀行や通販サイト等を装った偽メール・偽サイトでID入力を求める</td><td>誰も情報を入力しなくても偽サイトを公開・送信した時点で成立</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>このように「だまして入力させる」「盗み取って保管する」「第三者へ教える」「侵入する」という一連の行為が広く処罰の対象として定められている。</p>
+        </section>
+
+        <section>
+          <h2>対象となる領域と他の法律との切り分け</h2>
+          <p>コンピュータが関わるトラブルであっても、行為の手段や目的によって適用される法律が異なる。</p>
+          <ul>
+            <li><p><strong>ネットワーク経由ではない直接操作</strong>：不正アクセス禁止法における不正アクセス行為は、電気通信回線（インターネットやLAN）を通じた遠隔からの利用を前提としている。離席中の他人のパソコンを目の前で直接操作して画面を覗き見る行為自体は本法上の「不正アクセス行為」の定義とは区別されるが、秘密情報の持ち出し等は別の規定や刑法の問題になり得る。</p></li>
+            <li><p><strong>ログイン試行の成否と周辺罪</strong>：他人のアカウントへのログイン画面で推測したパスワードを試したものの失敗して突破できなかった場合は、本法上の「不正アクセス行為」そのものの既遂とは区別される。ただし、大量のログイン試行で業務を妨害すれば刑法の業務妨害罪になり得るほか、不正入手した認証情報リストの保管や偽サイトでの入力要求は侵入前でも本法違反となる。</p></li>
+            <li><p><strong>マルウェア作成・データ破壊・DoS攻撃</strong>：コンピュータウイルスを作成・配布したり権限奪取後にデータを破壊したりする行為は刑法（不正指令電磁的記録に関する罪、電子計算機損壊等業務妨害罪など）で扱われ、公開Webページに大量アクセスを送って停止させるDoS攻撃も認証突破による不正アクセスとは区別される。</p></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>アクセス管理者の防御義務と利用者の自衛策</h2>
+          <p>サービスを運営するアクセス管理者には、認証情報の暗号化や保護、退職者・卒業生など不要になったアカウントの速やかな無効化、ソフトウェア脆弱性の修正といった適切な防御措置を講じる責務がある。利用者側も次の対策を徹底することが求められる。</p>
+          <ul>
+            <li><p><strong>使い回しを防ぎ推測されないパスワードを用いる</strong>：1つのサイトから認証情報が漏えいしても他サービスへ連鎖侵入（パスワードリスト攻撃）されないよう、サービスごとに異なる複雑な文字列を設定する。</p></li>
+            <li><p><strong>多要素認証（MFA）を有効化する</strong>：知識情報であるパスワードに加え、認証アプリのワンタイムコードや生体情報を併用し、万一識別符号が漏れてもログインを許さない体制を整える。</p></li>
+            <li><p><strong>不審なリンクから認証情報を入力しない</strong>：急な確認を求めるメールやSMS内のURLを開かず、公式アプリや事前登録したブックマークから正規サイトを確認する習慣を持つ。</p></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>日常利用における利用権限の境界</h2>
+          <p>身近な人間関係や過去の立場を理由に、無自覚のまま法的な境界を越えてしまう事例には注意が必要である。</p>
+          <p>たとえば友人から別の目的で知ったパスワードを使って本人の承諾なく別サービスへログインしたり、預かった他人の識別符号を興味本位で別の人物へ教えたりする行為は不正アクセス禁止法の対象となり得る。また学校を卒業したり職場を退職したりして利用資格を失った後もサーバ上に旧IDが設定ミスのまま残っていた場合、すでに権限を取り消されたアカウントへネットワーク越しにログインすれば違法な侵入と判断される可能性がある。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"不正アクセス禁止法とは","description":"不正アクセス禁止法が禁止する行為と、他人の認証情報を使ったログインの問題を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/unauthorized-access-prevention-law/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/n5fa8282f5374"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"不正アクセス禁止法とは","description":"不正アクセス禁止法が禁止する行為と、他人の認証情報を使ったログインの問題を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/unauthorized-access-prevention-law/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"不正アクセス禁止法","item":"https://mei-chan-nel.com/terms/unauthorized-access-prevention-law/"}]}</script>
     </main>
 

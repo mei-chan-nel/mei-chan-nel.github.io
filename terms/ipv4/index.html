@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">IPv4</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,53 +70,73 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「IPv4」とは</h2>
-          <p><strong>IPv4（Internet Protocol version 4）</strong>は、インターネットなどのネットワークで、通信する機器を識別するために使われるIP（Internet Protocol）の方式の一つである。</p>
-          <p>ネットワーク上でデータを送るときには、「どこからどこへ送るのか」を示す必要がある。その宛先や送信元を表すために使われる番号が<strong>IPアドレス</strong>である。</p>
-          <h3>IPv4アドレスは32ビット</h3>
-          <p>IPv4のIPアドレスは、<strong>32ビット</strong>の2進数で表される。</p>
-          <p>例えば、次のような32ビットの値があるとする。</p>
-          <p>11000000 10101000 00000001 00001010</p>
-          <p>そのままでは人間には読みにくいため、IPv4では通常、32ビットを<strong>8ビットずつ四つに区切り、それぞれを10進数に直して「.（ドット）」でつなぐ</strong>。</p>
-          <p>上の例では、</p>
-          <ul><li><p>11000000 → 192</p></li><li><p>10101000 → 168</p></li><li><p>00000001 → 1</p></li><li><p>00001010 → 10</p></li></ul>
-          <p>なので、</p>
-          <p><strong>192.168.1.10</strong></p>
-          <p>と表す。</p>
-          <h3>一つの区切りは0～255の範囲</h3>
-          <p>8ビットでは、</p>
-          <p>00000000 ～ 11111111</p>
-          <p>までの値を表せる。</p>
-          <p>これは10進数では、</p>
-          <p><strong>0～255</strong></p>
-          <p>に当たる。</p>
-          <p>したがって、</p>
-          <p>203.18.200.45</p>
-          <p>はIPv4アドレスとして表記できるが、</p>
-          <p>203.18.300.45</p>
-          <p>のような表記はできない。<strong>300は8ビットで表せる0～255の範囲を超えている</strong>ためである。</p>
-          <h3>グローバルIPアドレスとプライベートIPアドレス</h3>
-          <p>IPv4アドレスには、インターネット上で利用する<strong>グローバルIPアドレス</strong>と、家庭や学校、会社などの内部ネットワークで利用する<strong>プライベートIPアドレス</strong>がある。</p>
-          <p>グローバルIPアドレスは、インターネット上で通信相手を区別できるように割り当てられる。インターネット全体で重複することのない番号である。</p>
-          <p>一方、プライベートIPアドレスは、それぞれの家庭や組織の内部だけで使われるため、<strong>同じネットワークの中では重複してはいけないが、別々のネットワークで同じアドレスを使うことができる</strong>。例えば、家庭Aと家庭Bの両方で、</p>
-          <p>192.168.1.10</p>
-          <p>というアドレスを使っていてもかまわない。</p>
-          <p>家庭内の端末がインターネットへ接続するときには、一般に<strong>ルータ</strong>が家庭内部の通信とインターネット側の通信を対応付けて中継する。このとき、ルータは家庭内で使われている<strong>プライベートIPアドレス</strong>と、インターネット側で使われる<strong>グローバルIPアドレス</strong>との間でアドレスを変換する。この仕組みを<strong>NAT（Network Address Translation）</strong>という。</p>
-          <p>そのため、家庭内で使われているプライベートIPアドレスを、そのままインターネット上の通信相手の宛先として利用するわけではない。</p>
-          <h3>IPv4ではアドレスが足りなくなった</h3>
-          <p>IPv4は32ビットなので、理論上表せる組合せは</p>
-          <p><strong>2³²通り</strong></p>
-          <p>である。これは約43億通りである。</p>
-          <p>インターネットが普及し、コンピュータだけでなく、スマートフォンやさまざまな機器がネットワークに接続されるようになると、IPv4だけでは利用できるアドレスが不足することが問題となった。</p>
-          <p>そこで使われるようになったのが<strong>IPv6（Internet Protocol version 6）</strong>である。</p>
-          <h3>IPv6</h3>
-          <p>IPv6は128ビットの長さを持ち、2¹²⁸通り、つまり、およそ <strong>3.4 × 10³⁸</strong>＝<strong>約340澗（かん）通り</strong>を表す。<br>16進数を用いて192.168.1.102001:db8::1のように表現する。</p>
+          <p><strong>IPv4（Internet Protocol version 4）</strong>とは、インターネットや組織内ネットワークで通信相手を識別しパケットを届けるために広く用いられてきた IP（Internet Protocol）の規格である。ネットワーク上で配送先の住所に相当する識別番号を<strong>IPアドレス</strong>と呼ぶ。</p>
+        </section>
+
+        <section>
+          <h2>32ビット構造とドット区切り10進表記</h2>
+          <p>IPv4アドレスは全体で<strong>32ビット</strong>の2進数で構成される。32桁の0と1のままでは人間が読み書きして判別しにくいため、<strong>8ビットずつ4つのブロック（オクテット）に区切り、各ブロックを10進数へ変換して「.（ドット）」で結ぶドット区切り10進表記</strong>が使われる。</p>
+          <p>たとえば 32ビット値 <code>11000000 10101000 00000001 00001010</code> を各8ビットごとに10進数へ直すと 192・168・1・10 となるため、<strong>192.168.1.10</strong> と表記する。</p>
+          <p>1つの区切りは8ビット（最小 <code>00000000₂＝0</code> 〜 最大 <code>11111111₂＝255</code>）で表現されるため、各数字は必ず <strong>0〜255</strong> の範囲に収まる。したがって <code>203.18.300.45</code> のように256以上の値を含む表記はIPv4アドレスとして成立しない。</p>
+        </section>
+
+        <section>
+          <h2>ネットワーク部・ホスト部とサブネットマスク</h2>
+          <p>IPv4アドレスの32ビットは、「どのネットワークに所属するか（<strong>ネットワーク部</strong>）」と「そのネットワーク内のどの機器か（<strong>ホスト部</strong>）」の2パートに分かれている。両者の境界を決める32ビットの値が<strong>サブネットマスク</strong>であり、2進数で「1が並ぶビット＝ネットワーク部」「0が並ぶビット＝ホスト部」を示す。</p>
+          <p>2つのIPアドレスが同じLANに属するか異なるネットワークかを判定するときは、それぞれのアドレスを2進数にしてサブネットマスクとの論理積（AND演算）を取り、得られたネットワーク部が一致するかで判断する。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>代表的なサブネットマスクと割り当て可能台数の関係</caption>
+              <thead>
+                <tr><th scope="col">CIDR表記</th><th scope="col">サブネットマスク</th><th scope="col">ホスト部ビット数</th><th scope="col">割り当て可能な端末台数（最大）</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>/24</code></th><td><code>255.255.255.0</code></td><td>8ビット（32 − 24）</td><td>2⁸ − 2 ＝ <strong>254台</strong></td></tr>
+                <tr><th scope="row"><code>/25</code></th><td><code>255.255.255.128</code></td><td>7ビット（32 − 25）</td><td>2⁷ − 2 ＝ <strong>126台</strong></td></tr>
+                <tr><th scope="row"><code>/26</code></th><td><code>255.255.255.192</code></td><td>6ビット（32 − 26）</td><td>2⁶ − 2 ＝ <strong>62台</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>ホスト部が <i>n</i> ビットのとき、組み合わせ総数 2<sup>n</sup> から「ネットワークアドレス（ホスト部すべて0）」と「ブロードキャストアドレス（ホスト部すべて1）」の2つを除いた <strong>2<sup>n</sup> − 2 台</strong>が端末へ割り当てられる上限となる。たとえば1つのネットワークで100台収容したい場合、ホスト部6ビット（<code>/26</code>）では62台までで足りないため、7ビット以上（<code>/25</code>＝126台まで）の設計が必要になる。</p>
+        </section>
+
+        <section>
+          <h2>グローバルIPアドレスとプライベートIPアドレス</h2>
+          <p>IPv4アドレスには、インターネット全体で一意に使うアドレスと、各組織や家庭のLAN内部で自由に使い回せるアドレスの2種類がある。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>グローバルIPアドレスとプライベートIPアドレスの比較</caption>
+              <thead>
+                <tr><th scope="col">区分</th><th scope="col">グローバルIPアドレス</th><th scope="col">プライベートIPアドレス</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">使われる範囲</th><td>インターネット全体（外部ネットワーク）</td><td>家庭・学校・会社などのLAN内部のみ</td></tr>
+                <tr><th scope="row">重複の扱い</th><td>世界で重複しないよう管理団体が割り当て</td><td>同一LAN内では重複不可、別のLAN同士なら同じ値を再利用可能</td></tr>
+                <tr><th scope="row">代表的なアドレス範囲</th><td>インターネット接続事業者等へ割り当てられた範囲</td><td><code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>、<code>192.168.0.0/16</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>192.168.1.10</code> のようなプライベートIPアドレスは各家庭や学校の中で独立して利用できる番号であるため、別の建物のLANにも同じ値が割り振られており、インターネット上でそのまま経路案内されることはない。</p>
+        </section>
+
+        <section>
+          <h2>NAT・NAPT（IPマスカレード）によるアドレス変換</h2>
+          <p>学校のLAN内に100台のパソコンやタブレットがあっても、契約しているグローバルIPアドレスが1つだけでインターネットへ接続できるのは、境界のルータがアドレスを変換して中継しているためである。</p>
+          <p class="term-formula">端末A（192.168.1.10:50001） → ルータ（NAPT変換） → 外部サーバへ（グローバルIP:60001）として送信</p>
+          <p>1対1でIPアドレスを変換する仕組みを<strong>NAT</strong>、さらにポート番号も対応付けて書き換えることで<strong>1つのグローバルIPアドレスを複数のLAN端末で同時に共有できるようにした仕組みをNAPT（IPマスカレード）</strong>という。この仕組みにより、限られたアドレスを有効活用できるうえ、LAN内部の機器へ外部から直接接続されにくくする防御効果も得られる。</p>
+        </section>
+
+        <section>
+          <h2>IPv4アドレスの枯渇とIPv6への移行</h2>
+          <p>IPv4は32ビットで構成されるため、理論上の総数は 2³² 通り（約43億個）に留まる。世界中のパソコンやスマートフォン、IoT機器の急増に伴って新規に割り当てられるIPv4アドレスが枯渇したため、次世代規格の<strong>IPv6（Internet Protocol version 6）</strong>への移行が進められている。</p>
+          <p>IPv6は128ビットの長さを持ち、2¹²⁸ 通り（約 3.4 × 10³⁸ 通り）という事実上無尽蔵に近いアドレス空間を備える。32ビットの10進ドット表記ではなく、16進数をコロン（<code>:</code>）で区切って <code>2001:0db8::1</code> のように表し、多数の機器へ固有のアドレスを直接割り当てやすい。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"IPv4とは","description":"IPv4アドレスの32ビット構成、表記方法、グローバル・プライベートIPアドレス、IPv6との違いを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/ipv4/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/nb15bae59b060"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"IPv4とは","description":"IPv4アドレスの32ビット構成、表記方法、グローバル・プライベートIPアドレス、IPv6との違いを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/ipv4/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"IPv4","item":"https://mei-chan-nel.com/terms/ipv4/"}]}</script>
     </main>
 

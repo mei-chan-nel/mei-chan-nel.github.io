@@ -167,7 +167,7 @@ for (const width of [1280, 390]) {
       await page.goto(base + lesson(initial), { waitUntil: "domcontentloaded" });
       await Promise.all([prefetchPrevious, prefetchNext]);
       assert.equal(await page.locator(unit(previous)).count(), 0);
-      assert.equal(await page.evaluate(() => window.adsbygoogle.length), 1);
+      assert.equal(await page.evaluate(() => window.adsbygoogle?.length ?? 0), 0);
       const position = () => page.locator(unit(initial)).evaluate(el => el.getBoundingClientRect().top);
       const originalTop = await position();
       await page.mouse.move(width / 2, 200);
@@ -191,9 +191,8 @@ for (const width of [1280, 390]) {
       await page.waitForURL(base + lesson(next));
       const ids = await page.locator("[data-lecture-unit] [id]").evaluateAll(nodes => nodes.map(node => node.id));
       assert.equal(new Set(ids).size, ids.length, "all mounted fragment IDs are unique");
-      const units = await page.locator("[data-lecture-unit]").count();
-      assert.equal(await page.locator('[data-lecture-unit] [data-ad-initialized="true"]').count(), units);
-      assert.equal(await page.evaluate(() => window.adsbygoogle.length), units);
+      assert.equal(await page.locator('[data-lecture-unit] [data-manual-ad]').count(), 0);
+      assert.equal(await page.evaluate(() => window.adsbygoogle?.length ?? 0), 0);
       assert.equal(await page.evaluate(() => history.length), 3, "the starting lesson has one history entry");
       assert.equal(await page.locator('script[data-site-analytics="ga4"]').count(), 1);
 
@@ -1572,8 +1571,7 @@ test("term and lecture branches start at the selected video question and retain 
       await page.waitForURL(href);
       const article = page.locator('[data-reader-article="video"]').first();
       assert.ok(await article.locator(".video-heading h1").isVisible());
-      assert.equal(await article.locator("[data-manual-ad]").count(), 1);
-      assert.equal(await article.locator('.video-question-list + [data-manual-ad]:last-child').getAttribute("data-ad-initialized"), "true");
+      assert.equal(await article.locator("[data-manual-ad]").count(), 0);
       const first = article.locator(".video-question-card:visible").first();
       assert.ok((await first.getAttribute("id")).endsWith(target.split("#")[1]));
       assert.ok((await first.boundingBox()).y < 240);

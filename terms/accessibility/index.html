@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">アクセシビリティ</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,28 +70,72 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「アクセシビリティ」とは</h2>
-          <p><strong>アクセシビリティ（accessibility）</strong>とは、年齢や障害の有無、利用する機器や環境などにかかわらず、<strong>できるだけ多くの人が情報やサービスを利用できるようにすること</strong>である。</p>
-          <p>例えば、Webページでは、次のような工夫がアクセシビリティの向上につながる。</p>
-          <ul><li><p>文字を十分な大きさにし、拡大しても内容を読めるようにする</p></li><li><p>文字と背景の色に十分な差をつけ、読みやすくする</p></li><li><p>「赤はエラー、緑は正常」のように、<strong>色だけで情報を区別しない</strong></p></li><li><p>画像に、その内容を文字で説明する<strong>代替テキスト</strong>を付ける</p></li><li><p>動画に字幕を付ける</p></li><li><p>マウスだけでなく、キーボードでも操作できるようにする</p></li><li><p>入力に誤りがあったとき、色を変えるだけでなく、<strong>誤りの場所や修正方法を文字でも示す</strong></p></li></ul>
-          <p>例えば、入力フォームの必須項目を赤色だけで示すと、色の違いを判別しにくい人には伝わらない可能性がある。そこで、「氏名　必須」のように文字でも示せば、より多くの人に情報を伝えられる。</p>
-          <p>また、画像を見ることが難しい人は、画面の文字を音声で読み上げる<strong>スクリーンリーダー</strong>などの支援技術を利用することがある。そのため、画像に適切な代替テキストを設定しておけば、画像を直接見ることができなくても、その内容を知ることができる。</p>
-          <h3>ユーザビリティとの違い</h3>
-          <p>アクセシビリティと似た言葉に<strong>ユーザビリティ</strong>がある。</p>
-          <p><strong>ユーザビリティ</strong>は、利用者が目的を達成するために、<strong>分かりやすく、効率よく、使いやすいか</strong>という観点である。一方、アクセシビリティでは、そもそも<strong>多様な人がその情報や機能を利用できるか</strong>という点を重視する。</p>
-          <p>アクセシビリティユーザビリティ主な観点多様な人が利用できるか分かりやすく使いやすいか例色だけで情報を区別しないよく使うボタンを見つけやすくする例画像の内容を文字でも伝える操作の手順を分かりやすくする例動画に字幕を付ける処理の進捗状況を表示する</p>
-          <p>ただし、両者は完全に別々のものではない。例えば、エラーの場所と直し方を具体的に表示することは、支援技術を利用する人にも情報を伝えやすくするという<strong>アクセシビリティ</strong>の面と、誰にとっても修正しやすくするという<strong>ユーザビリティ</strong>の面の両方がある。</p>
-          <h3>ユニバーサルデザインとの関係</h3>
-          <p>アクセシビリティと関連する考え方に<strong>ユニバーサルデザイン</strong>がある。</p>
-          <p>ユニバーサルデザインは、特定の人のために後から特別な対応を追加するだけではなく、<strong>はじめからできるだけ多くの人が利用できるように製品やサービスを設計する考え方</strong>である。</p>
-          <p>Webサイトやアプリでも、開発した後で問題に対応するだけでなく、設計の段階から高齢者、障害のある人、さまざまな機器を使う人などを想定し、実際の利用者による評価と改善を繰り返すことが大切である。</p>
-          <p>アクセシビリティは、一部の人だけのための特別な機能ではない。字幕が音を出せない場所でも役立ったり、読みやすい文字が小さな画面でも役立ったりするように、<strong>多様な人が利用しやすい設計は、結果として多くの利用者にとって使いやすい設計にもつながる。</strong></p>
+          <p><strong>アクセシビリティ（accessibility）</strong>とは、年齢、身体的特徴、障害の有無、使用している端末や周囲の環境に関わらず、<strong>できるだけ多くの人が必要な情報やサービスへ支障なく到達し利用できる状態（利用のしやすさ）</strong>のことである。</p>
+          <p>元来は「近づきやすさ・利用のしやすさ」を意味する言葉であり、学校や行政の情報システム、一般のWebサイトやデジタル教材の設計において欠かせない品質基準（JIS X 8341-3 や国際ガイドライン WCAG など）として扱われている。</p>
+        </section>
+
+        <section>
+          <h2>Web・デジタル教材における配慮と支援技術</h2>
+          <p>多様な利用者が情報を知覚・操作・理解できるよう、コンテンツ設計側の工夫（WCAGの4原則：知覚可能・操作可能・理解可能・堅牢）と、利用者側の支援技術（AT）を組み合わせて環境を整える。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>利用者の状況に応じた配慮と支援技術の例</caption>
+              <thead>
+                <tr><th scope="col">対象となる状況</th><th scope="col">コンテンツ・設計側の配慮</th><th scope="col">利用者側の支援技術（AT）の例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">視覚障害・弱視</th><td>画像への代替テキスト（alt属性）、適切な見出し構造の順序付け、文字を画像に埋め込まないテキスト配置、十分な明度コントラスト</td><td>スクリーンリーダー（画面読み上げ）、画面拡大機能、点字ディスプレイ</td></tr>
+                <tr><th scope="row">色覚の多様性</th><td>「赤は不可・緑は可」のように色だけに頼らず、文字・形・斜線や破線のパターン・アイコンを併用する（カラーユニバーサルデザイン）</td><td>OSのカラーフィルタ、高コントラスト表示設定</td></tr>
+                <tr><th scope="row">聴覚障害・騒音環境</th><td>動画や音声教材への正確な字幕（キャプション）と文字起こしテキスト、通知時の視覚・振動への併用</td><td>字幕表示、画面点滅やバイブレーション通知</td></tr>
+                <tr><th scope="row">上肢の不自由・操作制限</th><td>マウスなしでTabキーやEnterキーだけで移動・操作できる構造とフォーカス枠表示、入力制限時間への余裕</td><td>スイッチコントロール、音声入力、視線入力装置</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>たとえば赤と緑だけで状態を示すグラフや「赤いボタンを押してください」という表現では、特定の色覚特性を持つ人や白黒表示の利用者に区別がつかない。色の違いに加えてラベルの文字や線種・模様を添える<strong>カラーユニバーサルデザイン（CUD）</strong>により、誰にとっても誤認のない情報伝達が可能になる。</p>
+        </section>
+
+        <section>
+          <h2>WCAGの4原則に基づく実装上の工夫</h2>
+          <p>国際的なガイドラインである WCAG（Web Content Accessibility Guidelines）では、利用しやすさを支える基準を<strong>知覚可能</strong>・<strong>操作可能</strong>・<strong>理解可能</strong>・<strong>堅牢</strong>の4原則に整理している。</p>
+          <ul>
+            <li><p><strong>知覚可能（情報を受け取れること）</strong>：テキストとして読める見出しや本文を画像の中に埋め込まない、文字拡大や行間変更を行っても文字同士が重ならず読めるようにする、音声案内だけでなく画面の文字表示や振動を併用する。</p></li>
+            <li><p><strong>操作可能（思いどおりに動かせること）</strong>：キーボードだけでリンク・ボタン・入力欄へ順に移動でき、現在選択中の位置が視覚的な枠（フォーカス）で分かりやすく表示されるようにする。また激しい点滅によって光感受性の発作を引き起こさない配慮も欠かせない。</p></li>
+            <li><p><strong>理解可能（内容と操作が分かること）</strong>：専門用語には平易な補足やふりがなを添え、フォームの入力欄にはラベルを正しく関連付けて「何をどう入力すべきか」やエラー原因を具体的な文章で案内する。</p></li>
+            <li><p><strong>堅牢（支援技術でも安定して解釈できること）</strong>：HTMLの見出しタグ（<code>h1</code>〜<code>h3</code>）を構造に沿って順序よく配置し、表には見出しセル（<code>th</code>）とデータセル（<code>td</code>）を正しく使い分けることで、現在だけでなく将来の音声読み上げソフト等でも意味を損なわず伝えられる。</p></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>関連する設計概念（ユーザビリティ・ユニバーサルデザイン）</h2>
+          <p>情報デザインや情報社会の設計では、アクセシビリティを他の関連概念と結び付けて捉えることが重要である。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>設計品質に関する3つの概念の比較</caption>
+              <thead>
+                <tr><th scope="col">概念</th><th scope="col">重視する観点</th><th scope="col">対応する工夫の例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">アクセシビリティ</th><td>多様な条件・環境の人が到達して利用できる幅広さ</td><td>代替テキスト、字幕付与、色の非依存、キーボード全操作対応</td></tr>
+                <tr><th scope="row">ユーザビリティ</th><td>特定状況で目的を無駄なく快適に達成できる使いやすさ</td><td>分かりやすい検索導線、誤操作防止、具体的なエラー案内</td></tr>
+                <tr><th scope="row">ユニバーサルデザイン</th><td>特別な調整を行わず最初からすべての人が使える標準設計</td><td>直感的なアイコンと文字の併用、利き手を選ばない機器形状</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="term-formula">バリアフリー（既存障壁の除去） → ユニバーサルデザイン（最初から全員が使える設計） → アクセシビリティ（情報への到達・利用しやすさ）</p>
+          <p>さらに学校や行政機関、事業者では、障害のある本人から求めがあった場合に過度な負担のない範囲で個別の調整（読み上げ可能な電子データの提供、回答時間や入力方法の調整など）を行う<strong>合理的配慮</strong>も重要である。あらかじめアクセシビリティの高い教材やシステムを整えておくことと、必要に応じた個別調整の両立によって情報格差を減らせる。</p>
+        </section>
+
+        <section>
+          <h2>多様な人々への利益を広げるカーブカット効果</h2>
+          <p>街の歩道の段差をなくすスロープが車椅子の利用者だけでなくベビーカーやスーツケースを引く人にも役立つのと同じように、アクセシビリティへの配慮は「一部の人だけのための機能」には留まらない。</p>
+          <p>動画の字幕は電車内や静かな場所など音を出せない状況で役立ち、十分な文字コントラストや大きなタップ領域は屋外の強い日差しの下でも画面を見やすくする。多様な利用状況をあらかじめ想定して設計することは、結果としてあらゆる人の利便性を高め、デジタルデバイドの解消にもつながっていく。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"アクセシビリティとは","description":"アクセシビリティの意味と、ユーザビリティやユニバーサルデザインとの関係を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/accessibility/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/nf4d33f58a3aa"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"アクセシビリティとは","description":"アクセシビリティの意味と、ユーザビリティやユニバーサルデザインとの関係を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/accessibility/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"アクセシビリティ","item":"https://mei-chan-nel.com/terms/accessibility/"}]}</script>
     </main>
 

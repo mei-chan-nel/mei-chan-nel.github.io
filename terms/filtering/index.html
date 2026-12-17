@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
     <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-    <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
     <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
     <script src="../../assets/term-state.js?v=2026120204" defer></script>
     <script src="../../assets/term-reader.js?v=2026121601" defer></script>
@@ -59,7 +59,7 @@
         <h1 id="term-heading">フィルタリング</h1>
         <!-- term-learning:start -->
         <a class="term-heading-link" href="../../terms/">用語一覧</a>
-        <div class="term-page-state" data-term-page-state hidden>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
           <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
           <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
         </div>
@@ -70,27 +70,75 @@
       <div class="prose-content term-copy" id="term-explanation">
         <section>
           <h2>「フィルタリング」とは</h2>
-          <p><strong>フィルタリング</strong>とは、あらかじめ決めた条件に基づいて、情報を通すか通さないかを選別することである。</p>
-          <p>Webサイトの利用では、学習に不要なサイトや有害なサイトなどへのアクセスを制限するために、<strong>Webフィルタリング</strong>が利用される。学校や家庭で使う端末では、利用者が閲覧できるWebサイトを一定の基準に基づいて制限することで、安全なインターネット利用を支援する。</p>
-          <p>Webフィルタリングの代表的な方法には、<strong>ブラックリスト方式</strong>と<strong>ホワイトリスト方式</strong>がある。</p>
-          <h3>ブラックリスト方式</h3>
-          <p>ブラックリスト方式では、<strong>アクセスを禁止するWebサイトをあらかじめ登録し、それ以外のサイトへのアクセスは原則として許可する。</strong></p>
-          <p>そのため、登録されていないWebサイトを幅広く利用できるという利点がある。一方、新しく作られた有害サイトなど、まだブラックリストに登録されていないサイトにはアクセスできてしまう可能性がある。</p>
-          <p>したがって、ブラックリストは一度作ればよいものではなく、新しいサイトや危険性の変化に合わせて更新する必要がある。</p>
-          <h3>ホワイトリスト方式</h3>
-          <p>ホワイトリスト方式では、<strong>アクセスを許可するWebサイトをあらかじめ登録し、それ以外のサイトへのアクセスは原則として禁止する。</strong></p>
-          <p>許可されたサイトだけを利用するため、未確認のサイトへのアクセスを強く制限できる。一方で、安全で有益なサイトであっても、リストに登録されていなければ利用できない。</p>
-          <p>たとえば、学校で授業に必要なWebサイトだけを利用できるようにする場合には、ホワイトリスト方式が適している。</p>
-          <figure class="term-note-figure"><img src="https://assets.st-note.com/img/1786224053-aykCNSjXWEUDiARrxdzcnZKY.png?width=1200" alt="" width="620" height="124" loading="lazy"></figure>
-          <h3>ファイアウォール</h3>
-          <p><strong>ファイアウォール</strong>も通信を選別する仕組みだが、Webフィルタリングとは主な目的が異なる。Webフィルタリングは「どのWebサイトやコンテンツを利用できるか」を制御するのに対し、ファイアウォールはネットワークを流れる通信を条件に応じて許可・遮断し、不正な通信などを防ぐために使われる。</p>
+          <p><strong>フィルタリング（filtering）</strong>とは、ネットワークを流れる情報やアクセスしようとしているWebコンテンツなどに対して、<strong>あらかじめ設定された条件やリストと照合し、通してよい情報と遮断すべき情報を自動的に選別・制限する仕組み</strong>である。</p>
+          <p>代表的な例として、未成年者や学習用端末が有害サイト・フィッシングサイトなどへ接続するのを防ぐ<strong>Webフィルタリング</strong>のほか、迷惑メール（スパム）を自動で迷惑フォルダへ振り分ける<strong>メールフィルタリング</strong>、不審な通信を止める仕組みなどが幅広く用いられている。</p>
+        </section>
+
+        <section>
+          <h2>ブラックリスト方式とホワイトリスト方式の違い</h2>
+          <p>Webサイトや通信相手を許可・遮断する判断基準には、正反対の設計思想に基づく<strong>ブラックリスト方式（拒否リスト方式）</strong>と<strong>ホワイトリスト方式（許可リスト方式）</strong>の2つがある。</p>
+          <h3>ブラックリスト方式（原則許可・危険のみ遮断）</h3>
+          <p>違法情報、暴力表現、詐欺サイトなど「閲覧させてはならないURL・ドメイン」の一覧をあらかじめ用意し、それに合致するアクセスだけを遮断して<strong>一覧以外のサイトは原則としてすべて閲覧を許可する方式</strong>である。新しい有益サイトもすぐ利用できる利便性が高い一方、直前に作られたばかりの詐欺サイトなど一覧へ登録される前の未知の脅威は通過させてしまう弱点があり、頻繁なデータベース更新が欠かせない。</p>
+          <h3>ホワイトリスト方式（原則禁止・安全のみ許可）</h3>
+          <p>安全性や教育上の必要性が確認できたURL・ドメインだけを許可リストへ登録し、<strong>一覧以外のサイトへのアクセスは原則としてすべて遮断する方式</strong>である。未知の危険サイトも確実に止められるため安全性は極めて高いが、調べ学習などで新しい安全なページを閲覧したいときでも管理者が追加登録するまで開けない不便さがある。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>ブラックリスト方式とホワイトリスト方式の比較</caption>
+              <thead>
+                <tr><th scope="col">比較項目</th><th scope="col">ブラックリスト方式</th><th scope="col">ホワイトリスト方式</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">リストに登録する対象</th><td>アクセスを<strong>禁止</strong>するサイト・相手</td><td>アクセスを<strong>許可</strong>するサイト・相手</td></tr>
+                <tr><th scope="row">未登録サイトの扱い</th><td>原則として閲覧を許可する</td><td>原則として閲覧を禁止する</td></tr>
+                <tr><th scope="row">未知の危険サイトへの耐性</th><td>登録前に出現した新種サイトは通過しやすい</td><td>未確認サイトも一括遮断でき非常に高い</td></tr>
+                <tr><th scope="row">利便性と運用負担</th><td>幅広い情報探索に向き管理負担が比較的軽い</td><td>新規サイト追加ごとに承認・登録が必要になる</td></tr>
+                <tr><th scope="row">主な適した環境</th><td>高校生・一般家庭（年齢や用途に応じた設定）</td><td>小中学校の学習専用端末や業務用途が限定された端末</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="term-formula"><strong>自由度・調べやすさ重視</strong> → ブラックリスト方式<br /><strong>確実な遮断・安全性最優先</strong> → ホワイトリスト方式</p>
+        </section>
+
+        <section>
+          <h2>Webフィルタリングでコンテンツを判定する手法</h2>
+          <p>Web閲覧の可否を判断する際には、目的や環境に応じて次の方法が組み合わせられる。</p>
+          <ul>
+            <li><p><strong>URLリスト（カテゴリデータベース）方式</strong>：専門事業者が調査・分類した「教育・ニュース・ショッピング・詐欺・アダルト」といったカテゴリごとに許可・遮断を切り替える方法で、学校や自治体環境で広く使われている。</p></li>
+            <li><p><strong>キーワード・コンテンツ解析方式</strong>：ページ本文や検索語に含まれる語句や文脈を自動判定して制限する方法である。ただし医療知識や歴史資料など正当な学習記事まで誤って遮断（過剰ブロック）する場面も起こり得る。</p></li>
+            <li><p><strong>レーティング・利用時間制御の併用</strong>：対象年齢の段階設定（ペアレンタルコントロール）や夜間利用制限を組み合わせることで家庭環境に合わせた安全運用ができる。</p></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Webフィルタリングとファイアウォールの役割の違い</h2>
+          <p>どちらも「定めた規則に従って通信を通すか遮断するか」を判定するが、参照する情報と守る対象が異なる。</p>
+          <ul>
+            <li><p><strong>Webフィルタリング</strong>：「どのWebサイトのどのコンテンツへ接続しようとしているか（URL、ページカテゴリ、内容）」を確認し、<strong>不適切な情報への接触や有害サイトへの誤アクセスから利用者を保護する</strong>仕組みである。</p></li>
+            <li><p><strong>ファイアウォール</strong>：「送信元・宛先のIPアドレス、ポート番号、TCPなどのプロトコル種別」を確認し、<strong>不正侵入や不要なネットワーク通信からサーバや内部ネットワーク全体を守る</strong>仕組みである。</p></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Web以外の通信におけるフィルタリング活用</h2>
+          <p>選別と遮断というフィルタリングの考え方は、Web閲覧以外にもインターネット上の各所で日常的に機能している。</p>
+          <ul>
+            <li><p><strong>迷惑メール（スパム）フィルタリング</strong>：送信元サーバの信用度やメール本文の特徴語、不審な短縮URLの有無などを解析し、詐欺メールやウイルス添付メールを受信トレイから自動隔離する。</p></li>
+            <li><p><strong>DNSフィルタリング</strong>：利用者のブラウザがドメイン名に対応するIPアドレスを問い合わせた段階で、マルウェア配布元や詐欺ドメインの名前解決そのものを止め、通信開始前に接続を遮断する仕組みである。</p></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>機械的な制限の限界と段階的な運用</h2>
+          <p>どれほど高度なフィルタリングを導入しても、毎日新設される使い捨てドメインへの対応にはわずかな時間差が生じるほか、暗号化されたSNS内のメッセージや個人間の勧誘までは完全に防ぎ切れない。また一律の厳しい制限は、高校・大学や研究調査において必要な一次資料へのアクセスを妨げてしまう場合もある。</p>
+          <p>学校や組織のネットワークでは、通信の入口に設けたプロキシサーバでURLの許可判定とよく使われる学習ページのキャッシュ（一時保存）を同時に行い、安全性と回線速度を両立する運用も採られている。探索学習で有益なWebサイトが誤って遮断された場合には、管理者が安全性を確認して個別に例外許可へ追加できる運用手順を整えておくことが欠かせない。</p>
+          <p>そのうえで、利用者の発達段階や目的に応じて「低年齢ではホワイトリスト中心で保護し、成長に伴ってカテゴリ別のブラックリストへ段階的に緩和する」といった調整を行いつつ、最終的にフィッシング対策やメディアリテラシを身につけて自ら危険を見抜ける力を育てることが重要である。</p>
         </section>
       </div>
 
       <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
       </div>
 
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"フィルタリングとは","description":"フィルタリングの意味と、ブラックリスト方式・ホワイトリスト方式、ファイアウォールとの関係を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/filtering/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"},"sameAs":"https://note.com/mei_math/n/nf515bc50be89"}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"フィルタリングとは","description":"フィルタリングの意味と、ブラックリスト方式・ホワイトリスト方式、ファイアウォールとの関係を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/filtering/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"フィルタリング","item":"https://mei-chan-nel.com/terms/filtering/"}]}</script>
     </main>
 

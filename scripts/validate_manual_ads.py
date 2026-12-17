@@ -6,8 +6,6 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from update_sitemap import lecture_page_paths
-
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_ROOT = ROOT.parent / "info1-quiz-app"
@@ -31,47 +29,6 @@ def main() -> int:
     page_table: list[dict[str, object]] = []
 
     target_paths: set[Path] = set()
-
-    video_paths = sorted(path for path in (ROOT / "archive").glob("*.html") if path.name != "index.html")
-    if len(video_paths) != 50:
-        errors.append(f"archive/: expected 50 individual video pages, found {len(video_paths)}")
-    for path in video_paths:
-        text = path.read_text(encoding="utf-8")
-        target_paths.add(path.resolve())
-        require_target_loaders(path, text, errors)
-        count = text.count('<article class="video-question-card"')
-        ad_count = text.count('data-manual-ad=')
-        end_slot = re.search(
-            r'</article>\s*</section>\s*<div [^>]*data-manual-ad="article" '
-            r'data-ad-placement="video-end" hidden></div>\s*</div>\s*</main>', text
-        )
-        if ad_count != 1 or not end_slot:
-            errors.append(f"archive/{path.name}: expected one ad inside the video article after the last question")
-        page_table.append({
-            "path": f"archive/{path.name}",
-            "format": "in-article",
-            "content_count": count,
-            "ad_count": ad_count,
-            "positions_after": [count] if end_slot else [],
-        })
-
-    for relative in lecture_page_paths(sections_only=True):
-        path = ROOT / relative
-        text = path.read_text(encoding="utf-8")
-        target_paths.add(path.resolve())
-        require_target_loaders(path, text, errors)
-        if text.count('data-manual-ad=') != 1 or not re.search(
-            r'<!-- lecture-body:end -->\s*<div [^>]*data-manual-ad="article" '
-            r'data-ad-placement="lecture-section-end" hidden></div>\s*</section>', text
-        ):
-            errors.append(f"{relative}: expected one ad at the end of the lecture section")
-        page_table.append({
-            "path": relative,
-            "format": "in-article",
-            "content_count": 1,
-            "ad_count": text.count('data-manual-ad='),
-            "positions_after": ["lecture section"],
-        })
 
     term_paths = sorted((ROOT / "terms").glob("*/index.html"))
     for path in term_paths:
@@ -110,79 +67,6 @@ def main() -> int:
         "ad_count": app_text.count('data-manual-ad="display"'),
         "positions_after": ["app main"],
     })
-
-    questions_path = APP_ROOT / "questions" / "index.html"
-    questions_text = questions_path.read_text(encoding="utf-8")
-    target_paths.add(questions_path.resolve())
-    require_target_loaders(questions_path, questions_text, errors)
-    if questions_text.count('data-manual-ad="display"') != 1:
-        errors.append("questions/index.html: expected exactly one display wrapper")
-    try:
-        controls_position = questions_text.index("data-tag-challenge-controls")
-        ad_position = questions_text.index('data-ad-placement="after-tag-challenge-controls"')
-        result_message_position = questions_text.index(
-            'class="filter-message"',
-            ad_position,
-        )
-        question_list_position = questions_text.index('class="filter-result-list"')
-        if not (
-            controls_position
-            < ad_position
-            < result_message_position
-            < question_list_position
-        ):
-            errors.append("questions/index.html: display wrapper must be after random controls and before the question list")
-    except ValueError:
-        errors.append("questions/index.html: required controls/ad/list placement markers are missing")
-    page_table.append({
-        "path": "info1-quiz-app/questions/index.html",
-        "format": "responsive-display",
-        "content_count": len(re.findall(r'data-filter-question\b', questions_text)),
-        "ad_count": questions_text.count('data-manual-ad="display"'),
-        "positions_after": ["random-question controls"],
-    })
-
-    for relative, placement in (
-        ("program-trace/index.html", "after-program-trace-main"),
-        ("program-trace/run.html", "after-program-trace-main"),
-        ("program-trace/studio/index.html", "after-program-studio-main"),
-        ("program-trace/studio/share.html", "after-program-studio-main"),
-        ("program-trace/studio/guide.html", "after-program-studio-guide-main"),
-        ("lab/index.html", "after-interactive-lab-main"),
-        ("lab/cpu-memory/index.html", "after-interactive-lab-main"),
-        ("lab/os-work/index.html", "after-interactive-lab-main"),
-        ("lab/crypto-communication/index.html", "after-interactive-lab-main"),
-        ("lab/color-vision/index.html", "after-interactive-lab-main"),
-        ("lab/thinking-tools/index.html", "after-interactive-lab-main"),
-        ("lab/radix-conversion/index.html", "after-interactive-lab-main"),
-        ("lab/digital-image/index.html", "after-interactive-lab-main"),
-        ("lab/image-compression/index.html", "after-interactive-lab-main"),
-        ("lab/digital-audio/index.html", "after-interactive-lab-main"),
-        ("lab/logic-circuit/index.html", "after-interactive-lab-main"),
-        ("lab/flowchart/index.html", "after-interactive-lab-main"),
-        ("lab/packet-routing/index.html", "after-interactive-lab-main"),
-        ("lab/relational-database/index.html", "after-interactive-lab-main"),
-        ("lab/question-map/index.html", "after-interactive-lab-main"),
-    ):
-        trace_path = ROOT / relative
-        trace_text = trace_path.read_text(encoding="utf-8")
-        target_paths.add(trace_path.resolve())
-        require_target_loaders(trace_path, trace_text, errors)
-        if trace_text.count('data-manual-ad="display"') != 1:
-            errors.append(f"{relative}: expected exactly one display wrapper")
-        try:
-            # Interactive content can contain its own section footer.
-            if not (trace_text.index("</main>") < trace_text.index(f'data-ad-placement="{placement}"') < trace_text.index('<footer class="site-footer"')):
-                errors.append(f"{relative}: display wrapper must be after main and before footer")
-        except ValueError:
-            errors.append(f"{relative}: required main/ad/footer placement markers are missing")
-        page_table.append({
-            "path": relative,
-            "format": "responsive-display",
-            "content_count": None,
-            "ad_count": trace_text.count('data-manual-ad="display"'),
-            "positions_after": ["interactive lab main" if relative.startswith("lab/") else "program trace main"],
-        })
 
     for repository_root in (ROOT, APP_ROOT):
         for path in repository_root.rglob("*.html"):
@@ -224,6 +108,7 @@ def main() -> int:
         'const SLOT_PATTERN = /^\\d+$/',
         'data-ad-status',
         'dataset.adInitialized',
+        'deferred-hidden',
         'DOMContentLoaded',
     ):
         if marker not in manual_js:
@@ -242,7 +127,7 @@ def main() -> int:
             "timer, or height-based delivery heuristic"
         )
 
-    for css_path in (ROOT / "assets" / "site.css", ROOT / "LectureNote" / "lecture-note.css"):
+    for css_path in (ROOT / "assets" / "site.css",):
         css = css_path.read_text(encoding="utf-8")
         for marker in (".manual-ad-slot[hidden]", 'ins.adsbygoogle[data-ad-status="unfilled"]', "margin: 40px auto"):
             if marker not in css:

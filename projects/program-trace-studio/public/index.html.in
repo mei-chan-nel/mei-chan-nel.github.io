@@ -33,12 +33,10 @@
   <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
   <meta name="twitter:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../assets/site.css?v=2026121103">
   <link rel="stylesheet" href="./trace-base.css?v=20261210-stop">
   <link rel="stylesheet" href="./studio.css?v=20261210-lecture">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
-  <script src="../../assets/manual-ads.js?v=2026120101" defer></script>
   <script type="module" src="./app.js?v=20261210-lecture"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"プログラムトレース Studio","url":"%%CANONICAL%%","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"情報Ⅰ Study Atlas","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"プログラムトレース","item":"https://mei-chan-nel.com/program-trace/"},{"@type":"ListItem","position":3,"name":"Studio","item":"%%CANONICAL%%"}]}]</script>
 </head>
@@ -121,7 +119,6 @@
   </section>
   <span id="execution-announcement" class="sr-only" role="status" aria-live="polite"></span>
 </main>
-<div class="manual-ad-slot manual-ad-slot--display" data-manual-ad="display" data-ad-placement="after-program-studio-main" hidden></div>
 <!--site-footer-->
 <dialog id="more-dialog" class="more-dialog" aria-labelledby="more-title"><div class="more-dialog-content"><div class="dialog-heading"><h2 id="more-title">その他の操作</h2><button type="button" class="close-button" aria-label="閉じる">×</button></div><div id="more-menu-body" class="more-menu-body"></div></div></dialog>
 <dialog id="save-dialog" aria-labelledby="save-heading"><form id="save-form"><div class="dialog-heading"><h2 id="save-heading">名前をつけて保存</h2><button type="button" class="close-button" data-close-dialog aria-label="閉じる">×</button></div><p class="dialog-description">このブラウザに保存します。</p><div class="parameter-field"><label for="save-name">プログラム名</label><input id="save-name" maxlength="120" required></div><p class="form-error" role="alert" hidden></p><div class="dialog-actions"><button id="save-copy" type="button" class="button">別の名前で保存</button><button id="save-submit" class="button button-primary" type="submit">保存する</button></div></form></dialog>
