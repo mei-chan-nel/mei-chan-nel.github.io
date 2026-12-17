@@ -1,0 +1,92 @@
+/* Injected by the PDF builder only. A layer keeps these print rules ahead of
+   the individual manuscripts' unlayered !important declarations. */
+@layer booklet {
+  body, .sheet, .page, .page-body, .solution, .explanation-unit,
+  p, li, legend, .qtitle, .qprompt, .branch, .branch-label, .question-number,
+  .option, .choice, .option-text, .choice-grid, [data-question-number],
+  [data-field], .ref-box, h3 .blank, .formula-box, .equation, .explanation-choices, .instruction {
+    font-family: "Noto Serif CJK JP", serif !important;
+    font-size: 11pt !important;
+  }
+  body, .sheet, .page, .page-body, .solution, .explanation-unit,
+  p, li, .qtitle, .qprompt, .choice, .option {
+    line-height: var(--prose-leading, 1.7) !important;
+  }
+  [data-field] { font-weight: 400 !important; }
+  [data-question-number] { font-weight: 700 !important; }
+  h1, h2, h3, .exam-section-number, .exam-part-heading,
+  .solution-unit-answer, .solution-topic {
+    font-family: "Noto Serif CJK JP", serif !important;
+  }
+  .exam-section-heading, .exam-part-heading,
+  .solution-unit-answer, .solution-topic, p.answer, p.answer > span, legend, .choicehead {
+    font-size: 10.5pt !important;
+  }
+  .exam-section-number, body[data-booklet="solution"] h1 {
+    font-size: 14pt !important;
+    font-weight: 700 !important;
+  }
+  body[data-booklet="solution"] h2 { font-size: 12pt !important; }
+  body[data-booklet="solution"] h2 .mark { font-size: inherit !important; }
+  body[data-booklet="solution"] #page1 > h2:first-of-type { font-size: 14pt !important; }
+  body[data-booklet="solution"] h3 { font-size: 11pt !important; }
+  body[data-booklet="solution"] :is(h1,h2,h3) {
+    line-height: 1.6 !important;
+    break-after: avoid;
+  }
+  table, th, td, table p, caption, figcaption, .caption, .cap, .table-title,
+  .table-caption, .figure-caption, .table-note, .exam-source, .source-note,
+  .source-reference, div.note, .small {
+    font-family: "Noto Serif CJK JP", serif !important;
+    font-size: 9.5pt !important;
+    line-height: 1.6 !important;
+  }
+  /* Leave room for the caption of a full-page graph. */
+  .source-figure img {
+    max-height: 238mm !important;
+    object-fit: contain;
+  }
+  /* Program choices contain expressions, except for the prose groups. */
+  code, pre, .code, .code .ln, .code .statement, .code [data-field],
+  [data-section="q3"] fieldset.choices .option-text:not(.q1choices *) {
+    font-family: "Noto Sans Mono CJK JP", monospace !important;
+    font-size: 9pt !important;
+  }
+
+  .exam-section-heading, .exam-part-heading {
+    font-weight: 400 !important;
+    line-height: 1.75 !important;
+    text-align: left !important;
+    text-indent: 0 !important;
+  }
+  .exam-part-heading { margin: 0 0 16px !important; }
+  .print-compact .page-body > :is(p, figure, fieldset, .table-wrap, .exam-section-heading) {
+    margin-block: 6px !important;
+  }
+  .print-compact fieldset.choices { padding-block: 4px !important; }
+  .print-compact .question .option { padding-block: 2px !important; }
+  .print-compact :is(td, th) { padding-block: 3px !important; }
+
+  body .pdf-choice-number,
+  body[data-section] ol.choices li[data-choice-value]::before {
+    font-family: "Noto Serif CJK JP", serif !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    font-size: 10.5pt !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+  body[data-section] span.choice-ref.pdf-choice-number {
+    display: inline !important;
+    vertical-align: baseline !important;
+    margin: 0 !important;
+  }
+  body[data-section="q3"] .opt-index.pdf-choice-number,
+  body[data-section="q4"] .option > .option-index.pdf-choice-number {
+    width: 1.15em !important;
+    flex: 0 0 1.15em !important;
+    height: auto !important;
+    line-height: inherit !important;
+    margin: 0 !important;
+  }
+}

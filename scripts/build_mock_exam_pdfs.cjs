@@ -5,6 +5,7 @@ const fs = require("node:fs"),
   path = require("node:path"),
   { spawnSync } = require("node:child_process");
 const http = require("node:http");
+const printCSS = fs.readFileSync(path.join(__dirname, "mock_exam_pdf.css"), "utf8");
 const root = path.resolve(__dirname, "../mock-exams");
 let selectedManifest, selectedKind;
 const args = process.argv.slice(2);
@@ -22,6 +23,70 @@ if (
 const kinds = selectedKind ? [selectedKind] : ["problem", "solution"];
 if (kinds.some((k) => !["problem", "solution"].includes(k)))
   throw Error("Invalid PDF kind");
+
+// Older sheets draw circles around plain digits. Some newer ones still
+// draw the same border around an already circled glyph. Only edit print DOM.
+async function normalizeChoiceNumbers(page) {
+  await page.evaluate(() => {
+    const digits = "⓪①②③④⑤⑥⑦⑧⑨";
+    for (const label of document.querySelectorAll(
+      "span.opt-index, span.option-index, span.choice-ref",
+    )) {
+      const value = label.textContent.trim();
+      if (/^[0-9]$/.test(value)) label.textContent = digits[Number(value)];
+    }
+    // Include references in prose and answer keys. Keep table borders,
+    // diagram annotations and ordinary numeric answers intact.
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (/[⓪①-⑨]/.test(node.data) && !node.parentElement.closest("svg,style,script"))
+        nodes.push(node);
+    }
+    for (const node of nodes) {
+      const parent = node.parentElement;
+      if (parent.matches("span") && /^[⓪①-⑨]$/.test(parent.textContent.trim())) {
+        parent.classList.add("pdf-choice-number");
+        continue;
+      }
+      const parts = node.data.split(/([⓪①-⑨])/);
+      for (let i = 1; i < parts.length; i += 2) {
+        const mark = document.createElement("span");
+        mark.className = "pdf-choice-number";
+        mark.textContent = parts[i];
+        mark.style.lineHeight = "1";
+        parts[i] = mark;
+      }
+      node.replaceWith(...parts);
+    }
+  });
+}
+
+// Verify computed print styles after fitting, including sheets without data-section.
+async function checkPrintTypography(page) {
+  await page.evaluate(() => {
+    for (const [selector, points] of [
+      [".pdf-choice-number, .exam-section-heading, .exam-part-heading", 10.5],
+      [".exam-section-number, .solution-section-heading", 14],
+      [".solution-unit-heading", 12],
+      ["[data-question-number], p.exam-question, p.analysis-prose, .qprompt", 11],
+    ]) {
+      for (const element of document.querySelectorAll(selector)) {
+        if (!element.getClientRects().length) continue;
+        const style = getComputedStyle(element);
+        const size = parseFloat(style.fontSize) * 0.75;
+        if (!style.fontFamily.startsWith('"Noto Serif CJK JP"') ||
+            Math.abs(size - points) > 0.01)
+          throw Error(`Unexpected PDF font for ${selector}: ${style.fontFamily} ${size}pt`);
+        if (element.matches(".pdf-choice-number") &&
+            (style.fontWeight !== "400" || style.borderTopWidth !== "0px"))
+          throw Error("Circled choices must be regular weight without an extra border");
+      }
+    }
+  });
+}
+
 const server = http.createServer((req, res) => {
   const file = path.resolve(
     root,
@@ -101,23 +166,8 @@ const server = http.createServer((req, res) => {
             content:
               ".pagehead,.page-head,.running-head,.running-header,.sheet-header,.pagenum,.page-number,.page-foot,.page-footer,.footer{display:none!important}",
           });
-          if (kind === "problem")
-            await page.addStyleTag({
-              content: `
-                body[data-section] :is(.exam-section-heading,.exam-part-heading) {
-                  font-family: "Noto Serif CJK JP", "Yu Mincho", serif !important;
-                  font-size: calc(10.5pt / var(--print-page-scale,1)) !important;
-                  font-weight: 400 !important;
-                  line-height: 1.75 !important;
-                  text-align: left !important;
-                  text-indent: 0 !important;
-                }
-                body[data-section] .exam-section-number {
-                  font-size: calc(14pt / var(--print-page-scale,1)) !important;
-                }
-                body[data-section] .exam-part-heading { margin: 0 0 16px !important; }
-              `,
-            });
+          await page.evaluate((kind) => { document.body.dataset.booklet = kind; }, kind);
+          await page.addStyleTag({ content: printCSS });
           if (kind === "problem" && s.id === "q1") {
             // PDF-only subject heading, following the common-test booklet.
             // Keep the answering/reading HTML and the exam content unchanged.
@@ -265,6 +315,7 @@ const server = http.createServer((req, res) => {
                 body[data-section] .solution-unit-answer { margin-bottom: 10px !important; }
               `,
             });
+          await normalizeChoiceNumbers(page);
           await page.evaluate(async () => {
             await Promise.all([...document.images].map((image) => {
               image.loading = "eager";
@@ -285,16 +336,15 @@ const server = http.createServer((req, res) => {
                       sheet.clientHeight -
                       parseFloat(css.paddingTop) -
                       parseFloat(css.paddingBottom);
-                  let scale = 1;
-                  for (let i = 0; i < 3; i++) {
-                    const h = wrap.getBoundingClientRect().height;
-                    if (h <= available + 1) break;
-                    scale *= available / h;
-                    wrap.style.zoom = scale;
-                    wrap.style.setProperty("--print-page-scale", scale);
+                  // Preserve type sizes on dense pages. Reduce whitespace first.
+                  if (wrap.getBoundingClientRect().height > available + 1)
+                    wrap.classList.add("print-compact");
+                  for (const leading of [1.6, 1.5, 1.4]) {
+                    if (wrap.getBoundingClientRect().height <= available + 1) break;
+                    wrap.style.setProperty("--prose-leading", leading);
                   }
                   return {
-                    scale,
+                    leading: wrap.style.getPropertyValue("--prose-leading") || "1.7",
                     height: wrap.getBoundingClientRect().height,
                     available,
                   };
@@ -302,9 +352,10 @@ const server = http.createServer((req, res) => {
               ),
             );
             console.log(s.id, JSON.stringify(fits));
-            if (fits.some((x) => x.scale < 0.8 || x.height > x.available + 2))
+            if (fits.some((x) => x.height > x.available + 2))
               throw Error("Print overflow: " + s.id);
           }
+          await checkPrintTypography(page);
           const file = path.join(temp, kind + "-" + s.id + ".pdf");
           await page.pdf({
             path: file,
