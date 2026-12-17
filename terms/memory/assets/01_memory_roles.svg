@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="100%" style="max-width: 760px; height: auto; display: block; margin: 1.5rem auto;" role="img" aria-label="補助記憶装置・主記憶装置・CPUの役割分担とデータの流れ">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c" />
+    </marker>
+  </defs>
+
+  
+  <rect x="0" y="0" width="760" height="320" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+
+  
+  <text x="380" y="34" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="16" font-weight="bold" fill="#0f172a">
+    主記憶装置と補助記憶装置の役割分担
+  </text>
+
+  
+  <rect x="24" y="56" width="214" height="214" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2" />
+  <rect x="24" y="56" width="214" height="44" rx="10" fill="#0d9488" />
+  <rect x="24" y="88" width="214" height="12" fill="#0d9488" />
+  <text x="131" y="77" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">
+    補助記憶装置
+  </text>
+  <text x="131" y="93" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="11" fill="#ccfbf1">
+    ストレージ（SSD / HDD など）
+  </text>
+
+  
+  <rect x="44" y="112" width="174" height="24" rx="12" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" />
+  <text x="131" y="128" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="11.5" font-weight="bold" fill="#0f766e">
+    不揮発性（電源OFFでも保持）
+  </text>
+
+  
+  <text x="42" y="158" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#334155">
+    ・プログラムやファイルを
+  </text>
+  <text x="54" y="176" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">
+    長期間保存する
+  </text>
+  <text x="42" y="204" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#334155">
+    ・容量：<tspan font-weight="bold" fill="#0f172a">大きい</tspan>
+  </text>
+  <text x="42" y="226" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#334155">
+    ・速度：<tspan font-weight="bold" fill="#0f172a">低速</tspan>（主記憶より）
+  </text>
+  <text x="42" y="252" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="11" fill="#64748b">
+    ※本棚・倉庫のような役割
+  </text>
+
+  
+  
+  <line x1="244" y1="138" x2="306" y2="138" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-blue)" />
+  <text x="276" y="122" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">
+    実行時に
+  </text>
+  <text x="276" y="133" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">
+    読み込み
+  </text>
+
+  
+  <line x1="308" y1="186" x2="246" y2="186" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-slate)" />
+  <text x="276" y="205" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="11" fill="#475569">
+    保存
+  </text>
+  <text x="276" y="219" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="10" fill="#64748b">
+    （書き出し）
+  </text>
+
+  
+  <rect x="314" y="56" width="214" height="214" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <rect x="314" y="56" width="214" height="44" rx="10" fill="#2563eb" />
+  <rect x="314" y="88" width="214" height="12" fill="#2563eb" />
+  <text x="421" y="77" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">
+    主記憶装置
+  </text>
+  <text x="421" y="93" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="11" fill="#dbeafe">
+    メインメモリ（RAM）
+  </text>
+
+  
+  <rect x="334" y="112" width="174" height="24" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+  <text x="421" y="128" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="11.5" font-weight="bold" fill="#1d4ed8">
+    揮発性（電源OFFで消失）
+  </text>
+
+  
+  <text x="332" y="158" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#334155">
+    ・実行中のプログラムや
+  </text>
+  <text x="344" y="176" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">
+    データを一時保持する
+  </text>
+  <text x="332" y="204" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#334155">
+    ・容量：<tspan font-weight="bold" fill="#0f172a">比較的小さい</tspan>
+  </text>
+  <text x="332" y="226" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#334155">
+    ・速度：<tspan font-weight="bold" fill="#0f172a">高速</tspan>
+  </text>
+  <text x="332" y="252" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="11" fill="#64748b">
+    ※作業机のような役割
+  </text>
+
+  
+  <line x1="538" y1="163" x2="594" y2="163" stroke="#ea580c" stroke-width="3" marker-start="url(#arrow-orange)" marker-end="url(#arrow-orange)" />
+  <text x="566" y="143" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="11" font-weight="bold" fill="#c2410c">
+    高速に
+  </text>
+  <text x="566" y="156" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="11" font-weight="bold" fill="#c2410c">
+    直接通信
+  </text>
+
+  
+  <rect x="604" y="88" width="132" height="150" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+  <rect x="604" y="88" width="132" height="38" rx="10" fill="#ea580c" />
+  <rect x="604" y="114" width="132" height="12" fill="#ea580c" />
+  <text x="670" y="112" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">
+    CPU
+  </text>
+  <text x="670" y="148" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" font-weight="bold" fill="#9a3412">
+    演算・制御
+  </text>
+  <text x="670" y="172" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="11.5" fill="#431407">
+    主記憶から
+  </text>
+  <text x="670" y="190" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="11.5" fill="#431407">
+    命令とデータを
+  </text>
+  <text x="670" y="208" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="11.5" fill="#431407">
+    読み込んで実行
+  </text>
+
+  
+  <text x="380" y="298" text-anchor="middle" font-family="&#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="12" fill="#475569">
+    OSが補助記憶から主記憶へ読み込むことで、CPUが高速に命令・データへアクセスできる
+  </text>
+</svg>
