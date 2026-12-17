@@ -64,10 +64,6 @@ export function catalogMarkup(
   const sectionTitle = catalogSections.find(
     ([id]) => id === catalogView.sectionId,
   )[1];
-  const context =
-    catalogView.mode === "section"
-      ? `${sectionTitle}の演習`
-      : `回ごとに受験 · ${catalogView.timeMode === "timed" ? "60分" : "時間制限なし"}`;
   const cards = sortCatalog(
     filterExams(catalog, catalogView.examType),
     history,
@@ -137,7 +133,7 @@ export function catalogMarkup(
       </section>
       <section class="exam-picker" aria-labelledby="exam-picker-title">
         <div class="catalog-list-heading">
-          <div><p class="eyebrow" id="catalog-context">${context}</p><h2 id="exam-picker-title">試験を選ぶ</h2></div>
+          <div><h2 id="exam-picker-title">試験を選ぶ</h2></div>
           <div class="catalog-list-tools"><label class="catalog-sort">並び順<select id="catalog-sort"><option value="recommended" ${catalogView.order === "recommended" ? "selected" : ""}>おすすめ順</option><option value="newest" ${catalogView.order === "newest" ? "selected" : ""}>新しい順</option><option value="number" ${catalogView.order === "number" ? "selected" : ""}>番号順</option></select></label><button id="open-history">学習履歴</button></div>
         </div>
         <div id="exam-list">${cards}</div>

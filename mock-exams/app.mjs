@@ -1,5 +1,5 @@
 import { checkpoint } from "./engine/checkpoint.mjs";
-import { defaultCatalogView, renderCatalogContents } from "./ui/catalog-page.mjs?v=20261120-mobile-confirm";
+import { defaultCatalogView, renderCatalogContents } from "./ui/catalog-page.mjs?v=20261218-no-context";
 import {
   grade,
   normalize,

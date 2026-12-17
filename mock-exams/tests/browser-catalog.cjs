@@ -193,9 +193,10 @@ const server = http.createServer((req, res) => {
       .locator("#catalog-sections")
       .getByRole("button", { name: "第3問", exact: true })
       .click();
+    assert.equal(await p.locator("#catalog-context").count(), 0);
     assert.equal(
-      await p.locator("#catalog-context").textContent(),
-      "第3問の演習",
+      await p.locator('#catalog-sections [aria-pressed="true"]').textContent(),
+      "第3問",
     );
     await p.screenshot({
       path: path.join(output, "catalog-section-desktop.png"),

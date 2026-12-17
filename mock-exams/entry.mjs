@@ -5,7 +5,7 @@ import { AttemptStore } from "./engine/attempt.mjs";
 import {
   defaultCatalogView,
   renderCatalogContents,
-} from "./ui/catalog-page.mjs?v=20261120-mobile-confirm";
+} from "./ui/catalog-page.mjs?v=20261218-no-context";
 const siteHeader = document.querySelector(".site-header");
 mountCompactNav(siteHeader);
 bindHeaderScroll(siteHeader, { mobileOnly: true });
@@ -33,7 +33,7 @@ async function launch(action) {
   application = (async () => {
     if (action?.kind === "history" || (!action && location.hash))
       await sampleHistory();
-    const { initializeApp } = await import("./app.mjs?v=2026121312");
+    const { initializeApp } = await import("./app.mjs?v=2026121801");
     await initializeApp({ entries, view, action });
   })().catch((error) => {
     application = null;
