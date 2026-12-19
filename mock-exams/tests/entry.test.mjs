@@ -14,13 +14,37 @@ assert.deepEqual(
   catalog,
   "First-paint data must match the registered catalog",
 );
+const summaryMatch = index.match(
+  /<script id="quick-try-summary" type="application\/json">([\s\S]*?)<\/script>/,
+);
+assert.ok(summaryMatch, "First-paint HTML must embed quick-try-summary JSON");
+const embeddedSummary = JSON.parse(summaryMatch[1]);
 assert.equal(
   index.match(/<main id="app">([\s\S]*?)<\/main>/)[1],
-  catalogMarkup(catalog, [], undefined, null),
+  catalogMarkup(catalog, [], undefined, null, { summary: embeddedSummary }),
 );
 assert.ok(!index.includes("模試を読み込んでいます"));
 
 assert.ok(!index.includes('id="catalog-context"'));
+const quickHtml = catalogMarkup(catalog, [], undefined, null, {
+  summary: embeddedSummary,
+});
+assert.ok(quickHtml.includes('data-mode="quick" aria-pressed="true"'));
+assert.ok(quickHtml.includes('id="start-quick-try"'));
+for (const forbidden of [
+  "3〜5分で1問ずつ",
+  "1回分を通して",
+  "大問を選んで",
+  "独立した1問",
+  'id="quick-select-all"',
+  'id="quick-clear-all"',
+  'id="quick-pool-count"',
+]) {
+  assert.ok(!quickHtml.includes(forbidden), `Must not include ${forbidden}`);
+}
+assert.ok(quickHtml.includes('data-quick-status="wrong" aria-pressed="false" disabled>誤答復習（0）</button>'));
+assert.ok(quickHtml.includes('data-quick-status="unanswered" aria-pressed="false">未回答のみ（306）</button>'));
+
 for (const view of [
   { mode: "full", timeMode: "untimed", sectionId: "q1" },
   { mode: "full", timeMode: "timed", sectionId: "q1" },

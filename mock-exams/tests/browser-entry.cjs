@@ -59,7 +59,8 @@ const server = http.createServer((req, res) => {
       await staticPage.getByText("模試を読み込んでいます…").count(),
       0,
     );
-    assert.equal(await staticPage.locator("#time-picker").isVisible(), true);
+    assert.equal(await staticPage.locator("#quick-try-setup").isVisible(), true);
+    assert.equal(await staticPage.locator("#time-picker").isVisible(), false);
     await staticContext.close();
     requests.length = 0;
     const context = await browser.newContext({

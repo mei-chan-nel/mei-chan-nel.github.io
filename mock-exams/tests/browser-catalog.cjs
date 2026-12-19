@@ -98,9 +98,16 @@ const server = http.createServer((req, res) => {
     await p
       .getByRole("heading", { name: "情報Ⅰ 実戦演習", exact: true })
       .waitFor();
-    await p.locator("#exam-list .catalog-exam").first().waitFor();
-    assert.equal(await p.locator(".mode-choice").count(), 2);
+    await p.locator("#exam-modes .mode-choice").first().waitFor();
+    assert.equal(await p.locator(".mode-choice").count(), 3);
+    assert.equal(await p.locator("#quick-try-setup").isVisible(), true);
     assert.equal(await p.locator("#section-picker").isVisible(), false);
+    assert.equal(await p.locator("#time-picker").isVisible(), false);
+    await p
+      .locator("#exam-modes")
+      .getByRole("button", { name: /回ごとに受験する/ })
+      .click();
+    await p.locator("#exam-list .catalog-exam").first().waitFor();
     assert.equal(
       await p.locator(".catalog-exam").count(),
       JSON.parse(fs.readFileSync(path.join(root, "mock-exams/catalog.json")))

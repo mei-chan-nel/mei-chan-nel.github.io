@@ -16,6 +16,7 @@ const labels = {
   favorite: "お気に入り用語",
   exams: "受験履歴",
   pauses: "中断した演習",
+  quicktry: "クイックトライ履歴",
   programs: "保存済みプログラム",
   labs: "Labの保存データ",
 };
@@ -49,7 +50,7 @@ function choices(s) {
       label + "（端末 " + n[0] + "件 ／ クラウド " + n[1] + "件）";
     select.dataset.groups = groups.join(",");
     const options =
-      g === "learning"
+      g === "learning" || g === "quicktry"
         ? [
             ["count-cloud", "解答回数が多い方を優先（同数ならクラウド）"],
             ["cloud-first", "クラウドの後ろに端末の履歴を連結"],

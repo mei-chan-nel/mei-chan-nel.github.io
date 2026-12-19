@@ -741,16 +741,16 @@ body[data-section] .solution-topic {
   html[data-book-layout] .footer,
   html[data-book-layout] .book-source { display: none !important; }
 
-  html[data-book-layout="paper"]:not([data-paired-reading]):not([data-solution-reading]):not([data-reading-fragment]),
-  html[data-book-layout="paper"]:not([data-paired-reading]):not([data-solution-reading]):not([data-reading-fragment]) body {
+  html[data-book-layout="paper"]:not([data-paired-reading]):not([data-solution-reading]):not([data-reading-fragment]):not([data-quick-try]),
+  html[data-book-layout="paper"]:not([data-paired-reading]):not([data-solution-reading]):not([data-reading-fragment]):not([data-quick-try]) body {
     background: #f1f2f0 !important;
   }
-  html[data-book-layout]:not([data-paired-reading]):not([data-solution-reading]):not([data-reading-fragment]) body > main {
+  html[data-book-layout]:not([data-paired-reading]):not([data-solution-reading]):not([data-reading-fragment]):not([data-quick-try]) body > main {
     width: 100% !important; max-width: none !important;
     padding: 0 !important; margin: 0 !important;
     background: transparent !important; box-shadow: none !important;
   }
-  html[data-book-layout="paper"]:not([data-paired-reading]):not([data-solution-reading]):not([data-reading-fragment]) :is(.sheet,.page) {
+  html[data-book-layout="paper"]:not([data-paired-reading]):not([data-solution-reading]):not([data-reading-fragment]):not([data-quick-try]) :is(.sheet,.page) {
     display: flow-root !important;
     width: 100% !important; max-width: 182mm !important;
     min-height: 257mm !important; height: auto !important;
@@ -761,7 +761,7 @@ body[data-section] .solution-topic {
     box-shadow: 0 2px 10px #00000010 !important;
     overflow: visible !important;
   }
-  html[data-book-layout]:not([data-paired-reading]):not([data-solution-reading]):not([data-reading-fragment]) .page-body {
+  html[data-book-layout]:not([data-paired-reading]):not([data-solution-reading]):not([data-reading-fragment]):not([data-quick-try]) .page-body {
     min-height: 0 !important; height: auto !important;
   }
   html[data-book-layout="continuous"] :is(.sheet,.page) {
@@ -812,3 +812,88 @@ html body[data-section] [data-field][data-input-type="text"] {
 body[data-section] table [data-explanation-prose] {
   text-align: left !important;
 }
+
+@media screen {
+  html[data-quick-try],
+  html[data-quick-try] body {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow-x: hidden !important;
+  }
+  html[data-quick-try] body > main:has(.sheet, .page),
+  html[data-quick-try] .book {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html[data-quick-try] main.solution:not(:has(.sheet, .page)),
+  html[data-quick-try] body > main:not(:has(.sheet, .page)) {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 14px clamp(14px, 3vw, 24px) 18px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html[data-quick-try] :is(.sheet, .page, article.page, .page-body, .content, .explanation-unit) {
+    box-sizing: border-box !important;
+    display: flow-root !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 14px clamp(14px, 3vw, 24px) 18px !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  html[data-quick-try] .sheet > .page-body,
+  html[data-quick-try] .page > .page-body,
+  html[data-quick-try] .sheet > .content,
+  html[data-quick-try] .page > .content {
+    padding: 0 !important;
+  }
+  html[data-quick-try] main:not(:has(.sheet, .page)) > .explanation-unit {
+    padding: 0 !important;
+  }
+  html[data-quick-try] :not(svg) > svg {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  html[data-quick-try] table.mobilewide,
+  html[data-quick-try] table.widefirst {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+  }
+  html[data-quick-try] :is(.pagehead, .page-head, .page-foot, .page-footer, .folio, .running, .running-head, .running-header, .pagenum, .page-number, .version, .footer, header.top, .tail, .asset-tools, .asset-caption, .book-source) {
+    display: none !important;
+  }
+  html[data-quick-try] :is(.table-wrap, .table-scroll, .matrix-wrap, .fig-scroll, .code, .program, pre) {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+  }
+  html[data-quick-try] .solution-unit-heading {
+    margin-top: 6px !important;
+  }
+  html[data-quick-try] [data-field][data-active="true"] {
+    outline: 2.5px solid #234C71 !important;
+    outline-offset: 2px;
+    background: #EDF3F9 !important;
+  }
+}
+

@@ -1,5 +1,5 @@
 import { checkpoint } from "./engine/checkpoint.mjs";
-import { defaultCatalogView, renderCatalogContents } from "./ui/catalog-page.mjs?v=20261218-no-context";
+import { defaultCatalogView, renderCatalogContents } from "./ui/catalog-page.mjs?v=2026121902";
 import {
   grade,
   normalize,
@@ -32,13 +32,28 @@ import {
   interleavedProblemHTML,
   mountInterleavedExplanations,
 } from "./ui/interleaved-reading.mjs";
-import { sendUnsentUnits } from "./engine/submission.mjs?v=2026121312";
+import { sendUnsentUnits } from "./engine/submission.mjs?v=2026121802";
 import { loadResultStats } from "./engine/stats.mjs?v=2026121312";
 import { trackExamAction } from "./analytics.mjs";
 import { catalogSections, isInterrupted, examLabel } from "./engine/catalog.mjs";
+import {
+  SECTION_ORDER,
+  QuickTrySettingsStore,
+  QuickTryHistoryStore,
+  QuickTryDeliveryStore,
+  selectNextQuickTryItem,
+  groupKeyForItem,
+  gradeQuickTryItem,
+  submitQuickTryStats,
+} from "./engine/quick-try.mjs";
+import { renderQuickTryWorkspace } from "./ui/quick-try-view.mjs";
+import { renderQuickTryHistoryPanel } from "./ui/quick-try-history.mjs";
 const $ = (s) => document.querySelector(s),
   app = $("#app"),
-  store = new AttemptStore();
+  store = new AttemptStore(),
+  quickSettingsStore = new QuickTrySettingsStore(),
+  quickHistoryStore = new QuickTryHistoryStore(),
+  quickDeliveryStore = new QuickTryDeliveryStore();
 let catalog = [],
   exam,
   base,
@@ -52,13 +67,22 @@ let catalog = [],
   releaseLock,
   uiSequence = 0;
 const manifests = new Map(),
-  documents = new Map();
+  documents = new Map(),
+  quickExamDataCache = new Map();
 let activeAnchor = null,
   bookReady = Promise.resolve(),
   historyExpanded = false,
   readingMode = false,
   secondaryObserver = null,
-  readingAlignment = null;
+  readingAlignment = null,
+  quickSettings = quickSettingsStore.load(),
+  quickTryIndexPromise = null,
+  quickSession = null,
+  quickHistoryGridState = emptyGridState();
+const quickSummaryEl = $("#quick-try-summary");
+const quickTrySummary = quickSummaryEl
+  ? JSON.parse(quickSummaryEl.textContent)
+  : { total: 0, byExamType: { all: 0, original: 0, past: 0 }, byKey: {} };
 const catalogView = defaultCatalogView();
 const circle = (value) => "⓪①②③④⑤⑥⑦⑧⑨ⓐⓑⓒⓓⓔⓕ"[parseInt(value,16)] || value;
 const resetTop = () =>
@@ -87,6 +111,9 @@ function setView(view) {
   readingAlignment?.();
   readingAlignment = null;
   const previous = document.body.dataset.view;
+  if (previous === "quick-try" && view !== "quick-try") {
+    quickSession?.view?.destroy?.();
+  }
   if (!navigationReplay && previous === "history")
     historyTableScroll = $(".history-page .table-wrap")?.scrollLeft || 0;
   if (
@@ -108,7 +135,8 @@ function setView(view) {
       : view;
   const state = {
     view: kind,
-    id: attempt?.id || null,
+    id: kind === "quick-try" ? null : attempt?.id || null,
+    quickItemId: kind === "quick-try" ? quickSession?.item?.id || null : null,
     sectionId,
     context: structuredClone(navigationContext),
     roots: { ...rootPositions },
@@ -120,7 +148,9 @@ function setView(view) {
     expanded: historyExpanded,
   };
   const old = window.history.state?.studyAtlasMock;
-  const same = old?.view === kind && old?.id === state.id;
+  const same =
+    old?.view === kind &&
+    (kind === "quick-try" || old?.id === state.id);
   const finalGrade =
     kind === "results" &&
     old?.view === "workspace" &&
@@ -140,7 +170,13 @@ function setView(view) {
         ? { view: old.view, id: old.id }
         : null;
   const fragment =
-    view === "catalog" ? "" : view === "history" ? "#history" : "#" + state.id;
+    view === "catalog"
+      ? ""
+      : view === "history"
+        ? "#history"
+        : view === "quick-try"
+          ? "#quick-try"
+          : "#" + state.id;
   if (!navigationReady || navigationReplay || same || finalGrade)
     window.history.replaceState(
       { studyAtlasMock: state },
@@ -304,6 +340,8 @@ async function restoreNavigation(state) {
     }
     frameObserver?.disconnect();
     secondaryObserver?.disconnect();
+    quickSession?.view?.destroy?.();
+    quickSession = null;
     releaseLock?.();
     releaseLock = null;
     attempt = null;
@@ -327,20 +365,26 @@ async function restoreNavigation(state) {
       catalog: Number(state?.roots?.catalog) || 0,
       history: Number(state?.roots?.history) || 0,
     };
-    if (["all", "full", "section"].includes(state?.filter))
+    if (["all", "full", "section", "quick"].includes(state?.filter))
       historyFilter = state.filter;
     if (state?.grids)
       for (const mode of ["all", "full", "section"])
         if (state.grids[mode]?.sort && state.grids[mode]?.filters)
           historyGrids[mode] = structuredClone(state.grids[mode]);
-    if (["full", "section"].includes(state?.catalog?.mode))
+    if (["quick", "full", "section"].includes(state?.catalog?.mode))
       Object.assign(catalogView, state.catalog);
     const savedAttempt = state?.id ? store.load(state.id) : null;
     const interruptedTimedWorkspace =
       state?.view === "workspace" &&
       savedAttempt?.mode === "timed" &&
       savedAttempt.status === "paused";
-    if (
+    if (state?.view === "quick-try") {
+      const idx = await loadQuickTryIndex();
+      const targetItem = state?.quickItemId
+        ? idx.items.find((x) => x.id === state.quickItemId) || null
+        : null;
+      await startQuickTry(quickSettings, targetItem, navigationContext.origin);
+    } else if (
       state?.view === "history" ||
       (interruptedTimedWorkspace && navigationContext.origin === "history")
     )
@@ -542,6 +586,14 @@ function closeAnswer() {
   if ($("#answer-dialog").open) $("#answer-dialog").close();
   activeAnchor = null;
 }
+$("#answer-dialog").addEventListener("close", () => {
+  activeAnchor = null;
+  if (document.body.dataset.view === "quick-try" && quickSession) {
+    const pDoc = quickSession.view?.getProblemDocument?.();
+    if (pDoc) syncQuickTryBook(pDoc);
+    quickSession.view?.updateAnswerUI?.(quickSession.answers, null);
+  }
+});
 for (const dialog of document.querySelectorAll("dialog"))
   dialog.addEventListener("click", (event) => {
     if (event.target !== dialog) return;
@@ -638,8 +690,10 @@ async function lockAttempt(id) {
 function leave(destination = navigationContext.origin, reportPause = attempt?.mode === "timed") {
   if (!["catalog", "history"].includes(destination))
     destination = navigationContext.origin;
-  if (!pauseActiveAttempt(reportPause))
+  if (attempt && !pauseActiveAttempt(reportPause))
     return offerSaveRetry(() => leave(destination, reportPause));
+  quickSession?.view?.destroy?.();
+  quickSession = null;
   if (returnToParent(destination)) return;
   closeAnswer();
   frameObserver?.disconnect();
@@ -669,11 +723,19 @@ async function renderCatalog() {
     catalog,
     history,
     catalogView,
+    quickTrySummary,
+    quickTrySettings: quickSettings,
+    quickTryHistory: quickHistoryStore.load().items,
     onChange: renderCatalog,
+    onQuickSettingsChange: (next) => {
+      quickSettings = quickSettingsStore.save(next);
+      renderCatalog();
+    },
     onStart: begin,
+    onStartQuickTry: (settings) => startQuickTry(settings),
     onResume: (id) => openAttempt(id, "resume"),
     onResult: (id) => openAttempt(id, "result"),
-    onHistory: renderHistory,
+    onHistory: (filter) => renderHistory(filter),
     onError: (error) => notify(error.message),
   });
 }
@@ -681,15 +743,19 @@ let historyFilter = "all";
 const historyGrids = Object.fromEntries(
   ["all", "full", "section"].map((mode) => [mode, emptyGridState()]),
 );
-function renderHistory() {
+function renderHistory(filter = null) {
+  if (typeof filter === "string" && ["all", "full", "section", "quick"].includes(filter)) {
+    historyFilter = filter;
+  }
   setView("history");
-  uiSequence++;
+  const seq = ++uiSequence;
   app.innerHTML = `<section class="history-page"><div class="history-page-heading"><div><p class="eyebrow">LEARNING HISTORY</p><h1>学習履歴</h1></div><button id="history-back">模試一覧に戻る</button></div><div class="history-filters" role="group" aria-label="履歴の受験方式"></div><div id="history-grid"></div></section>`;
   $("#history-back").onclick = () => leave("catalog");
   for (const [value, title] of [
     ["all", "すべて"],
     ["full", "回ごと"],
     ["section", "大問ごと"],
+    ["quick", "クイックトライ"],
   ]) {
     const b = button(title, () => {
       historyFilter = value;
@@ -700,6 +766,43 @@ function renderHistory() {
     });
     b.setAttribute("aria-pressed", String(historyFilter === value));
     $(".history-filters").append(b);
+  }
+  if (historyFilter === "quick") {
+    const gridContainer = $("#history-grid");
+    gridContainer.innerHTML = '<p class="muted">読み込み中…</p>';
+    loadQuickTryIndex()
+      .then((indexData) => {
+        if (seq !== uiSequence || document.body.dataset.view !== "history" || historyFilter !== "quick") return;
+        renderQuickTryHistoryPanel({
+          container: gridContainer,
+          indexData,
+          historyState: quickHistoryStore.load(),
+          gridState: quickHistoryGridState,
+          onGridChange: () => renderHistory("quick"),
+          onResetGrid: () => {
+            quickHistoryGridState = emptyGridState();
+            renderHistory("quick");
+          },
+          onStartItem: (targetItem) =>
+            startQuickTry(quickSettings, targetItem, "history"),
+          onClearHistory: () =>
+            ask("クイックトライの学習履歴を削除しますか？", [
+              [
+                "削除する",
+                () => {
+                  quickHistoryStore.clear();
+                  renderHistory("quick");
+                },
+              ],
+            ]),
+        });
+      })
+      .catch((error) => {
+        if (seq !== uiSequence) return;
+        gridContainer.innerHTML = `<p class="error-note">${esc(error.message || "クイックトライ履歴を読み込めません。")}</p>`;
+      });
+    resetTop();
+    return;
   }
   let history = [];
   try {
@@ -722,8 +825,473 @@ function renderHistory() {
     onDelete: (row) =>
       requestDiscard(row.attempt.id, row.derived ? row.sectionId : null),
   });
-  $(".history-page .table-wrap").scrollLeft = historyTableScroll;
+  const tableWrap = $(".history-page .table-wrap");
+  if (tableWrap) tableWrap.scrollLeft = historyTableScroll;
   resetTop();
+}
+
+function loadQuickTryIndex() {
+  if (!quickTryIndexPromise) {
+    quickTryIndexPromise = fetch("quick-try/index.json")
+      .then((r) => {
+        if (!r.ok) throw Error("クイックトライの問題一覧を取得できません。");
+        return r.json();
+      })
+      .catch((err) => {
+        quickTryIndexPromise = null;
+        throw err;
+      });
+  }
+  return quickTryIndexPromise;
+}
+
+async function loadQuickTryItemAssets(item) {
+  const entry = entryFor(item.examId, item.examVersion);
+  if (!entry) throw Error("対象の問題定義が見つかりません。");
+  const examUrl = new URL(entry.manifest, location.href).href;
+  if (!manifests.has(examUrl)) {
+    manifests.set(
+      examUrl,
+      fetch(examUrl)
+        .then((r) => {
+          if (!r.ok) throw Error("問題データを読み込めません。");
+          return r.json();
+        })
+        .catch((err) => {
+          manifests.delete(examUrl);
+          throw err;
+        }),
+    );
+  }
+  const dataUrl = new URL(item.dataFile, location.href).href;
+  if (!quickExamDataCache.has(dataUrl)) {
+    quickExamDataCache.set(
+      dataUrl,
+      fetch(dataUrl)
+        .then((r) => {
+          if (!r.ok) throw Error("クイックトライの問題データを読み込めません。");
+          return r.json();
+        })
+        .catch((err) => {
+          quickExamDataCache.delete(dataUrl);
+          throw err;
+        }),
+    );
+  }
+  const [loadedExam, examData] = await Promise.all([
+    manifests.get(examUrl),
+    quickExamDataCache.get(dataUrl),
+  ]);
+  validateExam(loadedExam);
+  const fullItem = (examData.items || []).find((x) => x.id === item.id);
+  if (!fullItem) throw Error("クイックトライの問題本文が見つかりません。");
+  const hydratedItem = {
+    ...item,
+    ...fullItem,
+    examLabel: item.examLabel || examData.examLabel || examLabel(loadedExam),
+    examTitle: item.examTitle || examData.examTitle || loadedExam.title,
+  };
+  return { exam: loadedExam, examData, item: hydratedItem };
+}
+
+function enableQuickTryLinks(doc) {
+  doc.querySelectorAll("a[href]").forEach((a) => {
+    const rawHref = a.getAttribute("href") || "";
+    if (!rawHref.startsWith("#")) {
+      a.target = "_blank";
+      a.rel = "noopener";
+    }
+  });
+}
+
+function syncQuickTryBook(doc, gradedResult = quickSession?.result) {
+  if (!doc || !quickSession) return;
+  const qsExam = quickSession.exam;
+  const vals = quickSession.answers || {};
+  const readonly = Boolean(gradedResult);
+  const dialogOpen = $("#answer-dialog").open;
+  for (const e of doc.querySelectorAll("[data-field]")) {
+    const f = qsExam.fields.find((x) => x.id === e.dataset.field);
+    if (!f) continue;
+    const value = vals[f.id] || "";
+    e.textContent = displayValue(f, value, e);
+    e.dataset.filled = String(!!value);
+    e.dataset.active = String(!readonly && dialogOpen && selectedField === f.id);
+    e.dataset.readonly = String(readonly);
+    e.setAttribute("aria-label", `解答欄${f.label}: ${value || "未回答"}`);
+    delete e.dataset.verdict;
+    if (gradedResult) {
+      const u = gradedResult.units.find((u) => u.fields.includes(f.id));
+      if (u) e.dataset.verdict = u.verdict;
+    }
+  }
+  for (const e of doc.querySelectorAll("[data-position]")) {
+    let label = e.querySelector(".mock-insert");
+    if (!label) {
+      label = doc.createElement("span");
+      label.className = "mock-insert";
+      e.append(label);
+    }
+    label.textContent =
+      vals["q3-コ"] === e.dataset.position ? " kakuteisu = 0" : "";
+  }
+  for (const e of doc.querySelectorAll("[data-choice-fields]")) {
+    const selected = e.dataset.choiceFields
+      .split(" ")
+      .some((id) => vals[id] === e.dataset.choiceValue);
+    e.dataset.selected = String(selected);
+    e.dataset.readonly = String(readonly);
+    delete e.dataset.verdict;
+    if (selected && gradedResult) {
+      const ids = e.dataset.choiceFields.split(" ");
+      const u = gradedResult.units.find((u) => u.fields.includes(ids[0]));
+      if (u) e.dataset.verdict = u.verdict;
+    }
+    e.setAttribute("aria-pressed", String(selected));
+  }
+}
+
+function prepareQuickTryDoc(doc) {
+  prepareBookDocument(doc);
+  doc.addEventListener("pointerdown", () => {
+    if ($("#answer-dialog").classList.contains("keypad-popup")) closeAnswer();
+  });
+  doc.querySelectorAll("[data-zoom]").forEach((b) => {
+    b.onclick = () => {
+      const source = doc.getElementById(b.dataset.zoom);
+      const visual = source?.matches("svg,img")
+        ? source
+        : source?.querySelector("svg,img");
+      if (!visual) return;
+      const clone = visual.cloneNode(true);
+      if (clone.tagName === "IMG") clone.src = visual.src;
+      $("#figure-dialog .figure-stage").replaceChildren(clone);
+      $("#figure-dialog").showModal();
+    };
+  });
+  doc.querySelectorAll("[data-field]").forEach((e) => {
+    e.tabIndex = 0;
+    e.setAttribute("role", "button");
+    e.onclick = () => openField(e.dataset.field, e);
+    e.onkeydown = (ev) => {
+      if (["Enter", " "].includes(ev.key)) {
+        ev.preventDefault();
+        openField(e.dataset.field, e);
+      }
+    };
+  });
+  doc.querySelectorAll("[data-choice-fields]").forEach((e) => {
+    e.tabIndex = 0;
+    e.setAttribute("role", "button");
+    const choose = () => {
+      if (!quickSession || quickSession.result) return;
+      const allowedSet = new Set(quickSession.item.fieldIds || []);
+      const ids = e.dataset.choiceFields
+        .split(" ")
+        .filter((id) => allowedSet.has(id));
+      if (!ids.length) return;
+      const vals = quickSession.answers;
+      let targetId = ids.includes(selectedField)
+        ? selectedField
+        : ids.find((id) => !vals[id]);
+      if (!targetId && ids.length > 1) {
+        ask(
+          "どの解答欄に入れますか",
+          ids.map((id) => [
+            quickSession.exam.fields.find((f) => f.id === id)?.label || id,
+            () => setAnswer(id, e.dataset.choiceValue),
+          ]),
+        );
+        return;
+      }
+      setAnswer(targetId || ids[0], e.dataset.choiceValue);
+    };
+    e.onclick = choose;
+    e.onkeydown = (ev) => {
+      if (["Enter", " "].includes(ev.key)) {
+        ev.preventDefault();
+        choose();
+      }
+    };
+  });
+  syncQuickTryBook(doc);
+}
+
+async function renderQuickTrySelection({
+  item,
+  selectionMeta,
+  indexData,
+  seq,
+  sessionRuntime,
+}) {
+  const {
+    exam: qsExam,
+    examData,
+    item: hydratedItem,
+  } = await loadQuickTryItemAssets(item);
+  if (seq !== uiSequence) return;
+  closeAnswer();
+  quickSession?.view?.destroy?.();
+
+  quickSession = {
+    ...sessionRuntime,
+    indexData,
+    item: hydratedItem,
+    exam: qsExam,
+    examData,
+    answers: {},
+    result: null,
+    lastGroupKey: groupKeyForItem(hydratedItem),
+    activeGroupKey: groupKeyForItem(hydratedItem),
+    lastItemId: hydratedItem.id,
+    sessionStats: {
+      answeredInSession: sessionRuntime.answeredInSession,
+      correctInSession: sessionRuntime.correctInSession,
+      isReviewMode: sessionRuntime.isReviewMode,
+      isSingleRetry: Boolean(sessionRuntime.isSingleRetry),
+      remainingCount: selectionMeta.remainingCount,
+      totalMatching: selectionMeta.totalMatching,
+      exhausted: false,
+    },
+    view: null,
+  };
+
+  setView("quick-try");
+  quickSession.view = renderQuickTryWorkspace({
+    container: app,
+    item: hydratedItem,
+    exam: qsExam,
+    examData,
+    answers: quickSession.answers,
+    result: null,
+    sessionStats: quickSession.sessionStats,
+    mockExamsRootUrl: new URL(".", location.href).href,
+    prepareProblemDoc: prepareQuickTryDoc,
+    fitFrame: fitBookFrame,
+    enableLinks: enableQuickTryLinks,
+    onOpenField: (fid, anchor) => openField(fid, anchor),
+    onMarkReadonly: (doc, res) => syncQuickTryBook(doc, res),
+    onSubmit: () => submitCurrentQuickTry(),
+    onSkip: () => skipCurrentQuickTry(),
+    onNext: () => loadNextQuickTryItem(),
+    onFinish: (opts) => finishQuickTry(opts),
+  });
+  resetTop();
+}
+
+async function startQuickTry(settings = quickSettings, specificItem = null, origin = null) {
+  if (!navigationReplay) {
+    navigationContext = {
+      origin: origin || (document.body.dataset.view === "history" ? "history" : "catalog"),
+      reviewReturn: null,
+      readingReturn: null,
+    };
+  }
+  quickSettings = quickSettingsStore.save(settings);
+  const isSingleRetry = Boolean(specificItem);
+  const isReviewMode = isSingleRetry || quickSettings.answerStatus === "wrong";
+  const effectiveSettings = isSingleRetry
+    ? { ...quickSettings, answerStatus: "all" }
+    : quickSettings;
+  const seq = ++uiSequence;
+  app.innerHTML = '<div class="quick-try-shell"><p class="muted">問題を読み込んでいます…</p></div>';
+  const indexData = await loadQuickTryIndex();
+  if (seq !== uiSequence) return;
+  const sessionRuntime = {
+    origin: navigationContext.origin,
+    answeredInSession: 0,
+    correctInSession: 0,
+    isReviewMode,
+    isSingleRetry,
+    sessionSettings: effectiveSettings,
+    skippedIds: new Set(),
+    deferredIds: new Set(),
+    lastGroupKey: null,
+    activeGroupKey: null,
+    lastItemId: null,
+    lastAction: null,
+  };
+  const selection = selectNextQuickTryItem({
+    items: indexData.items,
+    settings: effectiveSettings,
+    historyItems: quickHistoryStore.load().items,
+    sessionState: sessionRuntime,
+  });
+  const chosenItem = specificItem || selection.item;
+  if (!chosenItem) {
+    notify(
+      isReviewMode
+        ? "間違えたままの問題はありません。"
+        : effectiveSettings.answerStatus === "unanswered"
+          ? "まだ答えていない問題はありません。"
+          : "出題条件に一致する問題がありません。条件を変更してください。",
+    );
+    return navigationContext.origin === "history" ? renderHistory("quick") : renderCatalog();
+  }
+  await renderQuickTrySelection({
+    item: chosenItem,
+    selectionMeta: isSingleRetry
+      ? {
+          remainingCount: 1,
+          totalMatching: 1,
+        }
+      : selection,
+    indexData,
+    seq,
+    sessionRuntime,
+  });
+}
+
+async function loadNextQuickTryItem() {
+  if (!quickSession) return;
+  if (quickSession.isSingleRetry) return finishQuickTry();
+  const seq = ++uiSequence;
+  const indexData = quickSession.indexData || (await loadQuickTryIndex());
+  if (seq !== uiSequence) return;
+  const activeSettings = quickSession.sessionSettings || quickSettings;
+  const sessionRuntime = {
+    origin: quickSession.origin,
+    answeredInSession: quickSession.answeredInSession,
+    correctInSession: quickSession.correctInSession,
+    isReviewMode: quickSession.isReviewMode,
+    isSingleRetry: Boolean(quickSession.isSingleRetry),
+    sessionSettings: activeSettings,
+    skippedIds: quickSession.skippedIds,
+    deferredIds: quickSession.deferredIds,
+    lastGroupKey: quickSession.lastGroupKey,
+    activeGroupKey: quickSession.activeGroupKey,
+    lastItemId: quickSession.lastItemId,
+    lastAction: quickSession.lastAction,
+  };
+  const selection = selectNextQuickTryItem({
+    items: indexData.items,
+    settings: activeSettings,
+    historyItems: quickHistoryStore.load().items,
+    sessionState: sessionRuntime,
+  });
+  if (!selection.item) {
+    notify(
+      quickSession.isReviewMode
+        ? "間違えたままの問題をすべて正答しました。"
+        : "対象の問題をすべて解答しました。",
+    );
+    return finishQuickTry();
+  }
+  await renderQuickTrySelection({
+    item: selection.item,
+    selectionMeta: selection,
+    indexData,
+    seq,
+    sessionRuntime,
+  });
+}
+
+function submitCurrentQuickTry() {
+  if (!quickSession || quickSession.result) return;
+  const hasAny = (quickSession.item.fieldIds || []).some(
+    (fid) => String(quickSession.answers?.[fid] ?? "").trim() !== "",
+  );
+  if (!hasAny) {
+    ask("未解答のまま採点しますか？", [
+      ["採点する", () => finalizeQuickTryGrade()],
+    ]);
+    return;
+  }
+  finalizeQuickTryGrade();
+}
+
+function finalizeQuickTryGrade() {
+  if (!quickSession || quickSession.result) return;
+  closeAnswer();
+  const {
+    item,
+    exam: qsExam,
+    answers: userAnswers,
+    indexData,
+    isReviewMode,
+    isSingleRetry,
+  } = quickSession;
+  const activeSettings = quickSession.sessionSettings || quickSettings;
+  const gradedResult = gradeQuickTryItem(qsExam, item, userAnswers);
+  quickSession.result = gradedResult;
+  quickSession.lastAction = "grade";
+  quickSession.lastGroupKey = groupKeyForItem(item);
+  quickSession.activeGroupKey = groupKeyForItem(item);
+  quickSession.lastItemId = item.id;
+  quickSession.skippedIds.delete(item.id);
+
+  if (isReviewMode) {
+    if (!gradedResult.correct) quickSession.deferredIds.add(item.id);
+    else quickSession.deferredIds.delete(item.id);
+  } else {
+    quickSession.answeredInSession += 1;
+    if (gradedResult.correct) quickSession.correctInSession += 1;
+  }
+
+  try {
+    quickHistoryStore.recordResult({
+      item,
+      result: gradedResult,
+      answers: userAnswers,
+      countInStats: !isReviewMode,
+    });
+  } catch (err) {
+    notify(err.message || "学習履歴の保存に失敗しました。");
+  }
+
+  const nextSelection = isSingleRetry
+    ? { remainingCount: 0, totalMatching: 1, exhausted: true }
+    : selectNextQuickTryItem({
+        items: indexData?.items || [],
+        settings: activeSettings,
+        historyItems: quickHistoryStore.load().items,
+        sessionState: quickSession,
+      });
+  quickSession.sessionStats = {
+    answeredInSession: quickSession.answeredInSession,
+    correctInSession: quickSession.correctInSession,
+    isReviewMode,
+    isSingleRetry: Boolean(isSingleRetry),
+    remainingCount: nextSelection.remainingCount,
+    totalMatching: nextSelection.totalMatching,
+    exhausted: Boolean(nextSelection.exhausted),
+  };
+
+  const deliveryPromise = isReviewMode
+    ? null
+    : submitQuickTryStats(
+        qsExam,
+        item,
+        gradedResult,
+        quickDeliveryStore,
+      ).then((res) => res.statusResult);
+
+  quickSession.view?.renderResultInline?.(
+    gradedResult,
+    deliveryPromise,
+    quickSession.sessionStats,
+  );
+}
+
+function skipCurrentQuickTry() {
+  if (!quickSession || quickSession.result) return;
+  closeAnswer();
+  quickSession.skippedIds.add(quickSession.item.id);
+  quickSession.lastGroupKey = groupKeyForItem(quickSession.item);
+  quickSession.lastItemId = quickSession.item.id;
+  quickSession.lastAction = "skip";
+  loadNextQuickTryItem();
+}
+
+function finishQuickTry({ confirmIfSolving = false } = {}) {
+  const dest = quickSession?.origin || navigationContext.origin || "catalog";
+  if (confirmIfSolving && quickSession && !quickSession.result) {
+    ask("演習を終了しますか？解答中の内容は記録されません。", [
+      ["演習を終了する", () => leave(dest, false)],
+    ]);
+    return;
+  }
+  leave(dest, false);
 }
 async function begin(entry, mode, sid) {
   captureOrigin();
@@ -1230,17 +1798,53 @@ function syncBook(d = frame?.contentDocument, force = false) {
     e.setAttribute("aria-pressed", String(selected));
   }
 }
+function activeEditorContext() {
+  if (document.body.dataset.view === "quick-try" && quickSession) {
+    const locked = Boolean(quickSession.result);
+    return {
+      exam: quickSession.exam,
+      answers: () => quickSession.answers,
+      isLocked: () => locked,
+      allowFlag: false,
+      getField: (id) =>
+        quickSession.item.fieldIds.includes(id)
+          ? quickSession.exam.fields.find((f) => f.id === id)
+          : null,
+      onUpdated: () => {
+        const pDoc = quickSession.view?.getProblemDocument?.();
+        if (pDoc) syncQuickTryBook(pDoc);
+        quickSession.view?.updateAnswerUI?.(
+          quickSession.answers,
+          $("#answer-dialog").open ? selectedField : null,
+        );
+      },
+    };
+  }
+  return {
+    exam,
+    answers: () => answers(),
+    isLocked: () => isLocked(),
+    allowFlag: true,
+    getField: (id) => exam?.fields.find((f) => f.id === id),
+    onUpdated: () => {
+      persist();
+      syncBook();
+      renderStatus();
+    },
+  };
+}
+
 function setAnswer(id, value) {
-  if (isLocked(id)) return;
-  const f = exam.fields.find((f) => f.id === id);
+  const ctx = activeEditorContext();
+  if (ctx.isLocked(id)) return;
+  const f = ctx.getField(id);
+  if (!f) return;
   try {
-    answers()[id] = normalize(f, value);
+    ctx.answers()[id] = normalize(f, value);
   } catch {
     return;
   }
-  persist();
-  syncBook();
-  renderStatus();
+  ctx.onUpdated();
   if (selectedField === id && $("#answer-dialog").open) {
     renderEditor();
     positionKeypad();
@@ -1254,8 +1858,9 @@ function positionKeypad() {
     !activeAnchor?.isConnected
   )
     return;
-  const local = activeAnchor.getBoundingClientRect(),
-    fr = frame.getBoundingClientRect();
+  const local = activeAnchor.getBoundingClientRect();
+  const frameEl = activeAnchor.ownerDocument?.defaultView?.frameElement;
+  const fr = frameEl ? frameEl.getBoundingClientRect() : { left: 0, top: 0 };
   const r = {
     left: fr.left + local.left,
     top: fr.top + local.top,
@@ -1285,12 +1890,13 @@ function positionKeypad() {
     ) + "px";
 }
 function openField(id, anchor) {
-  if (isLocked(id)) return;
+  const ctx = activeEditorContext();
+  if (ctx.isLocked(id)) return;
   closeAnswer();
+  const f = ctx.getField(id);
+  if (!f) return;
   selectedField = id;
   activeAnchor = anchor;
-  const f = exam.fields.find((f) => f.id === id);
-  if (!f) return;
   const d = $("#answer-dialog");
   d.removeAttribute("style");
   d.classList.toggle("keypad-popup", f.type === "text");
@@ -1299,14 +1905,18 @@ function openField(id, anchor) {
     d.show();
     positionKeypad();
   } else d.showModal();
+  ctx.onUpdated();
 }
 
 function renderEditor() {
-  const f = exam.fields.find((f) => f.id === selectedField),
-    value = answers()[f.id] || "";
+  const ctx = activeEditorContext();
+  const f = ctx.getField(selectedField);
+  if (!f) return;
+  const value = ctx.answers()[f.id] || "";
   $("#confirm-answer").hidden = f.type !== "text";
+  $("#flag-answer").hidden = !ctx.allowFlag;
   $("#answer-title").textContent =
-    `${exam.sections.find((s) => s.id === f.sectionId).title}　解答欄 ${f.label}`;
+    `${ctx.exam.sections.find((s) => s.id === f.sectionId).title}　解答欄 ${f.label}`;
   const out = $("#answer-options");
   out.replaceChildren();
   if (f.type === "text") {
@@ -1341,12 +1951,15 @@ function renderEditor() {
       out.append(b);
     }
   }
-  $("#flag-answer").textContent = attempt.flags.includes(f.id)
-    ? "🏳️ 見直しを解除"
-    : "🏳️ 見直し";
+  if (ctx.allowFlag && attempt) {
+    $("#flag-answer").textContent = attempt.flags.includes(f.id)
+      ? "🏳️ 見直しを解除"
+      : "🏳️ 見直し";
+  }
 }
 $("#clear-answer").onclick = () => setAnswer(selectedField, "");
 $("#flag-answer").onclick = () => {
+  if (!attempt) return;
   const i = attempt.flags.indexOf(selectedField);
   if (i < 0) attempt.flags.push(selectedField);
   else attempt.flags.splice(i, 1);
@@ -1360,9 +1973,10 @@ $("#answer-dialog").addEventListener("keydown", (e) => {
     closeAnswer();
     return;
   }
-  const f = exam.fields.find((f) => f.id === selectedField);
+  const ctx = activeEditorContext();
+  const f = ctx.getField(selectedField);
   if (f?.type !== "text" || e.ctrlKey || e.metaKey || e.altKey) return;
-  let value = answers()[f.id] || "";
+  let value = ctx.answers()[f.id] || "";
   if (e.key === "Backspace") {
     e.preventDefault();
     setAnswer(f.id, value.slice(0, -1));
@@ -1730,7 +2344,7 @@ function resumeGraded() {
   }
 }
 window.addEventListener("atlas:applied", event => {
-  if (!event.detail.some(g => g === "exams" || g === "pauses")) return;
+  if (!event.detail.some(g => g === "exams" || g === "pauses" || g === "quicktry")) return;
   if (document.body.dataset.view === "history") renderHistory();
   else if (document.body.dataset.view === "catalog") renderCatalog();
 });
@@ -1745,7 +2359,7 @@ export async function initializeApp({ entries, view, action } = {}) {
     if (view) Object.assign(catalogView, view);
     // Bind the full app's catalog before a potentially failing manifest request.
     // A failed first start must leave working controls available for retry.
-    if (["begin", "resume", "history"].includes(action?.kind)) renderCatalog();
+    if (["begin", "resume", "history", "quick-try"].includes(action?.kind)) renderCatalog();
     let saved = window.history.state?.studyAtlasMock;
     if (!saved) {
       try {
@@ -1753,7 +2367,9 @@ export async function initializeApp({ entries, view, action } = {}) {
       } catch {}
     }
     const fragment = location.hash.slice(1);
-    if (action?.kind === "begin")
+    if (action?.kind === "quick-try") {
+      await startQuickTry(action.settings || quickSettings);
+    } else if (action?.kind === "begin")
       await begin(
         catalog.find((e) => e.id === action.examId),
         action.mode,
@@ -1761,14 +2377,16 @@ export async function initializeApp({ entries, view, action } = {}) {
       );
     else if (action?.kind === "resume") await openAttempt(action.id, "resume");
     else if (action?.kind === "result") await openAttempt(action.id, "result");
-    else if (action?.kind === "history") renderHistory();
+    else if (action?.kind === "history") renderHistory(action.filter);
     else if (
       saved &&
       ((fragment === "history" && saved.view === "history") ||
+        (fragment === "quick-try" && saved.view === "quick-try") ||
         (fragment && fragment === saved.id))
     )
       await restoreNavigation(saved);
     else if (fragment === "history") renderHistory();
+    else if (fragment === "quick-try") await startQuickTry(quickSettings);
     else {
       const stored = fragment ? store.load(fragment) : null;
       if (stored?.mode === "timed" && stored.status === "paused" && !stored.result)
@@ -1779,22 +2397,28 @@ export async function initializeApp({ entries, view, action } = {}) {
     window.addEventListener("popstate", (event) => {
       const fragment = location.hash.slice(1);
       const stored =
-        fragment && fragment !== "history" ? store.load(fragment) : null;
+        fragment && fragment !== "history" && fragment !== "quick-try"
+          ? store.load(fragment)
+          : null;
       const routed = event.state?.studyAtlasMock;
       const matches =
         routed &&
         (fragment === "history"
           ? routed.view === "history"
-          : fragment
-            ? routed.id === fragment
-            : routed.view === "catalog");
+          : fragment === "quick-try"
+            ? routed.view === "quick-try"
+            : fragment
+              ? routed.id === fragment
+              : routed.view === "catalog");
       const state =
         (matches ? routed : null) ||
         (fragment === "history"
           ? { view: "history" }
-          : stored
-            ? { view: stored.result ? "results" : "workspace", id: fragment }
-            : { view: "catalog" });
+          : fragment === "quick-try"
+            ? { view: "quick-try" }
+            : stored
+              ? { view: stored.result ? "results" : "workspace", id: fragment }
+              : { view: "catalog" });
       restoreNavigation(state).catch(() => {
         navigationReplay = false;
         if (!documentLeaving) leave("catalog");
