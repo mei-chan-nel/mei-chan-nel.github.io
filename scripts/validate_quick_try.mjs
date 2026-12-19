@@ -58,6 +58,52 @@ function scanElements(html) {
   return tags;
 }
 
+const VOID_TAGS = new Set([
+  "area", "base", "br", "col", "embed", "hr", "img", "input",
+  "link", "meta", "param", "source", "track", "wbr",
+]);
+
+function checkTagBalance(html) {
+  const stack = [];
+  const errs = [];
+  const re = /<!--[\s\S]*?-->|<\/?([a-zA-Z][a-zA-Z0-9:-]*)(?:\s+(?:[^"'<>]|"[^"]*"|'[^']*')*)?\s*(\/?)>/g;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    if (m[0].startsWith("<!--")) continue;
+    const raw = m[0];
+    const tag = m[1].toLowerCase();
+    const isClose = raw.startsWith("</");
+    const isSelf = m[2] === "/" || VOID_TAGS.has(tag);
+    if (isClose) {
+      if (VOID_TAGS.has(tag)) continue;
+      if (stack.includes("svg")) {
+        if (tag === "svg") {
+          while (stack.length && stack[stack.length - 1] !== "svg") stack.pop();
+          if (stack[stack.length - 1] === "svg") stack.pop();
+        }
+        continue;
+      }
+      if (!stack.length) {
+        errs.push(`extra </${tag}>`);
+      } else if (stack[stack.length - 1] === tag) {
+        stack.pop();
+      } else if (stack.includes(tag)) {
+        const idx = stack.lastIndexOf(tag);
+        errs.push(`unclosed [${stack.slice(idx + 1).join(",")}] before </${tag}>`);
+        stack.length = idx;
+      } else {
+        errs.push(`stray </${tag}> (top=${stack[stack.length - 1]})`);
+      }
+      continue;
+    }
+    if (isSelf) continue;
+    if (stack.includes("svg") && tag !== "svg") continue;
+    stack.push(tag);
+  }
+  if (stack.length) errs.push(`unclosed at EOF: [${stack.join(",")}]`);
+  return errs;
+}
+
 export function validateQuickTry({ examId = null, skipSourceSync = false } = {}) {
   const catalogEntries = loadCatalogEntries(MOCK_ROOT);
   const byExamId = new Map(catalogEntries.map((x) => [x.exam.id, x]));
@@ -206,6 +252,12 @@ export function validateQuickTry({ examId = null, skipSourceSync = false } = {})
       ineed(!/<script\b|<iframe\b|<object\b|<embed\b|<form\b/i.test(expandedProblem + expandedExplanation), "forbidden active tag");
       ineed(!/\bon[a-z]+\s*=/i.test(expandedProblem + expandedExplanation), "forbidden inline event handler");
       ineed(!/javascript:/i.test(expandedProblem + expandedExplanation), "forbidden javascript: URL");
+      for (const err of checkTagBalance(expandedProblem)) {
+        ineed(false, `problemHtml tag balance error: ${err}`);
+      }
+      for (const err of checkTagBalance(expandedExplanation)) {
+        ineed(false, `explanationHtml tag balance error: ${err}`);
+      }
 
       const pElements = scanElements(expandedProblem);
       const sElements = scanElements(expandedExplanation);

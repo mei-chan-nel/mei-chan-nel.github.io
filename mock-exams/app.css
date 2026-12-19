@@ -1666,6 +1666,13 @@ button.column-clear {
   flex-direction: column;
   gap: 16px;
 }
+.quick-try-top-exit {
+  display: flex;
+  justify-content: flex-end;
+}
+.quick-try-top-exit[hidden] {
+  display: none;
+}
 .quick-try-badge {
   display: inline-flex;
   align-items: center;

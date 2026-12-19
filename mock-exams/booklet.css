@@ -834,7 +834,7 @@ body[data-section] table [data-explanation-prose] {
     background: transparent !important;
     box-shadow: none !important;
   }
-  html[data-quick-try] main.solution,
+  html[data-quick-try] main.solution:not(:has(.sheet, .page)),
   html[data-quick-try] body > main:not(:has(.sheet, .page)) {
     box-sizing: border-box !important;
     width: 100% !important;
@@ -846,7 +846,8 @@ body[data-section] table [data-explanation-prose] {
     background: transparent !important;
     box-shadow: none !important;
   }
-  html[data-quick-try] :is(.sheet, .page, article.page, .page-body, .content) {
+  html[data-quick-try] :is(.sheet, .page, article.page, .page-body, .content, .explanation-unit) {
+    box-sizing: border-box !important;
     display: flow-root !important;
     width: 100% !important;
     max-width: none !important;
@@ -863,6 +864,21 @@ body[data-section] table [data-explanation-prose] {
   html[data-quick-try] .sheet > .content,
   html[data-quick-try] .page > .content {
     padding: 0 !important;
+  }
+  html[data-quick-try] main:not(:has(.sheet, .page)) > .explanation-unit {
+    padding: 0 !important;
+  }
+  html[data-quick-try] :not(svg) > svg {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  html[data-quick-try] table.mobilewide,
+  html[data-quick-try] table.widefirst {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
   }
   html[data-quick-try] :is(.pagehead, .page-head, .page-foot, .page-footer, .folio, .running, .running-head, .running-header, .pagenum, .page-number, .version, .footer, header.top, .tail, .asset-tools, .asset-caption, .book-source) {
     display: none !important;

@@ -1,5 +1,5 @@
 import { checkpoint } from "./engine/checkpoint.mjs";
-import { defaultCatalogView, renderCatalogContents } from "./ui/catalog-page.mjs?v=2026121901";
+import { defaultCatalogView, renderCatalogContents } from "./ui/catalog-page.mjs?v=2026121902";
 import {
   grade,
   normalize,
@@ -1074,7 +1074,7 @@ async function renderQuickTrySelection({
     onSubmit: () => submitCurrentQuickTry(),
     onSkip: () => skipCurrentQuickTry(),
     onNext: () => loadNextQuickTryItem(),
-    onFinish: () => finishQuickTry(),
+    onFinish: (opts) => finishQuickTry(opts),
   });
   resetTop();
 }
@@ -1283,8 +1283,14 @@ function skipCurrentQuickTry() {
   loadNextQuickTryItem();
 }
 
-function finishQuickTry() {
+function finishQuickTry({ confirmIfSolving = false } = {}) {
   const dest = quickSession?.origin || navigationContext.origin || "catalog";
+  if (confirmIfSolving && quickSession && !quickSession.result) {
+    ask("演習を終了しますか？解答中の内容は記録されません。", [
+      ["演習を終了する", () => leave(dest, false)],
+    ]);
+    return;
+  }
   leave(dest, false);
 }
 async function begin(entry, mode, sid) {

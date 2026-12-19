@@ -108,6 +108,9 @@ export function renderQuickTryWorkspace({
 
   container.innerHTML = `
     <div class="quick-try-shell${isGraded ? " is-graded" : ""}">
+      <div id="quick-try-top-exit" class="quick-try-top-exit" ${isGraded ? "hidden" : ""}>
+        <button type="button" id="quick-try-finish-top" class="secondary-action">演習を終了する</button>
+      </div>
       <section class="quick-try-problem-card" aria-label="問題表示">
         <div class="quick-try-problem-head">
           <div class="quick-try-head-main">
@@ -133,7 +136,6 @@ export function renderQuickTryWorkspace({
           <div class="quick-try-dock-controls">
             <span id="quick-try-filled-status" class="quick-try-filled-count">入力 ${filledCount}/${totalFields}</span>
             ${sessionStats.isSingleRetry ? "" : '<button type="button" id="quick-try-skip" class="secondary-action">スキップ</button>'}
-            <button type="button" id="quick-try-finish-dock" class="secondary-action">演習を終了する</button>
             <button type="button" id="quick-try-submit" class="primary-action">解答する</button>
           </div>
         </div>
@@ -183,8 +185,8 @@ export function renderQuickTryWorkspace({
     });
   });
 
-  container.querySelector("#quick-try-finish-dock")?.addEventListener("click", () => {
-    onFinish?.();
+  container.querySelector("#quick-try-finish-top")?.addEventListener("click", () => {
+    onFinish?.({ confirmIfSolving: true });
   });
 
   container.querySelector("#quick-try-skip")?.addEventListener("click", () => {
@@ -216,6 +218,8 @@ export function renderQuickTryWorkspace({
 
   function renderResultInline(gradedResult, deliveryPromise, nextSessionStats = null) {
     dock.hidden = true;
+    const topExit = container.querySelector("#quick-try-top-exit");
+    if (topExit) topExit.hidden = true;
     container.querySelector(".quick-try-shell")?.classList.add("is-graded");
     container.querySelectorAll("[data-quick-field]").forEach((chip) => {
       chip.disabled = true;

@@ -708,7 +708,10 @@ export function buildQuickTryDocumentHtml({
   const fullBase = mockExamsRootUrl
     ? `${stripTrailingSlash(mockExamsRootUrl)}/${rawBase.replace(/^\/+/, "")}`
     : rawBase;
-  const expanded = expandQuickTryHtml(bodyHtml, sharedFragments);
+  const expanded = expandQuickTryHtml(bodyHtml, sharedFragments).replace(
+    /\bloading=(["'])lazy\1/gi,
+    'loading="eager"',
+  );
   const wrapped =
     Array.isArray(wrap) && wrap.length === 2
       ? `${wrap[0]}${expanded}${wrap[1]}`
