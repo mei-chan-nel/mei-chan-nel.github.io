@@ -25,7 +25,7 @@ let menu, menuAnchor, menuPosition;
 export function closeHistoryMenu() {
   if (menu?.open) menu.close();
 }
-function closeMovedMenu() {
+export function closeMovedMenu() {
   if (!menu?.open || !menuPosition) return;
   const a = menuAnchor.getBoundingClientRect();
   // A header may scroll into view just before opening. Its already queued
@@ -63,7 +63,7 @@ function ensureMenu() {
   window.addEventListener("scroll", closeMovedMenu, { passive: true });
   return menu;
 }
-function openMenu(column, anchor, rows, state, change) {
+export function openColumnMenu(column, anchor, rows, state, change) {
   const d = ensureMenu();
   closeHistoryMenu();
   menuAnchor = anchor;
@@ -218,7 +218,7 @@ export function renderHistoryGrid(
           : "descending"
         : "none",
     );
-    b.onclick = () => openMenu(column, b, rows, state, onChange);
+    b.onclick = () => openColumnMenu(column, b, rows, state, onChange);
     if (active.includes(column.key))
       root.querySelector(".history-filter-chips").append(
         button(

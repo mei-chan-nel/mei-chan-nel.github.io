@@ -19,7 +19,9 @@ import {
   expandQuickTryHtml,
   isQuickTryWrong,
   getWrongScoringUnitIds,
+  quickTryHistoryRows,
 } from "../engine/quick-try.mjs";
+import { applyHistoryGrid, emptyGridState, historyDay } from "../engine/history-grid.mjs";
 import { sendUnsentUnits } from "../engine/submission.mjs";
 import { checkQuickTryUpdates } from "../../scripts/check_quick_try_updates.mjs";
 
@@ -580,4 +582,92 @@ test("review mode excludes answers from attempts/correct stats, tracks wrongScor
   assert.equal(unansweredValid.item.id, "001-q2b-01");
   assert.equal(unansweredValid.remainingCount, 3);
 });
+
+test("quickTryHistoryRows emits one row per graded record, omits unsolved, preserves correct items on missed retry, and supports applyHistoryGrid", () => {
+  const { storage } = createMemoryStorage();
+  const hist = new QuickTryHistoryStore(storage);
+  const itemA = qt005.items[0];
+  const itemB = qt005.items[1];
+  const itemC = qt005.items[2]; // left unsolved
+  const indexData = {
+    items: [itemA, itemB, itemC].map((it) => ({
+      ...it,
+      examLabel: "No.005",
+      sectionTitle: it.sectionId === "q1" ? "第1問" : "第2問A",
+    })),
+  };
+
+  // Solve itemA twice normally (wrong then correct), itemB once (wrong)
+  hist.recordResult({
+    item: itemA,
+    result: { correct: false, points: 0, maxPoints: 2, units: [{ id: itemA.scoringIds[0], verdict: "incorrect" }] },
+    answers: {},
+    now: Date.UTC(2026, 11, 18, 10, 0),
+  });
+  hist.recordResult({
+    item: itemA,
+    result: { correct: true, points: 2, maxPoints: 2, units: [{ id: itemA.scoringIds[0], verdict: "correct" }] },
+    answers: {},
+    now: Date.UTC(2026, 11, 19, 10, 0),
+  });
+  hist.recordResult({
+    item: itemB,
+    result: { correct: false, points: 1, maxPoints: 3, units: [{ id: itemB.scoringIds[0], verdict: "partial" }] },
+    answers: {},
+    now: Date.UTC(2026, 11, 19, 11, 0),
+  });
+
+  // Missed retry on already-correct itemA must NOT add a row, change attempts, or mark it wrong!
+  hist.recordResult({
+    item: itemA,
+    result: { correct: false, points: 0, maxPoints: 2, units: [{ id: itemA.scoringIds[0], verdict: "incorrect" }] },
+    answers: {},
+    now: Date.UTC(2026, 11, 19, 12, 0),
+    countInStats: false,
+  });
+  let state = hist.load();
+  assert.equal(state.items[itemA.id].attempts, 2);
+  assert.equal(state.items[itemA.id].correct, 1);
+  assert.equal(isQuickTryWrong(state.items[itemA.id]), false);
+
+  // Event-log rows: itemA (2) + itemB (1) = 3 rows, itemC omitted
+  const rows = quickTryHistoryRows(indexData, state);
+  assert.equal(rows.length, 3);
+  assert.equal(rows.some((r) => r.itemId === itemC.id), false);
+  assert.equal(rows.filter((r) => r.itemId === itemA.id).length, 2);
+  assert.equal(rows[0].itemId, itemB.id);
+  assert.equal(rows[0].result, "△ 部分正答");
+  assert.equal(rows[1].itemId, itemA.id);
+  assert.equal(rows[1].result, "〇 正解");
+  assert.equal(rows[2].result, "× 不正解");
+
+  // Excel-like grid filter & sort with custom columns
+  const cols = [
+    { key: "date", label: "解答日時", kind: "date", filterValue: (r) => historyDay(r.date) },
+    { key: "exam", label: "試験", kind: "text" },
+    { key: "question", label: "大問・設問", kind: "text" },
+    { key: "result", label: "正誤", kind: "text" },
+    { key: "points", label: "得点", kind: "number" },
+  ];
+  const gridState = emptyGridState();
+  gridState.filters.result = { values: [JSON.stringify("〇 正解")], min: "", max: "" };
+  const filtered = applyHistoryGrid(rows, gridState, cols);
+  assert.equal(filtered.length, 1);
+  assert.equal(filtered[0].itemId, itemA.id);
+
+  // Clear wrong itemB via retry (countInStats: false) -> still 3 rows, itemB no longer wrong
+  hist.recordResult({
+    item: itemB,
+    result: { correct: true, points: 3, maxPoints: 3, units: [{ id: itemB.scoringIds[0], verdict: "correct" }] },
+    answers: {},
+    now: Date.UTC(2026, 11, 19, 13, 0),
+    countInStats: false,
+  });
+  state = hist.load();
+  assert.equal(state.items[itemB.id].attempts, 1);
+  assert.equal(state.items[itemB.id].correct, 0);
+  assert.equal(isQuickTryWrong(state.items[itemB.id]), false);
+  assert.equal(quickTryHistoryRows(indexData, state).length, 3);
+});
+
 

@@ -28,7 +28,7 @@ function escapeHtml(text) {
     .replace(/'/g, "&#39;");
 }
 
-function formatQuestionMeta(item) {
+function formatQuestionHeading(item) {
   const qs = Array.isArray(item.questions) && item.questions.length
     ? item.questions.map((n) => `問${n}`).join("・")
     : "";
@@ -37,19 +37,12 @@ function formatQuestionMeta(item) {
     : "";
   return [item.examLabel, item.sectionTitle, qs, blanks]
     .filter(Boolean)
-    .join(" / ");
+    .join("　");
 }
 
 function formatRatePercent(rate) {
   if (rate === null || rate === undefined || Number.isNaN(rate)) return "—";
   return `${(rate * 100).toFixed(1)}%`;
-}
-
-function formatProgressText(stats) {
-  if (stats?.isReviewMode) {
-    return `復習モード（集計対象外） ／ 残り ${stats.remainingCount}問`;
-  }
-  return `この演習 ${stats?.answeredInSession || 0}問中${stats?.correctInSession || 0}問正解 ／ 残り ${stats?.remainingCount || 0}/${stats?.totalMatching || 0}問`;
 }
 
 export function renderQuickTryWorkspace({
@@ -59,7 +52,14 @@ export function renderQuickTryWorkspace({
   examData,
   answers = {},
   result = null,
-  sessionStats = { answeredInSession: 0, correctInSession: 0, isReviewMode: false, remainingCount: 0, totalMatching: 0 },
+  sessionStats = {
+    answeredInSession: 0,
+    correctInSession: 0,
+    isReviewMode: false,
+    isSingleRetry: false,
+    remainingCount: 0,
+    totalMatching: 0,
+  },
   mockExamsRootUrl = "",
   prepareProblemDoc,
   fitFrame,
@@ -108,20 +108,12 @@ export function renderQuickTryWorkspace({
 
   container.innerHTML = `
     <div class="quick-try-shell${isGraded ? " is-graded" : ""}">
-      <header class="quick-try-topbar">
-        <div class="quick-try-status">
-          ${sessionStats.isReviewMode ? '<span class="quick-try-badge quick-try-badge-review">復習モード</span>' : ""}
-          <span class="quick-try-badge">${escapeHtml(item.sectionTitle)}</span>
-          <span id="quick-try-progress" class="quick-try-progress">${escapeHtml(formatProgressText(sessionStats))}</span>
-        </div>
-        <div class="quick-try-top-actions">
-          <button type="button" id="quick-try-finish-top" class="secondary-action">演習を終了する</button>
-        </div>
-      </header>
-
       <section class="quick-try-problem-card" aria-label="問題表示">
         <div class="quick-try-problem-head">
-          <span class="quick-try-topic">${escapeHtml(item.title || "")}</span>
+          <div class="quick-try-head-main">
+            ${sessionStats.isReviewMode ? '<span class="quick-try-badge quick-try-badge-review">復習モード</span>' : ""}
+            <span class="quick-try-topic">${escapeHtml(formatQuestionHeading(item))}</span>
+          </div>
           <span class="quick-try-points">配点 ${maxPoints}点</span>
         </div>
         <iframe
@@ -140,7 +132,8 @@ export function renderQuickTryWorkspace({
           </div>
           <div class="quick-try-dock-controls">
             <span id="quick-try-filled-status" class="quick-try-filled-count">入力 ${filledCount}/${totalFields}</span>
-            <button type="button" id="quick-try-skip" class="secondary-action">スキップ</button>
+            ${sessionStats.isSingleRetry ? "" : '<button type="button" id="quick-try-skip" class="secondary-action">スキップ</button>'}
+            <button type="button" id="quick-try-finish-dock" class="secondary-action">演習を終了する</button>
             <button type="button" id="quick-try-submit" class="primary-action">解答する</button>
           </div>
         </div>
@@ -190,7 +183,7 @@ export function renderQuickTryWorkspace({
     });
   });
 
-  container.querySelector("#quick-try-finish-top")?.addEventListener("click", () => {
+  container.querySelector("#quick-try-finish-dock")?.addEventListener("click", () => {
     onFinish?.();
   });
 
@@ -228,24 +221,11 @@ export function renderQuickTryWorkspace({
       chip.disabled = true;
       chip.classList.remove("is-active");
     });
-    if (nextSessionStats) {
-      const progressEl = container.querySelector("#quick-try-progress");
-      if (progressEl) {
-        progressEl.textContent = formatProgressText(nextSessionStats);
-      }
-    }
     onMarkReadonly?.(problemFrame.contentDocument, gradedResult);
     resultSection.hidden = false;
 
-    const overallVerdict = !gradedResult.answered
-      ? "unanswered"
-      : gradedResult.correct
-        ? "correct"
-        : gradedResult.points > 0
-          ? "partial"
-          : "incorrect";
-
     const isReviewMode = Boolean(nextSessionStats?.isReviewMode ?? sessionStats.isReviewMode);
+    const isSingleRetry = Boolean(nextSessionStats?.isSingleRetry ?? sessionStats.isSingleRetry);
     const isExhausted = Boolean(nextSessionStats?.exhausted);
     const reviewStatusNote = isReviewMode
       ? gradedResult.correct
@@ -257,12 +237,11 @@ export function renderQuickTryWorkspace({
         ? "間違えたままの問題をすべて正答しました。"
         : "対象の問題をすべて解答しました。"
       : "";
-    const nextButtonHtml = isExhausted
-      ? `<span class="quick-try-complete-note">${escapeHtml(exhaustedNote)}</span>`
-      : '<button type="button" id="quick-try-next" class="primary-action">次の問題へ進む</button>';
-    const nextTopButtonHtml = isExhausted
+    const nextButtonHtml = isSingleRetry
       ? ""
-      : '<button type="button" id="quick-try-next-top" class="primary-action">次の問題へ進む</button>';
+      : isExhausted
+        ? `<span class="quick-try-complete-note">${escapeHtml(exhaustedNote)}</span>`
+        : '<button type="button" id="quick-try-next" class="primary-action">次の問題へ進む</button>';
 
     const rowsHtml = gradedResult.units
       .map(
@@ -288,18 +267,7 @@ export function renderQuickTryWorkspace({
     });
 
     resultSection.innerHTML = `
-      <div class="quick-try-result-banner verdict-${overallVerdict}">
-        <div class="quick-try-result-main">
-          <span class="quick-try-verdict-badge">${VERDICT_MARK[overallVerdict]} ${VERDICT_LABEL[overallVerdict]}</span>
-          <span class="quick-try-score">${gradedResult.points} / ${gradedResult.maxPoints} 点</span>
-          <span class="quick-try-source-tag">${escapeHtml(formatQuestionMeta(item))}</span>
-          ${reviewStatusNote ? `<p class="quick-try-review-note">${escapeHtml(reviewStatusNote)}</p>` : ""}
-        </div>
-        <div class="quick-try-result-actions">
-          ${nextTopButtonHtml}
-          <button type="button" id="quick-try-finish-mid" class="secondary-action">演習を終了する</button>
-        </div>
-      </div>
+      ${reviewStatusNote ? `<p class="quick-try-review-note">${escapeHtml(reviewStatusNote)}</p>` : ""}
 
       <div class="quick-try-table-wrap">
         <table class="quick-try-unit-table">
@@ -342,11 +310,11 @@ export function renderQuickTryWorkspace({
     explanationFrame.srcdoc = explanationSrcdoc;
 
     resultSection
-      .querySelectorAll("#quick-try-next-top, #quick-try-next")
-      .forEach((b) => b.addEventListener("click", () => onNext?.()));
+      .querySelector("#quick-try-next")
+      ?.addEventListener("click", () => onNext?.());
     resultSection
-      .querySelectorAll("#quick-try-finish-mid, #quick-try-finish")
-      .forEach((b) => b.addEventListener("click", () => onFinish?.()));
+      .querySelector("#quick-try-finish")
+      ?.addEventListener("click", () => onFinish?.());
 
     const applyStatsRows = (rows) => {
       if (!rows) {

@@ -1,5 +1,5 @@
 import { checkpoint } from "./engine/checkpoint.mjs";
-import { defaultCatalogView, renderCatalogContents } from "./ui/catalog-page.mjs?v=2026121804";
+import { defaultCatalogView, renderCatalogContents } from "./ui/catalog-page.mjs?v=2026121901";
 import {
   grade,
   normalize,
@@ -78,7 +78,7 @@ let activeAnchor = null,
   quickSettings = quickSettingsStore.load(),
   quickTryIndexPromise = null,
   quickSession = null,
-  quickHistoryFilters = { examType: "all", sectionId: "all", status: "all" };
+  quickHistoryGridState = emptyGridState();
 const quickSummaryEl = $("#quick-try-summary");
 const quickTrySummary = quickSummaryEl
   ? JSON.parse(quickSummaryEl.textContent)
@@ -777,31 +777,21 @@ function renderHistory(filter = null) {
           container: gridContainer,
           indexData,
           historyState: quickHistoryStore.load(),
-          filters: quickHistoryFilters,
-          onFilterChange: (nextFilters) => {
-            quickHistoryFilters = nextFilters;
-            renderHistory();
+          gridState: quickHistoryGridState,
+          onGridChange: () => renderHistory("quick"),
+          onResetGrid: () => {
+            quickHistoryGridState = emptyGridState();
+            renderHistory("quick");
           },
           onStartItem: (targetItem) =>
             startQuickTry(quickSettings, targetItem, "history"),
-          onReviewWrong: () =>
-            startQuickTry(
-              {
-                ...quickSettings,
-                sectionIds: [...SECTION_ORDER],
-                examType: "all",
-                answerStatus: "wrong",
-              },
-              null,
-              "history",
-            ),
           onClearHistory: () =>
             ask("クイックトライの学習履歴を削除しますか？", [
               [
                 "削除する",
                 () => {
                   quickHistoryStore.clear();
-                  renderHistory();
+                  renderHistory("quick");
                 },
               ],
             ]),
@@ -1058,6 +1048,7 @@ async function renderQuickTrySelection({
       answeredInSession: sessionRuntime.answeredInSession,
       correctInSession: sessionRuntime.correctInSession,
       isReviewMode: sessionRuntime.isReviewMode,
+      isSingleRetry: Boolean(sessionRuntime.isSingleRetry),
       remainingCount: selectionMeta.remainingCount,
       totalMatching: selectionMeta.totalMatching,
       exhausted: false,
@@ -1097,8 +1088,9 @@ async function startQuickTry(settings = quickSettings, specificItem = null, orig
     };
   }
   quickSettings = quickSettingsStore.save(settings);
-  const isReviewMode = !specificItem && quickSettings.answerStatus === "wrong";
-  const effectiveSettings = specificItem
+  const isSingleRetry = Boolean(specificItem);
+  const isReviewMode = isSingleRetry || quickSettings.answerStatus === "wrong";
+  const effectiveSettings = isSingleRetry
     ? { ...quickSettings, answerStatus: "all" }
     : quickSettings;
   const seq = ++uiSequence;
@@ -1110,6 +1102,7 @@ async function startQuickTry(settings = quickSettings, specificItem = null, orig
     answeredInSession: 0,
     correctInSession: 0,
     isReviewMode,
+    isSingleRetry,
     sessionSettings: effectiveSettings,
     skippedIds: new Set(),
     deferredIds: new Set(),
@@ -1137,10 +1130,10 @@ async function startQuickTry(settings = quickSettings, specificItem = null, orig
   }
   await renderQuickTrySelection({
     item: chosenItem,
-    selectionMeta: specificItem
+    selectionMeta: isSingleRetry
       ? {
-          remainingCount: selection.remainingCount || indexData.items.length,
-          totalMatching: selection.totalMatching || indexData.items.length,
+          remainingCount: 1,
+          totalMatching: 1,
         }
       : selection,
     indexData,
@@ -1151,6 +1144,7 @@ async function startQuickTry(settings = quickSettings, specificItem = null, orig
 
 async function loadNextQuickTryItem() {
   if (!quickSession) return;
+  if (quickSession.isSingleRetry) return finishQuickTry();
   const seq = ++uiSequence;
   const indexData = quickSession.indexData || (await loadQuickTryIndex());
   if (seq !== uiSequence) return;
@@ -1160,6 +1154,7 @@ async function loadNextQuickTryItem() {
     answeredInSession: quickSession.answeredInSession,
     correctInSession: quickSession.correctInSession,
     isReviewMode: quickSession.isReviewMode,
+    isSingleRetry: Boolean(quickSession.isSingleRetry),
     sessionSettings: activeSettings,
     skippedIds: quickSession.skippedIds,
     deferredIds: quickSession.deferredIds,
@@ -1208,7 +1203,14 @@ function submitCurrentQuickTry() {
 function finalizeQuickTryGrade() {
   if (!quickSession || quickSession.result) return;
   closeAnswer();
-  const { item, exam: qsExam, answers: userAnswers, indexData, isReviewMode } = quickSession;
+  const {
+    item,
+    exam: qsExam,
+    answers: userAnswers,
+    indexData,
+    isReviewMode,
+    isSingleRetry,
+  } = quickSession;
   const activeSettings = quickSession.sessionSettings || quickSettings;
   const gradedResult = gradeQuickTryItem(qsExam, item, userAnswers);
   quickSession.result = gradedResult;
@@ -1237,16 +1239,19 @@ function finalizeQuickTryGrade() {
     notify(err.message || "学習履歴の保存に失敗しました。");
   }
 
-  const nextSelection = selectNextQuickTryItem({
-    items: indexData?.items || [],
-    settings: activeSettings,
-    historyItems: quickHistoryStore.load().items,
-    sessionState: quickSession,
-  });
+  const nextSelection = isSingleRetry
+    ? { remainingCount: 0, totalMatching: 1, exhausted: true }
+    : selectNextQuickTryItem({
+        items: indexData?.items || [],
+        settings: activeSettings,
+        historyItems: quickHistoryStore.load().items,
+        sessionState: quickSession,
+      });
   quickSession.sessionStats = {
     answeredInSession: quickSession.answeredInSession,
     correctInSession: quickSession.correctInSession,
     isReviewMode,
+    isSingleRetry: Boolean(isSingleRetry),
     remainingCount: nextSelection.remainingCount,
     totalMatching: nextSelection.totalMatching,
     exhausted: Boolean(nextSelection.exhausted),

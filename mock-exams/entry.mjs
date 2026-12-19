@@ -9,7 +9,7 @@ import {
 import {
   defaultCatalogView,
   renderCatalogContents,
-} from "./ui/catalog-page.mjs?v=2026121805";
+} from "./ui/catalog-page.mjs?v=2026121901";
 const siteHeader = document.querySelector(".site-header");
 mountCompactNav(siteHeader);
 bindHeaderScroll(siteHeader, { mobileOnly: true });
@@ -44,7 +44,7 @@ async function launch(action) {
   application = (async () => {
     if (action?.kind === "history" || (!action && location.hash))
       await sampleHistory();
-    const { initializeApp } = await import("./app.mjs?v=2026121805");
+    const { initializeApp } = await import("./app.mjs?v=2026121901");
     await initializeApp({ entries, view, action });
   })().catch((error) => {
     application = null;

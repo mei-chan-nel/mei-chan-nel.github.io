@@ -169,10 +169,14 @@ function compareValue(a, b, direction) {
       : String(a).localeCompare(String(b), "ja", { numeric: true });
   return direction === "desc" ? -compared : compared;
 }
-export function applyHistoryGrid(rows, state = emptyGridState()) {
+export function applyHistoryGrid(
+  rows,
+  state = emptyGridState(),
+  columns = historyColumns,
+) {
   const filters = state.filters || {};
   const filtered = rows.filter((row) =>
-    historyColumns.every((column) => {
+    columns.every((column) => {
       const f = filters[column.key];
       if (!f) return true;
       if (Array.isArray(f.values) && !f.values.includes(filterKey(column, row)))
@@ -196,7 +200,7 @@ export function applyHistoryGrid(rows, state = emptyGridState()) {
     }),
   );
   const sort =
-    historyColumns.find((c) => c.key === state.sort?.key) || historyColumns[0];
+    columns.find((c) => c.key === state.sort?.key) || columns[0];
   return filtered.sort(
     (a, b) =>
       compareValue(a[sort.key], b[sort.key], state.sort?.direction || "desc") ||
@@ -204,3 +208,4 @@ export function applyHistoryGrid(rows, state = emptyGridState()) {
       a.key.localeCompare(b.key),
   );
 }
+export { day as historyDay };

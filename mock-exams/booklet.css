@@ -823,13 +823,24 @@ body[data-section] table [data-explanation-prose] {
     height: auto !important;
     overflow-x: hidden !important;
   }
-  html[data-quick-try] body > main,
-  html[data-quick-try] main.solution,
+  html[data-quick-try] body > main:has(.sheet, .page),
   html[data-quick-try] .book {
     width: 100% !important;
     max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html[data-quick-try] main.solution,
+  html[data-quick-try] body > main:not(:has(.sheet, .page)) {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 14px clamp(14px, 3vw, 24px) 18px !important;
     min-height: 0 !important;
     height: auto !important;
     background: transparent !important;

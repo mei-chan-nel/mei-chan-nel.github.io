@@ -18,7 +18,7 @@ export const ORDER_MODES = ["unit-random", "section-random", "sequential"];
 export const EXAM_TYPES = ["all", "original", "past"];
 export const ANSWER_STATUSES = ["all", "wrong", "unanswered"];
 
-const MAX_RECORDS_PER_ITEM = 30;
+const MAX_RECORDS_PER_ITEM = 100;
 const MAX_DELIVERY_RECORDS = 300;
 const CIRCLED_NUMBERS = [
   "⓪",
@@ -293,11 +293,14 @@ export class QuickTryHistoryStore {
 
     let entry;
     if (!countInStats) {
+      const wasWrong = Boolean(prev.attempts > 0 && prev.lastCorrect === false);
+      const nextLastCorrect = isCorrect ? true : !wasWrong;
+      const nextWrong = wasWrong && !isCorrect;
       entry = {
         ...prev,
-        lastCorrect: isCorrect,
-        wrong: !isCorrect,
-        wrongScoringIds,
+        lastCorrect: nextLastCorrect,
+        wrong: nextWrong,
+        wrongScoringIds: nextWrong ? wrongScoringIds : [],
         lastAnsweredAt: timestamp,
         examId: prev.examId || item.examId,
         examVersion: prev.examVersion || item.examVersion || null,
@@ -869,3 +872,69 @@ export async function submitQuickTryStats(
   });
   return { deliveryRecord, statusResult };
 }
+
+export function quickTryHistoryRows(indexData, historyState) {
+  const itemsById = new Map((indexData?.items || []).map((it) => [it.id, it]));
+  const entries = historyState?.items || {};
+  const rows = [];
+  for (const [itemId, entry] of Object.entries(entries)) {
+    if (!entry || Number(entry.attempts || 0) <= 0) continue;
+    const item = itemsById.get(itemId);
+    const meta = parseQuickTryItemMeta(itemId);
+    const examLabel = item?.examLabel || entry.examId || meta.examId || "";
+    const sectionTitle =
+      item?.sectionTitle || SECTION_TITLES[entry.sectionId || meta.sectionId] || "";
+    const qs = (item?.questions || []).map((q) => `問${q}`).join("・");
+    const blanks = (item?.fieldLabels || []).join("・");
+    const questionParts = [sectionTitle, qs].filter(Boolean).join(" ");
+    const question = blanks ? `${questionParts}（${blanks}）` : questionParts;
+
+    const records =
+      Array.isArray(entry.records) && entry.records.length > 0
+        ? entry.records
+        : [
+            {
+              answeredAt: Number(entry.lastAnsweredAt || 0),
+              correct: Boolean(entry.lastCorrect),
+              points:
+                entry.lastPoints === undefined || entry.lastPoints === null
+                  ? entry.lastCorrect
+                    ? Number(item?.maxPoints || 0)
+                    : 0
+                  : Number(entry.lastPoints),
+              maxPoints:
+                entry.lastMaxPoints === undefined || entry.lastMaxPoints === null
+                  ? Number(item?.maxPoints || 0)
+                  : Number(entry.lastMaxPoints),
+            },
+          ];
+
+    records.forEach((rec, idx) => {
+      const answeredAt = Number(rec.answeredAt || 0);
+      const pts = Number(rec.points || 0);
+      const maxPts = Number(rec.maxPoints ?? item?.maxPoints ?? 0);
+      const result = rec.correct
+        ? "〇 正解"
+        : pts > 0
+          ? "△ 部分正答"
+          : "× 不正解";
+      rows.push({
+        key: `${itemId}:${idx}:${answeredAt}`,
+        itemId,
+        item: item || {
+          id: itemId,
+          examId: entry.examId || meta.examId || "",
+          sectionId: entry.sectionId || meta.sectionId || "",
+        },
+        date: answeredAt,
+        exam: examLabel,
+        question,
+        result,
+        points: pts,
+        maxPoints: maxPts,
+      });
+    });
+  }
+  return rows.sort((a, b) => b.date - a.date || a.key.localeCompare(b.key));
+}
+
