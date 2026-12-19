@@ -1,5 +1,5 @@
 import { checkpoint } from "./engine/checkpoint.mjs";
-import { defaultCatalogView, renderCatalogContents } from "./ui/catalog-page.mjs?v=2026121902";
+import { defaultCatalogView, renderCatalogContents } from "./ui/catalog-page.mjs?v=2026122001";
 import {
   grade,
   normalize,
@@ -34,7 +34,7 @@ import {
 } from "./ui/interleaved-reading.mjs";
 import { sendUnsentUnits } from "./engine/submission.mjs?v=2026121802";
 import { loadResultStats } from "./engine/stats.mjs?v=2026121312";
-import { trackExamAction } from "./analytics.mjs";
+import { trackExamAction, trackQuickTryGrade } from "./analytics.mjs";
 import { catalogSections, isInterrupted, examLabel } from "./engine/catalog.mjs";
 import {
   SECTION_ORDER,
@@ -1214,6 +1214,7 @@ function finalizeQuickTryGrade() {
   const activeSettings = quickSession.sessionSettings || quickSettings;
   const gradedResult = gradeQuickTryItem(qsExam, item, userAnswers);
   quickSession.result = gradedResult;
+  trackQuickTryGrade(qsExam, item, { isReviewMode, isSingleRetry });
   quickSession.lastAction = "grade";
   quickSession.lastGroupKey = groupKeyForItem(item);
   quickSession.activeGroupKey = groupKeyForItem(item);

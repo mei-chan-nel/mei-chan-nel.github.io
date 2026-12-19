@@ -26,3 +26,25 @@ export function trackExamAction(action, exam, attempt, detail) {
     // Analytics availability must not affect local learning or statistics.
   }
 }
+
+export function trackQuickTryGrade(
+  exam,
+  item,
+  { isReviewMode = false, isSingleRetry = false } = {},
+) {
+  if (!exam?.id || !item?.sectionId) return;
+  const params = {
+    exam_id: exam.id,
+    exam_version: exam.version,
+    exam_mode: "quick_try",
+    section_id: item.sectionId,
+    grading_type: isSingleRetry ? "retry" : isReviewMode ? "review" : "normal",
+    page_location: globalThis.location.origin + globalThis.location.pathname,
+    page_referrer: globalThis.document.referrer.split(/[?#]/)[0],
+  };
+  try {
+    globalThis.gtag?.("event", "mock_exam_quick_try_grade", params);
+  } catch {
+    // Analytics availability must not affect local learning or statistics.
+  }
+}

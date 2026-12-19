@@ -1725,14 +1725,10 @@ button.column-clear {
   background: #fff;
 }
 .quick-try-dock {
-  position: sticky;
-  bottom: 0;
-  z-index: 15;
   background: var(--mock-paper);
   border: 1px solid var(--mock-line);
   border-radius: var(--atlas-radius, 8px);
-  box-shadow: 0 -4px 18px rgba(24, 57, 75, 0.12);
-  padding: 10px 14px max(10px, env(safe-area-inset-bottom));
+  padding: 12px 14px;
 }
 .quick-try-dock[hidden] {
   display: none;
