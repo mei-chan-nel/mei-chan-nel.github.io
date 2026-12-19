@@ -44,7 +44,7 @@ export function updateTableHints(document) {
 
 // Use the outer viewport: a narrow document pane on a PC is still paper mode.
 export function setBookLayout(document, width = globalThis.innerWidth || 1024) {
-  if (!document.querySelector("[data-field]")) return;
+  if (document.documentElement.hasAttribute("data-quick-try") || !document.querySelector("[data-field]")) return;
   const layout = width <= 800 ? "continuous" : "paper";
   if (document.documentElement.dataset.bookLayout !== layout)
     document.documentElement.dataset.bookLayout = layout;

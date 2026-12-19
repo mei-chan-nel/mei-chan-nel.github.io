@@ -8,6 +8,7 @@ export const GROUPS = [
   "favorite",
   "exams",
   "pauses",
+  "quicktry",
   "programs",
   "circuit",
   "flow",
@@ -42,7 +43,7 @@ export function groupsFor(path) {
   if (path.includes("/data-sync/")) return GROUPS;
   if (path.includes("/terms/")) return ["read", "favorite", "learning"];
   if (/\/(app|question-map)\//.test(path)) return ["learning", "days", "saved"];
-  if (path.includes("/mock-exams/")) return ["exams", "pauses"];
+  if (path.includes("/mock-exams/")) return ["exams", "pauses", "quicktry"];
   if (path.includes("/program-trace/studio/")) return ["programs"];
   for (const [slug, group] of [
     ["logic-circuit", "circuit"],
@@ -100,7 +101,7 @@ export async function mergeGroup(
       out[k] = a;
       continue;
     }
-    if (g === "learning") out[k] = history(a, b, mode);
+    if (g === "learning" || g === "quicktry") out[k] = history(a, b, mode);
     else if (g === "exams" || g === "pauses") {
       if (g === "exams" && a.revision !== b.revision)
         out[k] = a.revision > b.revision ? a : b;
@@ -129,6 +130,6 @@ export function logical(g, entries) {
   );
 }
 export const count = (g, entries) =>
-  g === "learning"
+  g === "learning" || g === "quicktry"
     ? Object.values(entries).reduce((sum, v) => sum + v[0], 0)
     : Object.keys(entries).length;

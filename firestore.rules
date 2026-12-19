@@ -12,7 +12,7 @@ service cloud.firestore {
       match /blocks/{id} {
         allow get, delete: if owner(uid);
         allow create, update: if owner(uid)
-          && id.matches('(learning|days|saved|read|favorite|exams|pauses|programs|circuit|flow|cpu)-[0-9]{1,2}[ab]*')
+          && id.matches('(learning|days|saved|read|favorite|exams|pauses|quicktry|programs|circuit|flow|cpu)-[0-9]{1,2}[ab]*')
           && request.resource.data.keys().hasOnly(['body'])
           && request.resource.data.body is bytes && request.resource.data.body.size() <= 720000
           && id in getAfter(/databases/$(database)/documents/users/$(uid)).data.heads;

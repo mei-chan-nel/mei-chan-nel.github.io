@@ -81,6 +81,10 @@ try {
     "mock-exams/catalog.json",
     "mock-exams/engine/stats.mjs",
     "mock-exams/engine/submission.mjs",
+    "mock-exams/engine/quick-try.mjs",
+    "mock-exams/ui/quick-try-view.mjs",
+    "mock-exams/ui/quick-try-history.mjs",
+    "mock-exams/quick-try/index.json",
   ]);
   for (const entry of catalog) {
     const manifest = "mock-exams/" + entry.manifest;
@@ -94,6 +98,10 @@ try {
     if (exam.id === "002") paths.add(directory + "no002.css");
     paths.add(directory + "problem.pdf");
     paths.add(directory + "solution.pdf");
+  }
+  const quickTryIndex = await readJSON("mock-exams/quick-try/index.json");
+  for (const qtExam of quickTryIndex.exams || []) {
+    if (qtExam.dataFile) paths.add("mock-exams/" + qtExam.dataFile);
   }
   const expected = await Promise.all(
     [...paths].map(async (path) => ({

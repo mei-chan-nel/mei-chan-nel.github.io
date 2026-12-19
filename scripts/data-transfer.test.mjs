@@ -397,3 +397,108 @@ test("legacy totals survive import without fabricated answers, and conversion re
   assert.deepEqual(data.learning.partial, [3, 3, -1, 0, ""]);
   assert.deepEqual(Object.keys(data.days), ["20261201"]);
 });
+
+test("quicktry history syncs tuples in isolation, resolves conflicts, preserves backup, and clears cleanly", async () => {
+  const { QUICK_TRY_HISTORY, clearDevice } = await import("../assets/transfer/local.mjs");
+  const cloud = new Remote(),
+    a = device(cloud),
+    b = device(cloud);
+
+  const qtPayload = {
+    schemaVersion: 1,
+    items: {
+      "005-q1-01": {
+        attempts: 1,
+        correct: 1,
+        lastCorrect: true,
+        lastAnsweredAt: 100,
+        history: "1",
+        examId: "005",
+        examVersion: 1,
+        sectionId: "q1",
+        scoringIds: ["q1-03"],
+        lastAnswers: { "q1-ウ": "2" },
+        lastPoints: 2,
+        lastMaxPoints: 2,
+        records: [{ answeredAt: 100, correct: true, points: 2, maxPoints: 2, answers: { "q1-ウ": "2" } }],
+      },
+    },
+  };
+  a.s.setItem(QUICK_TRY_HISTORY, JSON.stringify(qtPayload));
+  a.s.setItem(`${QUICK_TRY_HISTORY}:backup`, JSON.stringify(qtPayload));
+
+  // Scoped capture for learning must not leak quicktry
+  assert.equal(capture(a.s, ["learning"]).quicktry, undefined);
+  assert.deepEqual(
+    { ...capture(a.s, ["quicktry"]).quicktry },
+    { "005-q1-01": [1, 1, 1, 100, "1"] },
+  );
+
+  await a.run();
+  await b.run();
+  assert.deepEqual(
+    { ...capture(b.s, ["quicktry"]).quicktry },
+    { "005-q1-01": [1, 1, 1, 100, "1"] },
+  );
+
+  // Initial-connect conflict on a fresh device c prompts for choice and merges with count-cloud
+  const c = device(cloud);
+  c.s.setItem(
+    QUICK_TRY_HISTORY,
+    JSON.stringify({
+      schemaVersion: 1,
+      items: {
+        "005-q1-01": { attempts: 2, correct: 1, lastCorrect: false, lastAnsweredAt: 200, history: "10" },
+      },
+    }),
+  );
+  a.s.setItem(
+    QUICK_TRY_HISTORY,
+    JSON.stringify({
+      schemaVersion: 1,
+      items: {
+        "005-q1-01": { attempts: 2, correct: 2, lastCorrect: true, lastAnsweredAt: 250, history: "11" },
+      },
+    }),
+  );
+  await synchronize(a.ctx, ["quicktry"], { force: true });
+  const plan = await c.run();
+  assert.equal(plan.status, "choice");
+  await c.run({ choice: { quicktry: "count-cloud" }, view: plan.view });
+  assert.deepEqual({ ...capture(c.s, ["quicktry"]).quicktry }["005-q1-01"], [2, 2, 1, 250, "11"]);
+  assert.ok(c.s.getItem(`${QUICK_TRY_HISTORY}:backup`));
+
+  // Review-mode clearance (attempts=1, correct=0, lastCorrect=true, history="0") preserves lastCorrect=true over cloud sync
+  const d = device(cloud);
+  d.s.setItem(
+    QUICK_TRY_HISTORY,
+    JSON.stringify({
+      schemaVersion: 1,
+      items: {
+        "005-q1-02": {
+          attempts: 1,
+          correct: 0,
+          lastCorrect: true,
+          wrong: false,
+          lastAnsweredAt: 300,
+          history: "0",
+        },
+      },
+    }),
+  );
+  assert.deepEqual({ ...capture(d.s, ["quicktry"]).quicktry }["005-q1-02"], [1, 0, 1, 300, "0"]);
+  const planD = await d.run();
+  await d.run({ choice: { quicktry: "count-cloud" }, view: planD.view });
+  const e = device(cloud);
+  await e.run();
+  const syncedE = JSON.parse(e.s.getItem(QUICK_TRY_HISTORY));
+  assert.equal(syncedE.items["005-q1-02"].attempts, 1);
+  assert.equal(syncedE.items["005-q1-02"].correct, 0);
+  assert.equal(syncedE.items["005-q1-02"].lastCorrect, true);
+  assert.equal(syncedE.items["005-q1-02"].wrong, false);
+
+  clearDevice(c.s, "test");
+  assert.equal(c.s.getItem(QUICK_TRY_HISTORY), null);
+  assert.equal(c.s.getItem(`${QUICK_TRY_HISTORY}:backup`), null);
+});
+

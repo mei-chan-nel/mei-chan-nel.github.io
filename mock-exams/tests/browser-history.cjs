@@ -91,7 +91,7 @@ const server = http.createServer((req, res) => {
   }
   try {
     await p.goto(url);
-    await p.locator("#exam-list").waitFor();
+    await p.locator("#exam-modes").waitFor();
     assert.equal(await p.locator("#history-list").count(), 0);
     assert.equal(await p.locator(".history-entry").count(), 0);
     await p

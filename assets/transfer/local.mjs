@@ -7,7 +7,135 @@ import {
 } from "../../mock-exams/engine/transfer.mjs";
 export const QUIZ = "info1LearningRecord:v1",
   LEGACY = "info1QuizStats:v4",
-  TERMS = "studyAtlasTerms:v1";
+  TERMS = "studyAtlasTerms:v1",
+  QUICK_TRY_HISTORY = "study-atlas:quick-try:v1:history";
+
+function readQuickTryState(s) {
+  for (const k of [QUICK_TRY_HISTORY, `${QUICK_TRY_HISTORY}:backup`]) {
+    try {
+      const raw = s.getItem(k);
+      if (!raw) continue;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && parsed.items) return parsed;
+    } catch {
+      /* fall back to backup or empty */
+    }
+  }
+  return { schemaVersion: 1, items: {} };
+}
+
+function captureQuickTry(s) {
+  const state = readQuickTryState(s);
+  const out = {};
+  for (const [id, entry] of Object.entries(state.items || {})) {
+    if (!entry || typeof entry !== "object") continue;
+    const historyStr =
+      typeof entry.history === "string" && /^[01]*$/.test(entry.history)
+        ? entry.history
+        : "";
+    const attempts = historyStr ? historyStr.length : Number(entry.attempts || 0);
+    const correct = historyStr
+      ? (historyStr.match(/1/g) || []).length
+      : Number(entry.correct || 0);
+    if (attempts <= 0) continue;
+    const lastCorrect =
+      attempts > 0
+        ? typeof entry.lastCorrect === "boolean"
+          ? entry.lastCorrect
+            ? 1
+            : 0
+          : historyStr
+            ? historyStr[historyStr.length - 1] === "1"
+              ? 1
+              : 0
+            : 0
+        : -1;
+    out[id] = [
+      attempts,
+      correct,
+      lastCorrect,
+      Number(entry.lastAnsweredAt || 0),
+      historyStr,
+    ];
+  }
+  return out;
+}
+
+function parseQuickTryIds(itemId) {
+  const match = /^(\d{3}|\d{4}(?:Honshi|Tuishi))-(q[1-4][ab]?)-/.exec(
+    String(itemId || ""),
+  );
+  return match ? { examId: match[1], sectionId: match[2] } : { examId: "", sectionId: "" };
+}
+
+function applyQuickTry(s, incoming) {
+  if (!incoming || typeof incoming !== "object") return;
+  const prev = readQuickTryState(s);
+  const nextItems = {};
+  for (const [id, tuple] of Object.entries(incoming)) {
+    if (!Array.isArray(tuple) || Number(tuple[0] || 0) <= 0) continue;
+    const attempts = Number(tuple[0] || 0);
+    const correct = Number(tuple[1] || 0);
+    const lastCorrect = Number(tuple[2]) === 1;
+    const lastAnsweredAt = Number(tuple[3] || 0);
+    const history = typeof tuple[4] === "string" ? tuple[4] : "";
+    const old = prev.items?.[id];
+    const meta = parseQuickTryIds(id);
+    const keepDetails =
+      old &&
+      Number(old.lastAnsweredAt || 0) === lastAnsweredAt &&
+      Number(old.attempts || 0) === attempts &&
+      String(old.history || "") === history;
+    const scoringIds = Array.isArray(old?.scoringIds) ? [...old.scoringIds] : [];
+    const wrong = attempts > 0 && !lastCorrect;
+    const wrongScoringIds = wrong
+      ? keepDetails && Array.isArray(old?.wrongScoringIds) && old.wrongScoringIds.length
+        ? [...old.wrongScoringIds]
+        : [...scoringIds]
+      : [];
+    nextItems[id] = {
+      attempts,
+      correct,
+      lastCorrect,
+      wrong,
+      wrongScoringIds,
+      lastAnsweredAt,
+      history,
+      examId: old?.examId || meta.examId,
+      examVersion: old?.examVersion ?? null,
+      sectionId: old?.sectionId || meta.sectionId,
+      scoringIds,
+      lastAnswers: keepDetails && old?.lastAnswers ? { ...old.lastAnswers } : {},
+      lastPoints: keepDetails ? (old?.lastPoints ?? null) : null,
+      lastMaxPoints: keepDetails ? (old?.lastMaxPoints ?? null) : null,
+      records: keepDetails && Array.isArray(old?.records) ? [...old.records] : [],
+    };
+  }
+  const prevCompact = captureQuickTry(s);
+  const nextCompact = {};
+  for (const [id, e] of Object.entries(nextItems)) {
+    nextCompact[id] = [
+      e.attempts,
+      e.correct,
+      e.lastCorrect ? 1 : 0,
+      e.lastAnsweredAt,
+      e.history,
+    ];
+  }
+  if (JSON.stringify(prevCompact) === JSON.stringify(nextCompact)) return;
+  if (Object.keys(nextItems).length === 0) {
+    s.removeItem(QUICK_TRY_HISTORY);
+    s.removeItem(`${QUICK_TRY_HISTORY}:backup`);
+  } else {
+    const serialized = JSON.stringify({ schemaVersion: 1, items: nextItems });
+    s.setItem(QUICK_TRY_HISTORY, serialized);
+    try {
+      s.setItem(`${QUICK_TRY_HISTORY}:backup`, serialized);
+    } catch {
+      /* ignore backup quota failure */
+    }
+  }
+}
 export const libraries = {
   programs: ["mei-program-studio:v1:saved", 100],
   circuit: ["interactive-lab:logic-circuit:saved:v1", 100],
@@ -90,6 +218,7 @@ export function capture(s, groups = GROUPS, ops = []) {
     const exam = readExams(s, ops);
     for (const g of ["exams", "pauses"]) if (out[g]) out[g] = exam[g];
   }
+  if (out.quicktry) out.quicktry = Object.assign(dict(), captureQuickTry(s));
   return out;
 }
 export async function prepare(before, after, uploads = []) {
@@ -159,6 +288,7 @@ export function applyLocal(s, before, after, prepared, locks) {
   }
   for (const g of FILES.filter((g) => changed.includes(g)))
     s.setItem(libraries[g][0], JSON.stringify(Object.values(after[g])));
+  if (changed.includes("quicktry")) applyQuickTry(s, after.quicktry || {});
   applyExams(s, prepared, locks);
   if (changed.length && typeof window !== "undefined")
     window.dispatchEvent(new CustomEvent("atlas:applied", { detail: changed }));
@@ -173,6 +303,8 @@ export function clearDevice(s, uid) {
     "interactive-lab:logic-circuit:v1",
     "mei-interactive-flowchart:v1:draft",
     "study-atlas-cpu-memory-v1",
+    QUICK_TRY_HISTORY,
+    QUICK_TRY_HISTORY + ":backup",
     "atlas-transfer:state:" + uid,
   ]);
   const keys = Array.from({ length: s.length }, (_, i) => s.key(i));

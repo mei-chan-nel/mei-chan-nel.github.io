@@ -1,0 +1,8819 @@
+{
+  "schemaVersion": 1,
+  "summary": {
+    "total": 306,
+    "byExamType": {
+      "all": 306,
+      "original": 182,
+      "past": 124
+    },
+    "byKey": {
+      "all:q1": 64,
+      "all:q2a": 56,
+      "all:q2b": 52,
+      "all:q3": 53,
+      "all:q4": 81,
+      "original:q1": 38,
+      "original:q2a": 33,
+      "original:q2b": 31,
+      "original:q3": 33,
+      "original:q4": 47,
+      "past:q1": 26,
+      "past:q2a": 23,
+      "past:q2b": 21,
+      "past:q3": 20,
+      "past:q4": 34
+    },
+    "itemIdsByKey": {
+      "original:q1": [
+        "001-q1-01",
+        "001-q1-02",
+        "001-q1-03",
+        "001-q1-04",
+        "001-q1-05",
+        "001-q1-06",
+        "002-q1-01",
+        "002-q1-02",
+        "002-q1-03",
+        "002-q1-04",
+        "002-q1-05",
+        "002-q1-06",
+        "002-q1-07",
+        "002-q1-08",
+        "002-q1-09",
+        "003-q1-01",
+        "003-q1-02",
+        "003-q1-03",
+        "003-q1-04",
+        "003-q1-05",
+        "003-q1-06",
+        "003-q1-07",
+        "003-q1-08",
+        "004-q1-01",
+        "004-q1-02",
+        "004-q1-03",
+        "004-q1-04",
+        "004-q1-05",
+        "004-q1-06",
+        "004-q1-07",
+        "004-q1-08",
+        "005-q1-01",
+        "005-q1-02",
+        "005-q1-03",
+        "005-q1-04",
+        "005-q1-05",
+        "005-q1-06",
+        "005-q1-07"
+      ],
+      "original:q2a": [
+        "001-q2a-01",
+        "001-q2a-02",
+        "001-q2a-03",
+        "001-q2a-04",
+        "001-q2a-05",
+        "001-q2a-06",
+        "002-q2a-01",
+        "002-q2a-02",
+        "002-q2a-03",
+        "002-q2a-04",
+        "002-q2a-05",
+        "002-q2a-06",
+        "003-q2a-01",
+        "003-q2a-02",
+        "003-q2a-03",
+        "003-q2a-04",
+        "003-q2a-05",
+        "003-q2a-06",
+        "003-q2a-07",
+        "003-q2a-08",
+        "004-q2a-01",
+        "004-q2a-02",
+        "004-q2a-03",
+        "004-q2a-04",
+        "004-q2a-05",
+        "004-q2a-06",
+        "004-q2a-07",
+        "005-q2a-01",
+        "005-q2a-02",
+        "005-q2a-03",
+        "005-q2a-04",
+        "005-q2a-05",
+        "005-q2a-06"
+      ],
+      "original:q2b": [
+        "001-q2b-01",
+        "001-q2b-02",
+        "001-q2b-03",
+        "001-q2b-04",
+        "001-q2b-05",
+        "001-q2b-06",
+        "001-q2b-07",
+        "002-q2b-01",
+        "002-q2b-02",
+        "002-q2b-03",
+        "002-q2b-04",
+        "002-q2b-05",
+        "002-q2b-06",
+        "002-q2b-07",
+        "003-q2b-01",
+        "003-q2b-02",
+        "003-q2b-03",
+        "003-q2b-04",
+        "003-q2b-05",
+        "004-q2b-01",
+        "004-q2b-02",
+        "004-q2b-03",
+        "004-q2b-04",
+        "004-q2b-05",
+        "004-q2b-06",
+        "005-q2b-01",
+        "005-q2b-02",
+        "005-q2b-03",
+        "005-q2b-04",
+        "005-q2b-05",
+        "005-q2b-06"
+      ],
+      "original:q3": [
+        "001-q3-01",
+        "001-q3-02",
+        "001-q3-03",
+        "001-q3-04",
+        "001-q3-05",
+        "002-q3-01",
+        "002-q3-02",
+        "002-q3-03",
+        "002-q3-04",
+        "002-q3-05",
+        "002-q3-06",
+        "003-q3-01",
+        "003-q3-02",
+        "003-q3-03",
+        "003-q3-04",
+        "003-q3-05",
+        "003-q3-06",
+        "003-q3-07",
+        "003-q3-08",
+        "003-q3-09",
+        "003-q3-10",
+        "004-q3-01",
+        "004-q3-02",
+        "004-q3-03",
+        "004-q3-04",
+        "004-q3-05",
+        "005-q3-01",
+        "005-q3-02",
+        "005-q3-03",
+        "005-q3-04",
+        "005-q3-05",
+        "005-q3-06",
+        "005-q3-07"
+      ],
+      "original:q4": [
+        "001-q4-01",
+        "001-q4-02",
+        "001-q4-03",
+        "001-q4-04",
+        "001-q4-05",
+        "001-q4-06",
+        "001-q4-07",
+        "001-q4-08",
+        "001-q4-09",
+        "002-q4-01",
+        "002-q4-02",
+        "002-q4-03",
+        "002-q4-04",
+        "002-q4-05",
+        "002-q4-06",
+        "002-q4-07",
+        "002-q4-08",
+        "002-q4-09",
+        "003-q4-01",
+        "003-q4-02",
+        "003-q4-03",
+        "003-q4-04",
+        "003-q4-05",
+        "003-q4-06",
+        "003-q4-07",
+        "003-q4-08",
+        "003-q4-09",
+        "004-q4-01",
+        "004-q4-02",
+        "004-q4-03",
+        "004-q4-04",
+        "004-q4-05",
+        "004-q4-06",
+        "004-q4-07",
+        "004-q4-08",
+        "004-q4-09",
+        "005-q4-01",
+        "005-q4-02",
+        "005-q4-03",
+        "005-q4-04",
+        "005-q4-05",
+        "005-q4-06",
+        "005-q4-07",
+        "005-q4-08",
+        "005-q4-09",
+        "005-q4-10",
+        "005-q4-11"
+      ],
+      "past:q1": [
+        "2025Honshi-q1-01",
+        "2025Honshi-q1-02",
+        "2025Honshi-q1-03",
+        "2025Honshi-q1-04",
+        "2025Honshi-q1-05",
+        "2025Honshi-q1-06",
+        "2025Tuishi-q1-01",
+        "2025Tuishi-q1-02",
+        "2025Tuishi-q1-03",
+        "2025Tuishi-q1-04",
+        "2025Tuishi-q1-05",
+        "2025Tuishi-q1-06",
+        "2026Honshi-q1-01",
+        "2026Honshi-q1-02",
+        "2026Honshi-q1-03",
+        "2026Honshi-q1-04",
+        "2026Honshi-q1-05",
+        "2026Tuishi-q1-01",
+        "2026Tuishi-q1-02",
+        "2026Tuishi-q1-03",
+        "2026Tuishi-q1-04",
+        "2026Tuishi-q1-05",
+        "2026Tuishi-q1-06",
+        "2026Tuishi-q1-07",
+        "2026Tuishi-q1-08",
+        "2026Tuishi-q1-09"
+      ],
+      "past:q2a": [
+        "2025Honshi-q2a-01",
+        "2025Honshi-q2a-02",
+        "2025Honshi-q2a-03",
+        "2025Honshi-q2a-04",
+        "2025Honshi-q2a-05",
+        "2025Honshi-q2a-06",
+        "2025Honshi-q2a-07",
+        "2025Tuishi-q2a-01",
+        "2025Tuishi-q2a-02",
+        "2025Tuishi-q2a-03",
+        "2025Tuishi-q2a-04",
+        "2025Tuishi-q2a-05",
+        "2025Tuishi-q2a-06",
+        "2025Tuishi-q2a-07",
+        "2026Honshi-q2a-01",
+        "2026Honshi-q2a-02",
+        "2026Honshi-q2a-03",
+        "2026Honshi-q2a-04",
+        "2026Tuishi-q2a-01",
+        "2026Tuishi-q2a-02",
+        "2026Tuishi-q2a-03",
+        "2026Tuishi-q2a-04",
+        "2026Tuishi-q2a-05"
+      ],
+      "past:q2b": [
+        "2025Honshi-q2b-01",
+        "2025Honshi-q2b-02",
+        "2025Honshi-q2b-03",
+        "2025Honshi-q2b-04",
+        "2025Honshi-q2b-05",
+        "2025Tuishi-q2b-01",
+        "2025Tuishi-q2b-02",
+        "2025Tuishi-q2b-03",
+        "2025Tuishi-q2b-04",
+        "2025Tuishi-q2b-05",
+        "2026Honshi-q2b-01",
+        "2026Honshi-q2b-02",
+        "2026Honshi-q2b-03",
+        "2026Honshi-q2b-04",
+        "2026Tuishi-q2b-01",
+        "2026Tuishi-q2b-02",
+        "2026Tuishi-q2b-03",
+        "2026Tuishi-q2b-04",
+        "2026Tuishi-q2b-05",
+        "2026Tuishi-q2b-06",
+        "2026Tuishi-q2b-07"
+      ],
+      "past:q3": [
+        "2025Honshi-q3-01",
+        "2025Honshi-q3-02",
+        "2025Honshi-q3-03",
+        "2025Honshi-q3-04",
+        "2025Honshi-q3-05",
+        "2025Honshi-q3-06",
+        "2025Tuishi-q3-01",
+        "2025Tuishi-q3-02",
+        "2025Tuishi-q3-03",
+        "2025Tuishi-q3-04",
+        "2026Honshi-q3-01",
+        "2026Honshi-q3-02",
+        "2026Honshi-q3-03",
+        "2026Honshi-q3-04",
+        "2026Tuishi-q3-01",
+        "2026Tuishi-q3-02",
+        "2026Tuishi-q3-03",
+        "2026Tuishi-q3-04",
+        "2026Tuishi-q3-05",
+        "2026Tuishi-q3-06"
+      ],
+      "past:q4": [
+        "2025Honshi-q4-01",
+        "2025Honshi-q4-02",
+        "2025Honshi-q4-03",
+        "2025Honshi-q4-04",
+        "2025Honshi-q4-05",
+        "2025Honshi-q4-06",
+        "2025Honshi-q4-07",
+        "2025Honshi-q4-08",
+        "2025Honshi-q4-09",
+        "2025Tuishi-q4-01",
+        "2025Tuishi-q4-02",
+        "2025Tuishi-q4-03",
+        "2025Tuishi-q4-04",
+        "2025Tuishi-q4-05",
+        "2025Tuishi-q4-06",
+        "2025Tuishi-q4-07",
+        "2025Tuishi-q4-08",
+        "2025Tuishi-q4-09",
+        "2026Honshi-q4-01",
+        "2026Honshi-q4-02",
+        "2026Honshi-q4-03",
+        "2026Honshi-q4-04",
+        "2026Honshi-q4-05",
+        "2026Honshi-q4-06",
+        "2026Honshi-q4-07",
+        "2026Honshi-q4-08",
+        "2026Tuishi-q4-01",
+        "2026Tuishi-q4-02",
+        "2026Tuishi-q4-03",
+        "2026Tuishi-q4-04",
+        "2026Tuishi-q4-05",
+        "2026Tuishi-q4-06",
+        "2026Tuishi-q4-07",
+        "2026Tuishi-q4-08"
+      ]
+    }
+  },
+  "exams": [
+    {
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "examManifest": "exams/001/2/exam.json",
+      "dataFile": "quick-try/exams/001.json",
+      "itemCount": 33,
+      "sectionCounts": {
+        "q1": 6,
+        "q2a": 6,
+        "q2b": 7,
+        "q3": 5,
+        "q4": 9
+      }
+    },
+    {
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "examManifest": "exams/002/1/exam.json",
+      "dataFile": "quick-try/exams/002.json",
+      "itemCount": 37,
+      "sectionCounts": {
+        "q1": 9,
+        "q2a": 6,
+        "q2b": 7,
+        "q3": 6,
+        "q4": 9
+      }
+    },
+    {
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "examManifest": "exams/003/1/exam.json",
+      "dataFile": "quick-try/exams/003.json",
+      "itemCount": 40,
+      "sectionCounts": {
+        "q1": 8,
+        "q2a": 8,
+        "q2b": 5,
+        "q3": 10,
+        "q4": 9
+      }
+    },
+    {
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "examManifest": "exams/004/1/exam.json",
+      "dataFile": "quick-try/exams/004.json",
+      "itemCount": 35,
+      "sectionCounts": {
+        "q1": 8,
+        "q2a": 7,
+        "q2b": 6,
+        "q3": 5,
+        "q4": 9
+      }
+    },
+    {
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "examManifest": "exams/005/1/exam.json",
+      "dataFile": "quick-try/exams/005.json",
+      "itemCount": 37,
+      "sectionCounts": {
+        "q1": 7,
+        "q2a": 6,
+        "q2b": 6,
+        "q3": 7,
+        "q4": 11
+      }
+    },
+    {
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "examManifest": "exams/2025Honshi/1/exam.json",
+      "dataFile": "quick-try/exams/2025Honshi.json",
+      "itemCount": 33,
+      "sectionCounts": {
+        "q1": 6,
+        "q2a": 7,
+        "q2b": 5,
+        "q3": 6,
+        "q4": 9
+      }
+    },
+    {
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "examManifest": "exams/2025Tuishi/1/exam.json",
+      "dataFile": "quick-try/exams/2025Tuishi.json",
+      "itemCount": 31,
+      "sectionCounts": {
+        "q1": 6,
+        "q2a": 7,
+        "q2b": 5,
+        "q3": 4,
+        "q4": 9
+      }
+    },
+    {
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "examManifest": "exams/2026Honshi/1/exam.json",
+      "dataFile": "quick-try/exams/2026Honshi.json",
+      "itemCount": 25,
+      "sectionCounts": {
+        "q1": 5,
+        "q2a": 4,
+        "q2b": 4,
+        "q3": 4,
+        "q4": 8
+      }
+    },
+    {
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "examManifest": "exams/2026Tuishi/1/exam.json",
+      "dataFile": "quick-try/exams/2026Tuishi.json",
+      "itemCount": 35,
+      "sectionCounts": {
+        "q1": 9,
+        "q2a": 5,
+        "q2b": 7,
+        "q3": 6,
+        "q4": 8
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "001-q1-01",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 1,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-03"
+      ],
+      "fieldIds": [
+        "q1-ウ",
+        "q1-エ"
+      ],
+      "fieldLabels": [
+        "ウ",
+        "エ"
+      ],
+      "title": "プレフィックス符号によるビット列の復元",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q1-02",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-04"
+      ],
+      "fieldIds": [
+        "q1-オ"
+      ],
+      "fieldLabels": [
+        "オ"
+      ],
+      "title": "一意復号可能な最短符号の設計",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q1-03",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-05"
+      ],
+      "fieldIds": [
+        "q1-カ",
+        "q1-キ"
+      ],
+      "fieldLabels": [
+        "カ",
+        "キ"
+      ],
+      "title": "キャッシュ有効期間と表示版の追跡",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q1-04",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-06"
+      ],
+      "fieldIds": [
+        "q1-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "キャッシュ有効期間の変更による最新版表示の検証",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q1-05",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 5,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-07"
+      ],
+      "fieldIds": [
+        "q1-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "秘匿化集計表における合計値からの逆算",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q1-06",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-08"
+      ],
+      "fieldIds": [
+        "q1-コ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "補完秘匿による非一意性の判定",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q2a-01",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2a-01"
+      ],
+      "fieldIds": [
+        "q2a-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "書誌・貸出記録からの未返却利用者の抽出",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q2a-02",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2a-02"
+      ],
+      "fieldIds": [
+        "q2a-イ",
+        "q2a-ウ"
+      ],
+      "fieldLabels": [
+        "イ",
+        "ウ"
+      ],
+      "title": "返却時の貸出記録の適切な更新処理",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q2a-03",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 3,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-03"
+      ],
+      "fieldIds": [
+        "q2a-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "書誌単位の予約取置き対象の特定",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q2a-04",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-04"
+      ],
+      "fieldIds": [
+        "q2a-オ"
+      ],
+      "fieldLabels": [
+        "オ"
+      ],
+      "title": "取置き本貸出時の予約状態と新規貸出記録の遷移",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q2a-05",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 5,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2a-05"
+      ],
+      "fieldIds": [
+        "q2a-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "二段階貸出処理における同時実行の競合",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q2a-06",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2a-06"
+      ],
+      "fieldIds": [
+        "q2a-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "二重貸出を防ぐ排他制御の設計",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q2b-01",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2b-01"
+      ],
+      "fieldIds": [
+        "q2b-コ"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "排他的論理和を用いた復元用ブロックPの生成",
+      "maxPoints": 1,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q2b-02",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2b-02"
+      ],
+      "fieldIds": [
+        "q2b-サ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "排他的論理和を用いた欠落ブロックBの復元",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q2b-03",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2b-03"
+      ],
+      "fieldIds": [
+        "q2b-シ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "2ブロック欠落時の段階的復元手順（方式Ⅰ）",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q2b-04",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 4,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2b-04"
+      ],
+      "fieldIds": [
+        "q2b-ス"
+      ],
+      "fieldLabels": [
+        "サ"
+      ],
+      "title": "二つの復元用ブロックを組み合わせた直接復元式（方式Ⅰ）",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q2b-05",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2b-05"
+      ],
+      "fieldIds": [
+        "q2b-セ"
+      ],
+      "fieldLabels": [
+        "シ"
+      ],
+      "title": "方式Ⅰで2ブロック欠落時に復元できない組合せの特定",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q2b-06",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2b-06"
+      ],
+      "fieldIds": [
+        "q2b-ソ",
+        "q2b-タ"
+      ],
+      "fieldLabels": [
+        "ス",
+        "セ"
+      ],
+      "title": "方式Ⅱにおける復元可能範囲の拡張と部分復元",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q2b-07",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 7,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2b-07"
+      ],
+      "fieldIds": [
+        "q2b-チ"
+      ],
+      "fieldLabels": [
+        "ソ"
+      ],
+      "title": "復元用ブロックを含む3ブロック欠落時の復元不能条件",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q3-01",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q3-01",
+        "q3-02"
+      ],
+      "fieldIds": [
+        "q3-ア",
+        "q3-イ"
+      ],
+      "fieldLabels": [
+        "ア",
+        "イ"
+      ],
+      "title": "機材貸出予約の手動判定トレース",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q3-02",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q3-03"
+      ],
+      "fieldIds": [
+        "q3-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "初期台数変更時の予約確定結果の判定",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q3-03",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q3-04",
+        "q3-05",
+        "q3-06",
+        "q3-07",
+        "q3-08"
+      ],
+      "fieldIds": [
+        "q3-エ",
+        "q3-オ",
+        "q3-カ",
+        "q3-キ",
+        "q3-ク"
+      ],
+      "fieldLabels": [
+        "エ",
+        "オ",
+        "カ",
+        "キ",
+        "ク"
+      ],
+      "title": "予約判定プログラム（図2）の構築",
+      "maxPoints": 10,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q3-04",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-09",
+        "q3-10",
+        "q3-11"
+      ],
+      "fieldIds": [
+        "q3-ケ",
+        "q3-コ",
+        "q3-サ"
+      ],
+      "fieldLabels": [
+        "ケ",
+        "コ",
+        "サ"
+      ],
+      "title": "取消し・再検討プログラム（図4）の構築",
+      "maxPoints": 6,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q3-05",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-12",
+        "q3-13",
+        "q3-14"
+      ],
+      "fieldIds": [
+        "q3-シ",
+        "q3-ス",
+        "q3-セ"
+      ],
+      "fieldLabels": [
+        "シ",
+        "ス",
+        "セ"
+      ],
+      "title": "取消し・再検討プログラム（図4）の実行トレース",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q4-01",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-01"
+      ],
+      "fieldIds": [
+        "q4-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "月別日合計の箱ひげ図の読取り",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q4-02",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-02"
+      ],
+      "fieldIds": [
+        "q4-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "同月・同区分の中央値比による調査対象の抽出",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q4-03",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-03"
+      ],
+      "fieldIds": [
+        "q4-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "中央値で割った比の分布（箱ひげ図）の読取り",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q4-04",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 4,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-04"
+      ],
+      "fieldIds": [
+        "q4-エ",
+        "q4-オ"
+      ],
+      "fieldLabels": [
+        "エ",
+        "オ"
+      ],
+      "title": "中央値に対する比の性質と順位・平均との区別",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q4-05",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-05"
+      ],
+      "fieldIds": [
+        "q4-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "日合計が近い2日の時間帯別利用パターンの比較",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q4-06",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-06"
+      ],
+      "fieldIds": [
+        "q4-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "回帰直線の傾きと夜間割合の主張に対する反例の特定",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q4-07",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 7,
+      "questions": [
+        5
+      ],
+      "scoringIds": [
+        "q4-07"
+      ],
+      "fieldIds": [
+        "q4-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "欠測時間帯を踏まえた比較相手と集計範囲の選定",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q4-08",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 8,
+      "questions": [
+        5
+      ],
+      "scoringIds": [
+        "q4-08"
+      ],
+      "fieldIds": [
+        "q4-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "分母を共通記録範囲にそろえた場合の夜間割合の変化",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q4-09",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 9,
+      "questions": [
+        5
+      ],
+      "scoringIds": [
+        "q4-09"
+      ],
+      "fieldIds": [
+        "q4-コ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "外部資料と記録範囲を踏まえた分析方針の立案",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "002-q1-01",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-01"
+      ],
+      "fieldIds": [
+        "q1-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "SNS投稿画像の信頼性検証と論理的判断",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q1-02",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-03"
+      ],
+      "fieldIds": [
+        "q1-ウ",
+        "q1-エ"
+      ],
+      "fieldLabels": [
+        "ウ",
+        "エ"
+      ],
+      "title": "標本化間隔からの標本化周波数計算",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q1-03",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-04"
+      ],
+      "fieldIds": [
+        "q1-オ"
+      ],
+      "fieldLabels": [
+        "オ"
+      ],
+      "title": "量子化と音量増幅の処理順序による値の違い",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q1-04",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 4,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-05"
+      ],
+      "fieldIds": [
+        "q1-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "標本化周波数と量子化ビット数変更時のデータ量比",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q1-05",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-06"
+      ],
+      "fieldIds": [
+        "q1-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "給水装置の論理回路における出力条件の読取り",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q1-06",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 6,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-07"
+      ],
+      "fieldIds": [
+        "q1-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "手動給水ボタン追加時の優先条件を満たす論理回路設計",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q1-07",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 7,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-08"
+      ],
+      "fieldIds": [
+        "q1-ケ",
+        "q1-コ"
+      ],
+      "fieldLabels": [
+        "ケ",
+        "コ"
+      ],
+      "title": "写真管理テーブルの主キーと外部キーの選択",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q1-08",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 8,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-09"
+      ],
+      "fieldIds": [
+        "q1-サ"
+      ],
+      "fieldLabels": [
+        "サ"
+      ],
+      "title": "撮影者テーブルと結合した表示名条件による抽出",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q1-09",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 9,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-10"
+      ],
+      "fieldIds": [
+        "q1-シ"
+      ],
+      "fieldLabels": [
+        "シ"
+      ],
+      "title": "掲載記録テーブルの一意な識別（複合主キー）の設計",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q2a-01",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2a-01"
+      ],
+      "fieldIds": [
+        "q2a-ア",
+        "q2a-イ"
+      ],
+      "fieldLabels": [
+        "ア",
+        "イ"
+      ],
+      "title": "コード決済方式A・Bにおける支払要求の送信元と金額",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q2a-02",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2a-02"
+      ],
+      "fieldIds": [
+        "q2a-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "方式A・Bの導入要件と誤入力防止の比較",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q2a-03",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2a-03"
+      ],
+      "fieldIds": [
+        "q2a-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "店舗側通信途絶時における方式A・Bの支払要求可否",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q2a-04",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-04"
+      ],
+      "fieldIds": [
+        "q2a-オ"
+      ],
+      "fieldLabels": [
+        "オ"
+      ],
+      "title": "方式Aから方式Cへの改良点と店側に必要な対応",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q2a-05",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-05"
+      ],
+      "fieldIds": [
+        "q2a-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "方式Bから方式Cへの変更に伴う店舗側決済機器の要否",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q2a-06",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 6,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-06"
+      ],
+      "fieldIds": [
+        "q2a-キ",
+        "q2a-ク"
+      ],
+      "fieldLabels": [
+        "キ",
+        "ク"
+      ],
+      "title": "通信エラー発生時の請求状態照会に基づく二重払い防止手順",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q2b-01",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2b-01"
+      ],
+      "fieldIds": [
+        "q2b-コ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "輪になった道の同時更新モデルによる1回更新後の配置",
+      "maxPoints": 1,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q2b-02",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2b-02"
+      ],
+      "fieldIds": [
+        "q2b-サ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "同時更新の追跡による特定車両のマス1到達回数",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q2b-03",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2b-03"
+      ],
+      "fieldIds": [
+        "q2b-シ",
+        "q2b-ス"
+      ],
+      "fieldLabels": [
+        "サ",
+        "シ"
+      ],
+      "title": "着目マスと両隣の値を用いた次状態の算術式表現",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q2b-04",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2b-04"
+      ],
+      "fieldIds": [
+        "q2b-セ"
+      ],
+      "fieldLabels": [
+        "ス"
+      ],
+      "title": "配置図からの1・2回目更新における移動台数トレース",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q2b-05",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2b-05"
+      ],
+      "fieldIds": [
+        "q2b-ソ"
+      ],
+      "fieldLabels": [
+        "セ"
+      ],
+      "title": "全車同時移動が最も早く現れる初期配置の比較",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q2b-06",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2b-06"
+      ],
+      "fieldIds": [
+        "q2b-タ"
+      ],
+      "fieldLabels": [
+        "ソ"
+      ],
+      "title": "渋滞解消までの更新回数・停止台数を求める反復条件",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q2b-07",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 7,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2b-07"
+      ],
+      "fieldIds": [
+        "q2b-チ",
+        "q2b-ツ"
+      ],
+      "fieldLabels": [
+        "タ",
+        "チ"
+      ],
+      "title": "渋滞解消までの更新回数Tと延べ停止台数Dのトレース",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q3-01",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q3-01",
+        "q3-02"
+      ],
+      "fieldIds": [
+        "q3-ア",
+        "q3-イ",
+        "q3-ウ"
+      ],
+      "fieldLabels": [
+        "ア",
+        "イ",
+        "ウ"
+      ],
+      "title": "部屋番号順の作業予定図からの点検開始時刻と最短設営完了部屋",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q3-02",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q3-03"
+      ],
+      "fieldIds": [
+        "q3-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "機器設置班の空き時間が生じる依存関係の読取り",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q3-03",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q3-04",
+        "q3-05",
+        "q3-06",
+        "q3-07",
+        "q3-08"
+      ],
+      "fieldIds": [
+        "q3-オ",
+        "q3-カ",
+        "q3-キ",
+        "q3-ク",
+        "q3-ケ"
+      ],
+      "fieldLabels": [
+        "オ",
+        "カ",
+        "キ",
+        "ク",
+        "ケ"
+      ],
+      "title": "部屋番号順の設営・点検スケジュールを求めるプログラム",
+      "maxPoints": 10,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q3-04",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-09",
+        "q3-10",
+        "q3-11"
+      ],
+      "fieldIds": [
+        "q3-コ",
+        "q3-サ",
+        "q3-シ"
+      ],
+      "fieldLabels": [
+        "コ",
+        "サ",
+        "シ"
+      ],
+      "title": "設営完了時刻順に点検対象を選ぶプログラムの探索条件と記録",
+      "maxPoints": 5,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q3-05",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-12"
+      ],
+      "fieldIds": [
+        "q3-ス"
+      ],
+      "fieldLabels": [
+        "ス"
+      ],
+      "title": "候補変数初期化行（r = 0）の挿入位置の特定",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q3-06",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 6,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-13",
+        "q3-14"
+      ],
+      "fieldIds": [
+        "q3-セ",
+        "q3-ソ",
+        "q3-タ"
+      ],
+      "fieldLabels": [
+        "セ",
+        "ソ",
+        "タ"
+      ],
+      "title": "完成した点検順プログラムの候補更新回数と全室終了時刻のトレース",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q4-01",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-01"
+      ],
+      "fieldIds": [
+        "q4-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "学習時間区分別の最終評価点箱ひげ図の読取り",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q4-02",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-02"
+      ],
+      "fieldIds": [
+        "q4-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "群ごとの人数表と割合グラフを組み合わせた比較",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q4-03",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-03"
+      ],
+      "fieldIds": [
+        "q4-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "最終評価点平均と評価点差平均の大小関係の比較",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q4-04",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 4,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-04"
+      ],
+      "fieldIds": [
+        "q4-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "散布図における点の重なりと評価点差の読取り",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q4-05",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-05"
+      ],
+      "fieldIds": [
+        "q4-オ"
+      ],
+      "fieldLabels": [
+        "オ"
+      ],
+      "title": "第1期評価点の層別に見た二群の評価点差の比較",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q4-06",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-06"
+      ],
+      "fieldIds": [
+        "q4-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "共通の構成比による加重平均（標準化平均）の立式",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q4-07",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 7,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-07"
+      ],
+      "fieldIds": [
+        "q4-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "構成比の違いによる平均差の隔たり変化（シンプソン効果）の解釈",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q4-08",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 8,
+      "questions": [
+        5
+      ],
+      "scoringIds": [
+        "q4-08"
+      ],
+      "fieldIds": [
+        "q4-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "回帰直線に基づく予測値との差と評価点差の比較",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q4-09",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 9,
+      "questions": [
+        5
+      ],
+      "scoringIds": [
+        "q4-09"
+      ],
+      "fieldIds": [
+        "q4-ケ",
+        "q4-コ"
+      ],
+      "fieldLabels": [
+        "ケ",
+        "コ"
+      ],
+      "title": "訓練・評価分割による2手法の予測誤差比較表の解釈と活用条件",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "003-q1-01",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 1,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-03"
+      ],
+      "fieldIds": [
+        "q1-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "重複・欠損を含むパケット列からのファイル復元",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q1-02",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-04",
+        "q1-05"
+      ],
+      "fieldIds": [
+        "q1-エ",
+        "q1-オ"
+      ],
+      "fieldLabels": [
+        "エ",
+        "オ"
+      ],
+      "title": "再送方法X・Yにおける保存領域と待機領域の状態比較",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q1-03",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-06"
+      ],
+      "fieldIds": [
+        "q1-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "待機領域容量の制約と再送データ量の計算",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q1-04",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-07"
+      ],
+      "fieldIds": [
+        "q1-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "8bit設定データ（16進表記）の照明・明るさへの復号",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q1-05",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-08"
+      ],
+      "fieldIds": [
+        "q1-ク",
+        "q1-ケ"
+      ],
+      "fieldLabels": [
+        "ク",
+        "ケ"
+      ],
+      "title": "消費電流の上限を満たすLED照明設定データの決定",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q1-06",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-09"
+      ],
+      "fieldIds": [
+        "q1-コ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "画像ボタンの役割を伝えるスクリーンリーダ用名称",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q1-07",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 7,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-10"
+      ],
+      "fieldIds": [
+        "q1-サ"
+      ],
+      "fieldLabels": [
+        "サ"
+      ],
+      "title": "色覚多様性とキーボード操作に配慮したWebフォーム修正",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q1-08",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 8,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-11"
+      ],
+      "fieldIds": [
+        "q1-シ"
+      ],
+      "fieldLabels": [
+        "シ"
+      ],
+      "title": "装飾画像と意味を持つ画像の代替テキスト設計",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q2a-01",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2a-01"
+      ],
+      "fieldIds": [
+        "q2a-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "SNS写真公開における写り込んだ第三者への配慮",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q2a-02",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2a-02"
+      ],
+      "fieldIds": [
+        "q2a-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "撮影場所の特定を防ぐ写真加工方法の選択",
+      "maxPoints": 1,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q2a-03",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2a-03"
+      ],
+      "fieldIds": [
+        "q2a-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "電子チケットのコード公開による不正入場の仕組み",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q2a-04",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 4,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2a-04"
+      ],
+      "fieldIds": [
+        "q2a-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "コード写り込み発覚後の再発行・無効化対応",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q2a-05",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-05"
+      ],
+      "fieldIds": [
+        "q2a-オ"
+      ],
+      "fieldLabels": [
+        "オ"
+      ],
+      "title": "SNSの公開範囲設定を活用した特定相手への共有とコメント許可",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q2a-06",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 6,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-06"
+      ],
+      "fieldIds": [
+        "q2a-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "元のSNS投稿の編集と保存済みスクリーンショットの独立性",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q2a-07",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 7,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2a-07"
+      ],
+      "fieldIds": [
+        "q2a-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "なりすましメッセージの真偽を確認する独立経路の選択",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q2a-08",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 8,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2a-08"
+      ],
+      "fieldIds": [
+        "q2a-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "HTTPS通信の暗号化範囲と偽サイト接続時のリスク",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q2b-01",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2b-01"
+      ],
+      "fieldIds": [
+        "q2b-コ",
+        "q2b-サ"
+      ],
+      "fieldLabels": [
+        "ケ",
+        "コ"
+      ],
+      "title": "乱数表を用いた受付待ち列シミュレーションの手計算トレース",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q2b-02",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2b-02"
+      ],
+      "fieldIds": [
+        "q2b-シ"
+      ],
+      "fieldLabels": [
+        "サ"
+      ],
+      "title": "10,000回試行ヒストグラムからの95%目標上限値の読み取り",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q2b-03",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2b-03"
+      ],
+      "fieldIds": [
+        "q2b-ス"
+      ],
+      "fieldLabels": [
+        "シ"
+      ],
+      "title": "最大待ち人数Mのヒストグラムが表す事象の正確な解釈",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q2b-04",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2b-04"
+      ],
+      "fieldIds": [
+        "q2b-セ",
+        "q2b-ソ"
+      ],
+      "fieldLabels": [
+        "ス",
+        "セ"
+      ],
+      "title": "待ち人数Wと最大待ち人数Mを更新するシミュレーション処理式",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q2b-05",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2b-05"
+      ],
+      "fieldIds": [
+        "q2b-タ"
+      ],
+      "fieldLabels": [
+        "ソ"
+      ],
+      "title": "目標達成と人員コストの両面からの最適な運営方法の選定",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q3-01",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q3-01",
+        "q3-02"
+      ],
+      "fieldIds": [
+        "q3-ア",
+        "q3-イ"
+      ],
+      "fieldLabels": [
+        "ア",
+        "イ"
+      ],
+      "title": "2次元配列Zasekiの要素参照とクラス別参加人数の集計",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q3-02",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q3-03"
+      ],
+      "fieldIds": [
+        "q3-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "隣り合う「同じクラスの組」の数え上げ",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q3-03",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q3-04"
+      ],
+      "fieldIds": [
+        "q3-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "クラスごとの参加人数を数える配列添字の指定",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q3-04",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 4,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q3-05",
+        "q3-06",
+        "q3-07",
+        "q3-08"
+      ],
+      "fieldIds": [
+        "q3-オ",
+        "q3-カ",
+        "q3-キ",
+        "q3-ク"
+      ],
+      "fieldLabels": [
+        "オ",
+        "カ",
+        "キ",
+        "ク"
+      ],
+      "title": "クラスを順番に変えて配置するプログラムの完成",
+      "maxPoints": 8,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q3-05",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-09"
+      ],
+      "fieldIds": [
+        "q3-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "座席配置の候補比較に使う変数の初期化位置",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q3-06",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 6,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-10",
+        "q3-11"
+      ],
+      "fieldIds": [
+        "q3-コ",
+        "q3-サ"
+      ],
+      "fieldLabels": [
+        "コ",
+        "サ"
+      ],
+      "title": "配置済みの左隣・前列の座席を参照する配列添字",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q3-07",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 7,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-12"
+      ],
+      "fieldIds": [
+        "q3-シ"
+      ],
+      "fieldLabels": [
+        "シ"
+      ],
+      "title": "組数最小・残り人数最大・最小クラス番号を選ぶ判定条件",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q3-08",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 8,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-13"
+      ],
+      "fieldIds": [
+        "q3-ス"
+      ],
+      "fieldLabels": [
+        "ス"
+      ],
+      "title": "残り人数優先アルゴリズムによる4行3列の配置結果トレース",
+      "maxPoints": 1,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q3-09",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 9,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-14"
+      ],
+      "fieldIds": [
+        "q3-セ",
+        "q3-ソ"
+      ],
+      "fieldLabels": [
+        "セ",
+        "ソ"
+      ],
+      "title": "条件分岐内にある初期化文のプログラム全体での実行回数",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q3-10",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 10,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-15"
+      ],
+      "fieldIds": [
+        "q3-タ"
+      ],
+      "fieldLabels": [
+        "タ"
+      ],
+      "title": "貪欲法による座席配置結果の最適性判断",
+      "maxPoints": 1,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q4-01",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-01"
+      ],
+      "fieldIds": [
+        "q4-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "外れ値を含む箱ひげ図からの中央値と最大値の読み取り",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q4-02",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-02"
+      ],
+      "fieldIds": [
+        "q4-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "利用人数の違いを調整する1人当たり食べ残し量の定義",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q4-03",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-03"
+      ],
+      "fieldIds": [
+        "q4-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "散布図における実施後の値と減少量の読み取り",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q4-04",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 4,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-04"
+      ],
+      "fieldIds": [
+        "q4-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "提供回数をそろえた平均表と散布図からの総合考察",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q4-05",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-05"
+      ],
+      "fieldIds": [
+        "q4-オ"
+      ],
+      "fieldLabels": [
+        "オ"
+      ],
+      "title": "欠測日を含むデータ集合と揃えたデータ集合の平均比較",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q4-06",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 6,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-06"
+      ],
+      "fieldIds": [
+        "q4-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "食べ残しと厨房・配膳廃棄の変化を合わせた全体の増減比較",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q4-07",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 7,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-07"
+      ],
+      "fieldIds": [
+        "q4-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "基準量による割合変換（図3→図4）で保たれる性質",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q4-08",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 8,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-08"
+      ],
+      "fieldIds": [
+        "q4-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "絶対減少量と基準量に対する減少率の大小逆転（献立S・T）",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q4-09",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 9,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-09"
+      ],
+      "fieldIds": [
+        "q4-ケ",
+        "q4-コ"
+      ],
+      "fieldLabels": [
+        "ケ",
+        "コ"
+      ],
+      "title": "廃棄調査の分析結果を踏まえた追加調査と割合集計の妥当性",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "004-q1-01",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 1,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-03"
+      ],
+      "fieldIds": [
+        "q1-ウ",
+        "q1-エ"
+      ],
+      "fieldLabels": [
+        "ウ",
+        "エ"
+      ],
+      "title": "非圧縮動画の画素数・フレームレートとデータ量計算",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q1-02",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-04"
+      ],
+      "fieldIds": [
+        "q1-オ"
+      ],
+      "fieldLabels": [
+        "オ"
+      ],
+      "title": "条件を満たす動画書き出し設定の組合せ最適化",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q1-03",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-05"
+      ],
+      "fieldIds": [
+        "q1-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "ビットレートと容量上限からの再生可能時間の算出",
+      "maxPoints": 1,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q1-04",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-06"
+      ],
+      "fieldIds": [
+        "q1-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "買い物リストUIの行移動に伴う誤操作ログの分析",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q1-05",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-07"
+      ],
+      "fieldIds": [
+        "q1-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "UI改善案の試行結果に基づく操作時間・誤削除の比較",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q1-06",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-08"
+      ],
+      "fieldIds": [
+        "q1-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "家庭内ネットワーク構成図を用いた通信経路の判別",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q1-07",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 7,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-09"
+      ],
+      "fieldIds": [
+        "q1-コ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "機器別の接続確認結果による障害区間の特定",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q1-08",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 8,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-10"
+      ],
+      "fieldIds": [
+        "q1-サ"
+      ],
+      "fieldLabels": [
+        "サ"
+      ],
+      "title": "ケーブルと端子の交換実験による異常箇所の論理推論",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q2a-01",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2a-01"
+      ],
+      "fieldIds": [
+        "q2a-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "避難所案内地図での未確認状態と開設状態の区別設計",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q2a-02",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2a-02"
+      ],
+      "fieldIds": [
+        "q2a-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "報告の到着順前後による表示不整合時間帯の特定",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q2a-03",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2a-03"
+      ],
+      "fieldIds": [
+        "q2a-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "確認時刻に基づく案内画面の更新規則の設計",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q2a-04",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-04"
+      ],
+      "fieldIds": [
+        "q2a-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "画面表示と現地状況の一致度を検証する記録比較の設計",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q2a-05",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-05"
+      ],
+      "fieldIds": [
+        "q2a-オ"
+      ],
+      "fieldLabels": [
+        "オ"
+      ],
+      "title": "経過時間に応じた注意表示基準の最適化",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q2a-06",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2a-06"
+      ],
+      "fieldIds": [
+        "q2a-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "施設再開設時の更新規則に基づく表示状態のトレース",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q2a-07",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 7,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2a-07"
+      ],
+      "fieldIds": [
+        "q2a-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "再開設後の検査結果に基づくシステム不具合の特定",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q2b-01",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2b-01"
+      ],
+      "fieldIds": [
+        "q2b-コ"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "迷惑メール判定ルールに基づくメール得点の算出",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q2b-02",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2b-02"
+      ],
+      "fieldIds": [
+        "q2b-サ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "判定基準値の変更に伴う誤隔離率と検出率の算出",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q2b-03",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2b-03"
+      ],
+      "fieldIds": [
+        "q2b-シ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "誤隔離率と検出率の目標を両立する基準値の検討",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q2b-04",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2b-04"
+      ],
+      "fieldIds": [
+        "q2b-ス"
+      ],
+      "fieldLabels": [
+        "サ"
+      ],
+      "title": "2点メールの特徴内訳を踏まえた隔離条件式の設計",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q2b-05",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 5,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2b-05"
+      ],
+      "fieldIds": [
+        "q2b-セ"
+      ],
+      "fieldLabels": [
+        "シ"
+      ],
+      "title": "連絡先登録を加えた振り分け規則で誤判定が生じる理由",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q2b-06",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2b-06"
+      ],
+      "fieldIds": [
+        "q2b-ソ"
+      ],
+      "fieldLabels": [
+        "ス"
+      ],
+      "title": "連絡先登録を優先する振り分け規則の構造的課題",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q3-01",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q3-01",
+        "q3-02"
+      ],
+      "fieldIds": [
+        "q3-ア",
+        "q3-イ"
+      ],
+      "fieldLabels": [
+        "ア",
+        "イ"
+      ],
+      "title": "結果表からの順位点確認と学級総合得点の算出",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q3-02",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q3-03",
+        "q3-04",
+        "q3-05"
+      ],
+      "fieldIds": [
+        "q3-ウ",
+        "q3-エ",
+        "q3-オ"
+      ],
+      "fieldLabels": [
+        "ウ",
+        "エ",
+        "オ"
+      ],
+      "title": "結果票を入力して学級別総合得点を集計するプログラム",
+      "maxPoints": 7,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q3-03",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q3-06"
+      ],
+      "fieldIds": [
+        "q3-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "総合得点集計プログラムの実行回数トレース",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q3-04",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-07",
+        "q3-08",
+        "q3-09",
+        "q3-10"
+      ],
+      "fieldIds": [
+        "q3-キ",
+        "q3-ク",
+        "q3-ケ",
+        "q3-コ"
+      ],
+      "fieldLabels": [
+        "キ",
+        "ク",
+        "ケ",
+        "コ"
+      ],
+      "title": "競技名の線形探索と競技別倍率を用いた得点集計プログラム",
+      "maxPoints": 8,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q3-05",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-11",
+        "q3-12"
+      ],
+      "fieldIds": [
+        "q3-サ",
+        "q3-シ"
+      ],
+      "fieldLabels": [
+        "サ",
+        "シ"
+      ],
+      "title": "リレー倍率案の差分更新と優勝学級判定プログラム",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q4-01",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-01"
+      ],
+      "fieldIds": [
+        "q4-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "二峰性ヒストグラムにおける平均値案内の課題",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q4-02",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-02"
+      ],
+      "fieldIds": [
+        "q4-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "開始・終了時刻表からの噴出間隔と継続時間の算出",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q4-03",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-03"
+      ],
+      "fieldIds": [
+        "q4-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "散布図行列からの3変数の関係読み取り",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q4-04",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 4,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-04"
+      ],
+      "fieldIds": [
+        "q4-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "継続時間の2群分けに基づく予測誤差率の算出",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q4-05",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-05"
+      ],
+      "fieldIds": [
+        "q4-オ"
+      ],
+      "fieldLabels": [
+        "オ"
+      ],
+      "title": "全体と群別で相関係数の大きさが異なる理由の考察",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q4-06",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 6,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-06"
+      ],
+      "fieldIds": [
+        "q4-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "箱ひげ図からの予測誤差の分布と外れ値の読み取り",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q4-07",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 7,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-07"
+      ],
+      "fieldIds": [
+        "q4-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "同じ説明変数を持つ2点の残差から分かる予測の限界",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q4-08",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 8,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-08"
+      ],
+      "fieldIds": [
+        "q4-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "ずれの累積割合グラフによる3つの予測方法の比較",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q4-09",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 9,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-09"
+      ],
+      "fieldIds": [
+        "q4-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "回帰式を用いた次回噴出時間帯の計算と掲示時刻の決定",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "005-q1-01",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 1,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-03"
+      ],
+      "fieldIds": [
+        "q1-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "固定長レコードの文字位置計算",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q1-02",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-04"
+      ],
+      "fieldIds": [
+        "q1-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "トレーラーレコードの照合で見つけられない誤り",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q1-03",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-05"
+      ],
+      "fieldIds": [
+        "q1-オ"
+      ],
+      "fieldLabels": [
+        "オ"
+      ],
+      "title": "固定長レコードの形式エラーと3段階の検査",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q1-04",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-06"
+      ],
+      "fieldIds": [
+        "q1-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "LATCHによる情報の整理基準の読み取り",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q1-05",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-07"
+      ],
+      "fieldIds": [
+        "q1-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "利用目的に合わせた情報の整理順の設計",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q1-06",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-08"
+      ],
+      "fieldIds": [
+        "q1-ク",
+        "q1-ケ"
+      ],
+      "fieldLabels": [
+        "ク",
+        "ケ"
+      ],
+      "title": "Webページ表示における通信プロトコル（DNS・HTTP）",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q1-07",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 7,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-09"
+      ],
+      "fieldIds": [
+        "q1-コ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "Webページ不表示の原因特定と対照実験（DNS）",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q2a-01",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2a-01"
+      ],
+      "fieldIds": [
+        "q2a-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "忘れ物照会システムで割合集計に必要な記録項目",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q2a-02",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2a-02"
+      ],
+      "fieldIds": [
+        "q2a-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "条件に合う保管品の絞り込み",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q2a-03",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2a-03"
+      ],
+      "fieldIds": [
+        "q2a-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "最悪時の候補数が最小になる質問項目の選定",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q2a-04",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-04"
+      ],
+      "fieldIds": [
+        "q2a-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "窓口での持ち主確認の手順改善",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q2a-05",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-05"
+      ],
+      "fieldIds": [
+        "q2a-オ"
+      ],
+      "fieldLabels": [
+        "オ"
+      ],
+      "title": "複数の照会で同じ品物が候補となった場合の更新操作",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q2a-06",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2a-06"
+      ],
+      "fieldIds": [
+        "q2a-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "品物返却と新規登録に伴う照会画面の状態遷移",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q2b-01",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2b-01"
+      ],
+      "fieldIds": [
+        "q2b-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "IoTシステムの通信障害時における制御と表示",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q2b-02",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2b-02"
+      ],
+      "fieldIds": [
+        "q2b-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "測定照度の推移グラフからのカーテン状態変化の追跡（方法A）",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q2b-03",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2b-03"
+      ],
+      "fieldIds": [
+        "q2b-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "カーテンの開閉状態を踏まえた開放時照度の比較",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q2b-04",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2b-04"
+      ],
+      "fieldIds": [
+        "q2b-コ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "開閉条件に基づく制御閾値Lの決定（方法B）",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q2b-05",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 5,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2b-05",
+        "q2b-06"
+      ],
+      "fieldIds": [
+        "q2b-サ",
+        "q2b-シ"
+      ],
+      "fieldLabels": [
+        "サ",
+        "シ"
+      ],
+      "title": "方法Bと方法Cによるカーテン開閉回数の比較トレース",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q2b-06",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2b-07"
+      ],
+      "fieldIds": [
+        "q2b-ス"
+      ],
+      "fieldLabels": [
+        "ス"
+      ],
+      "title": "一時的・継続的な照度低下に対する方法B・Cの動作比較",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q3-01",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q3-01",
+        "q3-02"
+      ],
+      "fieldIds": [
+        "q3-ア",
+        "q3-イ"
+      ],
+      "fieldLabels": [
+        "ア",
+        "イ"
+      ],
+      "title": "単一回答アンケートの集計プログラム",
+      "maxPoints": 5,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q3-02",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q3-03"
+      ],
+      "fieldIds": [
+        "q3-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "複数回答アンケートで希望者実数を数える分岐条件",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q3-03",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q3-04",
+        "q3-05"
+      ],
+      "fieldIds": [
+        "q3-エ",
+        "q3-オ"
+      ],
+      "fieldLabels": [
+        "エ",
+        "オ"
+      ],
+      "title": "複数回答集計プログラムの実行回数トレース",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q3-04",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-06"
+      ],
+      "fieldIds": [
+        "q3-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "希望人数1位のテーマを求める最大値探索条件",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q3-05",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-07"
+      ],
+      "fieldIds": [
+        "q3-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "2位を求めるプログラムが誤動作する条件の特定",
+      "maxPoints": 1,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q3-06",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 6,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-08"
+      ],
+      "fieldIds": [
+        "q3-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "2位を求めるプログラムの初期候補の修正",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q3-07",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 7,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q3-09",
+        "q3-10",
+        "q3-11",
+        "q3-12"
+      ],
+      "fieldIds": [
+        "q3-ケ",
+        "q3-コ",
+        "q3-サ",
+        "q3-シ"
+      ],
+      "fieldLabels": [
+        "ケ",
+        "コ",
+        "サ",
+        "シ"
+      ],
+      "title": "実人数が最大となる2テーマの組合せ探索プログラム",
+      "maxPoints": 8,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q4-01",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-01"
+      ],
+      "fieldIds": [
+        "q4-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "試験設置前後の車の動きグラフの読み取り",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q4-02",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-02"
+      ],
+      "fieldIds": [
+        "q4-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "映像データを用いた「道を譲る割合」の定義と算出方法",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q4-03",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-03"
+      ],
+      "fieldIds": [
+        "q4-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "横断歩道別の優先割合と増加幅の読み取り",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q4-04",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 4,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-04"
+      ],
+      "fieldIds": [
+        "q4-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "比較対照地点（北側）の記録の解釈と交絡要因",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q4-05",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-05"
+      ],
+      "fieldIds": [
+        "q4-オ"
+      ],
+      "fieldLabels": [
+        "オ"
+      ],
+      "title": "南側・北側の構成比に応じた全体優先割合の立式",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q4-06",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 6,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-06"
+      ],
+      "fieldIds": [
+        "q4-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "構成比をそろえたときの全体優先割合のグラフ読取り",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q4-07",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 7,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-07"
+      ],
+      "fieldIds": [
+        "q4-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "構成比の変化によって全体優先割合が上がる理由（シンプソン効果）",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q4-08",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 8,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-08"
+      ],
+      "fieldIds": [
+        "q4-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "進行方向別の優先割合の時系列比較",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q4-09",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 9,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-09"
+      ],
+      "fieldIds": [
+        "q4-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "内訳台数が不明な全体平均の大小判定",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q4-10",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 10,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-10"
+      ],
+      "fieldIds": [
+        "q4-コ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "アンケート回収率を踏まえた母集団推論の妥当性",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q4-11",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 11,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-11"
+      ],
+      "fieldIds": [
+        "q4-サ"
+      ],
+      "fieldLabels": [
+        "サ"
+      ],
+      "title": "継続効果を比較検証するための追加調査の設計",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "2025Honshi-q1-01",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 1,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-03"
+      ],
+      "fieldIds": [
+        "q1-ウ",
+        "q1-エ",
+        "q1-オ"
+      ],
+      "fieldLabels": [
+        "ウ",
+        "エ",
+        "オ"
+      ],
+      "title": "7セグメントLEDの点灯状態の組合せ総数",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q1-02",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-04"
+      ],
+      "fieldIds": [
+        "q1-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "7セグメントLEDを用いたエラーコードの表示桁数",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q1-03",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-05"
+      ],
+      "fieldIds": [
+        "q1-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "チェックディジットの計算（生成方法B）",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q1-04",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-06"
+      ],
+      "fieldIds": [
+        "q1-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "チェックディジットの生成方法による誤り検出の違い",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q1-05",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 5,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-07"
+      ],
+      "fieldIds": [
+        "q1-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "フィッツの法則を用いた画面上の対象物の操作時間比較",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q1-06",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-08"
+      ],
+      "fieldIds": [
+        "q1-コ",
+        "q1-サ"
+      ],
+      "fieldLabels": [
+        "コ",
+        "サ"
+      ],
+      "title": "フィッツの法則に基づく右クリックメニューの項目配置",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q2a-01",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2a-01"
+      ],
+      "fieldIds": [
+        "q2a-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "時間帯ごとの総売上額の比較に必要なレシート情報",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q2a-02",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2a-02"
+      ],
+      "fieldIds": [
+        "q2a-イ",
+        "q2a-ウ"
+      ],
+      "fieldLabels": [
+        "イ",
+        "ウ"
+      ],
+      "title": "曜日別の商品購買状況の把握に必要なレシート情報",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q2a-03",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2a-03"
+      ],
+      "fieldIds": [
+        "q2a-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "ポイント会員情報とレシート情報の組合せ分析で得られない情報",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q2a-04",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-04"
+      ],
+      "fieldIds": [
+        "q2a-オ",
+        "q2a-カ"
+      ],
+      "fieldLabels": [
+        "オ",
+        "カ"
+      ],
+      "title": "店舗・本部・メーカー・配送センター間の情報と商品の流れ",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q2a-05",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 5,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2a-05"
+      ],
+      "fieldIds": [
+        "q2a-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "ネットショッピング連携におけるポイント表示・店舗チラシの要件",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q2a-06",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2a-06"
+      ],
+      "fieldIds": [
+        "q2a-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "ネットショッピング連携におけるよく利用する実店舗の在庫表示要件",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q2a-07",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 7,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2a-07"
+      ],
+      "fieldIds": [
+        "q2a-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "ネットショッピング連携における類似購入傾向に基づく推薦要件",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q2b-01",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2b-01"
+      ],
+      "fieldIds": [
+        "q2b-コ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "乱数シミュレーションにおける一万円札枚数の追跡",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q2b-02",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2b-02"
+      ],
+      "fieldIds": [
+        "q2b-サ",
+        "q2b-シ"
+      ],
+      "fieldLabels": [
+        "サ",
+        "シ"
+      ],
+      "title": "乱数シミュレーションにおける千円札過不足枚数の追跡",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q2b-03",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 3,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2b-03"
+      ],
+      "fieldIds": [
+        "q2b-ス",
+        "q2b-セ"
+      ],
+      "fieldLabels": [
+        "ス",
+        "セ"
+      ],
+      "title": "千円札が不足しないための事前準備枚数の算出",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q2b-04",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 4,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2b-04"
+      ],
+      "fieldIds": [
+        "q2b-ソ"
+      ],
+      "fieldLabels": [
+        "ソ"
+      ],
+      "title": "10,000回の集金シミュレーション結果グラフの読み取り",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q2b-05",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2b-05"
+      ],
+      "fieldIds": [
+        "q2b-タ"
+      ],
+      "fieldLabels": [
+        "タ"
+      ],
+      "title": "千円札20枚を用意した集金における不足発生条件の考察",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q3-01",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q3-01",
+        "q3-02"
+      ],
+      "fieldIds": [
+        "q3-ア",
+        "q3-イ"
+      ],
+      "fieldLabels": [
+        "ア",
+        "イ"
+      ],
+      "title": "割当図（図1）からの担当部員と開始日の読み取り",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q3-02",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q3-03",
+        "q3-04",
+        "q3-05"
+      ],
+      "fieldIds": [
+        "q3-ウ",
+        "q3-エ",
+        "q3-オ"
+      ],
+      "fieldLabels": [
+        "ウ",
+        "エ",
+        "オ"
+      ],
+      "title": "割当規則に基づく担当部員と製作期間の追跡",
+      "maxPoints": 6,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q3-03",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q3-06"
+      ],
+      "fieldIds": [
+        "q3-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "配列Akibiによる各部員の空き日の表現",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q3-04",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 4,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q3-07"
+      ],
+      "fieldIds": [
+        "q3-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "最も早く空きになる担当部員を探索する比較条件",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q3-05",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 5,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q3-08"
+      ],
+      "fieldIds": [
+        "q3-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "担当部員探索プログラムの候補更新回数のトレース",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q3-06",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 6,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-09",
+        "q3-10",
+        "q3-11",
+        "q3-12"
+      ],
+      "fieldIds": [
+        "q3-ケ",
+        "q3-コ",
+        "q3-サ",
+        "q3-シ"
+      ],
+      "fieldLabels": [
+        "ケ",
+        "コ",
+        "サ",
+        "シ"
+      ],
+      "title": "全工芸品の担当と製作期間の一覧表示プログラム",
+      "maxPoints": 10,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q4-01",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-01"
+      ],
+      "fieldIds": [
+        "q4-ア",
+        "q4-イ"
+      ],
+      "fieldLabels": [
+        "ア",
+        "イ"
+      ],
+      "title": "旅行統計データの尺度水準の判定",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q4-02",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-02"
+      ],
+      "fieldIds": [
+        "q4-ウ",
+        "q4-エ"
+      ],
+      "fieldLabels": [
+        "ウ",
+        "エ"
+      ],
+      "title": "棒グラフと帯グラフによる地方別旅行者数の読み取り",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q4-03",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-03"
+      ],
+      "fieldIds": [
+        "q4-オ",
+        "q4-カ"
+      ],
+      "fieldLabels": [
+        "オ",
+        "カ"
+      ],
+      "title": "旅行目的別の散布図と相関係数の解釈",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q4-04",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-04"
+      ],
+      "fieldIds": [
+        "q4-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "人口当たり指標への変換前後における散布図上の大小関係の保存",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q4-05",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-05"
+      ],
+      "fieldIds": [
+        "q4-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "人口当たり指標への変換による2点間の大小逆転の理由",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q4-06",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-06"
+      ],
+      "fieldIds": [
+        "q4-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "箱ひげ図付き散布図（図5）からの条件該当件数の読み取り",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q4-07",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 7,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-07"
+      ],
+      "fieldIds": [
+        "q4-コ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "第3四分位数を境界とした4分類における最多領域の判定",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q4-08",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 8,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-08"
+      ],
+      "fieldIds": [
+        "q4-サ"
+      ],
+      "fieldLabels": [
+        "サ"
+      ],
+      "title": "第3四分位数より大きい両指標を持つ都道府県の特定",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q4-09",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 9,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-09"
+      ],
+      "fieldIds": [
+        "q4-シ"
+      ],
+      "fieldLabels": [
+        "シ"
+      ],
+      "title": "第3四分位数を基準とした領域における比の最小点の判定",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Tuishi-q1-01",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 1,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-03"
+      ],
+      "fieldIds": [
+        "q1-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "地図タイルの縮尺レベルと1辺の長さの計算",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q1-02",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-04"
+      ],
+      "fieldIds": [
+        "q1-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "地図タイルの縮尺変更に伴うデータ量の比較",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q1-03",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-05"
+      ],
+      "fieldIds": [
+        "q1-オ",
+        "q1-カ"
+      ],
+      "fieldLabels": [
+        "オ",
+        "カ"
+      ],
+      "title": "マトリクス形式の予約表（ホワイトボード）からの予約手順",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q1-04",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-06"
+      ],
+      "fieldIds": [
+        "q1-キ",
+        "q1-ク"
+      ],
+      "fieldLabels": [
+        "キ",
+        "ク"
+      ],
+      "title": "リスト形式の予約表（コンピュータ管理）からの予約取消し",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q1-05",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 5,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-07"
+      ],
+      "fieldIds": [
+        "q1-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "重複なく識別できるトッピング数値の設計（2のべき乗）",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q1-06",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-08"
+      ],
+      "fieldIds": [
+        "q1-コ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "2桁の数値で区別できるトッピング具材の最大数",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q2a-01",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2a-01"
+      ],
+      "fieldIds": [
+        "q2a-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "文字種と文字数に基づくパスワードのパターン数",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q2a-02",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2a-02"
+      ],
+      "fieldIds": [
+        "q2a-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "パスワードの文字数増加によるパターン数の倍率",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q2a-03",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2a-03"
+      ],
+      "fieldIds": [
+        "q2a-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "会員登録時の情報セキュリティに配慮した行動",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q2a-04",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-04"
+      ],
+      "fieldIds": [
+        "q2a-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "パスワードと認証コードの認証方法の分類",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q2a-05",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-05"
+      ],
+      "fieldIds": [
+        "q2a-オ"
+      ],
+      "fieldLabels": [
+        "オ"
+      ],
+      "title": "複数の種類の認証方法を組み合わせる利点（多要素認証）",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q2a-06",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2a-06"
+      ],
+      "fieldIds": [
+        "q2a-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "会員証の不正複製を抑制する方式の比較",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q2a-07",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 7,
+      "questions": [
+        5
+      ],
+      "scoringIds": [
+        "q2a-07"
+      ],
+      "fieldIds": [
+        "q2a-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "プライバシーポリシーに基づく個人情報の利用・委託の判断",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q2b-01",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2b-01"
+      ],
+      "fieldIds": [
+        "q2b-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "4ビット迷路表現における隣接マス間の壁ビットの重複",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q2b-02",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2b-02"
+      ],
+      "fieldIds": [
+        "q2b-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "2ビット迷路表現での右方向への移動可否の判定",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q2b-03",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 3,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2b-03",
+        "q2b-04",
+        "q2b-05"
+      ],
+      "fieldIds": [
+        "q2b-コ",
+        "q2b-サ",
+        "q2b-シ"
+      ],
+      "fieldLabels": [
+        "コ",
+        "サ",
+        "シ"
+      ],
+      "title": "迷路全体の表現に必要なデータ量と効率が逆転するサイズ",
+      "maxPoints": 6,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q2b-04",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 4,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2b-06"
+      ],
+      "fieldIds": [
+        "q2b-ス",
+        "q2b-セ"
+      ],
+      "fieldLabels": [
+        "ス",
+        "セ"
+      ],
+      "title": "財宝へ向かう矢印の向きと波及アルゴリズム",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q2b-05",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 5,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2b-07"
+      ],
+      "fieldIds": [
+        "q2b-ソ"
+      ],
+      "fieldLabels": [
+        "ソ"
+      ],
+      "title": "財宝の位置変更時に書き換えるマス数の算出",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q3-01",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q3-01",
+        "q3-02"
+      ],
+      "fieldIds": [
+        "q3-ア",
+        "q3-イ"
+      ],
+      "fieldLabels": [
+        "ア",
+        "イ"
+      ],
+      "title": "1人分のごみ拾い結果を配列へ格納する入力プログラム",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q3-02",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q3-03",
+        "q3-04",
+        "q3-05",
+        "q3-06",
+        "q3-07"
+      ],
+      "fieldIds": [
+        "q3-ウ",
+        "q3-エ",
+        "q3-オ",
+        "q3-カ",
+        "q3-キ"
+      ],
+      "fieldLabels": [
+        "ウ",
+        "エ",
+        "オ",
+        "カ",
+        "キ"
+      ],
+      "title": "入れ物の重量を補正してごみの種類別総重量を集計するプログラム",
+      "maxPoints": 9,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q3-03",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 3,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-08",
+        "q3-09"
+      ],
+      "fieldIds": [
+        "q3-ク",
+        "q3-ケ"
+      ],
+      "fieldLabels": [
+        "ク",
+        "ケ"
+      ],
+      "title": "ごみの種類名称から種類番号を検索して格納するプログラム",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q3-04",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-10",
+        "q3-11",
+        "q3-12",
+        "q3-13"
+      ],
+      "fieldIds": [
+        "q3-コ",
+        "q3-サ",
+        "q3-シ",
+        "q3-ス"
+      ],
+      "fieldLabels": [
+        "コ",
+        "サ",
+        "シ",
+        "ス"
+      ],
+      "title": "7種類のごみ別の総重量を集計し名称付きで表示するプログラム",
+      "maxPoints": 8,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q4-01",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-01"
+      ],
+      "fieldIds": [
+        "q4-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "相関係数の値と散布図の傾向",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q4-02",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-02"
+      ],
+      "fieldIds": [
+        "q4-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "各年齢層の人口と病院数の相関係数行列の読み取り",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q4-03",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-03"
+      ],
+      "fieldIds": [
+        "q4-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "指標「病院/面積」が表す意味の解釈",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q4-04",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 4,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-04"
+      ],
+      "fieldIds": [
+        "q4-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "散布図行列における正・負の相関係数の読み取り",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q4-05",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-05"
+      ],
+      "fieldIds": [
+        "q4-オ"
+      ],
+      "fieldLabels": [
+        "オ"
+      ],
+      "title": "人口密度を加えた散布図行列からの仮説構築",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q4-06",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-06"
+      ],
+      "fieldIds": [
+        "q4-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "人口密度ヒストグラムの歪みと代表値の選択",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q4-07",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 7,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-07"
+      ],
+      "fieldIds": [
+        "q4-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "人口密度別2グループの分布（分散・範囲・平均）の比較",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q4-08",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 8,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-08"
+      ],
+      "fieldIds": [
+        "q4-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "人口密度別2グループにおける「病院/面積」の境界読み取り",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q4-09",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 9,
+      "questions": [
+        5
+      ],
+      "scoringIds": [
+        "q4-09"
+      ],
+      "fieldIds": [
+        "q4-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "回帰直線の方程式を用いた「病院/面積」の予測",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2026Honshi-q1-01",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 1,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-03"
+      ],
+      "fieldIds": [
+        "q1-エ",
+        "q1-オ"
+      ],
+      "fieldLabels": [
+        "エ",
+        "オ"
+      ],
+      "title": "クロスステッチ図案の2進・16進表記への変換",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q1-02",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-04"
+      ],
+      "fieldIds": [
+        "q1-カ",
+        "q1-キ",
+        "q1-ク",
+        "q1-ケ"
+      ],
+      "fieldLabels": [
+        "カ",
+        "キ",
+        "ク",
+        "ケ"
+      ],
+      "title": "図案の反転変換を組み合わせた8×8図案の中央部分の16進表記",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q1-03",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-05"
+      ],
+      "fieldIds": [
+        "q1-コ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "生年入力ホイールの平均スクロール距離を最小化する初期値",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q1-04",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-06"
+      ],
+      "fieldIds": [
+        "q1-サ"
+      ],
+      "fieldLabels": [
+        "サ"
+      ],
+      "title": "円環状の誕生月リストにおける初期値と平均スクロール距離",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q1-05",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 5,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-07",
+        "q1-08",
+        "q1-09"
+      ],
+      "fieldIds": [
+        "q1-シ",
+        "q1-ス",
+        "q1-セ"
+      ],
+      "fieldLabels": [
+        "シ",
+        "ス",
+        "セ"
+      ],
+      "title": "電子メールの誤りアドレスごとに配信不可を最初に検出するサーバと理由",
+      "maxPoints": 5,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q2a-01",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2a-01"
+      ],
+      "fieldIds": [
+        "q2a-ア",
+        "q2a-イ"
+      ],
+      "fieldLabels": [
+        "ア",
+        "イ"
+      ],
+      "title": "個人保有PCで住民証明（電子データ）を入手できるシステムの特徴",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q2a-02",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2a-02",
+        "q2a-03"
+      ],
+      "fieldIds": [
+        "q2a-ウ",
+        "q2a-エ",
+        "q2a-オ",
+        "q2a-カ"
+      ],
+      "fieldLabels": [
+        "ウ",
+        "エ",
+        "オ",
+        "カ"
+      ],
+      "title": "アクセスコード方式（図3）の情報の流れと図2との相違点",
+      "maxPoints": 5,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q2a-03",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 3,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-04",
+        "q2a-05"
+      ],
+      "fieldIds": [
+        "q2a-キ",
+        "q2a-ク"
+      ],
+      "fieldLabels": [
+        "キ",
+        "ク"
+      ],
+      "title": "確認依頼コード方式（図4）における役所の役割の変化",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q2a-04",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-06"
+      ],
+      "fieldIds": [
+        "q2a-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "アクセスコード方式と比べた確認依頼コードの安全性上の特徴",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q2b-01",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2b-01",
+        "q2b-02"
+      ],
+      "fieldIds": [
+        "q2b-コ",
+        "q2b-サ"
+      ],
+      "fieldLabels": [
+        "コ",
+        "サ"
+      ],
+      "title": "マスク画像（図6）を用いたビットごとのOR演算結果",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q2b-02",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2b-03"
+      ],
+      "fieldIds": [
+        "q2b-シ"
+      ],
+      "fieldLabels": [
+        "シ"
+      ],
+      "title": "背景透過合成の2段階目に用いる画素ごとのビット演算の特定",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q2b-03",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 3,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2b-04"
+      ],
+      "fieldIds": [
+        "q2b-ス"
+      ],
+      "fieldLabels": [
+        "ス"
+      ],
+      "title": "階調ヒストグラム（図11）を用いた背景領域の選択範囲",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q2b-04",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 4,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2b-05",
+        "q2b-06",
+        "q2b-07"
+      ],
+      "fieldIds": [
+        "q2b-セ",
+        "q2b-ソ",
+        "q2b-タ",
+        "q2b-チ"
+      ],
+      "fieldLabels": [
+        "セ",
+        "ソ",
+        "タ",
+        "チ"
+      ],
+      "title": "ビット演算を組み合わせた風景画像への熊画像の合成手順（図13）",
+      "maxPoints": 7,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q3-01",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q3-01"
+      ],
+      "fieldIds": [
+        "q3-ア",
+        "q3-イ",
+        "q3-ウ"
+      ],
+      "fieldLabels": [
+        "ア",
+        "イ",
+        "ウ"
+      ],
+      "title": "来訪者の到着時刻と体験時間に基づく終了時刻・待ち時間の算出（表1）",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q3-02",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q3-02",
+        "q3-03"
+      ],
+      "fieldIds": [
+        "q3-エ",
+        "q3-オ"
+      ],
+      "fieldLabels": [
+        "エ",
+        "オ"
+      ],
+      "title": "2人目以降の開始時刻・待ち時間を求める一般規則の定式化",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q3-03",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q3-04",
+        "q3-05",
+        "q3-06",
+        "q3-07"
+      ],
+      "fieldIds": [
+        "q3-カ",
+        "q3-キ",
+        "q3-ク",
+        "q3-ケ",
+        "q3-コ"
+      ],
+      "fieldLabels": [
+        "カ",
+        "キ",
+        "ク",
+        "ケ",
+        "コ"
+      ],
+      "title": "2人目以降の開始時刻・終了時刻・待ち時間を求めるプログラム（図2）",
+      "maxPoints": 10,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q3-04",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-08",
+        "q3-09",
+        "q3-10",
+        "q3-11",
+        "q3-12"
+      ],
+      "fieldIds": [
+        "q3-サ",
+        "q3-シ",
+        "q3-ス",
+        "q3-セ",
+        "q3-ソ"
+      ],
+      "fieldLabels": [
+        "サ",
+        "シ",
+        "ス",
+        "セ",
+        "ソ"
+      ],
+      "title": "最長待ち時間10分未満を探索するプログラム（図3）と早期終了への改良・実行回数",
+      "maxPoints": 10,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q4-01",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-03"
+      ],
+      "fieldIds": [
+        "q4-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "3月末までに開花した観測点数の年変化を可視化する折れ線グラフの構成",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q4-02",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-04"
+      ],
+      "fieldIds": [
+        "q4-エ",
+        "q4-オ"
+      ],
+      "fieldLabels": [
+        "エ",
+        "オ"
+      ],
+      "title": "桜の開花推定日と実際の開花日からの開花差の計算",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q4-03",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-05"
+      ],
+      "fieldIds": [
+        "q4-カ"
+      ],
+      "fieldLabels": [
+        "カ"
+      ],
+      "title": "開花差の絶対値を用いた開花推定日の近さの比較（新潟・奈良）",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q4-04",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-06"
+      ],
+      "fieldIds": [
+        "q4-キ",
+        "q4-ク"
+      ],
+      "fieldLabels": [
+        "キ",
+        "ク"
+      ],
+      "title": "緯度と開花差の散布図（図1）と相関係数からの傾向読み取り",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q4-05",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-07"
+      ],
+      "fieldIds": [
+        "q4-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "氷点下観測点の有無別に作成した400度開花差の箱ひげ図（図2）の読み取り",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q4-06",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 6,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-08",
+        "q4-09"
+      ],
+      "fieldIds": [
+        "q4-コ",
+        "q4-サ"
+      ],
+      "fieldLabels": [
+        "コ",
+        "サ"
+      ],
+      "title": "散布図（図1）と箱ひげ図（図2）を組み合わせた一致観測点の把握",
+      "maxPoints": 5,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q4-07",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 7,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-10"
+      ],
+      "fieldIds": [
+        "q4-シ"
+      ],
+      "fieldLabels": [
+        "シ"
+      ],
+      "title": "回帰直線を用いた400度開花推定日の補正有効範囲の判定（図3）",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q4-08",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 8,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-11"
+      ],
+      "fieldIds": [
+        "q4-ス"
+      ],
+      "fieldLabels": [
+        "ス"
+      ],
+      "title": "回帰直線の方程式を用いた観測点Xの400度補正日の算出",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Tuishi-q1-01",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-01"
+      ],
+      "fieldIds": [
+        "q1-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "24時間制の時刻を表す最小ビット数",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q1-02",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-03"
+      ],
+      "fieldIds": [
+        "q1-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "パターン置換によるゲノム文字列の圧縮表現",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q1-03",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q1-04"
+      ],
+      "fieldIds": [
+        "q1-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "圧縮表現から元の割り当てパターンを特定する推論",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q1-04",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-05",
+        "q1-06"
+      ],
+      "fieldIds": [
+        "q1-オ",
+        "q1-カ"
+      ],
+      "fieldLabels": [
+        "オ",
+        "カ"
+      ],
+      "title": "会議の記録ルールに基づく見出し・箇条書き記号の適用",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q1-05",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 5,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-07"
+      ],
+      "fieldIds": [
+        "q1-キ",
+        "q1-ク"
+      ],
+      "fieldLabels": [
+        "キ",
+        "ク"
+      ],
+      "title": "議事録の構造をわかりやすくするための文字装飾の選択",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q1-06",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 6,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q1-08"
+      ],
+      "fieldIds": [
+        "q1-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "議事録の階層構造をわかりやすくするレイアウトの工夫",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q1-07",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 7,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-09"
+      ],
+      "fieldIds": [
+        "q1-コ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "アンケート調査における住所・年齢の粒度調整の意図",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q1-08",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 8,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-10"
+      ],
+      "fieldIds": [
+        "q1-サ"
+      ],
+      "fieldLabels": [
+        "サ"
+      ],
+      "title": "異なる年度のアンケート表を統合する際の前処理",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q1-09",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 9,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-11"
+      ],
+      "fieldIds": [
+        "q1-シ"
+      ],
+      "fieldLabels": [
+        "シ"
+      ],
+      "title": "別表（一覧表）を用いた識別番号管理の性質と利点",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q2a-01",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2a-01"
+      ],
+      "fieldIds": [
+        "q2a-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "SNS利用時の注意点（投稿削除・写り込み・位置情報）の正誤判定",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q2a-02",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2a-02"
+      ],
+      "fieldIds": [
+        "q2a-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "SNS投稿写真に写り込んだ第三者に関する権利侵害の判断",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q2a-03",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 3,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2a-03",
+        "q2a-04",
+        "q2a-05",
+        "q2a-06"
+      ],
+      "fieldIds": [
+        "q2a-ウ",
+        "q2a-エ",
+        "q2a-オ",
+        "q2a-カ"
+      ],
+      "fieldLabels": [
+        "ウ",
+        "エ",
+        "オ",
+        "カ"
+      ],
+      "title": "SNSの複数投稿の組合せによる個人情報特定の追跡",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q2a-04",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 4,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2a-07"
+      ],
+      "fieldIds": [
+        "q2a-キ"
+      ],
+      "fieldLabels": [
+        "キ"
+      ],
+      "title": "写真からの指紋読み取りを可能にした技術的背景",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q2a-05",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 5,
+      "questions": [
+        5
+      ],
+      "scoringIds": [
+        "q2a-08"
+      ],
+      "fieldIds": [
+        "q2a-ク"
+      ],
+      "fieldLabels": [
+        "ク"
+      ],
+      "title": "見知らぬアカウントからのキャンペーンメッセージへの対応",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q2b-01",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q2b-01"
+      ],
+      "fieldIds": [
+        "q2b-コ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "フレームレートの変更による動画の再生時間と変化",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q2b-02",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 2,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q2b-02"
+      ],
+      "fieldIds": [
+        "q2b-サ",
+        "q2b-シ"
+      ],
+      "fieldLabels": [
+        "サ",
+        "シ"
+      ],
+      "title": "無圧縮動画のデータ量計算式の構築",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q2b-03",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 3,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2b-03"
+      ],
+      "fieldIds": [
+        "q2b-ス"
+      ],
+      "fieldLabels": [
+        "ス"
+      ],
+      "title": "総フレーム数とフレームレートからの動画再生時間の算出",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q2b-04",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q2b-04"
+      ],
+      "fieldIds": [
+        "q2b-セ",
+        "q2b-ソ",
+        "q2b-タ"
+      ],
+      "fieldLabels": [
+        "セ",
+        "ソ",
+        "タ"
+      ],
+      "title": "固定カメラ動画と追従撮影動画におけるフレーム間差分記録の比較",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q2b-05",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 5,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q2b-05"
+      ],
+      "fieldIds": [
+        "q2b-チ"
+      ],
+      "fieldLabels": [
+        "チ"
+      ],
+      "title": "解像度・フレームレート・階調数の変換による動画データ量の大小比較",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q2b-06",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 6,
+      "questions": [
+        5
+      ],
+      "scoringIds": [
+        "q2b-06"
+      ],
+      "fieldIds": [
+        "q2b-ツ"
+      ],
+      "fieldLabels": [
+        "ツ"
+      ],
+      "title": "動画の1フレーム表示時間あたりの音声標本化回数の計算",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q2b-07",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q2b",
+      "sectionTitle": "第2問B",
+      "order": 7,
+      "questions": [
+        6
+      ],
+      "scoringIds": [
+        "q2b-07"
+      ],
+      "fieldIds": [
+        "q2b-テ"
+      ],
+      "fieldLabels": [
+        "テ"
+      ],
+      "title": "動画のストリーミング再生・解像度・圧縮に関する正誤判定",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q3-01",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q3-01",
+        "q3-02"
+      ],
+      "fieldIds": [
+        "q3-ア",
+        "q3-イ"
+      ],
+      "fieldLabels": [
+        "ア",
+        "イ"
+      ],
+      "title": "分野別最大数2の条件による問題採用手順の手作業トレース",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q3-02",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q3-03"
+      ],
+      "fieldIds": [
+        "q3-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "分野別最大数3に変更した場合の採用問題数の算出",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q3-03",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q3-04"
+      ],
+      "fieldIds": [
+        "q3-エ",
+        "q3-オ"
+      ],
+      "fieldLabels": [
+        "エ",
+        "オ"
+      ],
+      "title": "問題の分野を整数配列Bunyaで表現する添字と値の対応",
+      "maxPoints": 1,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q3-04",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 4,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q3-05",
+        "q3-06",
+        "q3-07"
+      ],
+      "fieldIds": [
+        "q3-カ",
+        "q3-キ",
+        "q3-ク"
+      ],
+      "fieldLabels": [
+        "カ",
+        "キ",
+        "ク"
+      ],
+      "title": "分野ごとの最大数を守って1回分のクイズ集を作るプログラム",
+      "maxPoints": 7,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q3-05",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 5,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q3-08"
+      ],
+      "fieldIds": [
+        "q3-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "完成済みクイズ集作成プログラムの配列更新回数のトレース",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q3-06",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q3",
+      "sectionTitle": "第3問",
+      "order": 6,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q3-09",
+        "q3-10",
+        "q3-11"
+      ],
+      "fieldIds": [
+        "q3-コ",
+        "q3-サ",
+        "q3-シ",
+        "q3-ス"
+      ],
+      "fieldLabels": [
+        "コ",
+        "サ",
+        "シ",
+        "ス"
+      ],
+      "title": "重複しない4回分のクイズ集を作成・出力する拡張プログラム",
+      "maxPoints": 10,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q4-01",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-01"
+      ],
+      "fieldIds": [
+        "q4-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "地点別の飛散花粉数（箱ひげ図）からの統計的特徴の読み取り",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q4-02",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-02",
+        "q4-03"
+      ],
+      "fieldIds": [
+        "q4-イ",
+        "q4-ウ"
+      ],
+      "fieldLabels": [
+        "イ",
+        "ウ"
+      ],
+      "title": "基本統計量の表と箱ひげ図の対応づけによる地点特定",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q4-03",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 3,
+      "questions": [
+        2
+      ],
+      "scoringIds": [
+        "q4-04"
+      ],
+      "fieldIds": [
+        "q4-エ"
+      ],
+      "fieldLabels": [
+        "エ"
+      ],
+      "title": "月別の天候データと飛散花粉数の相関係数の解釈",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q4-04",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 4,
+      "questions": [
+        3
+      ],
+      "scoringIds": [
+        "q4-05",
+        "q4-06"
+      ],
+      "fieldIds": [
+        "q4-オ",
+        "q4-カ",
+        "q4-キ"
+      ],
+      "fieldLabels": [
+        "オ",
+        "カ",
+        "キ"
+      ],
+      "title": "日射量の移動平均グラフの平滑化度合いと対象日数の特定",
+      "maxPoints": 4,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q4-05",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 5,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-07"
+      ],
+      "fieldIds": [
+        "q4-ク",
+        "q4-ケ"
+      ],
+      "fieldLabels": [
+        "ク",
+        "ケ"
+      ],
+      "title": "移動平均の幅ごとの相関係数グラフからの最大相関点の特定",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q4-06",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 6,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q4-08"
+      ],
+      "fieldIds": [
+        "q4-コ"
+      ],
+      "fieldLabels": [
+        "コ"
+      ],
+      "title": "各幅で相関係数が最大となる日の対象期間の包含関係",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q4-07",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 7,
+      "questions": [
+        5
+      ],
+      "scoringIds": [
+        "q4-09"
+      ],
+      "fieldIds": [
+        "q4-サ"
+      ],
+      "fieldLabels": [
+        "サ"
+      ],
+      "title": "回帰直線の方程式を用いた翌年の飛散花粉数の予測計算",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q4-08",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 8,
+      "questions": [
+        5
+      ],
+      "scoringIds": [
+        "q4-10"
+      ],
+      "fieldIds": [
+        "q4-シ"
+      ],
+      "fieldLabels": [
+        "シ"
+      ],
+      "title": "散布図上の実測点P・Qと回帰直線による予測値との比較",
+      "maxPoints": 3,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    }
+  ]
+}

@@ -17,12 +17,16 @@
 | No.002の取り込みと確認 | [REVIEW-002.md](REVIEW-002.md) |
 | No.003の取り込みと確認（Sitesのみ） | [REVIEW-003.md](REVIEW-003.md) |
 | 全体見直しの結果・確認限界 | [REVIEW-2026-10-28.md](REVIEW-2026-10-28.md) |
+| クイックトライ仕様・問題追加手順 | [QUICK-TRY.md](QUICK-TRY.md) |
+| クイックトライ収録問題・採否一覧 | [QUICK-TRY-POOL.md](QUICK-TRY-POOL.md) |
 
 ## 構成
 
 - `mock-exams/app.mjs`, `app.css`, `index.html`: 一覧・受験・結果・履歴・復習。
 - `engine/`: 問題定義検証、採点、端末保存、一覧、履歴集計、RPC・送信状態。
-- `ui/`: 履歴の列操作、PCの問題／解説整列、スマホの設問別問題表示。
+- `ui/`: 履歴の列操作、PCの問題／解説整列、スマホの設問別問題表示、クイックトライ出題・履歴画面。
+- `quick-try/index.json`, `quick-try/exams/*.json`: クイックトライ用の公開インデックスと試験別独立問題データ。
+- `engine/quick-try.mjs`: クイックトライの出題順序制御、採点、学習履歴、復習モード、統計連携。
 - `booklet.css`: 原稿固有の構造を保った画面／印刷の表示補正。
 - `catalog.json`: 現行の模試一覧と旧版の場所。初期表示はおすすめ順。
 - `exams/<No.>/<整数版>/exam.json`: 解答欄・採点単位・教材・原稿の出所。
@@ -42,6 +46,7 @@ No.002は2026年11月1日公開。55解答欄・46採点単位・100点、問題
 
 ## 現行動作
 
+- クイックトライ（初期モード）：出題大問・出題順・試験種別・回答状況（すべて／誤答復習／未回答のみ）を指定し、採点単位ベースの独立問題を1題ずつ解答・即時採点する。進捗は「m問中n問正解」で集計し、復習モード（「誤答復習」）での解答は通常集計・Supabase匿名統計から除外する。
 - 回ごと：一覧で60分／時間制限なしを選び、模試No.から直接開始。
 - 大問ごと：大問を先に選び、「No.001の第1問」等から開始。同じNo.は通し受験と同じ問題。
 - おすすめ順：未受験→中断中→採点済み。同じ状態では新しい順（公開日、番号降順）。番号順は昇順。
@@ -74,6 +79,8 @@ Sitesだけにサンプル6件を初回追加する。通常の本番サイト�
 ```sh
 # 全掲載回・保持する旧版：定義、正答、設問番号、HTML、対応箇所、PDF
 node scripts/check_mock_exams.mjs
+node scripts/validate_quick_try.mjs
+node scripts/check_quick_try_updates.mjs
 node --test mock-exams/tests/*.test.mjs
 # No.001の原稿との編集差分も確認
 python3 scripts/validate_mock_exam_content.py  # 旧版1の原稿照合

@@ -6,11 +6,11 @@ export async function sendUnsentUnits(
   exam,
   attempt,
   store,
-  { source = "exam", request = fetch, now = Date.now } = {},
+  { source = "exam", request = fetch, now = Date.now, unitIds = null } = {},
 ) {
   if (
     attempt.isSample ||
-    source !== "exam" ||
+    !["exam", "quick-try"].includes(source) ||
     !attempt.result ||
     !attempt.gradedAnswers
   )
@@ -33,11 +33,17 @@ export async function sendUnsentUnits(
       attempt.statsDelivery,
       store.load(attempt.id)?.statsDelivery,
     );
+    const allowedUnits = unitIds ? new Set(unitIds) : null;
     const units = grade(
       exam,
       attempt.gradedAnswers,
       attempt.sectionIds,
-    ).units.filter((u) => u.answered && !attempt.statsDelivery[u.id]);
+    ).units.filter(
+      (u) =>
+        u.answered &&
+        (!allowedUnits || allowedUnits.has(u.id)) &&
+        !attempt.statsDelivery[u.id],
+    );
     if (!units.length) return { status: "idle", count: 0 };
     const body = recordBody(exam, units),
       options = rpcOptions(body),
