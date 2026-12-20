@@ -198,6 +198,9 @@ window.StudyAtlasTermGuides = Object.freeze({
   "可用性": {
     "url": "/terms/availability/"
   },
+  "可視化": {
+    "url": "/terms/visualization/"
+  },
   "問題解決": {
     "url": "/terms/problem-solving/"
   },

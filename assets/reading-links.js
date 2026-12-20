@@ -85,6 +85,7 @@ export const termLectures = {
   "unauthorized-access": "network-security",
   "unauthorized-access-prevention-law": "society-law-safety",
   video: "digital-image",
+  visualization: "statistics-graphs",
   "wi-fi": "network-scope",
 };
 
@@ -127,6 +128,7 @@ export const termLabs = {
   simulation: "statistics/projects",
   tampering: "crypto-communication",
   "universal-design": "color-vision",
+  visualization: "statistics/graph-reading",
 };
 
 export const lectureLabs = {
@@ -364,6 +366,7 @@ export const termVideos = {
   "graph": 57,
   "structuring": 53,
   "copyrighted-work": 16,
+  "visualization": 54,
 };
 
 export const videoTerms = {

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../assets/site-analytics.js?v=2026101201" defer></script>
+    <title>可視化とは｜用語解説｜情報Ⅰ Study Atlas</title>
+    <meta name="description" content="データの可視化の役割、性質と目的に応じたグラフ・図の選択と誤用の防止、縦軸0始まりや3D・面積による錯視の回避、カラーユニバーサルデザイン、偏りの大きいデータに対する対数変換を高校「情報Ⅰ」向けに解説します。" />
+    <meta name="study-atlas-term-tag" content="可視化" />
+    <meta name="theme-color" content="#102f35" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
+    <meta property="og:title" content="可視化とは｜用語解説｜情報Ⅰ Study Atlas" />
+    <meta property="og:description" content="データの可視化の役割、性質と目的に応じたグラフ・図の選択と誤用の防止、縦軸0始まりや3D・面積による錯視の回避、カラーユニバーサルデザイン、偏りの大きいデータに対する対数変換を高校「情報Ⅰ」向けに解説します。" />
+    <meta property="og:url" content="https://mei-chan-nel.com/terms/visualization/" />
+    <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://mei-chan-nel.com/terms/visualization/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
+    <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
+    <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
+    <script src="../../assets/term-state.js?v=2026120204" defer></script>
+    <script src="../../assets/term-reader.js?v=2026121601" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../../" aria-label="情報Ⅰ Study Atlas トップ">
+          <span class="brand-mark" aria-hidden="true">I</span>
+          <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+        </a>
+        <nav class="global-nav" aria-label="メインナビゲーション">
+          <a href="../../">トップページ</a>
+          <a href="../../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../../mock-exams/">実戦演習</a>
+          <a href="../../lab/">ラボ</a>
+          <a href="../../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../" aria-current="page">用語一覧</a>
+          <a href="../../program-trace/">プログラムトレース</a>
+          <a href="../../archive/">解説動画</a>
+          <a href="../../LectureNote/">講義ノート</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="subpage term-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../">学習トップ</a><span aria-hidden="true">/</span><a href="../../terms/">用語一覧</a><span aria-hidden="true">/</span><span aria-current="page">可視化</span>
+      </nav>
+
+      <div data-term-article>
+      <section class="page-hero compact-hero term-hero" aria-labelledby="term-heading">
+        <p class="eyebrow">TERM GUIDE · DATA</p>
+        <h1 id="term-heading">可視化</h1>
+        <!-- term-learning:start -->
+        <a class="term-heading-link" href="../../terms/">用語一覧</a>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
+          <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
+          <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
+        </div>
+        <p class="term-storage-message" data-term-storage-message role="status"></p>
+        <!-- term-learning:end -->
+      </section>
+
+      <div class="prose-content term-copy" id="term-explanation">
+        <section>
+          <h2>「可視化」とは</h2>
+          <p><strong>可視化（データの可視化）</strong>とは、数値や分類などのデータをグラフ・図・地図といった視覚的な表現に変換し、データに含まれる特徴や傾向を直感的に読み取れるようにすることである。</p>
+          <p>膨大な数値の羅列だけでは気付きにくい「大小の比較」「時間に伴う変化」「全体に占める割合」「分布の偏り」「項目同士の関係性」「地理的な偏り」などを、ひと目で把握できる形に整理する役割をもつ。</p>
+        </section>
+
+        <section>
+          <h2>データの性質と目的に応じたグラフ・図の選択</h2>
+          <p>データを適切に可視化するためには、「何を伝えたいのか」「データがどのような性質をもっているのか」に応じて最適な表現を選ぶ必要がある。代表的なグラフ・図の特徴と用途は次の通りである。</p>
+          <figure class="term-note-figure term-note-figure--framed">
+            <img src="assets/01_chart_types_overview.png" width="800" height="500" loading="lazy" decoding="async" alt="目的別・代表的なグラフと図の使い分け。大小の比較に棒グラフ、時間の変化に折れ線グラフ、割合・内訳に円・帯グラフ、度数分布にヒストグラム、2変数の関係に散布図、地理的な偏りに階級区分図を使う対応一覧" />
+          </figure>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>代表的なグラフ・図の特徴と用途</caption>
+              <thead>
+                <tr><th scope="col">表現手法</th><th scope="col">主な目的・適したデータ</th><th scope="col">読み取れる特徴と注意点</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">棒グラフ（並列棒グラフ・積み上げ棒グラフ）</th><td>独立した項目間の数量や平均値の比較</td><td>同一の尺度上に並べた棒の長さ（高さ）で、値の大小や順位を正確に比較できる。</td></tr>
+                <tr><th scope="row">折れ線グラフ</th><td>時系列データ（月別・年別など）の推移や変化の比較</td><td>横軸に時間の順序を保って項目を取り、点を線で結ぶことで増減や長期的な傾向を捉えられる。複数の系列を重ねれば、項目ごとの推移を比較できる。</td></tr>
+                <tr><th scope="row">円グラフ・帯グラフ</th><td>全体（100%）に対する各項目の割合（構成比・内訳）</td><td>全体に占める内訳のバランスを把握できる。特に帯グラフは、複数の時期やグループの構成比を並べて比較しやすい。</td></tr>
+                <tr><th scope="row">ヒストグラム</th><td>1つの連続的な数量データの度数分布</td><td>横軸に数値の階級、縦軸に度数を取り、データがどの範囲に集中しているか、左右の偏りや山がいくつあるかといった分布の形を調べる。</td></tr>
+                <tr><th scope="row">箱ひげ図</th><td>1つまたは複数の数量データの分布の要約・比較</td><td>最小値・四分位数（第1四分位数・中央値・第3四分位数）・最大値から、データの散らばり具合や外れ値を比較する。</td></tr>
+                <tr><th scope="row">散布図</th><td>2つの数量データ（2変数）の関係性の分析</td><td>横軸と縦軸に2つの異なる数量を取り、1組のデータを1つの点としてプロットする。正の相関・負の相関などの傾向を把握できる。</td></tr>
+                <tr><th scope="row">階級区分図（コロプレス図）</th><td>地域ごとの数値の地理的な分布や偏りの把握</td><td>都道府県や市区町村などの領域を、値の範囲（階級）に応じた色で塗り分ける。空間的な広がりや地域差をひと目で捉えられる。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="term-note-figure term-note-figure--framed">
+            <img src="assets/02_chart_selection_guide.png" width="800" height="560" loading="lazy" decoding="async" alt="「何を知りたい？」から選ぶグラフ・図の選択ガイド。伝えたい特徴やデータの性質ごとに折れ線グラフ・棒グラフ・円グラフ／帯グラフ・ヒストグラム・箱ひげ図・散布図・階級区分図へ分岐するフローと、箱ひげ図の最小値・第1四分位数・中央値・第3四分位数・最大値・外れ値の見方" />
+          </figure>
+
+          <h3>表現の誤用を避けるための視点</h3>
+          <p>グラフを選ぶ際は、データの意味と図の構造が噛み合っているかを点検することが重要である。</p>
+          <ul>
+            <li><strong>構成比のグラフを独立した値や時系列に用いない</strong>：円グラフや帯グラフは「合計して全体（100%）になる内訳」を表すための図である。別々のグループの平均値（例：2つの学年の平均値）や、異なる年の人口などを合計100%の内訳として円グラフにする根拠はない。別々のグループの平均値なら同じ尺度の並列棒グラフ、異なる年の人口なら折れ線グラフを用いるべきである。</li>
+            <li><strong>変数の数と性質を確認する</strong>：散布図は「学習時間とテスト得点」のように異なる2つの数量の関係を調べる図であり、縦軸と横軸に同じ数量を配置しても意味のある関係は得られない。また、ヒストグラムの横軸は数値の階級であり、棒グラフの横軸は都道府県名のようなカテゴリ項目を並べる。箱ひげ図は分布の四分位数を示す図であるため、一時点の構成比を示す用途には向かない。</li>
+            <li><strong>地理的な偏りは地図で示す</strong>：都道府県別の人口増減率などを比較する場合、増減率の順に並べた棒グラフは順位や細かな数値比較に優れるものの、どの地方に偏っているかという地理的な位置関係は分かりにくい。地域的な傾向を直感的に伝えたいときは、地図上で色分けする階級区分図が適している。</li>
+          </ul>
+          <figure class="term-note-figure term-note-figure--framed">
+            <img src="assets/03_chart_misuse_and_exaggeration.png" width="800" height="660" loading="lazy" decoding="async" alt="やりがちなグラフの誤用と棒グラフの誇張NG。独立した2つの平均値を円グラフにする誤用と並列棒グラフによる正しい比較、3D棒グラフ・片方立体化や幅の変更が誇張を生む例、都道府県別人口増減率での棒グラフと階級区分図の使い分け" />
+          </figure>
+        </section>
+
+        <section>
+          <h2>誤解を生まない正確な表現と錯視の回避</h2>
+          <p>グラフは説得力が高い反面、描き方次第で読み手に実態とは異なる印象を与えてしまうことがある。正確な比較を妨げる表現を避け、客観的な判断を支える設計が求められる。</p>
+
+          <h3>縦軸の基準（0始まり）と尺度の統一</h3>
+          <p>棒グラフは「棒の長さ」によって数量の大きさを直感的に比較する図である。そのため、縦軸は原則として0から始め、目盛を等間隔に設定する。</p>
+          <p>たとえば、98万円と100万円、あるいは95件と100件といったわずかな差を比較するとき、縦軸を0から始めずに94や97などの途中から描くと、棒の長さの比が極端に大きくなり、実際以上の大きな差があるかのような錯覚を生む。軸の途中に省略記号を入れたとしても、棒の長さから受ける視覚的な誇張は完全には打ち消せない。誤解を防ぐには、縦軸を0から始めたうえで、比較する項目すべてに同じ尺度を適用し、必要に応じて棒の上に実数値を併記するとともに、対象年度や単位、出典を明記する。</p>
+
+          <h3>不要な3D表現や幅の変更を避ける</h3>
+          <p>見栄えを派手にする目的で立体（3D）表現を加えることは、値の正確な比較においては避けるべきである。</p>
+          <ul>
+            <li><strong>3D円グラフ</strong>：遠近感によって手前側の扇形が実際より大きく見え、奥側が小さく見えるため、割合の印象が歪む。</li>
+            <li><strong>3D棒グラフ</strong>：奥行きが加わることで棒の先端と縦軸の目盛との対応が読み取りにくくなる。また、特定の棒だけを立体化すると、数値以外の要素で不当に強調されてしまう。</li>
+            <li><strong>棒の幅の変更</strong>：数値の大きさに合わせて棒の高さだけでなく幅まで変えてしまうと、棒の面積が数値の2乗に比例して変化し、実際の差よりもはるかに大きく見えてしまう。</li>
+          </ul>
+
+          <h3>面積で数量を表す図形（ピクトグラムなど）の拡大・縮小</h3>
+          <p>インフォグラフィックスなどで、人型アイコンなどの面積によって数量を表す場合、図形の形（相似比）を保ったまま縮小・拡大する際の計算には注意が必要である。</p>
+          <p>図形の縦と横の長さをそれぞれ x 倍にすると、面積は x² 倍になる。たとえば、100人を表すアイコンに対して、50人（面積を元の 0.5 倍）を表す縮小アイコンを作りたい場合、縦と横の長さを 0.5 倍にしてしまうと、面積は 0.5² = 0.25 倍（元の4分の1）にまで小さくなってしまう。面積を正確に半分にするには、次の関係を解く必要がある。</p>
+          <p class="term-formula">x² = 0.5 ⟹ x = √0.5 ≈ 0.71</p>
+          <p>このように、面積を半分にするには縦と横の長さをそれぞれ元の約0.71倍にする必要がある。数量を「長さ」で表すのか「面積」で表すのかを意識して設計することが、正確な可視化につながる。</p>
+          <figure class="term-note-figure term-note-figure--framed">
+            <img src="assets/04_misleading_expressions_and_fixes.png" width="800" height="660" loading="lazy" decoding="async" alt="錯視・誤解を生む表現（NG）と正確な表現（OK）。棒グラフの縦軸94始まりと0始まりの比較、3D円グラフと2D円グラフの比較、ピクトグラムを縦・横0.5倍にして面積が4分の1になるNG例と約0.71倍にして面積を半分にするOK例" />
+          </figure>
+        </section>
+
+        <section>
+          <h2>伝わるデザインとユニバーサルデザイン</h2>
+          <p>正確なグラフであっても、情報が煩雑であったり、人によって識別しにくかったりすれば十分に機能しない。プレゼンテーションでの伝わりやすさと、多様な読み手への配慮を両立させる工夫が重要である。</p>
+
+          <h3>比較可能性を保ちながら要点を強調する</h3>
+          <p>発表用のグラフでは、聞き手の視線を最も重要な情報へ自然に導く工夫が有効である。</p>
+          <ul>
+            <li><strong>強調色と無彩色の使い分け</strong>：伝えたい重要な系列や箇所だけに鮮やかな強調色を使ったり、線を太くしたりして目立たせ、それ以外の比較対象となる系列は灰色などの無彩色や細い線で控えめに表示する。これにより、全体にメリハリが生まれる。</li>
+            <li><strong>同一グラフ・同一尺度での比較</strong>：重要な系列だけを別グラフに切り離して大きく拡大すると、他の系列との相対的な関係が捉えにくくなる。同じグラフ内で同じ尺度のまま他を控えめに表示することで、比較しやすさと強調を両立できる。</li>
+            <li><strong>系列名の直接表示と適度な情報量</strong>：重要な系列の線の近くに系列名を直接書き添えると、グラフと凡例の間で視線を往復させる負担が減る。一方で、すべての系列のすべてのデータ点に数値ラベルを付けてしまうと、文字が密集してかえって傾向が読み取りにくくなるため、ラベルは要点に絞って配置する。</li>
+          </ul>
+
+          <h3>カラーユニバーサルデザインと白黒印刷への配慮</h3>
+          <p>グラフの色使いでは、色覚の多様性や出力環境（白黒印刷・モノクロ表示など）を想定する必要がある。</p>
+          <ul>
+            <li><strong>色の組み合わせの注意</strong>：2つの要素を対比させるときに補色を使うことは効果的だが、赤紫と緑、青紫と黄のように、補色関係にあっても色覚特性によっては見分けにくい組み合わせが存在する。</li>
+            <li><strong>色以外の視覚的手掛かりの併用</strong>：白黒印刷やグレースケール表示では色の違いが失われる。色だけで系列を区別したり、背景色を変えたり、凡例なしに線の太さだけに頼ったりする設計は不十分である。折れ線グラフであれば実線・破線・点線といった線種を使い分け、データ点に異なる記号（○・△・□など）を付け、さらに系列名を直接表示するといった複数の手掛かりを組み合わせる。常に「グレースケールで表示しても区別して伝わるか」を基準に確認することが望ましい。</li>
+          </ul>
+          <figure class="term-note-figure term-note-figure--framed">
+            <img src="assets/05_grayscale_and_presentation_design.png" width="800" height="540" loading="lazy" decoding="async" alt="白黒印刷シミュレーションと発表用グラフの改善例。色だけで区別し全点に数値ラベルを付けたNG例では白黒印刷時に区別できなくなるのに対し、強調色・太線に加えて線種・記号・系列名の直接表示を組み合わせたOK例はグレースケールでも明確に識別できる" />
+          </figure>
+        </section>
+
+        <section>
+          <h2>偏りの大きいデータを可視化するための数値変換</h2>
+          <p>現実のデータ（地域間の人口移動量やSNSの拡散数など）には、値が 0 のデータや小さい値が多数を占める一方で、一部の値だけが極端に大きいという強い偏りをもつものがある。このようなデータをヒートマップなどでそのまま可視化すると、色の階調のほとんどが極端に大きい値に割り当てられてしまい、小さい値同士の細かな違いが同じ色につぶれて読み取れなくなる。</p>
+          <p>この問題を解決する手法の一つが<strong>対数変換</strong>である。対数関数は値が大きくなるほど増え方が緩やかになる性質をもつため、大きい値の影響を圧縮し、小さい値の範囲に十分な間隔や色差を確保できる。</p>
+          <p>ただし、データに 0 が含まれている場合、log(0) は数学的に定義されないため、各値 x をそのまま log(x) へ変換することはできない。そこで、0 を含む非負のデータに対しては、各値に 1 を加えて対数をとる次の変換を用いる。</p>
+          <p class="term-formula">y = log(1 + x)</p>
+          <p>この変換には次の利点がある。</p>
+          <ul>
+            <li>x = 0 のとき log(1 + 0) = log(1) = 0 となり、0 を 0 のまま保つことができる。</li>
+            <li>x が大きい領域ほど差が圧縮されるため、外れ値のような極端な値に引きずられず、小さい値同士の違いも視覚的に区別しやすくなる。</li>
+          </ul>
+          <p>なお、最小値と最大値だけを使って 0 から 1 の範囲へそのまま線形変換する方法では値の比率（偏り）が解消されない。また、数値をカテゴリ名の文字列へ変換してしまうと、数値がもつ連続的な大小関係や量的な差そのものが失われてしまうため、量的な分布を色で表す用途には適さない。データの分布に応じた適切な前処理を組み合わせることで、初めて意味のある可視化が実現する。</p>
+          <figure class="term-note-figure term-note-figure--framed">
+            <img src="assets/06_ud_and_log_transform.png" width="800" height="370" loading="lazy" decoding="async" alt="伝わるデザイン（UD・強調）と偏りの大きいデータの変換。線種・記号・直接ラベルによる強調と色覚・白黒印刷への配慮、および0・3・9・99・999をy=log(1+x)で対数変換して小さい値の色差を確保する例" />
+          </figure>
+        </section>
+      </div>
+
+      <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
+      </div>
+
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"可視化とは","description":"データの可視化の役割、性質と目的に応じたグラフ・図の選択と誤用の防止、縦軸0始まりや3D・面積による錯視の回避、カラーユニバーサルデザイン、偏りの大きいデータに対する対数変換を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/visualization/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"可視化","item":"https://mei-chan-nel.com/terms/visualization/"}]}</script>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <a class="brand footer-brand" href="../../" aria-label="情報Ⅰ Study Atlas トップ"><span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span></a>
+        <nav aria-label="フッターナビゲーション">
+          <a href="../../">トップページ</a>
+          <a href="../../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../../mock-exams/">実戦演習</a>
+          <a href="../../lab/">ラボ</a>
+          <a href="../../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../">用語一覧</a>
+          <a href="../../program-trace/">プログラムトレース</a>
+          <a href="../../archive/">解説動画</a>
+          <a href="../../LectureNote/">講義ノート</a>
+          <a href="../../about.html">このサイトについて</a>
+          <a href="../../study-guide.html">使い方</a>
+          <a href="../../books/">書籍案内</a>
+          <a href="../../privacy.html">プライバシーポリシー</a>
+          <a href="../../sitemap.html">サイトマップ</a>
+        </nav>
+      </div>
+      <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+    </footer>
+    <script src="../../assets/site-header.js?v=20261101-nav-order"></script>
+  </body>
+</html>
