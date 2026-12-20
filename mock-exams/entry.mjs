@@ -5,11 +5,21 @@ import { AttemptStore } from "./engine/attempt.mjs";
 import {
   QuickTrySettingsStore,
   QuickTryHistoryStore,
-} from "./engine/quick-try.mjs";
+  buildQuickTryItemsFromSummary,
+  selectNextQuickTryItem,
+  resolveEffectiveQuickTrySettings,
+  quickTryHistorySignature,
+  quickTryChunkPaths,
+} from "./engine/quick-try.mjs?v=2026122002";
+import {
+  scheduleIdleWork,
+  shouldAutoPrefetch,
+  prefetchQuickTryProblem,
+} from "./engine/prefetch.mjs?v=2026122002";
 import {
   defaultCatalogView,
   renderCatalogContents,
-} from "./ui/catalog-page.mjs?v=2026122001";
+} from "./ui/catalog-page.mjs?v=2026122002";
 const siteHeader = document.querySelector(".site-header");
 mountCompactNav(siteHeader);
 bindHeaderScroll(siteHeader, { mobileOnly: true });
@@ -23,15 +33,93 @@ const summaryEl = document.querySelector("#quick-try-summary");
 const quickTrySummary = summaryEl
   ? JSON.parse(summaryEl.textContent)
   : { total: 0, byExamType: { all: 0, original: 0, past: 0 }, byKey: {} };
+const quickSummaryItems = buildQuickTryItemsFromSummary(quickTrySummary, entries);
 let quickSettings = quickSettingsStore.load();
 // Opening the catalog starts at the top, without replaying a saved scroll offset.
 history.scrollRestoration = "manual";
 const view = defaultCatalogView();
 let application, samples;
+let reservedFirst = null;
+let cancelWarmup = null;
 const notify = (error) => {
   document.querySelector("#notice").textContent =
     error.message || "操作を完了できませんでした。もう一度お試しください。";
 };
+function loadQuickHistorySafe() {
+  try {
+    return quickHistoryStore.load().items;
+  } catch {
+    return {};
+  }
+}
+function reservationKey(effectiveSettings, historyItems) {
+  return JSON.stringify(effectiveSettings) + "|" + quickTryHistorySignature(historyItems);
+}
+function reserveFirstQuickTry(settings = quickSettings, historyItems = loadQuickHistorySafe()) {
+  if (!quickSummaryItems.length) {
+    reservedFirst = null;
+    return null;
+  }
+  const { settings: effective } = resolveEffectiveQuickTrySettings(
+    quickTrySummary,
+    settings,
+    historyItems,
+  );
+  const key = reservationKey(effective, historyItems);
+  if (reservedFirst?.key === key && reservedFirst?.selection?.item) {
+    return reservedFirst;
+  }
+  const selection = selectNextQuickTryItem({
+    items: quickSummaryItems,
+    settings: effective,
+    historyItems,
+  });
+  reservedFirst = selection?.item ? { key, selection } : null;
+  return reservedFirst;
+}
+function stopWarmup() {
+  if (cancelWarmup) {
+    cancelWarmup();
+    cancelWarmup = null;
+  }
+}
+function warmupQuickTry({ delayMs = 350 } = {}) {
+  stopWarmup();
+  if (
+    application ||
+    view.mode !== "quick" ||
+    !shouldAutoPrefetch() ||
+    !quickSummaryItems.length
+  ) {
+    if (view.mode !== "quick") reservedFirst = null;
+    return;
+  }
+  const historyItems = loadQuickHistorySafe();
+  const reserved = reserveFirstQuickTry(quickSettings, historyItems);
+  if (!reserved?.selection?.item) return;
+  const { key, selection } = reserved;
+  const item = selection.item;
+  cancelWarmup = scheduleIdleWork(
+    () => {
+      cancelWarmup = null;
+      if (application || view.mode !== "quick" || reservedFirst?.key !== key) return;
+      import("./app.mjs?v=2026122002").catch(() => {});
+      const entry = entries.find((e) => e.id === item.examId);
+      if (!entry) return;
+      const rootUrl = new URL(".", location.href).href;
+      const manifestUrl = new URL(entry.manifest, rootUrl).href;
+      const { problemFile } = quickTryChunkPaths(item);
+      const problemUrl = new URL(problemFile, rootUrl).href;
+      return prefetchQuickTryProblem({
+        item,
+        manifestUrl,
+        problemUrl,
+        mockExamsRootUrl: rootUrl,
+      });
+    },
+    { delayMs, timeoutMs: 1800 },
+  );
+}
 function sampleHistory() {
   if (!document.querySelector('meta[name="mock-exams-preview-samples"]'))
     return Promise.resolve();
@@ -40,11 +128,12 @@ function sampleHistory() {
     .catch(() => notify(new Error("サンプル履歴を準備できませんでした。"))));
 }
 async function launch(action) {
+  stopWarmup();
   if (application) return application;
   application = (async () => {
     if (action?.kind === "history" || (!action && location.hash))
       await sampleHistory();
-    const { initializeApp } = await import("./app.mjs?v=2026122001");
+    const { initializeApp } = await import("./app.mjs?v=2026122002");
     await initializeApp({ entries, view, action });
   })().catch((error) => {
     application = null;
@@ -71,30 +160,52 @@ function render() {
     quickTrySummary,
     quickTrySettings: quickSettings,
     quickTryHistory: quickHistoryItems,
-    onChange: render,
+    onChange: () => {
+      render();
+      if (view.mode === "quick") warmupQuickTry({ delayMs: 80 });
+      else stopWarmup();
+    },
     onQuickSettingsChange: (next) => {
       quickSettings = quickSettingsStore.save(next);
       render();
+      warmupQuickTry({ delayMs: 80 });
     },
     onStart: (entry, mode, sectionId) =>
       launch({ kind: "begin", examId: entry.id, mode, sectionId }),
-    onStartQuickTry: (settings) =>
-      launch({ kind: "quick-try", settings }),
+    onStartQuickTry: (settings) => {
+      stopWarmup();
+      const historyItems = loadQuickHistorySafe();
+      const { settings: effective } = resolveEffectiveQuickTrySettings(
+        quickTrySummary,
+        settings,
+        historyItems,
+      );
+      const key = reservationKey(effective, historyItems);
+      const initialSelection =
+        reservedFirst?.key === key && reservedFirst?.selection?.item
+          ? reservedFirst.selection
+          : null;
+      return launch({ kind: "quick-try", settings, initialSelection });
+    },
     onResume: (id) => launch({ kind: "resume", id }),
     onResult: (id) => launch({ kind: "result", id }),
     onHistory: (filter) => launch({ kind: "history", filter }),
     onError: notify,
   });
 }
-window.addEventListener("atlas:applied", event => {
-  if (event.detail.some(g => g === "exams" || g === "pauses" || g === "quicktry")) render();
+window.addEventListener("atlas:applied", (event) => {
+  if (event.detail.some((g) => g === "exams" || g === "pauses" || g === "quicktry")) {
+    if (event.detail.includes("quicktry")) reservedFirst = null;
+    render();
+    if (!application && view.mode === "quick") warmupQuickTry({ delayMs: 200 });
+  }
 });
 if (location.hash) launch();
 else {
   // Fresh visits start with the catalog defaults. The full app handles in-page navigation.
   render();
-  // Preview fixtures are unrelated to first paint. No exam documents or RPCs
-  // are requested on the normal catalog path.
+  warmupQuickTry({ delayMs: 350 });
+  // Preview fixtures are unrelated to first paint.
   const prepare = () =>
     sampleHistory().then(() => {
       if (!application) render();

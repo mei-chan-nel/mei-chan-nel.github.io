@@ -445,7 +445,7 @@ export function validateQuickTry({ examId = null, skipSourceSync = false } = {})
     }
   }
 
-  // Also check index.json consistency when checking all exams
+  // Also check index.json and runtime chunk consistency when checking all exams
   if (!examId && fs.existsSync(path.join(QUICK_TRY_ROOT, "index.json"))) {
     const indexData = JSON.parse(fs.readFileSync(path.join(QUICK_TRY_ROOT, "index.json"), "utf8"));
     const indexedIds = new Set((indexData.items || []).map((x) => x.id));
@@ -454,6 +454,52 @@ export function validateQuickTry({ examId = null, skipSourceSync = false } = {})
       [...globalItemIds].some((id) => !indexedIds.has(id))
     ) {
       errors.push("index.json is out of sync with quick-try/exams/*.json (run node scripts/build_quick_try_index.mjs)");
+    }
+
+    const runtimeRoot = path.join(QUICK_TRY_ROOT, "runtime");
+    const checkFragments = (html, frags, label) => {
+      for (const m of String(html || "").matchAll(/<!--\s*@fragment:([A-Za-z0-9_-]+)\s*-->/g)) {
+        if (!Object.hasOwn(frags || {}, m[1])) {
+          errors.push(`${label}: unresolved @fragment:${m[1]}`);
+        }
+      }
+    };
+    for (const file of files) {
+      const data = JSON.parse(fs.readFileSync(path.join(QUICK_TRY_EXAMS_DIR, file), "utf8"));
+      const bySec = new Map();
+      for (const it of data.items || []) {
+        if (!bySec.has(it.sectionId)) bySec.set(it.sectionId, []);
+        bySec.get(it.sectionId).push(it);
+      }
+      for (const [sid, secItems] of bySec.entries()) {
+        const probPath = path.join(runtimeRoot, data.examId, `${sid}.problem.json`);
+        const explPath = path.join(runtimeRoot, data.examId, `${sid}.explanation.json`);
+        if (!fs.existsSync(probPath)) {
+          errors.push(`Missing runtime chunk: runtime/${data.examId}/${sid}.problem.json (run node scripts/build_quick_try_index.mjs)`);
+          continue;
+        }
+        if (!fs.existsSync(explPath)) {
+          errors.push(`Missing runtime chunk: runtime/${data.examId}/${sid}.explanation.json (run node scripts/build_quick_try_index.mjs)`);
+          continue;
+        }
+        const probData = JSON.parse(fs.readFileSync(probPath, "utf8"));
+        const explData = JSON.parse(fs.readFileSync(explPath, "utf8"));
+        const probIds = new Set((probData.items || []).map((x) => x.id));
+        const explMap = explData.explanations || {};
+        for (const it of secItems) {
+          if (!probIds.has(it.id)) {
+            errors.push(`runtime/${data.examId}/${sid}.problem.json missing item ${it.id}`);
+          }
+          if (!Object.hasOwn(explMap, it.id)) {
+            errors.push(`runtime/${data.examId}/${sid}.explanation.json missing explanation for ${it.id}`);
+          } else {
+            checkFragments(explMap[it.id], explData.sharedFragments, `runtime/${data.examId}/${sid}.explanation.json:${it.id}`);
+          }
+        }
+        for (const pit of probData.items || []) {
+          checkFragments(pit.problemHtml, probData.sharedFragments, `runtime/${data.examId}/${sid}.problem.json:${pit.id}`);
+        }
+      }
     }
   }
 

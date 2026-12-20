@@ -1,5 +1,5 @@
 import { checkpoint } from "./engine/checkpoint.mjs";
-import { defaultCatalogView, renderCatalogContents } from "./ui/catalog-page.mjs?v=2026122001";
+import { defaultCatalogView, renderCatalogContents } from "./ui/catalog-page.mjs?v=2026122002";
 import {
   grade,
   normalize,
@@ -17,21 +17,9 @@ import {
   restoreAttempt,
   compatibleVersion,
 } from "./engine/attempt.mjs";
-import {
-  historyRows,
-  sliceResult,
-  emptyGridState,
-} from "./engine/history-grid.mjs";
-import { renderHistoryGrid, closeHistoryMenu } from "./ui/history-grid.mjs";
 import { fitBookFrame } from "./ui/book-frame.mjs";
 import { bookFrameSrcdoc } from "./ui/book-srcdoc.mjs";
 import { prepareBookDocument, updateTableHints } from "./ui/book-document.mjs";
-import { alignReadingPanes } from "./ui/paired-reading.mjs";
-import { readingProblemHTML } from "./ui/reading-problem.mjs";
-import {
-  interleavedProblemHTML,
-  mountInterleavedExplanations,
-} from "./ui/interleaved-reading.mjs";
 import { sendUnsentUnits } from "./engine/submission.mjs?v=2026121802";
 import { loadResultStats } from "./engine/stats.mjs?v=2026121312";
 import { trackExamAction, trackQuickTryGrade } from "./analytics.mjs";
@@ -41,13 +29,66 @@ import {
   QuickTrySettingsStore,
   QuickTryHistoryStore,
   QuickTryDeliveryStore,
+  buildQuickTryItemsFromSummary,
+  quickTryChunkPaths,
+  resolveEffectiveQuickTrySettings,
+  quickTryHistorySignature,
   selectNextQuickTryItem,
   groupKeyForItem,
   gradeQuickTryItem,
   submitQuickTryStats,
-} from "./engine/quick-try.mjs";
-import { renderQuickTryWorkspace } from "./ui/quick-try-view.mjs";
-import { renderQuickTryHistoryPanel } from "./ui/quick-try-history.mjs";
+  isQuickTryWrong,
+} from "./engine/quick-try.mjs?v=2026122002";
+import {
+  shouldAutoPrefetch,
+  scheduleIdleWork,
+  fetchExamManifest,
+  fetchSectionDocument,
+  fetchQuickTryChunk,
+  prefetchQuickTryProblem,
+  prefetchQuickTryExplanation,
+  prefetchExamSection,
+} from "./engine/prefetch.mjs?v=2026122002";
+import { renderQuickTryWorkspace } from "./ui/quick-try-view.mjs?v=2026122002";
+const emptyGridState = () => ({
+  sort: { key: "date", direction: "desc" },
+  filters: {},
+});
+function sliceResult(result, sid) {
+  if (!sid || !result) return result;
+  const sections = result.sections.filter((s) => s.id === sid),
+    units = result.units.filter((u) => u.sectionId === sid);
+  return {
+    ...result,
+    sections,
+    units,
+    points: units.reduce((n, u) => n + u.points, 0),
+    maxPoints: units.reduce((n, u) => n + u.maxPoints, 0),
+  };
+}
+let historyModulesPromise = null,
+  historyUiModule = null,
+  quickTryHistoryPromise = null,
+  pairedReadingPromise = null,
+  readingProblemPromise = null,
+  interleavedReadingPromise = null;
+const loadHistoryModules = () =>
+  (historyModulesPromise ||= Promise.all([
+    import("./engine/history-grid.mjs"),
+    import("./ui/history-grid.mjs").then((mod) => {
+      historyUiModule = mod;
+      return mod;
+    }),
+  ]));
+const loadQuickTryHistoryModule = () =>
+  (quickTryHistoryPromise ||= import("./ui/quick-try-history.mjs"));
+const loadPairedReadingModule = () =>
+  (pairedReadingPromise ||= import("./ui/paired-reading.mjs"));
+const loadReadingProblemModule = () =>
+  (readingProblemPromise ||= import("./ui/reading-problem.mjs"));
+const loadInterleavedReadingModule = () =>
+  (interleavedReadingPromise ||= import("./ui/interleaved-reading.mjs"));
+const closeLoadedHistoryMenu = () => historyUiModule?.closeHistoryMenu?.();
 const $ = (s) => document.querySelector(s),
   app = $("#app"),
   store = new AttemptStore(),
@@ -66,9 +107,6 @@ let catalog = [],
   frameObserver,
   releaseLock,
   uiSequence = 0;
-const manifests = new Map(),
-  documents = new Map(),
-  quickExamDataCache = new Map();
 let activeAnchor = null,
   bookReady = Promise.resolve(),
   historyExpanded = false,
@@ -77,6 +115,11 @@ let activeAnchor = null,
   readingAlignment = null,
   quickSettings = quickSettingsStore.load(),
   quickTryIndexPromise = null,
+  quickSummaryItems = [],
+  quickReservedFirst = null,
+  cancelCatalogWarmup = null,
+  cancelQuickSessionPrefetch = null,
+  cancelWorkspacePrefetch = null,
   quickSession = null,
   quickHistoryGridState = emptyGridState();
 const quickSummaryEl = $("#quick-try-summary");
@@ -107,11 +150,21 @@ const restoreScroll = (top = 0) =>
   );
 function setView(view) {
   if (documentLeaving) return;
-  closeHistoryMenu();
+  closeLoadedHistoryMenu();
   readingAlignment?.();
   readingAlignment = null;
+  if (view !== "catalog") {
+    cancelCatalogWarmup?.();
+    cancelCatalogWarmup = null;
+  }
+  if (view !== "workspace") {
+    cancelWorkspacePrefetch?.();
+    cancelWorkspacePrefetch = null;
+  }
   const previous = document.body.dataset.view;
   if (previous === "quick-try" && view !== "quick-try") {
+    cancelQuickSessionPrefetch?.();
+    cancelQuickSessionPrefetch = null;
     quickSession?.view?.destroy?.();
   }
   if (!navigationReplay && previous === "history")
@@ -379,9 +432,8 @@ async function restoreNavigation(state) {
       savedAttempt?.mode === "timed" &&
       savedAttempt.status === "paused";
     if (state?.view === "quick-try") {
-      const idx = await loadQuickTryIndex();
       const targetItem = state?.quickItemId
-        ? idx.items.find((x) => x.id === state.quickItemId) || null
+        ? (await ensureQuickTryItems()).find((x) => x.id === state.quickItemId) || null
         : null;
       await startQuickTry(quickSettings, targetItem, navigationContext.origin);
     } else if (
@@ -532,23 +584,7 @@ async function loadExam(entry) {
   const sequence = uiSequence;
   const url = new URL(entry.manifest, location.href).href;
   try {
-    if (!manifests.has(url))
-      manifests.set(
-        url,
-        fetch(url)
-          .then((r) => {
-            if (!r.ok)
-              throw Error(
-                "問題データを読み込めません。もう一度お試しください。",
-              );
-            return r.json();
-          })
-          .catch((error) => {
-            manifests.delete(url);
-            throw error;
-          }),
-      );
-    const loaded = await manifests.get(url);
+    const loaded = await fetchExamManifest(url);
     if (sequence !== uiSequence) return false;
     validateExam(loaded);
     if (loaded.id !== entry.id || loaded.version !== entry.version)
@@ -566,21 +602,7 @@ async function loadExam(entry) {
   }
 }
 function documentText(url) {
-  if (!documents.has(url))
-    documents.set(
-      url,
-      fetch(url)
-        .then((r) => {
-          if (!r.ok)
-            throw Error("問題を読み込めません。大問を選び直してください。");
-          return r.text();
-        })
-        .catch((error) => {
-          documents.delete(url);
-          throw error;
-        }),
-    );
-  return documents.get(url);
+  return fetchSectionDocument(url);
 }
 function closeAnswer() {
   if ($("#answer-dialog").open) $("#answer-dialog").close();
@@ -709,6 +731,73 @@ function leave(destination = navigationContext.origin, reportPause = attempt?.mo
   else renderCatalog();
   restoreScroll(rootPositions[destination]);
 }
+function loadQuickHistorySafe() {
+  try {
+    return quickHistoryStore.load().items;
+  } catch {
+    return {};
+  }
+}
+function catalogReservationKey(effectiveSettings, historyItems) {
+  return JSON.stringify(effectiveSettings) + "|" + quickTryHistorySignature(historyItems);
+}
+function stopCatalogWarmup() {
+  cancelCatalogWarmup?.();
+  cancelCatalogWarmup = null;
+}
+function warmupCatalogQuickTry({ delayMs = 300 } = {}) {
+  stopCatalogWarmup();
+  if (
+    document.body.dataset.view !== "catalog" ||
+    catalogView.mode !== "quick" ||
+    !shouldAutoPrefetch() ||
+    !quickSummaryItems.length
+  ) {
+    if (catalogView.mode !== "quick") quickReservedFirst = null;
+    return;
+  }
+  const historyItems = loadQuickHistorySafe();
+  const { settings: effective } = resolveEffectiveQuickTrySettings(
+    quickTrySummary,
+    quickSettings,
+    historyItems,
+  );
+  const key = catalogReservationKey(effective, historyItems);
+  if (quickReservedFirst?.key !== key || !quickReservedFirst?.selection?.item) {
+    const selection = selectNextQuickTryItem({
+      items: quickSummaryItems,
+      settings: effective,
+      historyItems,
+    });
+    quickReservedFirst = selection?.item ? { key, selection } : null;
+  }
+  if (!quickReservedFirst?.selection?.item) return;
+  const item = quickReservedFirst.selection.item;
+  cancelCatalogWarmup = scheduleIdleWork(
+    () => {
+      cancelCatalogWarmup = null;
+      if (
+        document.body.dataset.view !== "catalog" ||
+        catalogView.mode !== "quick" ||
+        quickReservedFirst?.key !== key
+      )
+        return;
+      const entry = entryFor(item.examId, item.examVersion);
+      if (!entry) return;
+      const rootUrl = new URL(".", location.href).href;
+      const manifestUrl = new URL(entry.manifest, rootUrl).href;
+      const { problemFile } = quickTryChunkPaths(item);
+      const problemUrl = new URL(problemFile, rootUrl).href;
+      return prefetchQuickTryProblem({
+        item,
+        manifestUrl,
+        problemUrl,
+        mockExamsRootUrl: rootUrl,
+      });
+    },
+    { delayMs, timeoutMs: 1800 },
+  );
+}
 async function renderCatalog() {
   setView("catalog");
   uiSequence++;
@@ -725,19 +814,39 @@ async function renderCatalog() {
     catalogView,
     quickTrySummary,
     quickTrySettings: quickSettings,
-    quickTryHistory: quickHistoryStore.load().items,
-    onChange: renderCatalog,
+    quickTryHistory: loadQuickHistorySafe(),
+    onChange: () => {
+      renderCatalog();
+      if (catalogView.mode === "quick") warmupCatalogQuickTry({ delayMs: 80 });
+      else stopCatalogWarmup();
+    },
     onQuickSettingsChange: (next) => {
       quickSettings = quickSettingsStore.save(next);
       renderCatalog();
+      warmupCatalogQuickTry({ delayMs: 80 });
     },
     onStart: begin,
-    onStartQuickTry: (settings) => startQuickTry(settings),
+    onStartQuickTry: (settings) => {
+      stopCatalogWarmup();
+      const historyItems = loadQuickHistorySafe();
+      const { settings: effective } = resolveEffectiveQuickTrySettings(
+        quickTrySummary,
+        settings,
+        historyItems,
+      );
+      const key = catalogReservationKey(effective, historyItems);
+      const initialSelection =
+        quickReservedFirst?.key === key && quickReservedFirst?.selection?.item
+          ? quickReservedFirst.selection
+          : null;
+      return startQuickTry(settings, null, null, initialSelection);
+    },
     onResume: (id) => openAttempt(id, "resume"),
     onResult: (id) => openAttempt(id, "result"),
     onHistory: (filter) => renderHistory(filter),
     onError: (error) => notify(error.message),
   });
+  if (catalogView.mode === "quick") warmupCatalogQuickTry({ delayMs: 300 });
 }
 let historyFilter = "all";
 const historyGrids = Object.fromEntries(
@@ -767,13 +876,13 @@ function renderHistory(filter = null) {
     b.setAttribute("aria-pressed", String(historyFilter === value));
     $(".history-filters").append(b);
   }
+  const gridContainer = $("#history-grid");
   if (historyFilter === "quick") {
-    const gridContainer = $("#history-grid");
     gridContainer.innerHTML = '<p class="muted">読み込み中…</p>';
-    loadQuickTryIndex()
-      .then((indexData) => {
+    Promise.all([loadQuickTryIndex(), loadQuickTryHistoryModule()])
+      .then(([indexData, qtHistoryMod]) => {
         if (seq !== uiSequence || document.body.dataset.view !== "history" || historyFilter !== "quick") return;
-        renderQuickTryHistoryPanel({
+        qtHistoryMod.renderQuickTryHistoryPanel({
           container: gridContainer,
           indexData,
           historyState: quickHistoryStore.load(),
@@ -810,23 +919,32 @@ function renderHistory(filter = null) {
   } catch {
     notify("ブラウザ保存を利用できません。設定を確認してください。");
   }
-  renderHistoryGrid($("#history-grid"), {
-    rows: historyRows(history, historyFilter).map((row) => ({
-      ...row,
-      archived: archivedEdition(row.attempt.examId, row.attempt.examVersion),
-    })),
-    state: historyGrids[historyFilter],
-    onChange: renderHistory,
-    onReset: () => {
-      historyGrids[historyFilter] = emptyGridState();
-      renderHistory();
-    },
-    onOpen: (row, action) => openAttempt(row.attempt.id, action, row.sectionId),
-    onDelete: (row) =>
-      requestDiscard(row.attempt.id, row.derived ? row.sectionId : null),
-  });
-  const tableWrap = $(".history-page .table-wrap");
-  if (tableWrap) tableWrap.scrollLeft = historyTableScroll;
+  gridContainer.innerHTML = '<p class="muted">読み込み中…</p>';
+  loadHistoryModules()
+    .then(([historyEngine, historyUi]) => {
+      if (seq !== uiSequence || document.body.dataset.view !== "history" || historyFilter === "quick") return;
+      historyUi.renderHistoryGrid($("#history-grid"), {
+        rows: historyEngine.historyRows(history, historyFilter).map((row) => ({
+          ...row,
+          archived: archivedEdition(row.attempt.examId, row.attempt.examVersion),
+        })),
+        state: historyGrids[historyFilter],
+        onChange: renderHistory,
+        onReset: () => {
+          historyGrids[historyFilter] = emptyGridState();
+          renderHistory();
+        },
+        onOpen: (row, action) => openAttempt(row.attempt.id, action, row.sectionId),
+        onDelete: (row) =>
+          requestDiscard(row.attempt.id, row.derived ? row.sectionId : null),
+      });
+      const tableWrap = $(".history-page .table-wrap");
+      if (tableWrap) tableWrap.scrollLeft = historyTableScroll;
+    })
+    .catch((error) => {
+      if (seq !== uiSequence) return;
+      gridContainer.innerHTML = `<p class="error-note">${esc(error.message || "学習履歴を読み込めません。")}</p>`;
+    });
   resetTop();
 }
 
@@ -845,53 +963,219 @@ function loadQuickTryIndex() {
   return quickTryIndexPromise;
 }
 
-async function loadQuickTryItemAssets(item) {
+async function ensureQuickTryItems() {
+  if (quickSummaryItems.length) return quickSummaryItems;
+  const idx = await loadQuickTryIndex();
+  return idx.items || [];
+}
+
+async function loadQuickTryProblemAssets(item) {
   const entry = entryFor(item.examId, item.examVersion);
   if (!entry) throw Error("対象の問題定義が見つかりません。");
-  const examUrl = new URL(entry.manifest, location.href).href;
-  if (!manifests.has(examUrl)) {
-    manifests.set(
-      examUrl,
-      fetch(examUrl)
-        .then((r) => {
-          if (!r.ok) throw Error("問題データを読み込めません。");
-          return r.json();
-        })
-        .catch((err) => {
-          manifests.delete(examUrl);
-          throw err;
-        }),
+  const rootUrl = new URL(".", location.href).href;
+  const examUrl = new URL(entry.manifest, rootUrl).href;
+  const { problemFile, fallbackFile } = quickTryChunkPaths(item);
+  const problemUrl = new URL(problemFile, rootUrl).href;
+  const fallbackUrl = new URL(fallbackFile, rootUrl).href;
+
+  const examPromise = fetchExamManifest(examUrl);
+  const chunkPromise = fetchQuickTryChunk(problemUrl)
+    .then((data) => ({ data, isFallback: false }))
+    .catch(() =>
+      fetchQuickTryChunk(fallbackUrl).then((data) => ({
+        data,
+        isFallback: true,
+      })),
     );
-  }
-  const dataUrl = new URL(item.dataFile, location.href).href;
-  if (!quickExamDataCache.has(dataUrl)) {
-    quickExamDataCache.set(
-      dataUrl,
-      fetch(dataUrl)
-        .then((r) => {
-          if (!r.ok) throw Error("クイックトライの問題データを読み込めません。");
-          return r.json();
-        })
-        .catch((err) => {
-          quickExamDataCache.delete(dataUrl);
-          throw err;
-        }),
-    );
-  }
-  const [loadedExam, examData] = await Promise.all([
-    manifests.get(examUrl),
-    quickExamDataCache.get(dataUrl),
+  const [loadedExam, { data, isFallback }] = await Promise.all([
+    examPromise,
+    chunkPromise,
   ]);
   validateExam(loadedExam);
-  const fullItem = (examData.items || []).find((x) => x.id === item.id);
+  const fullItem = (data.items || []).find((x) => x.id === item.id);
   if (!fullItem) throw Error("クイックトライの問題本文が見つかりません。");
+  const sectionAsset = isFallback
+    ? data.sectionAssets?.[item.sectionId]
+    : data.sectionAsset;
+  if (!sectionAsset) throw Error("クイックトライの問題スタイルが見つかりません。");
   const hydratedItem = {
     ...item,
     ...fullItem,
-    examLabel: item.examLabel || examData.examLabel || examLabel(loadedExam),
-    examTitle: item.examTitle || examData.examTitle || loadedExam.title,
+    examLabel: item.examLabel || data.examLabel || examLabel(loadedExam),
+    examTitle: item.examTitle || data.examTitle || loadedExam.title,
+    dataFile: item.dataFile || fallbackFile,
   };
-  return { exam: loadedExam, examData, item: hydratedItem };
+  return {
+    exam: loadedExam,
+    sectionAsset,
+    sharedFragments: data.sharedFragments || {},
+    item: hydratedItem,
+    fallbackData: isFallback ? data : null,
+  };
+}
+
+async function loadQuickTryExplanationAssets(item, fallbackData = null) {
+  if (fallbackData) {
+    const fullItem = (fallbackData.items || []).find((x) => x.id === item.id);
+    const sectionAsset = fallbackData.sectionAssets?.[item.sectionId];
+    if (fullItem && sectionAsset) {
+      return {
+        sectionAsset,
+        sharedFragments: fallbackData.sharedFragments || {},
+        explanationHtml: fullItem.explanationHtml,
+      };
+    }
+  }
+  const rootUrl = new URL(".", location.href).href;
+  const { explanationFile, fallbackFile } = quickTryChunkPaths(item);
+  const explanationUrl = new URL(explanationFile, rootUrl).href;
+  const fallbackUrl = new URL(fallbackFile, rootUrl).href;
+  try {
+    const data = await fetchQuickTryChunk(explanationUrl);
+    const explanationHtml = data.explanations?.[item.id];
+    if (!data.sectionAsset || explanationHtml === undefined) {
+      throw Error("解説データが不足しています。");
+    }
+    return {
+      sectionAsset: data.sectionAsset,
+      sharedFragments: data.sharedFragments || {},
+      explanationHtml,
+    };
+  } catch {
+    const data = await fetchQuickTryChunk(fallbackUrl);
+    const fullItem = (data.items || []).find((x) => x.id === item.id);
+    const sectionAsset = data.sectionAssets?.[item.sectionId];
+    if (!fullItem || !sectionAsset) {
+      throw Error("クイックトライの解説データを読み込めません。");
+    }
+    return {
+      sectionAsset,
+      sharedFragments: data.sharedFragments || {},
+      explanationHtml: fullItem.explanationHtml,
+    };
+  }
+}
+
+function reserveNextQuickTrySelection(session, historyItems) {
+  if (!session || session.isSingleRetry || !session.items?.length) return null;
+  const activeSettings = session.sessionSettings || quickSettings;
+  const currentId = session.item.id;
+  const currentGroupKey = groupKeyForItem(session.item);
+  const simSkipped = new Set(session.skippedIds);
+  simSkipped.delete(currentId);
+  const simDeferred = new Set(session.deferredIds);
+  let simHistory = historyItems;
+  if (activeSettings.answerStatus === "wrong") {
+    simDeferred.add(currentId);
+  } else {
+    const prev = historyItems?.[currentId];
+    simHistory = {
+      ...historyItems,
+      [currentId]: {
+        ...(prev || {}),
+        attempts: Number(prev?.attempts || 0) + 1,
+      },
+    };
+  }
+  const simState = {
+    skippedIds: simSkipped,
+    deferredIds: simDeferred,
+    lastGroupKey: currentGroupKey,
+    activeGroupKey: currentGroupKey,
+    lastItemId: currentId,
+    lastAction: "grade",
+  };
+  const next = selectNextQuickTryItem({
+    items: session.items,
+    settings: activeSettings,
+    historyItems: simHistory,
+    sessionState: simState,
+  });
+  return next?.item ? next : null;
+}
+
+function isReservedNextValid(reserved, session, historyItems, action) {
+  if (!reserved?.item || !session) return false;
+  const activeSettings = session.sessionSettings || quickSettings;
+  const candidate = reserved.item;
+  if (!activeSettings.sectionIds.includes(candidate.sectionId)) return false;
+  if (
+    activeSettings.examType !== "all" &&
+    candidate.examKind !== activeSettings.examType
+  ) {
+    return false;
+  }
+  if (activeSettings.answerStatus === "wrong") {
+    if (!isQuickTryWrong(historyItems?.[candidate.id])) return false;
+  } else if (activeSettings.answerStatus === "unanswered") {
+    if (Number(historyItems?.[candidate.id]?.attempts || 0) !== 0) return false;
+  }
+  if (
+    action === "skip" &&
+    activeSettings.order === "section-random" &&
+    reserved.groupKey === groupKeyForItem(session.item)
+  ) {
+    return false;
+  }
+  if (session.skippedIds?.has(candidate.id)) return false;
+  return true;
+}
+
+function prefetchQuickTryTarget(item) {
+  if (!item || !shouldAutoPrefetch()) return Promise.resolve();
+  const entry = entryFor(item.examId, item.examVersion);
+  if (!entry) return Promise.resolve();
+  const rootUrl = new URL(".", location.href).href;
+  const manifestUrl = new URL(entry.manifest, rootUrl).href;
+  const { problemFile } = quickTryChunkPaths(item);
+  const problemUrl = new URL(problemFile, rootUrl).href;
+  return prefetchQuickTryProblem({
+    item,
+    manifestUrl,
+    problemUrl,
+    mockExamsRootUrl: rootUrl,
+  });
+}
+
+function scheduleQuickSessionPrefetch(seq) {
+  cancelQuickSessionPrefetch?.();
+  cancelQuickSessionPrefetch = null;
+  if (!quickSession) return;
+  const currentItem = quickSession.item;
+  const rootUrl = new URL(".", location.href).href;
+  const { explanationFile } = quickTryChunkPaths(currentItem);
+  const explanationUrl = new URL(explanationFile, rootUrl).href;
+  const hasFallback = Boolean(quickSession.fallbackData);
+  cancelQuickSessionPrefetch = scheduleIdleWork(
+    () => {
+      cancelQuickSessionPrefetch = null;
+      if (seq !== uiSequence || !quickSession || quickSession.item.id !== currentItem.id) {
+        return;
+      }
+      const tasks = [];
+      if (!hasFallback && shouldAutoPrefetch()) {
+        tasks.push(
+          prefetchQuickTryExplanation({
+            itemId: currentItem.id,
+            explanationUrl,
+            mockExamsRootUrl: rootUrl,
+          }),
+        );
+      }
+      if (!quickSession.isSingleRetry && !quickSession.reservedNext?.item) {
+        const reserved = reserveNextQuickTrySelection(
+          quickSession,
+          loadQuickHistorySafe(),
+        );
+        quickSession.reservedNext = reserved;
+        if (reserved?.item) {
+          tasks.push(prefetchQuickTryTarget(reserved.item));
+        }
+      }
+      return Promise.all(tasks);
+    },
+    { delayMs: 120, timeoutMs: 1200 },
+  );
 }
 
 function enableQuickTryLinks(doc) {
@@ -1020,25 +1304,32 @@ function prepareQuickTryDoc(doc) {
 async function renderQuickTrySelection({
   item,
   selectionMeta,
-  indexData,
+  items,
   seq,
   sessionRuntime,
 }) {
   const {
     exam: qsExam,
-    examData,
+    sectionAsset,
+    sharedFragments,
     item: hydratedItem,
-  } = await loadQuickTryItemAssets(item);
+    fallbackData,
+  } = await loadQuickTryProblemAssets(item);
   if (seq !== uiSequence) return;
   closeAnswer();
+  cancelQuickSessionPrefetch?.();
+  cancelQuickSessionPrefetch = null;
   quickSession?.view?.destroy?.();
 
   quickSession = {
     ...sessionRuntime,
-    indexData,
+    items,
     item: hydratedItem,
     exam: qsExam,
-    examData,
+    sectionAsset,
+    sharedFragments,
+    fallbackData,
+    reservedNext: null,
     answers: {},
     result: null,
     lastGroupKey: groupKeyForItem(hydratedItem),
@@ -1061,7 +1352,8 @@ async function renderQuickTrySelection({
     container: app,
     item: hydratedItem,
     exam: qsExam,
-    examData,
+    sectionAsset,
+    sharedFragments,
     answers: quickSession.answers,
     result: null,
     sessionStats: quickSession.sessionStats,
@@ -1077,9 +1369,16 @@ async function renderQuickTrySelection({
     onFinish: (opts) => finishQuickTry(opts),
   });
   resetTop();
+  scheduleQuickSessionPrefetch(seq);
 }
 
-async function startQuickTry(settings = quickSettings, specificItem = null, origin = null) {
+async function startQuickTry(
+  settings = quickSettings,
+  specificItem = null,
+  origin = null,
+  initialSelection = null,
+) {
+  stopCatalogWarmup();
   if (!navigationReplay) {
     navigationContext = {
       origin: origin || (document.body.dataset.view === "history" ? "history" : "catalog"),
@@ -1094,8 +1393,7 @@ async function startQuickTry(settings = quickSettings, specificItem = null, orig
     ? { ...quickSettings, answerStatus: "all" }
     : quickSettings;
   const seq = ++uiSequence;
-  app.innerHTML = '<div class="quick-try-shell"><p class="muted">問題を読み込んでいます…</p></div>';
-  const indexData = await loadQuickTryIndex();
+  const items = await ensureQuickTryItems();
   if (seq !== uiSequence) return;
   const sessionRuntime = {
     origin: navigationContext.origin,
@@ -1111,12 +1409,16 @@ async function startQuickTry(settings = quickSettings, specificItem = null, orig
     lastItemId: null,
     lastAction: null,
   };
-  const selection = selectNextQuickTryItem({
-    items: indexData.items,
-    settings: effectiveSettings,
-    historyItems: quickHistoryStore.load().items,
-    sessionState: sessionRuntime,
-  });
+  const historyItems = loadQuickHistorySafe();
+  const selection =
+    !isSingleRetry && initialSelection?.item
+      ? initialSelection
+      : selectNextQuickTryItem({
+          items,
+          settings: effectiveSettings,
+          historyItems,
+          sessionState: sessionRuntime,
+        });
   const chosenItem = specificItem || selection.item;
   if (!chosenItem) {
     notify(
@@ -1128,25 +1430,42 @@ async function startQuickTry(settings = quickSettings, specificItem = null, orig
     );
     return navigationContext.origin === "history" ? renderHistory("quick") : renderCatalog();
   }
-  await renderQuickTrySelection({
-    item: chosenItem,
-    selectionMeta: isSingleRetry
-      ? {
-          remainingCount: 1,
-          totalMatching: 1,
-        }
-      : selection,
-    indexData,
-    seq,
-    sessionRuntime,
-  });
+  const showLoadingTimer = setTimeout(() => {
+    if (seq === uiSequence && document.body.dataset.view !== "quick-try") {
+      app.innerHTML = '<div class="quick-try-shell"><p class="muted">問題を読み込んでいます…</p></div>';
+    }
+  }, 60);
+  try {
+    await renderQuickTrySelection({
+      item: chosenItem,
+      selectionMeta: isSingleRetry
+        ? {
+            remainingCount: 1,
+            totalMatching: 1,
+          }
+        : selection,
+      items,
+      seq,
+      sessionRuntime,
+    });
+  } catch (err) {
+    if (seq !== uiSequence) return;
+    notify(err?.message || "問題を読み込めませんでした。もう一度お試しください。");
+    return navigationContext.origin === "history"
+      ? renderHistory("quick")
+      : renderCatalog();
+  } finally {
+    clearTimeout(showLoadingTimer);
+  }
 }
 
-async function loadNextQuickTryItem() {
+async function loadNextQuickTryItem(action = "grade") {
   if (!quickSession) return;
   if (quickSession.isSingleRetry) return finishQuickTry();
   const seq = ++uiSequence;
-  const indexData = quickSession.indexData || (await loadQuickTryIndex());
+  const items = quickSession.items?.length
+    ? quickSession.items
+    : await ensureQuickTryItems();
   if (seq !== uiSequence) return;
   const activeSettings = quickSession.sessionSettings || quickSettings;
   const sessionRuntime = {
@@ -1163,12 +1482,17 @@ async function loadNextQuickTryItem() {
     lastItemId: quickSession.lastItemId,
     lastAction: quickSession.lastAction,
   };
-  const selection = selectNextQuickTryItem({
-    items: indexData.items,
-    settings: activeSettings,
-    historyItems: quickHistoryStore.load().items,
-    sessionState: sessionRuntime,
-  });
+  const historyItems = loadQuickHistorySafe();
+  const reserved = quickSession.reservedNext;
+  const useReserved = isReservedNextValid(reserved, sessionRuntime, historyItems, action);
+  const selection = useReserved
+    ? reserved
+    : selectNextQuickTryItem({
+        items,
+        settings: activeSettings,
+        historyItems,
+        sessionState: sessionRuntime,
+      });
   if (!selection.item) {
     notify(
       quickSession.isReviewMode
@@ -1177,13 +1501,24 @@ async function loadNextQuickTryItem() {
     );
     return finishQuickTry();
   }
-  await renderQuickTrySelection({
-    item: selection.item,
-    selectionMeta: selection,
-    indexData,
-    seq,
-    sessionRuntime,
-  });
+  const loadingTimer = setTimeout(() => {
+    if (seq === uiSequence) quickSession?.view?.setLoadingNext?.(true);
+  }, 60);
+  try {
+    await renderQuickTrySelection({
+      item: selection.item,
+      selectionMeta: selection,
+      items,
+      seq,
+      sessionRuntime,
+    });
+  } catch (err) {
+    if (seq !== uiSequence) return;
+    notify(err?.message || "次の問題を読み込めませんでした。もう一度お試しください。");
+  } finally {
+    clearTimeout(loadingTimer);
+    if (seq === uiSequence) quickSession?.view?.setLoadingNext?.(false);
+  }
 }
 
 function submitCurrentQuickTry() {
@@ -1207,7 +1542,8 @@ function finalizeQuickTryGrade() {
     item,
     exam: qsExam,
     answers: userAnswers,
-    indexData,
+    items,
+    fallbackData,
     isReviewMode,
     isSingleRetry,
   } = quickSession;
@@ -1240,23 +1576,53 @@ function finalizeQuickTryGrade() {
     notify(err.message || "学習履歴の保存に失敗しました。");
   }
 
-  const nextSelection = isSingleRetry
-    ? { remainingCount: 0, totalMatching: 1, exhausted: true }
+  const postHistory = loadQuickHistorySafe();
+  const freshSelection = isSingleRetry
+    ? { item: null, remainingCount: 0, totalMatching: 1, exhausted: true }
     : selectNextQuickTryItem({
-        items: indexData?.items || [],
+        items: items || [],
         settings: activeSettings,
-        historyItems: quickHistoryStore.load().items,
+        historyItems: postHistory,
         sessionState: quickSession,
       });
+
+  if (!isSingleRetry && !freshSelection.exhausted) {
+    if (
+      isReservedNextValid(
+        quickSession.reservedNext,
+        quickSession,
+        postHistory,
+        "grade",
+      )
+    ) {
+      quickSession.reservedNext = {
+        ...quickSession.reservedNext,
+        remainingCount: freshSelection.remainingCount,
+        totalMatching: freshSelection.totalMatching,
+        exhausted: false,
+      };
+    } else {
+      quickSession.reservedNext = freshSelection;
+    }
+    if (quickSession.reservedNext?.item) {
+      prefetchQuickTryTarget(quickSession.reservedNext.item);
+    }
+  } else {
+    quickSession.reservedNext = null;
+  }
+
+  const activeMeta = quickSession.reservedNext || freshSelection;
   quickSession.sessionStats = {
     answeredInSession: quickSession.answeredInSession,
     correctInSession: quickSession.correctInSession,
     isReviewMode,
     isSingleRetry: Boolean(isSingleRetry),
-    remainingCount: nextSelection.remainingCount,
-    totalMatching: nextSelection.totalMatching,
-    exhausted: Boolean(nextSelection.exhausted),
+    remainingCount: activeMeta.remainingCount,
+    totalMatching: activeMeta.totalMatching,
+    exhausted: Boolean(freshSelection.exhausted),
   };
+
+  const explanationPromise = loadQuickTryExplanationAssets(item, fallbackData);
 
   const deliveryPromise = isReviewMode
     ? null
@@ -1271,6 +1637,7 @@ function finalizeQuickTryGrade() {
     gradedResult,
     deliveryPromise,
     quickSession.sessionStats,
+    explanationPromise,
   );
 }
 
@@ -1281,7 +1648,7 @@ function skipCurrentQuickTry() {
   quickSession.lastGroupKey = groupKeyForItem(quickSession.item);
   quickSession.lastItemId = quickSession.item.id;
   quickSession.lastAction = "skip";
-  loadNextQuickTryItem();
+  loadNextQuickTryItem("skip");
 }
 
 function finishQuickTry({ confirmIfSolving = false } = {}) {
@@ -1374,6 +1741,20 @@ function navigateSection(id) {
     frame?.scrollIntoView({ block: "start", behavior: "instant" }),
   );
 }
+function bindSectionPrefetch(el, targetSection, isReading, includeProblem) {
+  if (!el || !targetSection || !base) return;
+  const trigger = () => {
+    if (!shouldAutoPrefetch() || !exam || !attempt) return;
+    prefetchExamSection({
+      section: targetSection,
+      examBaseUrl: base.href,
+      mode: isReading ? "reading" : "problem",
+      includeProblem,
+    });
+  };
+  el.addEventListener("pointerenter", trigger, { passive: true });
+  el.addEventListener("pointerdown", trigger, { passive: true });
+}
 function renderBottomControls(sections) {
   const root = $("#book-next");
   root.classList.add("workspace-bottom");
@@ -1381,6 +1762,7 @@ function renderBottomControls(sections) {
   for (const section of sections) {
     const b = button(section.title, () => navigateSection(section.id));
     b.setAttribute("aria-current", String(section.id === sectionId));
+    if (section.id !== sectionId) bindSectionPrefetch(b, section, false, false);
     root.querySelector("nav").append(b);
   }
   for (const [title, action, style] of [
@@ -1400,6 +1782,8 @@ function renderBottomControls(sections) {
 function renderWorkspace() {
   setView("workspace");
   closeAnswer();
+  cancelWorkspacePrefetch?.();
+  cancelWorkspacePrefetch = null;
   const seq = ++uiSequence;
   frameObserver?.disconnect();
   secondaryObserver?.disconnect();
@@ -1435,6 +1819,7 @@ function renderWorkspace() {
     for (const nav of [$(".book-nav"), $("#section-navigation")]) {
       const b = button(section.title, () => navigateSection(section.id));
       b.setAttribute("aria-current", String(section.id === sectionId));
+      if (section.id !== sectionId) bindSectionPrefetch(b, section, false, false);
       nav.append(b);
     }
   }
@@ -1446,6 +1831,8 @@ function renderWorkspace() {
         renderWorkspace();
       });
       b.setAttribute("aria-current", String(section.id === sectionId));
+      if (section.id !== sectionId)
+        bindSectionPrefetch(b, section, true, split || interleaved);
       $("#section-navigation").append(b);
     }
   }
@@ -1467,13 +1854,20 @@ function renderWorkspace() {
         originalButtons[i].click();
         if (originalButtons[i].closest("nav")) resetTop();
       };
+      if (originalButtons[i].closest("nav") && sections[i]?.id !== sectionId) {
+        bindSectionPrefetch(b, sections[i], true, split || interleaved);
+      }
     });
     $("#book-next").append(bottom);
-  } else if (next)
-    $("#book-next").append(
-      button(next.title + " →", () => navigateSection(next.id), "primary"),
+  } else if (next) {
+    const nextBtn = button(
+      next.title + " →",
+      () => navigateSection(next.id),
+      "primary",
     );
-  else
+    bindSectionPrefetch(nextBtn, next, false, false);
+    $("#book-next").append(nextBtn);
+  } else
     $("#book-next").append(
       button(
         reading
@@ -1512,18 +1906,31 @@ function renderWorkspace() {
     ).href;
   bookReady = new Promise(async (resolve) => {
     try {
-      let html = await documentText(url);
+      let html;
       let explanationHTML, explanationURL;
+      let interleavedMod = null;
       let inlineReady = Promise.resolve();
       if (interleaved) {
         explanationURL = new URL(
           section.screenSolution || section.solution,
           base,
         ).href;
-        explanationHTML = await documentText(explanationURL);
-        html = interleavedProblemHTML(html, exam.scoring);
+        [html, explanationHTML, interleavedMod] = await Promise.all([
+          documentText(url),
+          documentText(explanationURL),
+          loadInterleavedReadingModule(),
+        ]);
+        html = interleavedMod.interleavedProblemHTML(html, exam.scoring);
+      } else if (readingUnit) {
+        let readingMod;
+        [html, readingMod] = await Promise.all([
+          documentText(url),
+          loadReadingProblemModule(),
+        ]);
+        html = readingMod.readingProblemHTML(html, readingUnit);
+      } else {
+        html = await documentText(url);
       }
-      if (readingUnit) html = readingProblemHTML(html, readingUnit);
       if (seq !== uiSequence) return resolve();
       frame.onload = () => {
         if (seq !== uiSequence) return resolve();
@@ -1531,8 +1938,8 @@ function renderWorkspace() {
         if (!d?.body) return resolve();
         if (reading && !readingUnit)
           d.documentElement.setAttribute("data-solution-reading", "");
-        if (interleaved) {
-          readingAlignment = mountInterleavedExplanations(
+        if (interleaved && interleavedMod) {
+          readingAlignment = interleavedMod.mountInterleavedExplanations(
             frame,
             explanationHTML,
             explanationURL,
@@ -1672,10 +2079,59 @@ function renderWorkspace() {
         other.srcdoc = bookFrameSrcdoc(html, url);
       })
       .catch(() => secondaryResolve());
-    bookReady = Promise.all([bookReady, secondaryReady]).then(() => {
-      if (seq === uiSequence)
-        readingAlignment = alignReadingPanes(other, frame);
-    });
+    bookReady = Promise.all([bookReady, secondaryReady, loadPairedReadingModule()]).then(
+      ([, , pairedMod]) => {
+        if (seq === uiSequence && pairedMod)
+          readingAlignment = pairedMod.alignReadingPanes(other, frame);
+      },
+    );
+  }
+  if (!readingUnit) {
+    const currentIdx = sections.findIndex((s) => s.id === sectionId);
+    const remaining =
+      currentIdx >= 0
+        ? [...sections.slice(currentIdx + 1), ...sections.slice(0, currentIdx)]
+        : [];
+    if (remaining.length) {
+      const prefetchMode = reading ? "reading" : "problem";
+      const prefetchIncludeProblem = Boolean(reading && (split || interleaved));
+      const examBaseUrl = base.href;
+      let cancelStep = null;
+      let active = true;
+      cancelWorkspacePrefetch = () => {
+        active = false;
+        cancelStep?.();
+        cancelStep = null;
+      };
+      bookReady.then(() => {
+        if (!active || seq !== uiSequence || !exam || !attempt) return;
+        const [firstNext, ...rest] = remaining;
+        if (!shouldAutoPrefetch()) return;
+        const scheduleRest = (queue) => {
+          if (!active || seq !== uiSequence || !queue.length) return;
+          const [targetSec, ...tail] = queue;
+          cancelStep = scheduleIdleWork(
+            () => {
+              cancelStep = null;
+              if (!active || seq !== uiSequence || !exam || !attempt) return;
+              return prefetchExamSection({
+                section: targetSec,
+                examBaseUrl,
+                mode: prefetchMode,
+                includeProblem: prefetchIncludeProblem,
+              }).then(() => scheduleRest(tail));
+            },
+            { delayMs: 250, timeoutMs: 1500 },
+          );
+        };
+        prefetchExamSection({
+          section: firstNext,
+          examBaseUrl,
+          mode: prefetchMode,
+          includeProblem: prefetchIncludeProblem,
+        }).then(() => scheduleRest(rest));
+      });
+    }
   }
   renderStatus();
   tick();
@@ -2344,8 +2800,9 @@ function resumeGraded() {
     renderWorkspace();
   }
 }
-window.addEventListener("atlas:applied", event => {
-  if (!event.detail.some(g => g === "exams" || g === "pauses" || g === "quicktry")) return;
+window.addEventListener("atlas:applied", (event) => {
+  if (!event.detail.some((g) => g === "exams" || g === "pauses" || g === "quicktry")) return;
+  if (event.detail.includes("quicktry")) quickReservedFirst = null;
   if (document.body.dataset.view === "history") renderHistory();
   else if (document.body.dataset.view === "catalog") renderCatalog();
 });
@@ -2357,10 +2814,11 @@ export async function initializeApp({ entries, view, action } = {}) {
         if (!r.ok) throw Error("模試一覧を取得できません。");
         return r.json();
       }));
+    quickSummaryItems = buildQuickTryItemsFromSummary(quickTrySummary, catalog);
     if (view) Object.assign(catalogView, view);
     // Bind the full app's catalog before a potentially failing manifest request.
     // A failed first start must leave working controls available for retry.
-    if (["begin", "resume", "history", "quick-try"].includes(action?.kind)) renderCatalog();
+    if (["begin", "resume", "history"].includes(action?.kind)) renderCatalog();
     let saved = window.history.state?.studyAtlasMock;
     if (!saved) {
       try {
@@ -2369,7 +2827,12 @@ export async function initializeApp({ entries, view, action } = {}) {
     }
     const fragment = location.hash.slice(1);
     if (action?.kind === "quick-try") {
-      await startQuickTry(action.settings || quickSettings);
+      await startQuickTry(
+        action.settings || quickSettings,
+        null,
+        null,
+        action.initialSelection || null,
+      );
     } else if (action?.kind === "begin")
       await begin(
         catalog.find((e) => e.id === action.examId),

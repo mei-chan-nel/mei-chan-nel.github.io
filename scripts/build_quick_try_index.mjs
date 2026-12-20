@@ -192,6 +192,100 @@ export function buildQuickTryIndex({ updateEntryHtml = true } = {}) {
     items,
   };
 
+  const runtimeRoot = path.join(QUICK_TRY_ROOT, "runtime");
+  fs.rmSync(runtimeRoot, { recursive: true, force: true });
+  fs.mkdirSync(runtimeRoot, { recursive: true });
+
+  const pickFragments = (htmlList, allFragments = {}) => {
+    const out = {};
+    for (const html of htmlList) {
+      const text = String(html || "");
+      for (const m of text.matchAll(/<!--\s*@fragment:([A-Za-z0-9_-]+)\s*-->/g)) {
+        const key = m[1];
+        if (Object.hasOwn(allFragments, key) && !Object.hasOwn(out, key)) {
+          out[key] = allFragments[key];
+        }
+      }
+    }
+    return out;
+  };
+
+  let runtimeChunkCount = 0;
+  for (const { data, catalogMeta } of loaded) {
+    const { entry, exam } = catalogMeta;
+    const examKind = isPastExamEntry(entry) ? "past" : "original";
+    const examLabel = examLabelFor(entry);
+    const examRuntimeDir = path.join(runtimeRoot, exam.id);
+    const allFragments = data.sharedFragments || {};
+    const sectionAssets = data.sectionAssets || {};
+
+    for (const sid of SECTION_ORDER) {
+      const secItems = (data.items || [])
+        .filter((it) => it.sectionId === sid)
+        .sort((a, b) => Number(a.order) - Number(b.order));
+      if (!secItems.length) continue;
+      const sa = sectionAssets[sid];
+      if (!sa) {
+        throw Error(`Missing sectionAssets[${sid}] for exam ${exam.id}`);
+      }
+      fs.mkdirSync(examRuntimeDir, { recursive: true });
+
+      const problemFragments = pickFragments(
+        secItems.map((it) => it.problemHtml),
+        allFragments,
+      );
+      const explanationFragments = pickFragments(
+        secItems.map((it) => it.explanationHtml),
+        allFragments,
+      );
+
+      const problemChunk = {
+        schemaVersion: 1,
+        examId: exam.id,
+        examVersion: exam.version,
+        examKind,
+        examLabel,
+        examTitle: exam.title,
+        sectionId: sid,
+        sectionAsset: {
+          baseHref: sa.baseHref,
+          problemHead: sa.problemHead,
+          problemBodyAttrs: sa.problemBodyAttrs,
+          problemWrap: sa.problemWrap,
+        },
+        sharedFragments: problemFragments,
+        items: secItems.map(({ source, explanationHtml, ...rest }) => rest),
+      };
+
+      const explanationChunk = {
+        schemaVersion: 1,
+        examId: exam.id,
+        examVersion: exam.version,
+        sectionId: sid,
+        sectionAsset: {
+          baseHref: sa.baseHref,
+          solutionHead: sa.solutionHead,
+          solutionBodyAttrs: sa.solutionBodyAttrs,
+          solutionWrap: sa.solutionWrap,
+        },
+        sharedFragments: explanationFragments,
+        explanations: Object.fromEntries(
+          secItems.map((it) => [it.id, it.explanationHtml]),
+        ),
+      };
+
+      fs.writeFileSync(
+        path.join(examRuntimeDir, `${sid}.problem.json`),
+        JSON.stringify(problemChunk),
+      );
+      fs.writeFileSync(
+        path.join(examRuntimeDir, `${sid}.explanation.json`),
+        JSON.stringify(explanationChunk),
+      );
+      runtimeChunkCount += 2;
+    }
+  }
+
   fs.writeFileSync(
     path.join(QUICK_TRY_ROOT, "index.json"),
     JSON.stringify(indexData, null, 2) + "\n",
@@ -208,7 +302,7 @@ export function buildQuickTryIndex({ updateEntryHtml = true } = {}) {
     buildEntry();
   }
 
-  return indexData;
+  return { ...indexData, runtimeChunkCount };
 }
 
 if (

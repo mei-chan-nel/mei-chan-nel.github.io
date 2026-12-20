@@ -7,14 +7,16 @@
 | パス | 役割 |
 | --- | --- |
 | `mock-exams/quick-try/index.json` | 公開用軽量インデックス（集計サマリ `summary`、試験一覧 `exams`、出題メタデータ一覧 `items`） |
-| `mock-exams/quick-try/exams/<examId>.json` | 試験ごとの完全問題データ（`sectionAssets`, `sharedFragments`, `curationLog`, `items`） |
+| `mock-exams/quick-try/exams/<examId>.json` | 試験ごとの完全問題データ（校閲・更新検知用の正本：`sectionAssets`, `sharedFragments`, `curationLog`, `items`） |
+| `mock-exams/quick-try/runtime/<examId>/<sectionId>.{problem,explanation}.json` | `scripts/build_quick_try_index.mjs` が自動生成する配信専用の大問別チャンク（問題/解説分離・minify済・`source`/`curationLog`除外） |
+| `mock-exams/engine/prefetch.mjs` | クイックトライ・通常模試共通のキャッシュ・先読み（プリフェッチ）・サブリソース温めユーティリティ |
 | `mock-exams/engine/quick-try.mjs` | 出題候補抽出・出題アルゴリズム・採点・HTML展開・設定/履歴ストア・Supabase統計連携 |
 | `mock-exams/ui/quick-try-view.mjs` | クイックトライ解答・採点・解説ビュー（PC/スマホ対応・底部解答ドック） |
 | `mock-exams/ui/quick-try-history.mjs` | クイックトライ学習履歴画面（`m問中n問正解`・間違えたまま一覧・復習導線） |
 | `scripts/quick_try_lib.mjs` | 共有SVG/図表展開、元HTML抽出・ハッシュ計算・来歴（Provenance）生成ユーティリティ |
 | `scripts/quick_try_inspect.mjs` | 元の模試/過去問を採点単位ごとに分解して校閲用に一覧表示する補助スクリプト |
-| `scripts/build_quick_try_index.mjs` | `mock-exams/quick-try/exams/*.json` を集計し、`index.json`・`docs/mock-exams/QUICK-TRY-POOL.md`・`mock-exams/index.html` の埋め込みサマリを更新 |
-| `scripts/validate_quick_try.mjs` | 独立性・必須項目・`sharedFragments` 展開・`curationLog` 100%網羅・採点単位整合性を検証 |
+| `scripts/build_quick_try_index.mjs` | `mock-exams/quick-try/exams/*.json` を集計し、`index.json`・`runtime/` チャンク・`docs/mock-exams/QUICK-TRY-POOL.md`・`mock-exams/index.html` の埋め込みサマリを更新 |
+| `scripts/validate_quick_try.mjs` | 独立性・必須項目・`sharedFragments` 展開・`curationLog` 100%網羅・採点単位整合性・`runtime/` チャンク整合性を検証 |
 | `scripts/check_quick_try_updates.mjs` | 元試験の `exam.json` や問題/解説HTMLの変更を検知し、再校閲が必要なクイックトライ問題を特定 |
 
 公開・検証の原則として、`mock-exams/quick-try/` 配下には `.html` ファイルを配置しない（`validate_study_atlas.py` が全HTMLの共通ナビゲーション検証を行うため）。

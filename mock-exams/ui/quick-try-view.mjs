@@ -1,7 +1,7 @@
 import {
   buildQuickTryDocumentHtml,
   formatChoiceToken,
-} from "../engine/quick-try.mjs";
+} from "../engine/quick-try.mjs?v=2026122002";
 import { calculateStats } from "../engine/scoring.mjs";
 import { loadResultStats } from "../engine/stats.mjs?v=2026121312";
 
@@ -49,7 +49,9 @@ export function renderQuickTryWorkspace({
   container,
   item,
   exam,
-  examData,
+  examData = null,
+  sectionAsset = null,
+  sharedFragments = null,
   answers = {},
   result = null,
   sessionStats = {
@@ -72,10 +74,11 @@ export function renderQuickTryWorkspace({
   onFinish,
 }) {
   const fieldMap = new Map((exam.fields || []).map((f) => [f.id, f]));
-  const sectionAsset = examData.sectionAssets[item.sectionId];
+  const problemAsset = sectionAsset || examData?.sectionAssets?.[item.sectionId];
+  const problemFragments = sharedFragments || examData?.sharedFragments || {};
   const problemSrcdoc = buildQuickTryDocumentHtml({
-    sectionAsset,
-    sharedFragments: examData.sharedFragments || {},
+    sectionAsset: problemAsset,
+    sharedFragments: problemFragments,
     bodyHtml: item.problemHtml,
     mode: "problem",
     mockExamsRootUrl,
@@ -147,6 +150,7 @@ export function renderQuickTryWorkspace({
   const resultSection = container.querySelector("#quick-try-result");
   const dock = container.querySelector("#quick-try-dock");
 
+  let destroyed = false;
   let problemObserver = null;
   let explanationObserver = null;
 
@@ -171,6 +175,7 @@ export function renderQuickTryWorkspace({
   };
 
   problemFrame.addEventListener("load", () => {
+    if (destroyed) return;
     const doc = problemFrame.contentDocument;
     if (!doc) return;
     prepareProblemDoc?.(doc, problemFrame);
@@ -216,7 +221,25 @@ export function renderQuickTryWorkspace({
     });
   }
 
-  function renderResultInline(gradedResult, deliveryPromise, nextSessionStats = null) {
+  function setLoadingNext(loading) {
+    const nextBtn = container.querySelector("#quick-try-next");
+    if (nextBtn) {
+      nextBtn.disabled = Boolean(loading);
+      nextBtn.textContent = loading ? "読み込み中…" : "次の問題へ進む";
+    }
+    const skipBtn = container.querySelector("#quick-try-skip");
+    if (skipBtn) {
+      skipBtn.disabled = Boolean(loading);
+      skipBtn.textContent = loading ? "読み込み中…" : "スキップ";
+    }
+  }
+
+  function renderResultInline(
+    gradedResult,
+    deliveryPromise,
+    nextSessionStats = null,
+    explanationPromise = null,
+  ) {
     dock.hidden = true;
     const topExit = container.querySelector("#quick-try-top-exit");
     if (topExit) topExit.hidden = true;
@@ -262,14 +285,6 @@ export function renderQuickTryWorkspace({
       )
       .join("");
 
-    const explanationSrcdoc = buildQuickTryDocumentHtml({
-      sectionAsset,
-      sharedFragments: examData.sharedFragments || {},
-      bodyHtml: item.explanationHtml,
-      mode: "explanation",
-      mockExamsRootUrl,
-    });
-
     resultSection.innerHTML = `
       ${reviewStatusNote ? `<p class="quick-try-review-note">${escapeHtml(reviewStatusNote)}</p>` : ""}
 
@@ -291,11 +306,9 @@ export function renderQuickTryWorkspace({
 
       <section class="quick-try-explanation-card" aria-label="解説">
         <h2 class="quick-try-explanation-heading">解説</h2>
-        <iframe
-          id="quick-try-explanation"
-          class="quick-try-frame"
-          title="クイックトライ解説"
-        ></iframe>
+        <div id="quick-try-explanation-slot">
+          <p class="muted quick-try-expl-loading">解説を読み込んでいます…</p>
+        </div>
       </section>
 
       <div class="quick-try-result-footer">
@@ -304,14 +317,59 @@ export function renderQuickTryWorkspace({
       </div>
     `;
 
-    const explanationFrame = resultSection.querySelector("#quick-try-explanation");
-    explanationFrame.addEventListener("load", () => {
-      const doc = explanationFrame.contentDocument;
-      if (!doc) return;
-      enableLinks?.(doc);
-      setupFrameAutoHeight(explanationFrame, doc, false);
-    });
-    explanationFrame.srcdoc = explanationSrcdoc;
+    const explSlot = resultSection.querySelector("#quick-try-explanation-slot");
+    const mountExplanation = (expl) => {
+      if (destroyed || !explSlot) return;
+      const explAsset =
+        expl?.sectionAsset || examData?.sectionAssets?.[item.sectionId];
+      const explFragments =
+        expl?.sharedFragments || examData?.sharedFragments || {};
+      const explHtml = expl?.explanationHtml ?? item.explanationHtml;
+      if (!explAsset || explHtml === undefined || explHtml === null) {
+        explSlot.innerHTML =
+          '<p class="error-note quick-try-expl-loading">解説を読み込めませんでした。</p>';
+        return;
+      }
+      const explanationSrcdoc = buildQuickTryDocumentHtml({
+        sectionAsset: explAsset,
+        sharedFragments: explFragments,
+        bodyHtml: explHtml,
+        mode: "explanation",
+        mockExamsRootUrl,
+      });
+      const explanationFrame = document.createElement("iframe");
+      explanationFrame.id = "quick-try-explanation";
+      explanationFrame.className = "quick-try-frame";
+      explanationFrame.title = "クイックトライ解説";
+      explanationFrame.addEventListener("load", () => {
+        if (destroyed) return;
+        const doc = explanationFrame.contentDocument;
+        if (!doc) return;
+        enableLinks?.(doc);
+        setupFrameAutoHeight(explanationFrame, doc, false);
+      });
+      explSlot.replaceChildren(explanationFrame);
+      explanationFrame.srcdoc = explanationSrcdoc;
+    };
+
+    if (explanationPromise && typeof explanationPromise.then === "function") {
+      explanationPromise
+        .then((expl) => mountExplanation(expl))
+        .catch(() => {
+          if (destroyed || !explSlot) return;
+          explSlot.innerHTML =
+            '<p class="error-note quick-try-expl-loading">解説を読み込めませんでした。</p>';
+        });
+    } else if (examData?.sectionAssets?.[item.sectionId] && item.explanationHtml !== undefined) {
+      mountExplanation({
+        sectionAsset: examData.sectionAssets[item.sectionId],
+        sharedFragments: examData.sharedFragments || {},
+        explanationHtml: item.explanationHtml,
+      });
+    } else if (explSlot) {
+      explSlot.innerHTML =
+        '<p class="error-note quick-try-expl-loading">解説を読み込めませんでした。</p>';
+    }
 
     resultSection
       .querySelector("#quick-try-next")
@@ -321,6 +379,7 @@ export function renderQuickTryWorkspace({
       ?.addEventListener("click", () => onFinish?.());
 
     const applyStatsRows = (rows) => {
+      if (destroyed) return;
       if (!rows) {
         resultSection
           .querySelectorAll("[data-avg-unit]")
@@ -361,6 +420,7 @@ export function renderQuickTryWorkspace({
   }
 
   function destroy() {
+    destroyed = true;
     problemObserver?.disconnect();
     explanationObserver?.disconnect();
   }
@@ -368,6 +428,7 @@ export function renderQuickTryWorkspace({
   return {
     getProblemDocument: () => problemFrame.contentDocument,
     updateAnswerUI,
+    setLoadingNext,
     renderResultInline,
     destroy,
   };

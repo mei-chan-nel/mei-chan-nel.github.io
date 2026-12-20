@@ -18,8 +18,8 @@ import {
   SECTION_TITLES,
   defaultQuickTrySettings,
   normalizeQuickTrySettings,
-  summarizeQuickTryPool,
-} from "../engine/quick-try.mjs";
+  resolveEffectiveQuickTrySettings,
+} from "../engine/quick-try.mjs?v=2026122002";
 
 export const defaultCatalogView = () => ({
   mode: "quick",
@@ -36,14 +36,12 @@ export function catalogMarkup(
   pageURL = "https://mei-chan-nel.com/mock-exams/",
   quickTry = {},
 ) {
-  const quickSettings = normalizeQuickTrySettings(
-    quickTry?.settings || defaultQuickTrySettings(),
-  );
-  const quickPool = summarizeQuickTryPool(
-    quickTry?.summary || null,
-    quickSettings,
-    quickTry?.history || {},
-  );
+  const { settings: quickSettings, pool: quickPool } =
+    resolveEffectiveQuickTrySettings(
+      quickTry?.summary || null,
+      quickTry?.settings || defaultQuickTrySettings(),
+      quickTry?.history || {},
+    );
   const examTypeValue =
     catalogView.mode === "quick"
       ? quickSettings.examType
@@ -79,11 +77,7 @@ export function catalogMarkup(
   ).join("");
   const wrongDisabled = quickPool.wrongCount === 0;
   const unansweredDisabled = quickPool.unansweredCount === 0;
-  const effectiveStatus =
-    (quickSettings.answerStatus === "wrong" && wrongDisabled) ||
-    (quickSettings.answerStatus === "unanswered" && unansweredDisabled)
-      ? "all"
-      : quickSettings.answerStatus;
+  const effectiveStatus = quickSettings.answerStatus;
   const effectiveMatching =
     effectiveStatus === "wrong"
       ? quickPool.wrongCount
@@ -241,16 +235,11 @@ export function renderCatalogContents({
   const activeQuick = normalizeQuickTrySettings(
     quickTrySettings || defaultQuickTrySettings(),
   );
-  const activePool = summarizeQuickTryPool(
+  const { settings: effectiveQuick } = resolveEffectiveQuickTrySettings(
     quickTrySummary,
     activeQuick,
     quickTryHistory,
   );
-  const effectiveQuick =
-    (activeQuick.answerStatus === "wrong" && activePool.wrongCount === 0) ||
-    (activeQuick.answerStatus === "unanswered" && activePool.unansweredCount === 0)
-      ? { ...activeQuick, answerStatus: "all" }
-      : activeQuick;
   target.innerHTML = catalogMarkup(catalog, history, catalogView, pageURL, {
     summary: quickTrySummary,
     settings: activeQuick,

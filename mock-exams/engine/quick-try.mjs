@@ -667,6 +667,96 @@ export function summarizeQuickTryPool(
   };
 }
 
+export function quickTryChunkPaths(item) {
+  const examId = String(item?.examId || "");
+  const sectionId = String(item?.sectionId || "");
+  return {
+    problemFile:
+      item?.problemFile || `quick-try/runtime/${examId}/${sectionId}.problem.json`,
+    explanationFile:
+      item?.explanationFile ||
+      `quick-try/runtime/${examId}/${sectionId}.explanation.json`,
+    fallbackFile: item?.dataFile || `quick-try/exams/${examId}.json`,
+  };
+}
+
+export function buildQuickTryItemsFromSummary(summary, catalog = []) {
+  const itemIdsByKey = summary?.itemIdsByKey;
+  if (!itemIdsByKey || typeof itemIdsByKey !== "object") return [];
+  const catalogById = new Map((catalog || []).map((entry) => [entry.id, entry]));
+  const seen = new Set();
+  const items = [];
+  for (const [key, ids] of Object.entries(itemIdsByKey)) {
+    const [examKind] = key.split(":");
+    if (examKind !== "original" && examKind !== "past") continue;
+    for (const id of ids || []) {
+      if (seen.has(id)) continue;
+      const match = /^(\d{3}|\d{4}(?:Honshi|Tuishi))-(q[1-4][ab]?)-(\d+)$/.exec(
+        String(id || ""),
+      );
+      if (!match) continue;
+      seen.add(id);
+      const [, examId, sectionId, orderStr] = match;
+      const entry = catalogById.get(examId);
+      const label =
+        entry?.shortTitle || (/^\d+$/.test(examId) ? `No.${examId}` : examId);
+      items.push({
+        id,
+        examId,
+        examVersion: entry?.version ?? null,
+        examKind,
+        examLabel: label,
+        examTitle: entry?.title || label,
+        sectionId,
+        sectionTitle: SECTION_TITLES[sectionId] || sectionId,
+        order: Number(orderStr),
+        dataFile: `quick-try/exams/${examId}.json`,
+        problemFile: `quick-try/runtime/${examId}/${sectionId}.problem.json`,
+        explanationFile: `quick-try/runtime/${examId}/${sectionId}.explanation.json`,
+      });
+    }
+  }
+  return items.sort(compareQuickTryItems);
+}
+
+export function resolveEffectiveQuickTrySettings(
+  summary,
+  settings = defaultQuickTrySettings(),
+  historyItems = {},
+) {
+  const normalized = normalizeQuickTrySettings(settings);
+  const pool = summarizeQuickTryPool(summary, normalized, historyItems);
+  const effectiveStatus =
+    (normalized.answerStatus === "wrong" && pool.wrongCount === 0) ||
+    (normalized.answerStatus === "unanswered" && pool.unansweredCount === 0)
+      ? "all"
+      : normalized.answerStatus;
+  return {
+    settings:
+      effectiveStatus === normalized.answerStatus
+        ? normalized
+        : { ...normalized, answerStatus: effectiveStatus },
+    pool,
+  };
+}
+
+export function quickTryHistorySignature(historyItems = {}) {
+  let count = 0;
+  let wrongCount = 0;
+  let maxAt = 0;
+  let totalAttempts = 0;
+  for (const entry of Object.values(historyItems || {})) {
+    const attempts = Number(entry?.attempts || 0);
+    if (attempts <= 0) continue;
+    count++;
+    totalAttempts += attempts;
+    if (isQuickTryWrong(entry)) wrongCount++;
+    const at = Number(entry?.lastAnsweredAt || 0);
+    if (at > maxAt) maxAt = at;
+  }
+  return `${count}:${totalAttempts}:${wrongCount}:${maxAt}`;
+}
+
 export function expandQuickTryHtml(html, sharedFragments = {}) {
   return String(html || "").replace(
     /<!--\s*@fragment:([A-Za-z0-9_-]+)\s*-->/g,

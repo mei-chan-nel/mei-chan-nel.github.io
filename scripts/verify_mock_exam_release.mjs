@@ -81,6 +81,7 @@ try {
     "mock-exams/catalog.json",
     "mock-exams/engine/stats.mjs",
     "mock-exams/engine/submission.mjs",
+    "mock-exams/engine/prefetch.mjs",
     "mock-exams/engine/quick-try.mjs",
     "mock-exams/ui/quick-try-view.mjs",
     "mock-exams/ui/quick-try-history.mjs",
@@ -102,6 +103,12 @@ try {
   const quickTryIndex = await readJSON("mock-exams/quick-try/index.json");
   for (const qtExam of quickTryIndex.exams || []) {
     if (qtExam.dataFile) paths.add("mock-exams/" + qtExam.dataFile);
+    for (const [sid, count] of Object.entries(qtExam.sectionCounts || {})) {
+      if (Number(count) > 0) {
+        paths.add(`mock-exams/quick-try/runtime/${qtExam.examId}/${sid}.problem.json`);
+        paths.add(`mock-exams/quick-try/runtime/${qtExam.examId}/${sid}.explanation.json`);
+      }
+    }
   }
   const expected = await Promise.all(
     [...paths].map(async (path) => ({

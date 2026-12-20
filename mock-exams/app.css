@@ -1839,6 +1839,10 @@ button.column-clear {
   border-bottom: 1px solid var(--mock-line);
   background: var(--atlas-soft, #edf3f9);
 }
+.quick-try-expl-loading {
+  margin: 0;
+  padding: 16px;
+}
 
 /* Quick Try history panel */
 .quick-try-history {

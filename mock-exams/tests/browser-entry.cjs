@@ -89,8 +89,7 @@ const server = http.createServer((req, res) => {
       !requests.some(
         (p) =>
           p.endsWith("/catalog.json") ||
-          p.endsWith("/exam.json") ||
-          /\/app\.mjs$|\/screen\/|\/ui\/(paired-reading|history-grid)/.test(p),
+          /\/screen\/|\/ui\/(paired-reading|history-grid)/.test(p),
       ),
       JSON.stringify(requests),
     );
@@ -99,6 +98,7 @@ const server = http.createServer((req, res) => {
         .getEntriesByType("paint")
         .map((p) => ({ name: p.name, ms: Math.round(p.startTime) })),
     );
+    rejectManifest = false;
     await page.reload();
     assert.equal(
       await page.locator('#catalog-time [aria-pressed="true"]').textContent(),
@@ -106,6 +106,7 @@ const server = http.createServer((req, res) => {
     );
     await page.getByRole("button", { name: /大問ごとに演習する/ }).click();
     await page.locator("#catalog-sections").getByRole("button", { name: "第2問A", exact: true }).click();
+    rejectManifest = true;
     // Losing the first manifest response must leave a usable catalog and retry.
     await page.locator('[data-exam-id="002"] [data-start]').click();
     await page

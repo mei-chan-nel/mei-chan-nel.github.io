@@ -3,7 +3,7 @@ import {
   SECTION_TITLES,
   isQuickTryWrong,
   quickTryHistoryRows,
-} from "../engine/quick-try.mjs";
+} from "../engine/quick-try.mjs?v=2026122002";
 import {
   applyHistoryGrid,
   emptyGridState,
