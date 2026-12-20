@@ -6,7 +6,7 @@
   <url><loc>https://mei-chan-nel.com/about.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://mei-chan-nel.com/privacy.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mei-chan-nel.com/sitemap.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://mei-chan-nel.com/terms/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://mei-chan-nel.com/terms/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mei-chan-nel.com/books/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://mei-chan-nel.com/LectureNote/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://mei-chan-nel.com/LectureNote/society.html</loc><lastmod>2026-12-16</lastmod></url>
@@ -72,7 +72,7 @@
   <url><loc>https://mei-chan-nel.com/LectureNote/programming-sort-search.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mei-chan-nel.com/LectureNote/programming-test.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mei-chan-nel.com/program-trace/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://mei-chan-nel.com/mock-exams/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://mei-chan-nel.com/mock-exams/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://mei-chan-nel.com/program-trace/studio/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mei-chan-nel.com/program-trace/studio/guide.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mei-chan-nel.com/lab/</loc><lastmod>2026-12-17</lastmod></url>
@@ -89,7 +89,7 @@
   <url><loc>https://mei-chan-nel.com/lab/flowchart/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mei-chan-nel.com/lab/packet-routing/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mei-chan-nel.com/lab/relational-database/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://mei-chan-nel.com/lab/question-map/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://mei-chan-nel.com/lab/question-map/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://mei-chan-nel.com/lab/statistics/correlation/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://mei-chan-nel.com/lab/statistics/crosstab/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://mei-chan-nel.com/lab/statistics/graph-reading/</loc><lastmod>2026-12-14</lastmod></url>
@@ -229,6 +229,7 @@
   <url><loc>https://mei-chan-nel.com/terms/server/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mei-chan-nel.com/terms/simulation/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mei-chan-nel.com/terms/sns/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://mei-chan-nel.com/terms/social-engineering/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mei-chan-nel.com/terms/social-media/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mei-chan-nel.com/terms/sort-algorithm/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mei-chan-nel.com/terms/structuring/</loc><lastmod>2026-12-17</lastmod></url>
@@ -241,6 +242,6 @@
   <url><loc>https://mei-chan-nel.com/terms/user-interface/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mei-chan-nel.com/terms/video/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mei-chan-nel.com/terms/wi-fi/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://mei-chan-nel.com/info1-quiz-app/questions/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://mei-chan-nel.com/info1-quiz-app/app/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://mei-chan-nel.com/info1-quiz-app/questions/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://mei-chan-nel.com/info1-quiz-app/app/</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>

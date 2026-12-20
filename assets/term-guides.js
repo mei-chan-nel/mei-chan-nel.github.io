@@ -78,6 +78,9 @@ window.StudyAtlasTermGuides = Object.freeze({
   "シミュレーション": {
     "url": "/terms/simulation/"
   },
+  "ソーシャルエンジニアリング": {
+    "url": "/terms/social-engineering/"
+  },
   "ソーシャルメディア": {
     "url": "/terms/social-media/"
   },

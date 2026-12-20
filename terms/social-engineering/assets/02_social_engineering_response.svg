@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" style="max-width: 800px; height: auto; display: block; margin: 0 auto;" role="img" aria-labelledby="se2-title se2-desc">
+  <title id="se2-title">ソーシャルエンジニアリングへの対処フローと人的対策</title>
+  <desc id="se2-desc">なりすまし電話とWeb閲覧中の偽感染警告それぞれに対するNG行動と正しい対応、および日常の習慣・組織体制を図解。</desc>
+  <defs>
+    <style>
+      .se2-font { font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; }
+      .se2-title { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .se2-sub { font-size: 12.5px; fill: #475569; }
+      .se2-case-h { font-size: 13.5px; font-weight: 700; fill: #1e3a8a; }
+      .se2-quote { font-size: 11px; fill: #1e40af; }
+      .se2-badge { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .se2-ng { font-size: 11.5px; fill: #7f1d1d; }
+      .se2-ok { font-size: 11.5px; fill: #14532d; }
+      .se2-ok-b { font-size: 11.5px; font-weight: 700; fill: #14532d; }
+      .se2-pill-h { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+      .se2-pill-t { font-size: 10.5px; fill: #475569; }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="800" height="500" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+
+  
+  <text x="400" y="33" text-anchor="middle" class="se2-font se2-title">ソーシャルエンジニアリングへの対処フローと人的対策</text>
+  <text x="400" y="53" text-anchor="middle" class="se2-font se2-sub">原則：「相手の言葉や表示をそのまま信じない」「独立した公式の別経路で確認する」</text>
+
+  
+  
+  <rect x="24" y="70" width="368" height="66" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="40" y="92" class="se2-font se2-case-h">ケースA：管理者・職員を名乗る急ぎの電話</text>
+  <text x="40" y="111" class="se2-font se2-quote">「情報システム担当です。障害対応で急ぎのため、</text>
+  <text x="40" y="126" class="se2-font se2-quote"> パスワードや届いた認証コードを教えてください」</text>
+
+  
+  <rect x="24" y="148" width="368" height="84" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" />
+  <rect x="38" y="159" width="76" height="21" rx="4" fill="#dc2626" />
+  <text x="76" y="174" text-anchor="middle" class="se2-font se2-badge">✕ NG行動</text>
+  <text x="38" y="198" class="se2-font se2-ng">・着信表示が社内番号に見えるだけで担当者とみなす</text>
+  <text x="38" y="218" class="se2-font se2-ng">・対応を優先し、パスワードや認証コードを口頭で伝える</text>
+
+  
+  <rect x="24" y="244" width="368" height="136" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+  <rect x="38" y="255" width="92" height="21" rx="4" fill="#16a34a" />
+  <text x="84" y="270" text-anchor="middle" class="se2-font se2-badge">◎ 正しい対応</text>
+  <text x="38" y="294" class="se2-font se2-ok-b">1. パスワード・認証コードは電話で絶対に伝えない</text>
+  <text x="38" y="317" class="se2-font se2-ok">2. 電話を切り、登録済みの公式連絡先へ折り返して</text>
+  <text x="38" y="335" class="se2-font se2-ok">  相手の所属と用件を確認する（別経路での確認）</text>
+  <text x="38" y="360" class="se2-font se2-ok">3. 遭遇した手口を組織内で報告・共有し被害を防ぐ</text>
+
+  
+  
+  <rect x="408" y="70" width="368" height="66" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="424" y="92" class="se2-font se2-case-h">ケースB：Web閲覧中の偽感染警告（サポート詐欺）</text>
+  <text x="424" y="111" class="se2-font se2-quote">「このPCはウイルスに感染しています！すぐに</text>
+  <text x="424" y="126" class="se2-font se2-quote"> 表示された番号へ電話し、ツールを入れてください」</text>
+
+  
+  <rect x="408" y="148" width="368" height="84" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" />
+  <rect x="422" y="159" width="76" height="21" rx="4" fill="#dc2626" />
+  <text x="460" y="174" text-anchor="middle" class="se2-font se2-badge">✕ NG行動</text>
+  <text x="422" y="198" class="se2-font se2-ng">・表示された番号へ電話する／遠隔操作を許可する</text>
+  <text x="422" y="218" class="se2-font se2-ng">・リンクを押す／ツール導入／ウイルス対策ソフト削除</text>
+
+  
+  <rect x="408" y="244" width="368" height="136" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+  <rect x="422" y="255" width="92" height="21" rx="4" fill="#16a34a" />
+  <text x="468" y="270" text-anchor="middle" class="se2-font se2-badge">◎ 正しい対応</text>
+  <text x="422" y="294" class="se2-font se2-ok-b">1. ロゴが本物に見えても指示に従わずブラウザを閉じる</text>
+  <text x="422" y="317" class="se2-font se2-ok">2. OSやセキュリティソフトの公式機能など、</text>
+  <text x="422" y="335" class="se2-font se2-ok">  信頼できる別経路から端末の状態を確認する</text>
+  <text x="422" y="360" class="se2-font se2-ok">3. 閉じられない・操作済みの場合は管理者等へ連絡</text>
+
+  
+  <rect x="24" y="394" width="752" height="90" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3" />
+  <text x="40" y="416" class="se2-font" font-size="12.5" font-weight="700" fill="#0f172a">被害を未然に防ぐ土台（個人の行動習慣と組織の人的対策）</text>
+
+  
+  <rect x="40" y="427" width="230" height="45" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="155" y="445" text-anchor="middle" class="se2-font se2-pill-h">周囲の確認・安全な環境</text>
+  <text x="155" y="463" text-anchor="middle" class="se2-font se2-pill-t">のぞき見確認・共有PCや公衆Wi-Fi回避</text>
+
+  
+  <rect x="285" y="427" width="230" height="45" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="400" y="445" text-anchor="middle" class="se2-font se2-pill-h">複数人確認・管理の徹底</text>
+  <text x="400" y="463" text-anchor="middle" class="se2-font se2-pill-t">単独判断や共通ID禁止・メモの掲示厳禁</text>
+
+  
+  <rect x="530" y="427" width="230" height="45" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="645" y="445" text-anchor="middle" class="se2-font se2-pill-h">継続的な教育・報告窓口</text>
+  <text x="645" y="463" text-anchor="middle" class="se2-font se2-pill-t">セキュリティ意識向上と事例の全体共有</text>
+</svg>
