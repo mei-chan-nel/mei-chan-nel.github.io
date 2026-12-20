@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 660" width="100%" style="max-width: 800px; height: auto; display: block; margin: 0 auto;" role="img" aria-labelledby="vis3-title vis3-desc">
+  <title id="vis3-title">やりがちなグラフの誤用と「棒グラフの誇張NG」</title>
+  <desc id="vis3-desc">独立した2つの平均値を円グラフにする誤用と並列棒グラフによる比較、3D棒グラフ・片方立体化や棒の幅の変更が誇張を生む例、都道府県別人口増減率での棒グラフと階級区分図の使い分け。</desc>
+  <defs>
+    <style>
+      .f { font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", sans-serif; }
+      .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .sec-h { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+      .badge-txt { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .ng-h { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+      .ok-h { font-size: 12.5px; font-weight: 700; fill: #047857; }
+      .body { font-size: 11px; fill: #334155; }
+      .body-r { font-size: 11px; fill: #7f1d1d; }
+      .body-g { font-size: 11px; fill: #065f46; }
+      .body-b { font-size: 11px; fill: #1e293b; }
+      .axis { font-size: 10px; fill: #475569; }
+      .val-r { font-size: 10.5px; font-weight: 700; fill: #991b1b; }
+      .val-g { font-size: 10.5px; font-weight: 700; fill: #047857; }
+      .amber-h { font-size: 12.5px; font-weight: 700; fill: #92400e; }
+      .amber-p { font-size: 11px; font-weight: 700; fill: #b45309; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="660" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="400" y="38" text-anchor="middle" class="f title">やりがちなグラフの誤用と「棒グラフの誇張NG」</text>
+
+  <!-- Section 1: 独立した2つの平均値の比較 -->
+  <text x="24" y="68" class="f sec-h">① 独立した2つの平均値の比較（1年平均：2,400円 と 2年平均：3,600円）</text>
+
+  <!-- Section 1 NG -->
+  <g transform="translate(24, 79)">
+    <rect width="366" height="156" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.3" />
+    <rect x="12" y="12" width="164" height="22" rx="4" fill="#dc2626" />
+    <text x="94" y="27" text-anchor="middle" class="f badge-txt">NG：平均値を円グラフにする</text>
+
+    <!-- Pie chart: 1年 40% (144deg), 2年 60% (216deg) -->
+    <g transform="translate(94, 96)">
+      <path d="M 0,0 L 0,-40 A 40,40 0 1,1 -23.5,32.4 Z" fill="#dc2626" />
+      <path d="M 0,0 L -23.5,32.4 A 40,40 0 0,1 0,-40 Z" fill="#fca5a5" />
+      <text x="-21" y="-2" text-anchor="middle" class="f" style="font-size:10px; font-weight:700; fill:#7f1d1d;">1年</text>
+      <text x="-21" y="11" text-anchor="middle" class="f" style="font-size:9.5px; fill:#7f1d1d;">40%?</text>
+      <text x="20" y="2" text-anchor="middle" class="f" style="font-size:10px; font-weight:700; fill:#ffffff;">2年</text>
+      <text x="20" y="15" text-anchor="middle" class="f" style="font-size:9.5px; fill:#ffffff;">60%?</text>
+    </g>
+
+    <text x="166" y="70" class="f ng-h">合計100%にする根拠がない</text>
+    <text x="166" y="90" class="f body-r">円グラフは「全体の内訳」用。</text>
+    <text x="166" y="106" class="f body-r">別々の学年の平均値や、異なる</text>
+    <text x="166" y="122" class="f body-r">年の人口を100%にまとめる</text>
+    <text x="166" y="138" class="f body-r">のは誤用になる</text>
+  </g>
+
+  <!-- Section 1 OK -->
+  <g transform="translate(410, 79)">
+    <rect width="366" height="156" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.3" />
+    <rect x="12" y="12" width="164" height="22" rx="4" fill="#059669" />
+    <text x="94" y="27" text-anchor="middle" class="f badge-txt">OK：同じ尺度の並列棒グラフ</text>
+
+    <!-- Bar chart -->
+    <line x1="60" y1="54" x2="60" y2="128" stroke="#64748b" stroke-width="1.5" />
+    <line x1="60" y1="128" x2="196" y2="128" stroke="#64748b" stroke-width="1.5" />
+    <text x="53" y="65" text-anchor="end" class="f axis">4000</text>
+    <text x="53" y="131" text-anchor="end" class="f" style="font-size:10px; font-weight:700; fill:#059669;">0</text>
+
+    <rect x="78" y="88" width="38" height="40" rx="2" fill="#34d399" />
+    <text x="97" y="82" text-anchor="middle" class="f val-g">2,400</text>
+    <text x="97" y="142" text-anchor="middle" class="f axis">1年生</text>
+
+    <rect x="138" y="69" width="38" height="59" rx="2" fill="#059669" />
+    <text x="157" y="63" text-anchor="middle" class="f val-g">3,600</text>
+    <text x="157" y="142" text-anchor="middle" class="f axis">2年生</text>
+
+    <text x="218" y="70" class="f ok-h">高さの差を直接比較</text>
+    <text x="218" y="90" class="f body-g">0から始まる同一尺度上に</text>
+    <text x="218" y="106" class="f body-g">並べることで、2つの平均の</text>
+    <text x="218" y="122" class="f body-g">差や比率が正確に伝わる</text>
+  </g>
+
+  <!-- Section 2: 3D棒グラフと棒の幅の変更 -->
+  <text x="24" y="268" class="f sec-h">② 棒グラフにおける「3D立体化」と「棒の幅の変更」（どちらもNG）</text>
+
+  <!-- Section 2 Left NG: 3D棒グラフ -->
+  <g transform="translate(24, 280)">
+    <rect width="366" height="156" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.3" />
+    <rect x="12" y="12" width="166" height="22" rx="4" fill="#dc2626" />
+    <text x="95" y="27" text-anchor="middle" class="f badge-txt">NG：3D棒グラフ・片方立体</text>
+
+    <!-- Chart -->
+    <line x1="48" y1="54" x2="48" y2="128" stroke="#64748b" stroke-width="1.5" />
+    <line x1="48" y1="128" x2="194" y2="128" stroke="#64748b" stroke-width="1.5" />
+    <line x1="48" y1="68" x2="194" y2="68" stroke="#fca5a5" stroke-width="1.2" stroke-dasharray="3 3" />
+    <text x="42" y="72" text-anchor="end" class="f axis">100</text>
+    <text x="42" y="131" text-anchor="end" class="f axis">0</text>
+
+    <!-- 95 flat bar -->
+    <rect x="64" y="71" width="32" height="57" fill="#fca5a5" />
+    <text x="80" y="142" text-anchor="middle" class="f axis">95件</text>
+
+    <!-- 100 3D bar -->
+    <rect x="122" y="68" width="32" height="60" fill="#dc2626" />
+    <polygon points="122,68 134,58 166,58 154,68" fill="#ef4444" />
+    <polygon points="154,68 166,58 166,118 154,128" fill="#991b1b" />
+    <text x="138" y="142" text-anchor="middle" class="f axis">100件</text>
+
+    <text x="206" y="72" class="f ng-h">目盛が読みにくく誇張</text>
+    <text x="206" y="92" class="f body-r">奥行きが加わると先端が</text>
+    <text x="206" y="108" class="f body-r">どの目盛に対応するか</text>
+    <text x="206" y="124" class="f body-r">分かりにくく、特定の棒を</text>
+    <text x="206" y="140" class="f body-r">立体化すると印象が偏る</text>
+  </g>
+
+  <!-- Section 2 Right NG: 棒の幅も変える -->
+  <g transform="translate(410, 280)">
+    <rect width="366" height="156" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.3" />
+    <rect x="12" y="12" width="186" height="22" rx="4" fill="#dc2626" />
+    <text x="105" y="27" text-anchor="middle" class="f badge-txt">NG：値に応じて棒の幅も変える</text>
+
+    <!-- Chart -->
+    <line x1="48" y1="54" x2="48" y2="128" stroke="#64748b" stroke-width="1.5" />
+    <line x1="48" y1="128" x2="196" y2="128" stroke="#64748b" stroke-width="1.5" />
+    <text x="42" y="131" text-anchor="end" class="f axis">0</text>
+
+    <!-- Bar A: 50 (small width 24, height 30) -->
+    <rect x="64" y="98" width="24" height="30" fill="#f87171" />
+    <text x="76" y="92" text-anchor="middle" class="f val-r">50</text>
+    <text x="76" y="142" text-anchor="middle" class="f axis">A</text>
+
+    <!-- Bar B: 100 (double width 48, double height 60 = 4x area) -->
+    <rect x="118" y="68" width="48" height="60" fill="#dc2626" />
+    <text x="142" y="62" text-anchor="middle" class="f val-r">100</text>
+    <text x="142" y="142" text-anchor="middle" class="f axis">B</text>
+
+    <text x="206" y="72" class="f ng-h">2倍の差が面積4倍に！</text>
+    <text x="206" y="92" class="f body-r">高さだけでなく幅も変えると</text>
+    <text x="206" y="108" class="f body-r">面積が2乗に比例して増え、</text>
+    <text x="206" y="124" class="f body-r">実際の差より過大に見える。</text>
+    <text x="206" y="140" class="f body-r">棒の幅は必ず統一する</text>
+  </g>
+
+  <!-- Section 3: 都道府県別の人口増減率 -->
+  <text x="24" y="468" class="f sec-h">③ 都道府県別の人口増減率：「順位」か「地理的な偏り」かによる使い分け</text>
+
+  <!-- Section 3 Left: 棒グラフ -->
+  <g transform="translate(24, 481)">
+    <rect width="366" height="156" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+    <rect x="12" y="12" width="164" height="22" rx="4" fill="#64748b" />
+    <text x="94" y="27" text-anchor="middle" class="f badge-txt">大きい順に並べた棒グラフ</text>
+
+    <!-- Horizontal bars -->
+    <line x1="62" y1="54" x2="62" y2="140" stroke="#64748b" stroke-width="1.2" />
+    <text x="56" y="66" text-anchor="end" class="f axis">東京</text>
+    <rect x="63" y="56" width="115" height="11" fill="#2563eb" />
+    <text x="56" y="83" text-anchor="end" class="f axis">神奈川</text>
+    <rect x="63" y="73" width="96" height="11" fill="#3b82f6" />
+    <text x="56" y="100" text-anchor="end" class="f axis">埼玉</text>
+    <rect x="63" y="90" width="76" height="11" fill="#60a5fa" />
+    <text x="56" y="117" text-anchor="end" class="f axis">千葉</text>
+    <rect x="63" y="107" width="60" height="11" fill="#93c5fd" />
+    <text x="56" y="134" text-anchor="end" class="f axis">愛知</text>
+    <rect x="63" y="124" width="46" height="11" fill="#bfdbfe" />
+
+    <text x="198" y="66" class="f" style="font-size:12px; font-weight:700; fill:#1e293b;">順位・数値比較は ◎</text>
+    <text x="198" y="86" class="f body">どの県が何位か、正確な</text>
+    <text x="198" y="102" class="f body">差はどれくらいかは分かる。</text>
+    <text x="198" y="124" class="f amber-p">△ どの地方に偏っているか</text>
+    <text x="210" y="140" class="f amber-p">地理的位置は分かりにくい</text>
+  </g>
+
+  <!-- Section 3 Right: 階級区分図 -->
+  <g transform="translate(410, 481)">
+    <rect width="366" height="156" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.3" />
+    <rect x="12" y="12" width="164" height="22" rx="4" fill="#d97706" />
+    <text x="94" y="27" text-anchor="middle" class="f badge-txt">最適：地図上の階級区分図</text>
+
+    <!-- Simplified Japan map -->
+    <g stroke="#ffffff" stroke-width="1.2">
+      <!-- Hokkaido -->
+      <rect x="132" y="49" width="30" height="20" rx="3" fill="#dbeafe" />
+      <!-- Tohoku -->
+      <rect x="126" y="72" width="20" height="32" rx="3" fill="#bfdbfe" />
+      <!-- Kanto (dark blue) -->
+      <rect x="118" y="107" width="26" height="24" rx="3" fill="#1d4ed8" />
+      <!-- Chubu -->
+      <rect x="92" y="102" width="24" height="29" rx="3" fill="#3b82f6" />
+      <!-- Kansai -->
+      <rect x="70" y="106" width="21" height="24" rx="3" fill="#2563eb" />
+      <!-- Chugoku -->
+      <rect x="44" y="108" width="24" height="15" rx="3" fill="#dbeafe" />
+      <!-- Shikoku -->
+      <rect x="48" y="125" width="18" height="12" rx="3" fill="#dbeafe" />
+      <!-- Kyushu -->
+      <rect x="24" y="114" width="18" height="25" rx="3" fill="#93c5fd" />
+    </g>
+    <text x="130" y="146" text-anchor="middle" class="f" style="font-size:10px; font-weight:700; fill:#1d4ed8;">都市圏に集中!</text>
+
+    <text x="206" y="70" class="f amber-h">地理的な偏りが一目瞭然</text>
+    <text x="206" y="90" class="f body" style="fill:#78350f;">増減率の範囲ごとに色を塗り</text>
+    <text x="206" y="106" class="f body" style="fill:#78350f;">分けることで、関東や都市圏へ</text>
+    <text x="206" y="122" class="f body" style="fill:#78350f;">の集中など地域的な傾向を</text>
+    <text x="206" y="138" class="f body" style="fill:#78350f;">ひと目で把握できる</text>
+  </g>
+</svg>

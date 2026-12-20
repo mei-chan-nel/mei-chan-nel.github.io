@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="100%" style="max-width: 800px; height: auto; display: block; margin: 0 auto;" role="img" aria-labelledby="vis2-title vis2-desc">
+  <title id="vis2-title">「何を知りたい？」から選ぶ グラフ・図の選択ガイド</title>
+  <desc id="vis2-desc">伝えたい特徴やデータの性質ごとに折れ線グラフ、棒グラフ、円グラフ／帯グラフ、ヒストグラム、箱ひげ図、散布図、階級区分図へ分岐する選択ガイドと、箱ひげ図の5つの代表値・外れ値の見方。</desc>
+  <defs>
+    <style>
+      .f { font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", sans-serif; }
+      .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .start-h { font-size: 14px; font-weight: 700; fill: #ffffff; }
+      .start-p { font-size: 11.5px; fill: #cbd5e1; }
+      .cond-h { font-size: 12.5px; font-weight: 700; fill: #1e40af; }
+      .cond-p { font-size: 10.5px; fill: #475569; }
+      .cond-h-amber { font-size: 12.5px; font-weight: 700; fill: #92400e; }
+      .res-h { font-size: 14px; font-weight: 700; fill: #ffffff; }
+      .res-p { font-size: 10.5px; fill: #e0f2fe; }
+      .badge { font-size: 11px; font-weight: 700; fill: #4338ca; }
+      .box-note { font-size: 11.5px; fill: #334155; }
+      .box-lbl { font-size: 10.5px; font-weight: 700; fill: #334155; }
+      .box-lbl-b { font-size: 10.5px; font-weight: 700; fill: #4338ca; }
+      .box-lbl-r { font-size: 10.5px; font-weight: 700; fill: #dc2626; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="560" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="400" y="38" text-anchor="middle" class="f title">「何を知りたい？」から選ぶ グラフ・図の選択ガイド</text>
+
+  <!-- Start Node -->
+  <rect x="20" y="175" width="142" height="106" rx="10" fill="#1e293b" />
+  <text x="91" y="211" text-anchor="middle" class="f start-h">スタート</text>
+  <text x="91" y="236" text-anchor="middle" class="f start-p">伝えたい特徴や</text>
+  <text x="91" y="253" text-anchor="middle" class="f start-p">データの性質は？</text>
+
+  <!-- Trunk & Branches from Start -->
+  <line x1="162" y1="228" x2="184" y2="228" stroke="#64748b" stroke-width="2" />
+  <line x1="184" y1="78" x2="184" y2="395" stroke="#64748b" stroke-width="2" />
+  <line x1="184" y1="78" x2="210" y2="78" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-slate)" />
+  <line x1="184" y1="138" x2="210" y2="138" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-slate)" />
+  <line x1="184" y1="198" x2="210" y2="198" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-slate)" />
+  <line x1="184" y1="264" x2="210" y2="264" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-slate)" />
+  <line x1="184" y1="335" x2="210" y2="335" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-slate)" />
+  <line x1="184" y1="395" x2="210" y2="395" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-slate)" />
+
+  <!-- Row 1: 時間に伴う増減・推移 -->
+  <rect x="214" y="55" width="234" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="228" y="75" class="f cond-h">時間に伴う増減・推移</text>
+  <text x="228" y="92" class="f cond-p">例：月別来館者数、年別人口</text>
+  <line x1="448" y1="78" x2="482" y2="78" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)" />
+  <rect x="486" y="55" width="292" height="46" rx="8" fill="#1d4ed8" />
+  <text x="502" y="76" class="f res-h">折れ線グラフ</text>
+  <text x="502" y="92" class="f res-p">複数系列を重ねれば推移の比較も可能</text>
+
+  <!-- Row 2: 独立した項目・平均値の比較 -->
+  <rect x="214" y="115" width="234" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="228" y="135" class="f cond-h">独立した項目・平均値の比較</text>
+  <text x="228" y="152" class="f cond-p">例：学年別の小遣い平均、商品別売上</text>
+  <line x1="448" y1="138" x2="482" y2="138" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)" />
+  <rect x="486" y="115" width="292" height="46" rx="8" fill="#2563eb" />
+  <text x="502" y="136" class="f res-h">棒グラフ（並列棒グラフ）</text>
+  <text x="502" y="152" class="f res-p">原則0始まり・同じ尺度で棒の長さを比較</text>
+
+  <!-- Row 3: 全体(100%)に占める割合 -->
+  <rect x="214" y="175" width="234" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="228" y="195" class="f cond-h">全体(100%)に占める割合</text>
+  <text x="228" y="212" class="f cond-p">例：ある月の商品別売上構成比</text>
+  <line x1="448" y1="198" x2="482" y2="198" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arr-sky)" />
+  <rect x="486" y="175" width="292" height="46" rx="8" fill="#0284c7" />
+  <text x="502" y="196" class="f res-h">円グラフ ／ 帯グラフ</text>
+  <text x="502" y="212" class="f res-p">複数時点・グループの内訳比較には帯グラフ</text>
+
+  <!-- Row 4: 1つの数量データの分布 (split into 2) -->
+  <rect x="214" y="233" width="234" height="62" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="228" y="253" class="f cond-h">1つの数量データの分布</text>
+  <text x="228" y="270" class="f cond-p">どこに集中し、どう散らばるか</text>
+  <text x="228" y="286" class="f cond-p">例：クラスのテスト得点の分布</text>
+  <line x1="448" y1="248" x2="482" y2="248" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)" />
+  <line x1="448" y1="280" x2="482" y2="280" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)" />
+  <rect x="486" y="233" width="292" height="29" rx="6" fill="#4f46e5" />
+  <text x="502" y="252" class="f res-h" style="font-size: 13px;">ヒストグラム</text>
+  <text x="615" y="252" class="f res-p">（分布の山や形を詳細に確認）</text>
+  <rect x="486" y="266" width="292" height="29" rx="6" fill="#6366f1" />
+  <text x="502" y="285" class="f res-h" style="font-size: 13px;">箱ひげ図</text>
+  <text x="580" y="285" class="f res-p">（四分位数で複数群の散らばりを比較）</text>
+
+  <!-- Row 5: 2つの数量データの関係 -->
+  <rect x="214" y="312" width="234" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="228" y="332" class="f cond-h">2つの数量データの関係</text>
+  <text x="228" y="349" class="f cond-p">例：学習時間とテスト得点の関係</text>
+  <line x1="448" y1="335" x2="482" y2="335" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-violet)" />
+  <rect x="486" y="312" width="292" height="46" rx="8" fill="#7c3aed" />
+  <text x="502" y="333" class="f res-h">散布図</text>
+  <text x="502" y="349" class="f res-p">1組のデータを1個の点で表し相関を分析</text>
+
+  <!-- Row 6: 地域ごとの地理的な偏り -->
+  <rect x="214" y="372" width="234" height="46" rx="8" fill="#fef9c3" stroke="#fcd34d" stroke-width="1.3" />
+  <text x="228" y="392" class="f cond-h-amber">地域ごとの地理的な偏り</text>
+  <text x="228" y="409" class="f cond-p">例：都道府県別の人口増減率</text>
+  <line x1="448" y1="395" x2="482" y2="395" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)" />
+  <rect x="486" y="372" width="292" height="46" rx="8" fill="#d97706" />
+  <text x="502" y="393" class="f res-h">階級区分図（コロプレス図）</text>
+  <text x="502" y="409" class="f res-p">地図上の領域を値の範囲ごとに色分け</text>
+
+  <!-- Bottom Box: 補足：箱ひげ図の見方 -->
+  <g transform="translate(20, 438)">
+    <rect width="758" height="104" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <rect x="14" y="13" width="168" height="22" rx="11" fill="#e0e7ff" />
+    <text x="98" y="28" text-anchor="middle" class="f badge">補足：箱ひげ図の見方</text>
+    <text x="198" y="28" class="f box-note">データの分布を5つの代表値（最小値・四分位数・最大値）で要約する図</text>
+
+    <text x="16" y="57" class="f box-note">※一時点の構成比（%）を示す</text>
+    <text x="16" y="74" class="f box-note">用途ではなく、複数グループの</text>
+    <text x="16" y="91" class="f box-note">散らばり比較に向く</text>
+
+    <!-- Box plot diagram -->
+    <line x1="258" y1="53" x2="258" y2="79" stroke="#4f46e5" stroke-width="2" />
+    <line x1="258" y1="66" x2="346" y2="66" stroke="#4f46e5" stroke-width="2" />
+    <rect x="346" y="49" width="214" height="33" rx="2" fill="#c7d2fe" stroke="#4f46e5" stroke-width="2" />
+    <line x1="443" y1="49" x2="443" y2="82" stroke="#1e1b4b" stroke-width="3.2" />
+    <line x1="560" y1="66" x2="672" y2="66" stroke="#4f46e5" stroke-width="2" />
+    <line x1="672" y1="53" x2="672" y2="79" stroke="#4f46e5" stroke-width="2" />
+    <circle cx="715" cy="66" r="4.5" fill="#ffffff" stroke="#dc2626" stroke-width="2.2" />
+
+    <text x="258" y="96" text-anchor="middle" class="f box-lbl">最小値</text>
+    <text x="346" y="96" text-anchor="middle" class="f box-lbl-b">第1四分位数</text>
+    <text x="443" y="96" text-anchor="middle" class="f box-lbl">中央値</text>
+    <text x="560" y="96" text-anchor="middle" class="f box-lbl-b">第3四分位数</text>
+    <text x="672" y="96" text-anchor="middle" class="f box-lbl">最大値</text>
+    <text x="715" y="96" text-anchor="middle" class="f box-lbl-r">外れ値</text>
+  </g>
+</svg>

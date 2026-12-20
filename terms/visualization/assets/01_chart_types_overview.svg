@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" style="max-width: 800px; height: auto; display: block; margin: 0 auto;" role="img" aria-labelledby="vis1-title vis1-desc">
+  <title id="vis1-title">目的別・代表的なグラフと図の使い分け</title>
+  <desc id="vis1-desc">大小の比較に棒グラフ、時間の変化に折れ線グラフ、割合・内訳に円・帯グラフ、度数分布にヒストグラム、2変数の関係に散布図、地理的な偏りに階級区分図を使う対応一覧。</desc>
+  <defs>
+    <style>
+      .f { font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", sans-serif; }
+      .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .card-title { font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .badge-blue { font-size: 11px; font-weight: 700; fill: #2563eb; }
+      .badge-indigo { font-size: 11px; font-weight: 700; fill: #4f46e5; }
+      .badge-amber { font-size: 11px; font-weight: 700; fill: #b45309; }
+      .body { font-size: 12px; fill: #334155; }
+      .axis-label { font-size: 10px; fill: #475569; }
+      .tiny { font-size: 9.5px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="500" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="400" y="38" text-anchor="middle" class="f title">目的別・代表的なグラフと図の使い分け</text>
+
+  <!-- Row 1, Card 1: 棒グラフ -->
+  <g transform="translate(24, 58)">
+    <rect width="240" height="198" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <rect x="12" y="13" width="66" height="22" rx="11" fill="#dbeafe" />
+    <text x="45" y="28" text-anchor="middle" class="f badge-blue">大小の比較</text>
+    <text x="90" y="30" class="f card-title">棒グラフ</text>
+
+    <!-- Chart -->
+    <line x1="51" y1="58" x2="51" y2="130" stroke="#64748b" stroke-width="1.5" />
+    <line x1="51" y1="130" x2="200" y2="130" stroke="#64748b" stroke-width="1.5" />
+    <text x="45" y="133" text-anchor="end" class="f axis-label">0</text>
+    <rect x="66" y="90" width="26" height="40" rx="2" fill="#93c5fd" />
+    <rect x="110" y="68" width="26" height="62" rx="2" fill="#2563eb" />
+    <rect x="154" y="102" width="26" height="28" rx="2" fill="#93c5fd" />
+    <text x="79" y="143" text-anchor="middle" class="f axis-label">A</text>
+    <text x="123" y="143" text-anchor="middle" class="f axis-label">B</text>
+    <text x="167" y="143" text-anchor="middle" class="f axis-label">C</text>
+
+    <text x="120" y="166" text-anchor="middle" class="f body">独立した項目の数量や</text>
+    <text x="120" y="183" text-anchor="middle" class="f body">平均値を同じ尺度で比較</text>
+  </g>
+
+  <!-- Row 1, Card 2: 折れ線グラフ -->
+  <g transform="translate(280, 58)">
+    <rect width="240" height="198" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <rect x="12" y="13" width="66" height="22" rx="11" fill="#dbeafe" />
+    <text x="45" y="28" text-anchor="middle" class="f badge-blue">時間の変化</text>
+    <text x="88" y="30" class="f card-title">折れ線グラフ</text>
+
+    <!-- Chart -->
+    <line x1="47" y1="58" x2="47" y2="130" stroke="#64748b" stroke-width="1.5" />
+    <line x1="47" y1="130" x2="202" y2="130" stroke="#64748b" stroke-width="1.5" />
+    <polyline points="60,111 93,104 126,108 159,98 192,102" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" />
+    <polyline points="60,117 93,97 126,102 159,79 192,69" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" />
+    <circle cx="60" cy="117" r="3.5" fill="#2563eb" />
+    <circle cx="93" cy="97" r="3.5" fill="#2563eb" />
+    <circle cx="126" cy="102" r="3.5" fill="#2563eb" />
+    <circle cx="159" cy="79" r="3.5" fill="#2563eb" />
+    <circle cx="192" cy="69" r="3.5" fill="#2563eb" />
+    <text x="125" y="143" text-anchor="middle" class="f axis-label">時間（月・年など） →</text>
+
+    <text x="120" y="166" text-anchor="middle" class="f body">時系列の増減や傾向、</text>
+    <text x="120" y="183" text-anchor="middle" class="f body">複数系列の推移を比較</text>
+  </g>
+
+  <!-- Row 1, Card 3: 円・帯グラフ -->
+  <g transform="translate(536, 58)">
+    <rect width="240" height="198" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <rect x="12" y="13" width="66" height="22" rx="11" fill="#dbeafe" />
+    <text x="45" y="28" text-anchor="middle" class="f badge-blue">割合・内訳</text>
+    <text x="90" y="30" class="f card-title">円・帯グラフ</text>
+
+    <!-- Pie chart (center 64, 94, r 34) -->
+    <path d="M 64,94 L 64,60 A 34,34 0 0,1 96,105 Z" fill="#2563eb" />
+    <path d="M 64,94 L 96,105 A 34,34 0 0,1 40,118 Z" fill="#60a5fa" />
+    <path d="M 64,94 L 40,118 A 34,34 0 0,1 64,60 Z" fill="#cbd5e1" />
+
+    <!-- 100% stacked bar -->
+    <text x="118" y="72" class="f axis-label">100%帯グラフ</text>
+    <rect x="118" y="78" width="46" height="19" fill="#2563eb" />
+    <rect x="164" y="78" width="32" height="19" fill="#60a5fa" />
+    <rect x="196" y="78" width="22" height="19" fill="#cbd5e1" />
+    <rect x="118" y="104" width="30" height="19" fill="#2563eb" />
+    <rect x="148" y="104" width="46" height="19" fill="#60a5fa" />
+    <rect x="194" y="104" width="24" height="19" fill="#cbd5e1" />
+
+    <text x="120" y="166" text-anchor="middle" class="f body">全体(100%)に占める内訳、</text>
+    <text x="120" y="183" text-anchor="middle" class="f body">帯グラフは複数時点の比較に最適</text>
+  </g>
+
+  <!-- Row 2, Card 4: ヒストグラム -->
+  <g transform="translate(24, 276)">
+    <rect width="240" height="198" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <rect x="12" y="13" width="60" height="22" rx="11" fill="#e0e7ff" />
+    <text x="42" y="28" text-anchor="middle" class="f badge-indigo">度数分布</text>
+    <text x="84" y="30" class="f card-title">ヒストグラム</text>
+
+    <!-- Chart -->
+    <line x1="50" y1="58" x2="50" y2="128" stroke="#64748b" stroke-width="1.5" />
+    <line x1="50" y1="128" x2="196" y2="128" stroke="#64748b" stroke-width="1.5" />
+    <rect x="58" y="110" width="21" height="18" fill="#a5b4fc" stroke="#f8fafc" stroke-width="1" />
+    <rect x="79" y="88" width="21" height="40" fill="#6366f1" stroke="#f8fafc" stroke-width="1" />
+    <rect x="100" y="66" width="22" height="62" fill="#4f46e5" stroke="#f8fafc" stroke-width="1" />
+    <rect x="122" y="83" width="21" height="45" fill="#6366f1" stroke="#f8fafc" stroke-width="1" />
+    <rect x="143" y="102" width="21" height="26" fill="#818cf8" stroke="#f8fafc" stroke-width="1" />
+    <rect x="164" y="117" width="21" height="11" fill="#a5b4fc" stroke="#f8fafc" stroke-width="1" />
+    <text x="123" y="142" text-anchor="middle" class="f axis-label">数値の階級（隙間なく並べる）</text>
+
+    <text x="120" y="166" text-anchor="middle" class="f body">1つの数量データの</text>
+    <text x="120" y="183" text-anchor="middle" class="f body">偏りや集中範囲（分布）を把握</text>
+  </g>
+
+  <!-- Row 2, Card 5: 散布図 -->
+  <g transform="translate(280, 276)">
+    <rect width="240" height="198" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <rect x="12" y="13" width="76" height="22" rx="11" fill="#e0e7ff" />
+    <text x="50" y="28" text-anchor="middle" class="f badge-indigo">2変数の関係</text>
+    <text x="104" y="30" class="f card-title">散布図</text>
+
+    <!-- Chart -->
+    <line x1="50" y1="58" x2="50" y2="128" stroke="#64748b" stroke-width="1.5" />
+    <line x1="50" y1="128" x2="198" y2="128" stroke="#64748b" stroke-width="1.5" />
+    <text x="41" y="96" text-anchor="middle" class="f axis-label" transform="rotate(-90 41 96)">数量Y</text>
+    <line x1="59" y1="121" x2="188" y2="66" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3" />
+    <circle cx="67" cy="113" r="3.5" fill="#4f46e5" />
+    <circle cx="81" cy="107" r="3.5" fill="#4f46e5" />
+    <circle cx="91" cy="114" r="3.5" fill="#4f46e5" />
+    <circle cx="105" cy="98" r="3.5" fill="#4f46e5" />
+    <circle cx="117" cy="93" r="3.5" fill="#4f46e5" />
+    <circle cx="131" cy="100" r="3.5" fill="#4f46e5" />
+    <circle cx="144" cy="84" r="3.5" fill="#4f46e5" />
+    <circle cx="157" cy="89" r="3.5" fill="#4f46e5" />
+    <circle cx="169" cy="75" r="3.5" fill="#4f46e5" />
+    <circle cx="183" cy="69" r="3.5" fill="#4f46e5" />
+    <text x="124" y="142" text-anchor="middle" class="f axis-label">数量X（例：学習時間）</text>
+
+    <text x="120" y="166" text-anchor="middle" class="f body">2つの数量を1個の点で表し、</text>
+    <text x="120" y="183" text-anchor="middle" class="f body">相関関係や外れ値を調べる</text>
+  </g>
+
+  <!-- Row 2, Card 6: 階級区分図 -->
+  <g transform="translate(536, 276)">
+    <rect width="240" height="198" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <rect x="12" y="13" width="76" height="22" rx="11" fill="#fef3c7" />
+    <text x="50" y="28" text-anchor="middle" class="f badge-amber">地理的な偏り</text>
+    <text x="100" y="30" class="f card-title">階級区分図</text>
+
+    <!-- Choropleth map regions -->
+    <g stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round">
+      <polygon points="44,72 88,65 92,90 54,97" fill="#bfdbfe" />
+      <polygon points="88,65 138,73 132,96 92,90" fill="#60a5fa" />
+      <polygon points="138,73 190,62 194,91 132,96" fill="#1d4ed8" />
+      <polygon points="56,99 95,93 102,118 64,122" fill="#dbeafe" />
+      <polygon points="95,93 136,99 144,128 102,118" fill="#2563eb" />
+      <polygon points="136,99 191,94 185,121 144,128" fill="#60a5fa" />
+    </g>
+
+    <!-- Legend scale -->
+    <text x="64" y="143" text-anchor="end" class="f axis-label">小</text>
+    <rect x="70" y="135" width="26" height="10" fill="#dbeafe" />
+    <rect x="96" y="135" width="26" height="10" fill="#93c5fd" />
+    <rect x="122" y="135" width="26" height="10" fill="#2563eb" />
+    <rect x="148" y="135" width="26" height="10" fill="#1d4ed8" />
+    <text x="180" y="143" class="f axis-label">大</text>
+
+    <text x="120" y="166" text-anchor="middle" class="f body">都道府県などの地域を値で</text>
+    <text x="120" y="183" text-anchor="middle" class="f body">色分けし空間的な偏りを把握</text>
+  </g>
+</svg>

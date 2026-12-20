@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 660" width="100%" style="max-width: 800px; height: auto; display: block; margin: 0 auto;" role="img" aria-labelledby="vis4-title vis4-desc">
+  <title id="vis4-title">錯視・誤解を生む表現（NG）と正確な表現（OK）</title>
+  <desc id="vis4-desc">棒グラフの縦軸94始まりと0始まりの比較、3D円グラフと2D円グラフの比較、ピクトグラムを縦・横0.5倍にして面積が4分の1になるNG例と約0.71倍にして面積を半分にするOK例。</desc>
+  <defs>
+    <style>
+      .f { font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", sans-serif; }
+      .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .sec-h { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+      .badge-txt { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .ng-h { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+      .ok-h { font-size: 12.5px; font-weight: 700; fill: #047857; }
+      .body-r { font-size: 11px; fill: #7f1d1d; }
+      .body-g { font-size: 11px; fill: #065f46; }
+      .axis { font-size: 10px; fill: #475569; }
+      .val-r { font-size: 10.5px; font-weight: 700; fill: #991b1b; }
+      .val-g { font-size: 10.5px; font-weight: 700; fill: #047857; }
+      .pie-lbl { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+      .tiny-r { font-size: 10px; font-weight: 700; fill: #991b1b; }
+      .tiny-g { font-size: 10px; font-weight: 700; fill: #047857; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="660" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="400" y="38" text-anchor="middle" class="f title">錯視・誤解を生む表現（NG）と正確な表現（OK）</text>
+
+  <!-- Section 1: 棒グラフの縦軸の開始位置 -->
+  <text x="24" y="68" class="f sec-h">① 棒グラフの縦軸の開始位置（95件 と 100件 の比較）</text>
+
+  <!-- Section 1 NG -->
+  <g transform="translate(24, 79)">
+    <rect width="366" height="156" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.3" />
+    <rect x="12" y="12" width="146" height="22" rx="4" fill="#dc2626" />
+    <text x="85" y="27" text-anchor="middle" class="f badge-txt">NG：縦軸を94から開始</text>
+
+    <!-- Chart -->
+    <line x1="60" y1="50" x2="60" y2="128" stroke="#64748b" stroke-width="1.5" />
+    <line x1="60" y1="128" x2="196" y2="128" stroke="#64748b" stroke-width="1.5" />
+    <line x1="56" y1="62" x2="60" y2="62" stroke="#64748b" stroke-width="1.5" />
+    <text x="53" y="66" text-anchor="end" class="f axis">100</text>
+    <text x="53" y="131" text-anchor="end" class="f" style="font-size:10.5px; font-weight:700; fill:#dc2626;">94</text>
+
+    <!-- 95 bar (height 11) -->
+    <rect x="78" y="117" width="38" height="11" fill="#f87171" />
+    <text x="97" y="111" text-anchor="middle" class="f val-r">95</text>
+    <text x="97" y="142" text-anchor="middle" class="f axis">昨年度</text>
+
+    <!-- 100 bar (height 66) -->
+    <rect x="138" y="62" width="38" height="66" fill="#dc2626" />
+    <text x="157" y="56" text-anchor="middle" class="f val-r">100</text>
+    <text x="157" y="142" text-anchor="middle" class="f axis">今年度</text>
+
+    <text x="206" y="76" class="f ng-h">見た目が約6倍に！</text>
+    <text x="206" y="96" class="f body-r">棒の長さの差が極端に</text>
+    <text x="206" y="112" class="f body-r">誇張され、わずかな5件の</text>
+    <text x="206" y="128" class="f body-r">差が過大に伝わる</text>
+  </g>
+
+  <!-- Section 1 OK -->
+  <g transform="translate(410, 79)">
+    <rect width="366" height="156" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.3" />
+    <rect x="12" y="12" width="146" height="22" rx="4" fill="#059669" />
+    <text x="85" y="27" text-anchor="middle" class="f badge-txt">OK：縦軸を0から開始</text>
+
+    <!-- Chart -->
+    <line x1="60" y1="50" x2="60" y2="128" stroke="#64748b" stroke-width="1.5" />
+    <line x1="60" y1="128" x2="196" y2="128" stroke="#64748b" stroke-width="1.5" />
+    <line x1="56" y1="62" x2="60" y2="62" stroke="#64748b" stroke-width="1.5" />
+    <text x="53" y="66" text-anchor="end" class="f axis">100</text>
+    <text x="53" y="131" text-anchor="end" class="f" style="font-size:10.5px; font-weight:700; fill:#059669;">0</text>
+
+    <!-- 95 bar (height 62.7) -->
+    <rect x="78" y="65" width="38" height="63" fill="#34d399" />
+    <text x="97" y="59" text-anchor="middle" class="f val-g">95</text>
+    <text x="97" y="142" text-anchor="middle" class="f axis">昨年度</text>
+
+    <!-- 100 bar (height 66) -->
+    <rect x="138" y="62" width="38" height="66" fill="#059669" />
+    <text x="157" y="56" text-anchor="middle" class="f val-g">100</text>
+    <text x="157" y="142" text-anchor="middle" class="f axis">今年度</text>
+
+    <text x="206" y="76" class="f ok-h">実態どおりの差を比較</text>
+    <text x="206" y="96" class="f body-g">基準を0にし、目盛を等間隔</text>
+    <text x="206" y="112" class="f body-g">に保つ。実数値や年度・出典</text>
+    <text x="206" y="128" class="f body-g">も併記するとさらに正確</text>
+  </g>
+
+  <!-- Section 2: 不要な3D表現による遠近の錯視 -->
+  <text x="24" y="268" class="f sec-h">② 不要な3D表現による遠近の錯視（項目A：30% と 項目B：30% は同じ割合）</text>
+
+  <!-- Section 2 NG: 3D Pie Chart -->
+  <g transform="translate(24, 280)">
+    <rect width="366" height="156" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.3" />
+    <rect x="12" y="12" width="122" height="22" rx="4" fill="#dc2626" />
+    <text x="73" y="27" text-anchor="middle" class="f badge-txt">NG：3D円グラフ</text>
+
+    <!-- 3D Pie Chart (tilted ellipse rx=58, ry=27, center=105,86, extrusion=20) -->
+    <g>
+      <!-- Side extrusion for front red slice A (angle 36deg to 144deg) -->
+      <path d="M 151.9,101.9 A 58,27 0 0,1 58.1,101.9 L 58.1,121.9 A 58,27 0 0,0 151.9,121.9 Z" fill="#991b1b" />
+      <!-- Left gray side edge -->
+      <path d="M 58.1,101.9 A 58,27 0 0,1 47,86 L 47,106 A 58,27 0 0,0 58.1,121.9 Z" fill="#94a3b8" />
+      <!-- Right gray side edge -->
+      <path d="M 163,86 A 58,27 0 0,1 151.9,101.9 L 151.9,121.9 A 58,27 0 0,0 163,106 Z" fill="#94a3b8" />
+
+      <!-- Top face slices -->
+      <!-- B 30% back (-144deg to -36deg) -->
+      <path d="M 105,86 L 58.1,70.1 A 58,27 0 0,1 151.9,70.1 Z" fill="#60a5fa" stroke="#ffffff" stroke-width="1.2" />
+      <!-- Right gray (-36deg to 36deg) -->
+      <path d="M 105,86 L 151.9,70.1 A 58,27 0 0,1 151.9,101.9 Z" fill="#cbd5e1" stroke="#ffffff" stroke-width="1.2" />
+      <!-- A 30% front (36deg to 144deg) -->
+      <path d="M 105,86 L 151.9,101.9 A 58,27 0 0,1 58.1,101.9 Z" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" />
+      <!-- Left gray (144deg to 216deg) -->
+      <path d="M 105,86 L 58.1,101.9 A 58,27 0 0,1 58.1,70.1 Z" fill="#cbd5e1" stroke="#ffffff" stroke-width="1.2" />
+
+      <text x="105" y="75" text-anchor="middle" class="f pie-lbl">B 30%</text>
+      <text x="105" y="102" text-anchor="middle" class="f pie-lbl">A 30%</text>
+      <text x="105" y="141" text-anchor="middle" class="f tiny-r">▲ 手前の側面が大きく見える</text>
+    </g>
+
+    <text x="196" y="72" class="f ng-h">手前のAが大きく見える</text>
+    <text x="196" y="92" class="f body-r">AもBも同じ30%なのに、</text>
+    <text x="196" y="108" class="f body-r">手前の厚みが加わることで</text>
+    <text x="196" y="124" class="f body-r">割合の印象が歪んでしまう</text>
+  </g>
+
+  <!-- Section 2 OK: 2D Pie Chart -->
+  <g transform="translate(410, 280)">
+    <rect width="366" height="156" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.3" />
+    <rect x="12" y="12" width="152" height="22" rx="4" fill="#059669" />
+    <text x="88" y="27" text-anchor="middle" class="f badge-txt">OK：2D（平面）円グラフ</text>
+
+    <!-- 2D Pie Chart (r=44, center=105,94) -->
+    <g transform="translate(105, 94)">
+      <!-- B 30% top (-144deg to -36deg) -->
+      <path d="M 0,0 L -35.6,-25.9 A 44,44 0 0,1 35.6,-25.9 Z" fill="#60a5fa" stroke="#ffffff" stroke-width="1.5" />
+      <!-- Right gray (-36deg to 36deg) -->
+      <path d="M 0,0 L 35.6,-25.9 A 44,44 0 0,1 35.6,25.9 Z" fill="#cbd5e1" stroke="#ffffff" stroke-width="1.5" />
+      <!-- A 30% bottom (36deg to 144deg) -->
+      <path d="M 0,0 L 35.6,25.9 A 44,44 0 0,1 -35.6,25.9 Z" fill="#059669" stroke="#ffffff" stroke-width="1.5" />
+      <!-- Left gray (144deg to 216deg) -->
+      <path d="M 0,0 L -35.6,25.9 A 44,44 0 0,1 -35.6,-25.9 Z" fill="#cbd5e1" stroke="#ffffff" stroke-width="1.5" />
+
+      <text x="0" y="-21" text-anchor="middle" class="f pie-lbl">B 30%</text>
+      <text x="0" y="28" text-anchor="middle" class="f pie-lbl">A 30%</text>
+    </g>
+
+    <text x="196" y="72" class="f ok-h">同じ30%が等しく見える</text>
+    <text x="196" y="92" class="f body-g">平面で描くことで中心角と</text>
+    <text x="196" y="108" class="f body-g">面積が割合に正確に比例し、</text>
+    <text x="196" y="124" class="f body-g">錯視のない比較ができる</text>
+  </g>
+
+  <!-- Section 3: 面積が数量に比例するピクトグラムの縮小 -->
+  <text x="24" y="468" class="f sec-h">③ 面積が数量に比例するピクトグラムの縮小（100人の半分＝50人を表すとき）</text>
+
+  <!-- Section 3 NG: 0.5x -->
+  <g transform="translate(24, 481)">
+    <rect width="366" height="156" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.3" />
+    <rect x="12" y="12" width="160" height="22" rx="4" fill="#dc2626" />
+    <text x="92" y="27" text-anchor="middle" class="f badge-txt">NG：縦・横を0.5倍にする</text>
+
+    <!-- 100人 icon (66x66) -->
+    <g transform="translate(22, 58)">
+      <rect width="66" height="66" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="1.6" />
+      <circle cx="33" cy="22" r="10.5" fill="#dc2626" />
+      <path d="M 15,54 C 15,41 51,41 51,54 Z" fill="#dc2626" />
+      <text x="33" y="83" text-anchor="middle" class="f" style="font-size:10.5px; font-weight:700; fill:#1e293b;">100人（1倍）</text>
+    </g>
+
+    <!-- 50人 NG icon (0.5x = 33x33) -->
+    <g transform="translate(116, 91)">
+      <rect width="33" height="33" rx="5" fill="#fee2e2" stroke="#ef4444" stroke-width="1.4" />
+      <circle cx="16.5" cy="11" r="5.2" fill="#dc2626" />
+      <path d="M 7.5,27 C 7.5,20.5 25.5,20.5 25.5,27 Z" fill="#dc2626" />
+      <text x="16.5" y="50" text-anchor="middle" class="f tiny-r">面積 1/4 !</text>
+    </g>
+
+    <text x="180" y="76" class="f ng-h">面積が 0.5² = 0.25倍に！</text>
+    <text x="180" y="96" class="f body-r">縦と横を半分にすると</text>
+    <text x="180" y="112" class="f body-r">面積は4分の1（25人分）</text>
+    <text x="180" y="128" class="f body-r">まで小さくなってしまう</text>
+  </g>
+
+  <!-- Section 3 OK: 0.71x -->
+  <g transform="translate(410, 481)">
+    <rect width="366" height="156" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.3" />
+    <rect x="12" y="12" width="174" height="22" rx="4" fill="#059669" />
+    <text x="99" y="27" text-anchor="middle" class="f badge-txt">OK：縦・横を約0.71倍にする</text>
+
+    <!-- 100人 icon (66x66) -->
+    <g transform="translate(22, 58)">
+      <rect width="66" height="66" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />
+      <circle cx="33" cy="22" r="10.5" fill="#059669" />
+      <path d="M 15,54 C 15,41 51,41 51,54 Z" fill="#059669" />
+      <text x="33" y="83" text-anchor="middle" class="f" style="font-size:10.5px; font-weight:700; fill:#1e293b;">100人（1倍）</text>
+    </g>
+
+    <!-- 50人 OK icon (0.71x = 47x47) -->
+    <g transform="translate(108, 77)">
+      <rect width="47" height="47" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="1.5" />
+      <circle cx="23.5" cy="15.5" r="7.4" fill="#059669" />
+      <path d="M 10.6,38.5 C 10.6,29 36.4,29 36.4,38.5 Z" fill="#059669" />
+      <text x="23.5" y="64" text-anchor="middle" class="f tiny-g">面積 1/2 !</text>
+    </g>
+
+    <text x="180" y="76" class="f ok-h">√0.5 ≈ 0.71倍 で半分</text>
+    <text x="180" y="96" class="f body-g">縦・横を x 倍 → 面積は x² 倍</text>
+    <text x="180" y="112" class="f body-g">0.71² ≈ 0.50 となり、形を</text>
+    <text x="180" y="128" class="f body-g">保ったまま面積が半分になる</text>
+  </g>
+</svg>
