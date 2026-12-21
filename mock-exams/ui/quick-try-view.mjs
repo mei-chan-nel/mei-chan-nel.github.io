@@ -222,11 +222,10 @@ export function renderQuickTryWorkspace({
   }
 
   function setLoadingNext(loading) {
-    const nextBtn = container.querySelector("#quick-try-next");
-    if (nextBtn) {
+    container.querySelectorAll("[data-quick-try-next]").forEach((nextBtn) => {
       nextBtn.disabled = Boolean(loading);
       nextBtn.textContent = loading ? "読み込み中…" : "次の問題へ進む";
-    }
+    });
     const skipBtn = container.querySelector("#quick-try-skip");
     if (skipBtn) {
       skipBtn.disabled = Boolean(loading);
@@ -268,7 +267,7 @@ export function renderQuickTryWorkspace({
       ? ""
       : isExhausted
         ? `<span class="quick-try-complete-note">${escapeHtml(exhaustedNote)}</span>`
-        : '<button type="button" id="quick-try-next" class="primary-action">次の問題へ進む</button>';
+        : '<button type="button" id="quick-try-next" class="primary-action" data-quick-try-next>次の問題へ進む</button>';
 
     const rowsHtml = gradedResult.units
       .map(
@@ -304,6 +303,11 @@ export function renderQuickTryWorkspace({
         </table>
       </div>
 
+      <div class="quick-try-result-footer quick-try-result-footer-early">
+        ${isExhausted ? "" : nextButtonHtml.replace('id="quick-try-next"', 'id="quick-try-next-early" data-quick-try-next')}
+        <button type="button" id="quick-try-finish-early" class="secondary-action" data-quick-try-finish>演習を終了する</button>
+      </div>
+
       <section class="quick-try-explanation-card" aria-label="解説">
         <h2 class="quick-try-explanation-heading">解説</h2>
         <div id="quick-try-explanation-slot">
@@ -313,7 +317,7 @@ export function renderQuickTryWorkspace({
 
       <div class="quick-try-result-footer">
         ${nextButtonHtml}
-        <button type="button" id="quick-try-finish" class="secondary-action">演習を終了する</button>
+        <button type="button" id="quick-try-finish" class="secondary-action" data-quick-try-finish>演習を終了する</button>
       </div>
     `;
 
@@ -372,11 +376,11 @@ export function renderQuickTryWorkspace({
     }
 
     resultSection
-      .querySelector("#quick-try-next")
-      ?.addEventListener("click", () => onNext?.());
+      .querySelectorAll("[data-quick-try-next]")
+      .forEach((btn) => btn.addEventListener("click", () => onNext?.()));
     resultSection
-      .querySelector("#quick-try-finish")
-      ?.addEventListener("click", () => onFinish?.());
+      .querySelectorAll("[data-quick-try-finish]")
+      .forEach((btn) => btn.addEventListener("click", () => onFinish?.()));
 
     const applyStatsRows = (rows) => {
       if (destroyed) return;
