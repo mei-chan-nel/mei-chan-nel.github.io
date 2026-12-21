@@ -49,7 +49,7 @@ import {
   prefetchQuickTryExplanation,
   prefetchExamSection,
 } from "./engine/prefetch.mjs?v=2026122002";
-import { renderQuickTryWorkspace } from "./ui/quick-try-view.mjs?v=2026122101";
+import { renderQuickTryWorkspace } from "./ui/quick-try-view.mjs?v=2026122102";
 const emptyGridState = () => ({
   sort: { key: "date", direction: "desc" },
   filters: {},

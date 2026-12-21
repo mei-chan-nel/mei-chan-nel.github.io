@@ -303,10 +303,9 @@ export function renderQuickTryWorkspace({
         </table>
       </div>
 
-      <div class="quick-try-result-footer quick-try-result-footer-early">
-        ${isExhausted ? "" : nextButtonHtml.replace('id="quick-try-next"', 'id="quick-try-next-early" data-quick-try-next')}
-        <button type="button" id="quick-try-finish-early" class="secondary-action" data-quick-try-finish>演習を終了する</button>
-      </div>
+      ${isSingleRetry || isExhausted ? "" : `<div class="quick-try-result-footer quick-try-result-footer-early">
+        ${nextButtonHtml.replace('id="quick-try-next"', 'id="quick-try-next-early" data-quick-try-next')}
+      </div>`}
 
       <section class="quick-try-explanation-card" aria-label="解説">
         <h2 class="quick-try-explanation-heading">解説</h2>
