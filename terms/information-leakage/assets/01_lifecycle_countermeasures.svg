@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="情報のライフサイクル別の漏洩リスクと主な対策" style="width:100%; max-width:800px; height:auto; display:block; margin:1.5em auto;" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif">
+  <!-- 背景 -->
+  <rect x="1" y="1" width="798" height="418" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- タイトル -->
+  <text x="400" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">情報のライフサイクルと情報漏洩対策</text>
+
+  <!-- カラム1：利用・入力 -->
+  <rect x="22" y="60" width="234" height="340" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="22" y="60" width="234" height="40" rx="10" fill="#2563EB"/>
+  <rect x="22" y="88" width="234" height="12" fill="#2563EB"/>
+  <text x="139" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">1. 利用・入力</text>
+
+  <rect x="34" y="112" width="210" height="114" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="44" y="131" font-size="12.5" font-weight="700" fill="#B91C1C">主な漏洩リスク</text>
+  <text x="44" y="152" font-size="12" fill="#334155">・画面ののぞき見</text>
+  <text x="44" y="172" font-size="12" fill="#334155">・共有PCや公衆無線LAN</text>
+  <text x="44" y="192" font-size="12" fill="#334155">・ID / PWの掲示</text>
+  <text x="44" y="212" font-size="12" fill="#334155">・私物端末(BYOD)の管理不足</text>
+
+  <line x1="139" y1="229" x2="139" y2="243" stroke="#2563EB" stroke-width="2.5"/>
+  <polygon points="139,250 132,240 146,240" fill="#2563EB"/>
+
+  <rect x="34" y="254" width="210" height="134" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="44" y="273" font-size="12.5" font-weight="700" fill="#1D4ED8">有効な対策</text>
+  <text x="44" y="296" font-size="12" fill="#1E293B">・周囲を確認して入力</text>
+  <text x="44" y="318" font-size="12" fill="#1E293B">・安全な端末と通信を利用</text>
+  <text x="44" y="340" font-size="12" fill="#1E293B">・端末設定・マルウェア対策</text>
+  <text x="44" y="362" font-size="12" fill="#1E293B">・トークン化で実番号を隠す</text>
+
+  <!-- カラム間矢印1 -->
+  <polygon points="263,221 277,230 263,239" fill="#94A3B8"/>
+
+  <!-- カラム2：保管・持ち運び -->
+  <rect x="283" y="60" width="234" height="340" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="283" y="60" width="234" height="40" rx="10" fill="#0D9488"/>
+  <rect x="283" y="88" width="234" height="12" fill="#0D9488"/>
+  <text x="400" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">2. 保管・持ち運び</text>
+
+  <rect x="295" y="112" width="210" height="114" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="305" y="131" font-size="12.5" font-weight="700" fill="#B91C1C">主な漏洩リスク</text>
+  <text x="305" y="152" font-size="12" fill="#334155">・PCやスマホの盗難・紛失</text>
+  <text x="305" y="172" font-size="12" fill="#334155">・権限のない閲覧（名簿など）</text>
+  <text x="305" y="192" font-size="12" fill="#334155">・生体情報・復元情報の流出</text>
+  <text x="305" y="212" font-size="12" fill="#334155">・攻撃者によるデータ持ち出し</text>
+
+  <line x1="400" y1="229" x2="400" y2="243" stroke="#0D9488" stroke-width="2.5"/>
+  <polygon points="400,250 393,240 407,240" fill="#0D9488"/>
+
+  <rect x="295" y="254" width="210" height="134" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+  <text x="305" y="273" font-size="12.5" font-weight="700" fill="#0F766E">有効な対策</text>
+  <text x="305" y="296" font-size="12" fill="#1E293B">・HDD / ファイルの暗号化</text>
+  <text x="305" y="318" font-size="12" fill="#1E293B">・遠隔消去(リモートワイプ)</text>
+  <text x="305" y="340" font-size="12" fill="#1E293B">・読込みパスワードの設定</text>
+  <text x="305" y="362" font-size="12" fill="#1E293B">・復元情報は端末と別保管</text>
+
+  <!-- カラム間矢印2 -->
+  <polygon points="524,221 538,230 524,239" fill="#94A3B8"/>
+
+  <!-- カラム3：廃棄・委託 -->
+  <rect x="544" y="60" width="234" height="340" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="544" y="60" width="234" height="40" rx="10" fill="#4F46E5"/>
+  <rect x="544" y="88" width="234" height="12" fill="#4F46E5"/>
+  <text x="661" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">3. 廃棄・委託</text>
+
+  <rect x="556" y="112" width="210" height="114" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="566" y="131" font-size="12.5" font-weight="700" fill="#B91C1C">主な漏洩リスク</text>
+  <text x="566" y="152" font-size="12" fill="#334155">・通常削除だけでPCを廃棄</text>
+  <text x="566" y="172" font-size="12" fill="#334155">・紙の名簿をそのまま廃棄</text>
+  <text x="566" y="192" font-size="12" fill="#334155">・委託先での不適切な処理</text>
+  <text x="566" y="212" font-size="12" fill="#334155">・処理完了の確認漏れ</text>
+
+  <line x1="661" y1="229" x2="661" y2="243" stroke="#4F46E5" stroke-width="2.5"/>
+  <polygon points="661,250 654,240 668,240" fill="#4F46E5"/>
+
+  <rect x="556" y="254" width="210" height="134" rx="6" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="566" y="273" font-size="12.5" font-weight="700" fill="#4338CA">有効な対策</text>
+  <text x="566" y="296" font-size="12" fill="#1E293B">・全領域の上書き消去</text>
+  <text x="566" y="318" font-size="12" fill="#1E293B">・記憶装置の物理的破壊</text>
+  <text x="566" y="340" font-size="12" fill="#1E293B">・紙はシュレッダー等で裁断</text>
+  <text x="566" y="362" font-size="12" fill="#1E293B">・契約・記録・完了証明確認</text>
+</svg>

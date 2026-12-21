@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 410" role="img" aria-label="ランサムウェア二重恐喝に対するバックアップの限界と、セキュリティ対策の役割比較" style="width:100%; max-width:800px; height:auto; display:block; margin:1.5em auto;" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif">
+  <!-- 背景 -->
+  <rect x="1" y="1" width="798" height="408" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- タイトル -->
+  <text x="400" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">情報漏洩対策と他目的の対策の違い（機密性 vs 可用性）</text>
+
+  <!-- 上段：ランサムウェア二重恐喝 -->
+  <rect x="22" y="56" width="756" height="184" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="38" y="80" font-size="14" font-weight="700" fill="#0F172A">例：ランサムウェアの「二重恐喝」に対するバックアップの効果と限界</text>
+  <text x="649" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">隔離・複数世代バックアップの効果</text>
+
+  <!-- 攻撃者ボックス -->
+  <rect x="38" y="96" width="196" height="126" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="136" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9A3412">攻撃者（ランサムウェア）</text>
+  <rect x="50" y="126" width="172" height="38" rx="5" fill="#FEE2E2" stroke="#F87171"/>
+  <text x="136" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#991B1B">① 機密データを外部へ窃取</text>
+  <rect x="50" y="174" width="172" height="38" rx="5" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="136" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">② 社内データを暗号化</text>
+
+  <!-- 矢印（左→中央） -->
+  <line x1="234" y1="145" x2="274" y2="145" stroke="#DC2626" stroke-width="2.2"/>
+  <polygon points="282,145 272,139 272,151" fill="#DC2626"/>
+  <line x1="234" y1="195" x2="274" y2="195" stroke="#D97706" stroke-width="2.2"/>
+  <polygon points="282,195 272,189 272,201" fill="#D97706"/>
+
+  <!-- 中央：被害内容 -->
+  <rect x="284" y="122" width="212" height="46" rx="6" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="390" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="#991B1B">公開すると脅迫（情報漏洩）</text>
+  <text x="390" y="159" text-anchor="middle" font-size="11.5" fill="#B91C1C">→ 機密性の侵害</text>
+
+  <rect x="284" y="172" width="212" height="46" rx="6" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="390" y="191" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">データが使用不能になる</text>
+  <text x="390" y="209" text-anchor="middle" font-size="11.5" fill="#B45309">→ 可用性の侵害</text>
+
+  <!-- 矢印（中央→右） -->
+  <line x1="496" y1="145" x2="526" y2="145" stroke="#DC2626" stroke-width="2.2"/>
+  <polygon points="534,145 524,139 524,151" fill="#DC2626"/>
+  <line x1="496" y1="195" x2="526" y2="195" stroke="#16A34A" stroke-width="2.2"/>
+  <polygon points="534,195 524,189 524,201" fill="#16A34A"/>
+
+  <!-- 右：バックアップの効果判定 -->
+  <rect x="536" y="122" width="226" height="46" rx="6" fill="#DC2626"/>
+  <text x="649" y="141" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">✕ バックアップでは防げない</text>
+  <text x="649" y="159" text-anchor="middle" font-size="11" fill="#FEE2E2">持ち出された情報は回収不可</text>
+
+  <rect x="536" y="172" width="226" height="46" rx="6" fill="#16A34A"/>
+  <text x="649" y="191" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">〇 バックアップで復旧可能</text>
+  <text x="649" y="209" text-anchor="middle" font-size="11" fill="#DCFCE7">感染前の安全な世代へ復元</text>
+
+  <!-- 下段：混同しやすい対策の整理 -->
+  <text x="24" y="266" font-size="13.5" font-weight="700" fill="#334155">混同しやすい対策の主な目的と、情報漏洩防止に対する効果</text>
+
+  <!-- カード1：サーバの二重化 -->
+  <rect x="22" y="278" width="238" height="114" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="22" y="278" width="238" height="30" rx="8" fill="#64748B"/>
+  <rect x="22" y="298" width="238" height="10" fill="#64748B"/>
+  <text x="141" y="298" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">サーバの二重化（冗長化）</text>
+  <text x="36" y="328" font-size="11.5" fill="#334155">主目的：可用性（故障時も継続）</text>
+  <text x="36" y="350" font-size="12" font-weight="700" fill="#DC2626">漏洩対策：✕ 直接は防げない</text>
+  <text x="36" y="372" font-size="11" fill="#64748B">閲覧制限や暗号化が別途必要</text>
+
+  <!-- カード2：パーソナルファイアウォール -->
+  <rect x="281" y="278" width="238" height="114" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="281" y="278" width="238" height="30" rx="8" fill="#64748B"/>
+  <rect x="281" y="298" width="238" height="10" fill="#64748B"/>
+  <text x="400" y="298" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">パーソナルファイアウォール</text>
+  <text x="295" y="328" font-size="11.5" fill="#334155">主目的：不正な通信の遮断</text>
+  <text x="295" y="350" font-size="12" font-weight="700" fill="#DC2626">漏洩対策：✕ 盗難後の読取は不可</text>
+  <text x="295" y="372" font-size="11" fill="#64748B">記憶装置を取り出されると無力</text>
+
+  <!-- カード3：保存データ暗号化・遠隔消去 -->
+  <rect x="540" y="278" width="238" height="114" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+  <rect x="540" y="278" width="238" height="30" rx="8" fill="#2563EB"/>
+  <rect x="540" y="298" width="238" height="10" fill="#2563EB"/>
+  <text x="659" y="298" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">保存データ暗号化・遠隔消去</text>
+  <text x="554" y="328" font-size="11.5" fill="#334155">主目的：機密性の保護</text>
+  <text x="554" y="350" font-size="12" font-weight="700" fill="#16A34A">漏洩対策：〇 盗難・紛失に有効</text>
+  <text x="554" y="372" font-size="11" fill="#475569">手元を離れても読まれにくくする</text>
+</svg>

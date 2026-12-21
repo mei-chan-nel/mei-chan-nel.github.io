@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="記憶装置のデータ消去における通常の削除と有効な消去方法の違い" style="width:100%; max-width:800px; height:auto; display:block; margin:1.5em auto;" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif">
+  <!-- 背景 -->
+  <rect x="1" y="1" width="798" height="418" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- タイトル -->
+  <text x="400" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">記憶装置のデータ消去：通常の削除と有効な消去の違い</text>
+
+  <!-- 上段：不十分な処理 -->
+  <rect x="22" y="56" width="756" height="158" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+  <rect x="36" y="67" width="24" height="22" rx="4" fill="#DC2626"/>
+  <text x="48" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">✕</text>
+  <text x="68" y="83" font-size="14" font-weight="700" fill="#991B1B">不十分な処理（通常のファイル削除・ごみ箱を空にする・クイックフォーマット）</text>
+
+  <!-- 元の記憶装置 -->
+  <rect x="36" y="100" width="210" height="100" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="141" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">消去前の記憶装置</text>
+  <rect x="48" y="126" width="186" height="26" rx="4" fill="#E0F2FE" stroke="#7DD3FC"/>
+  <text x="141" y="143" text-anchor="middle" font-size="11.5" fill="#0369A1">管理情報：ファイルA → 番地01</text>
+  <rect x="48" y="158" width="186" height="32" rx="4" fill="#FEF3C7" stroke="#FCD34D"/>
+  <text x="141" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">実データ（個人情報など）</text>
+
+  <!-- 矢印1 -->
+  <text x="300" y="137" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">通常の削除</text>
+  <line x1="252" y1="150" x2="340" y2="150" stroke="#64748B" stroke-width="2.5"/>
+  <polygon points="348,150 338,144 338,156" fill="#64748B"/>
+  <text x="300" y="168" text-anchor="middle" font-size="10.5" fill="#64748B">クイックフォーマット</text>
+
+  <!-- 処理後の記憶装置 -->
+  <rect x="354" y="100" width="218" height="100" rx="8" fill="#FFFFFF" stroke="#F87171" stroke-width="1.5"/>
+  <text x="463" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">処理後の状態（見た目だけ消える）</text>
+  <rect x="366" y="126" width="194" height="26" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-dasharray="4 3"/>
+  <text x="463" y="143" text-anchor="middle" font-size="11.5" fill="#64748B">管理情報だけ消去（空き扱い）</text>
+  <rect x="366" y="158" width="194" height="32" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="463" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">実データはそのまま残存！</text>
+
+  <!-- 矢印2 -->
+  <line x1="578" y1="150" x2="608" y2="150" stroke="#DC2626" stroke-width="2.5"/>
+  <polygon points="616,150 606,144 606,156" fill="#DC2626"/>
+
+  <!-- 結果ボックス -->
+  <rect x="620" y="104" width="144" height="92" rx="8" fill="#DC2626"/>
+  <text x="692" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">復元ソフトで</text>
+  <text x="692" y="153" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">読み取り可能</text>
+  <text x="692" y="178" text-anchor="middle" font-size="11.5" fill="#FEE2E2">→ 情報漏洩の危険</text>
+
+  <!-- 下段：有効な対策 -->
+  <rect x="22" y="230" width="756" height="170" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+  <rect x="36" y="241" width="24" height="22" rx="4" fill="#16A34A"/>
+  <text x="48" y="257" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">〇</text>
+  <text x="68" y="257" font-size="14" font-weight="700" fill="#166534">有効な消去方法（単独で実施しても復元を防ぎやすい）</text>
+
+  <!-- 方法1：上書き消去 -->
+  <rect x="36" y="274" width="354" height="112" rx="8" fill="#FFFFFF" stroke="#86EFAC"/>
+  <text x="50" y="295" font-size="13.5" font-weight="700" fill="#15803D">方法① データ消去ソフトによる上書き</text>
+  <rect x="50" y="305" width="326" height="32" rx="4" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="213" y="325" text-anchor="middle" font-size="12" font-family="Consolas, Menlo, monospace" font-weight="700" fill="#166534">01101001 11010010 00110101 10101100</text>
+  <text x="50" y="356" font-size="11.5" fill="#334155">削除済み領域も含め、記録領域全体をランダムなデータで</text>
+  <text x="50" y="374" font-size="11.5" fill="#334155">上書きする（SSD等は媒体に合った全体消去機能を使用）。</text>
+
+  <!-- 方法2：物理的破壊 -->
+  <rect x="410" y="274" width="354" height="112" rx="8" fill="#FFFFFF" stroke="#86EFAC"/>
+  <text x="424" y="295" font-size="13.5" font-weight="700" fill="#15803D">方法② 記録媒体の物理的破壊</text>
+  <rect x="424" y="305" width="326" height="32" rx="4" fill="#F1F5F9" stroke="#64748B"/>
+  <!-- 破壊されたディスクの簡易アイコン -->
+  <circle cx="452" cy="321" r="11" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="452" cy="321" r="3" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+  <polyline points="444,313 451,320 448,325 459,329" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+  <line x1="459" y1="313" x2="453" y2="319" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="476" y="325" font-size="12" font-weight="700" fill="#334155">専用装置でディスク本体を破砕・穿孔</text>
+  <text x="424" y="356" font-size="11.5" fill="#334155">記憶装置を再利用せず廃棄する場合に極めて有効。</text>
+  <text x="424" y="374" font-size="11.5" fill="#334155">外部委託時は契約・識別記録・完了証明の確認が必須。</text>
+</svg>

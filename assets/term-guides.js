@@ -213,6 +213,9 @@ window.StudyAtlasTermGuides = Object.freeze({
   "尺度": {
     "url": "/terms/scale/"
   },
+  "情報漏洩": {
+    "url": "/terms/information-leakage/"
+  },
   "改竄": {
     "url": "/terms/tampering/"
   },

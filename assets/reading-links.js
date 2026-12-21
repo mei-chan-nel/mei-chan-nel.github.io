@@ -44,6 +44,7 @@ export const termLectures = {
   https: "network-web-mail",
   image: "digital-image",
   "industrial-property-rights": "society-industrial-property",
+  "information-leakage": "network-security",
   integrity: "network-integrity",
   iot: "network-information-systems",
   "ip-address": "network-addressing",
