@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 426" width="100%" style="max-width:720px;height:auto;display:block;margin:1.2em auto;" role="img" aria-label="電子メールの宛先欄To・CC・BCCの可視性と一斉送信のルール">
+  <defs>
+    <marker id="mv-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+    </marker>
+  </defs>
+  <style>
+    .mv-font { font-family: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif; }
+  </style>
+
+  
+  <rect x="2" y="2" width="716" height="422" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+
+  
+  <rect x="2" y="2" width="716" height="40" rx="12" fill="#1E3A5F" />
+  <rect x="2" y="26" width="716" height="16" fill="#1E3A5F" />
+  <text x="20" y="28" class="mv-font" font-size="15" font-weight="700" fill="#FFFFFF">宛先欄（To・CC・BCC）の見え方と一斉送信のルール</text>
+
+  
+  <rect x="20" y="56" width="244" height="224" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="142" y="78" text-anchor="middle" class="mv-font" font-size="13" font-weight="700" fill="#1E293B">送信時の宛先指定</text>
+
+  
+  <rect x="34" y="130" width="62" height="58" rx="8" fill="#E2E8F0" stroke="#475569" stroke-width="1.5" />
+  <text x="65" y="152" text-anchor="middle" class="mv-font" font-size="10.5" font-weight="700" fill="#475569">From</text>
+  <text x="65" y="174" text-anchor="middle" class="mv-font" font-size="16" font-weight="700" fill="#0F172A">W</text>
+
+  
+  <line x1="96" y1="146" x2="128" y2="112" stroke="#64748B" stroke-width="1.8" marker-end="url(#mv-arrow)" />
+  <line x1="96" y1="159" x2="128" y2="159" stroke="#64748B" stroke-width="1.8" marker-end="url(#mv-arrow)" />
+  <line x1="96" y1="172" x2="128" y2="206" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#mv-arrow)" />
+
+  
+  <rect x="134" y="92" width="116" height="38" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="144" y="116" class="mv-font" font-size="12" font-weight="700" fill="#1D4ED8">To</text>
+  <text x="180" y="116" class="mv-font" font-size="13" font-weight="700" fill="#1E293B">X</text>
+  <text x="200" y="115" class="mv-font" font-size="10" fill="#475569">(主宛先)</text>
+
+  
+  <rect x="134" y="140" width="116" height="38" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" />
+  <text x="144" y="164" class="mv-font" font-size="12" font-weight="700" fill="#047857">CC</text>
+  <text x="180" y="164" class="mv-font" font-size="13" font-weight="700" fill="#1E293B">Y</text>
+  <text x="200" y="163" class="mv-font" font-size="10" fill="#475569">(共有)</text>
+
+  
+  <rect x="134" y="188" width="116" height="38" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4,2" />
+  <text x="142" y="212" class="mv-font" font-size="12" font-weight="700" fill="#B45309">BCC</text>
+  <text x="178" y="212" class="mv-font" font-size="12.5" font-weight="700" fill="#1E293B">Z1, Z2</text>
+
+  <text x="142" y="249" text-anchor="middle" class="mv-font" font-size="11" font-weight="700" fill="#1D4ED8">From・To・CC ＝ 全員に見える</text>
+  <text x="142" y="267" text-anchor="middle" class="mv-font" font-size="11" font-weight="700" fill="#B45309">BCC ＝ 他の誰からも見えない</text>
+
+  
+  <rect x="278" y="56" width="422" height="224" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="489" y="78" text-anchor="middle" class="mv-font" font-size="13" font-weight="700" fill="#1E293B">各受信者の画面（通常ヘッダ）で確認できる宛先</text>
+
+  
+  <rect x="292" y="88" width="394" height="56" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2" />
+  <text x="304" y="106" class="mv-font" font-size="11.5" font-weight="700" fill="#1D4ED8">To の受信者（X）の画面</text>
+  <rect x="304" y="114" width="66" height="22" rx="4" fill="#E2E8F0" />
+  <text x="337" y="129" text-anchor="middle" class="mv-font" font-size="11" font-weight="700" fill="#334155">From: W</text>
+  <rect x="376" y="114" width="52" height="22" rx="4" fill="#DBEAFE" />
+  <text x="402" y="129" text-anchor="middle" class="mv-font" font-size="11" font-weight="700" fill="#1D4ED8">To: X</text>
+  <rect x="434" y="114" width="52" height="22" rx="4" fill="#D1FAE5" />
+  <text x="460" y="129" text-anchor="middle" class="mv-font" font-size="11" font-weight="700" fill="#047857">CC: Y</text>
+  <line x1="498" y1="112" x2="498" y2="138" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="508" y="114" width="166" height="22" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-dasharray="3,2" />
+  <text x="591" y="129" text-anchor="middle" class="mv-font" font-size="10.5" fill="#64748B">× Z1・Z2 は見えない</text>
+
+  
+  <rect x="292" y="152" width="394" height="56" rx="6" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" />
+  <text x="304" y="170" class="mv-font" font-size="11.5" font-weight="700" fill="#047857">CC の受信者（Y）の画面</text>
+  <rect x="304" y="178" width="66" height="22" rx="4" fill="#E2E8F0" />
+  <text x="337" y="193" text-anchor="middle" class="mv-font" font-size="11" font-weight="700" fill="#334155">From: W</text>
+  <rect x="376" y="178" width="52" height="22" rx="4" fill="#DBEAFE" />
+  <text x="402" y="193" text-anchor="middle" class="mv-font" font-size="11" font-weight="700" fill="#1D4ED8">To: X</text>
+  <rect x="434" y="178" width="52" height="22" rx="4" fill="#D1FAE5" />
+  <text x="460" y="193" text-anchor="middle" class="mv-font" font-size="11" font-weight="700" fill="#047857">CC: Y</text>
+  <line x1="498" y1="176" x2="498" y2="202" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="508" y="178" width="166" height="22" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-dasharray="3,2" />
+  <text x="591" y="193" text-anchor="middle" class="mv-font" font-size="10.5" fill="#64748B">× Z1・Z2 は見えない</text>
+
+  
+  <rect x="292" y="216" width="394" height="56" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" />
+  <text x="304" y="234" class="mv-font" font-size="11.5" font-weight="700" fill="#B45309">BCC の受信者（Z1）の画面 <tspan font-weight="600" fill="#475569">※W・X・Y は見える！</tspan></text>
+  <rect x="304" y="242" width="66" height="22" rx="4" fill="#E2E8F0" />
+  <text x="337" y="257" text-anchor="middle" class="mv-font" font-size="11" font-weight="700" fill="#334155">From: W</text>
+  <rect x="376" y="242" width="52" height="22" rx="4" fill="#DBEAFE" />
+  <text x="402" y="257" text-anchor="middle" class="mv-font" font-size="11" font-weight="700" fill="#1D4ED8">To: X</text>
+  <rect x="434" y="242" width="52" height="22" rx="4" fill="#D1FAE5" />
+  <text x="460" y="257" text-anchor="middle" class="mv-font" font-size="11" font-weight="700" fill="#047857">CC: Y</text>
+  <line x1="498" y1="240" x2="498" y2="266" stroke="#FCD34D" stroke-width="1" />
+  <rect x="508" y="242" width="166" height="22" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-dasharray="3,2" />
+  <text x="591" y="257" text-anchor="middle" class="mv-font" font-size="10.5" font-weight="700" fill="#92400E">× 同じBCCの Z2 は見えない</text>
+
+  
+  <rect x="20" y="294" width="680" height="116" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" />
+  <text x="34" y="316" class="mv-font" font-size="12.5" font-weight="700" fill="#92400E">複数人へ一斉送信するときの正しい運用（互いのアドレスを見せない）</text>
+
+  
+  <rect x="34" y="326" width="322" height="52" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2" />
+  <text x="46" y="345" class="mv-font" font-size="11.5" font-weight="700" fill="#047857">◯ 正しい方法（情報漏洩を防止）</text>
+  <text x="46" y="366" class="mv-font" font-size="11" fill="#1E293B"><tspan font-weight="700">To：</tspan>送信者自身（事務局） ／ <tspan font-weight="700">BCC：</tspan>参加者全員</text>
+
+  
+  <rect x="368" y="326" width="318" height="52" rx="6" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2" />
+  <text x="380" y="345" class="mv-font" font-size="11.5" font-weight="700" fill="#DC2626">× 誤った方法（アドレスが他者に漏洩）</text>
+  <text x="380" y="366" class="mv-font" font-size="11" fill="#1E293B">全員を To・CC 欄に入れる ／ 本文や件名に記載</text>
+
+  
+  <text x="360" y="399" text-anchor="middle" class="mv-font" font-size="11" fill="#78350F">※ BCC は宛先を伏せる機能であり、本文の自動暗号化や添付ファイルの自動削除は行われない。</text>
+</svg>

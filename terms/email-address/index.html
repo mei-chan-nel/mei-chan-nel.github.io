@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../assets/site-analytics.js?v=2026101201" defer></script>
+    <title>メールアドレスとは｜用語解説｜情報Ⅰ Study Atlas</title>
+    <meta name="description" content="メールアドレスの構成（ローカル部・@・ドメイン部）、メール配送の仕組みとエラー検出のタイミング、宛先欄（To・CC・BCC）の役割と見え方の違い、BCCを使った一斉送信を高校「情報Ⅰ」向けに解説します。" />
+    <meta name="study-atlas-term-tag" content="メールアドレス" />
+    <meta name="theme-color" content="#102f35" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
+    <meta property="og:title" content="メールアドレスとは｜用語解説｜情報Ⅰ Study Atlas" />
+    <meta property="og:description" content="メールアドレスの構成（ローカル部・@・ドメイン部）、メール配送の仕組みとエラー検出のタイミング、宛先欄（To・CC・BCC）の役割と見え方の違い、BCCを使った一斉送信を高校「情報Ⅰ」向けに解説します。" />
+    <meta property="og:url" content="https://mei-chan-nel.com/terms/email-address/" />
+    <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://mei-chan-nel.com/terms/email-address/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
+    <link rel="stylesheet" href="../../assets/term-page.css?v=2026121601" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
+    <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026121601" />
+    <script src="../../assets/term-state.js?v=2026120204" defer></script>
+    <script src="../../assets/term-reader.js?v=2026121601" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../../" aria-label="情報Ⅰ Study Atlas トップ">
+          <span class="brand-mark" aria-hidden="true">I</span>
+          <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+        </a>
+        <nav class="global-nav" aria-label="メインナビゲーション">
+          <a href="../../">トップページ</a>
+          <a href="../../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../../mock-exams/">実戦演習</a>
+          <a href="../../lab/">ラボ</a>
+          <a href="../../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../" aria-current="page">用語一覧</a>
+          <a href="../../program-trace/">プログラムトレース</a>
+          <a href="../../archive/">解説動画</a>
+          <a href="../../LectureNote/">講義ノート</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="subpage term-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../">学習トップ</a><span aria-hidden="true">/</span><a href="../../terms/">用語一覧</a><span aria-hidden="true">/</span><span aria-current="page">メールアドレス</span>
+      </nav>
+
+      <div data-term-article>
+      <section class="page-hero compact-hero term-hero" aria-labelledby="term-heading">
+        <p class="eyebrow">TERM GUIDE · NETWORK</p>
+        <h1 id="term-heading">メールアドレス</h1>
+        <!-- term-learning:start -->
+        <a class="term-heading-link" href="../../terms/">用語一覧</a>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
+          <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
+          <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
+        </div>
+        <p class="term-storage-message" data-term-storage-message role="status"></p>
+        <!-- term-learning:end -->
+      </section>
+
+      <div class="prose-content term-copy" id="term-explanation">
+        <section>
+          <h2>「メールアドレス」とは</h2>
+          <p><strong>メールアドレス</strong>（電子メールアドレス）とは、インターネット上で電子メールを送受信する際に、送信者や受信者の「住所」として機能する識別文字列である。郵便における「〇〇市△△町（地域・建物）」と「□□様（受取人）」のように、配送先となる組織のサーバと、その中にある個別の受取先を一意に特定するために用いられる。</p>
+        </section>
+
+        <section>
+          <h2>メールアドレスの構成：ローカル部とドメイン部</h2>
+          <p>メールアドレスは、中央にある <strong>@（アットマーク）</strong> を境にして、前半の <strong>ローカル部</strong> と後半の <strong>ドメイン部</strong> の2つに分かれる。</p>
+          <p>たとえば、<code>taro@example.ed.jp</code> というメールアドレスの構成は次の通りである。</p>
+          <figure class="term-note-figure term-note-figure--framed">
+            <img src="assets/01_email_address_structure.svg" width="720" height="302" loading="lazy" decoding="async" alt="メールアドレスの構成：ローカル部（taro）、区切り記号（@）、ドメイン部（example.ed.jp）の役割と郵便の住所に例えた図解" />
+          </figure>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>メールアドレスの構成要素（例：taro@example.ed.jp）</caption>
+              <thead>
+                <tr><th scope="col">構成要素</th><th scope="col">具体例</th><th scope="col">役割</th><th scope="col">郵便の住所に例えると</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">ローカル部（ユーザ名）</th><td><code>taro</code></td><td>そのドメイン内の特定の利用者やメールボックスを識別する</td><td>受取人の氏名・部屋番号</td></tr>
+                <tr><th scope="row">区切り記号</th><td><code>@</code></td><td>ローカル部とドメイン部を区切る記号（英語の at に由来）</td><td>（住所と氏名の区切り）</td></tr>
+                <tr><th scope="row">ドメイン部（ドメイン名）</th><td><code>example.ed.jp</code></td><td>配送先となる組織やメールサーバ側を識別する</td><td>都道府県・市区町村・建物名</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>メール配送の仕組みとエラー検出のタイミング</h2>
+          <p>メールを送信した際、メールアドレスに誤りがあると配信エラーが発生する。このとき、「送信側メールサーバ」と「受信側メールサーバ」のどちらが最初にエラーを検出するかは、メール配送の手順と照らし合わせることで論理的に判断できる。</p>
+          <figure class="term-note-figure term-note-figure--framed">
+            <img src="assets/02_mail_delivery_error_detection.svg" width="720" height="392" loading="lazy" decoding="async" alt="メール配送の流れ（送信者、送信側メールサーバ、DNS探索、受信側メールサーバ、受信者）と、ドメイン部の誤り・ローカル部の誤りでそれぞれ最初にエラーを検出するサーバの図解" />
+          </figure>
+
+          <h3>メールが相手に届くまでの基本手順</h3>
+          <p>送信者（例：<code>kaoru@example.ac.jp</code>）が受信者（例：<code>shinobu@example.ed.jp</code>）へメールを送る場合、次の順で処理が行われる。</p>
+          <ol>
+            <li><strong>送信者から送信側メールサーバへ</strong>：メールソフトが、送信者の利用するメールサーバ（<code>example.ac.jp</code> 側）へメールを預ける。</li>
+            <li><strong>配送先サーバの探索（ドメイン部の確認）</strong>：送信側メールサーバは、宛先アドレスの <strong>@ の後ろ（ドメイン部）</strong> を見て、DNS（Domain Name System）などを用いて受信側メールサーバ（<code>example.ed.jp</code> 側）の所在を探す。</li>
+            <li><strong>受信側メールサーバへの転送</strong>：見つかった受信側メールサーバへメールを転送する。</li>
+            <li><strong>利用者の照合（ローカル部の確認）</strong>：受信側メールサーバは、宛先アドレスの <strong>@ の前（ローカル部／ユーザ名）</strong> を確認し、自分の管理下にその利用者が存在するかを照合して、該当するメールボックスへ振り分ける。</li>
+          </ol>
+
+          <h3>誤入力のパターンと最初にエラーを検出する主体</h3>
+          <p>送信側メールサーバは「他のドメイン内にどんなユーザ名が存在するか」の一覧を持っていない。一方、存在しないドメイン宛てのメールは受信側メールサーバ自体を見つけられないため、受信側へ到達することはない。この役割分担から、エラー検出の主体は次のように明確に切り分けられる。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>誤入力のパターンと最初にエラーを検出するサーバ</caption>
+              <thead>
+                <tr><th scope="col">誤入力のパターン</th><th scope="col">誤った宛先の例（正解：shinobu@example.ed.jp）</th><th scope="col">原因</th><th scope="col">最初に検出するサーバ</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">ドメイン部のスペルミス</th><td><code>sinobu@exmple.ed.jp</code></td><td>@ の後ろ <code>exmple.ed.jp</code> が存在しないドメインである</td><td><strong>送信側メールサーバ</strong>（受信側のドメイン名が存在しないと検出）</td></tr>
+                <tr><th scope="row">ローカル部（ユーザ名）のみの誤り</th><td><code>sinobu@example.ed.jp</code></td><td>ドメイン <code>example.ed.jp</code> は存在するため受信側へ届くが、<code>sinobu</code> というユーザ名が存在しない</td><td><strong>受信側メールサーバ</strong>（受信者のユーザ名が存在しないと検出）</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>宛先欄（To・CC・BCC）の役割と見え方の違い</h2>
+          <p>電子メールには、差出人を示す <strong>From</strong> に加え、宛先を指定するための <strong>To・CC・BCC</strong> という3つの欄がある。それぞれの意味と、受信者の画面（通常のメールヘッダ表示）での見え方の違いを正確に押さえる必要がある。</p>
+          <figure class="term-note-figure term-note-figure--framed">
+            <img src="assets/03_to_cc_bcc_visibility.svg" width="720" height="426" loading="lazy" decoding="async" alt="電子メールの宛先欄（To・CC・BCC）における各受信者から確認できる宛先の可視性と、BCCを使った一斉送信の正しい運用方法の図解" />
+          </figure>
+
+          <h3>各項目の役割</h3>
+          <ul>
+            <li><strong>From（差出人）</strong>：メールを送った送信者のメールアドレス。すべての受信者に表示される。</li>
+            <li><strong>To（宛先）</strong>：メールの主たる受取人。返信や対応を求めたい相手を指定する。</li>
+            <li><strong>CC（Carbon Copy／カーボンコピー）</strong>：主たる宛先ではないが、情報共有として同じ内容の写しを受け取ってほしい相手を指定する。</li>
+            <li><strong>BCC（Blind Carbon Copy／ブラインドカーボンコピー）</strong>：他の受信者に知られずに同じ内容の写しを送りたい相手を指定する。</li>
+          </ul>
+
+          <h3>誰から誰が見えるか（可視性の原則）</h3>
+          <p>送信者 W が、To に X、CC に Y、BCC に Z1・Z2 を指定してメールを送った場合、各受信者が通常のヘッダ表示で確認できる宛先は次の表の通りとなる。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>受信者の立場ごとの宛先欄の見え方</caption>
+              <thead>
+                <tr><th scope="col">受信者の立場</th><th scope="col">From（W）</th><th scope="col">To（X）</th><th scope="col">CC（Y）</th><th scope="col">他のBCC（Z1・Z2）</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">To の受信者（X）</th><td>見える</td><td>見える</td><td>見える</td><td>見えない</td></tr>
+                <tr><th scope="row">CC の受信者（Y）</th><td>見える</td><td>見える</td><td>見える</td><td>見えない</td></tr>
+                <tr><th scope="row">BCC の受信者（Z1）</th><td>見える</td><td>見える</td><td>見える</td><td>見えない（Z2の存在も不明）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>この表から導かれる重要なルールは次の2点である。</p>
+          <ol>
+            <li><strong>From・To・CC はすべての受信者から見える</strong>：To に入った人も、CC に入った人も、さらに BCC に入った人も、From・To・CC に指定されたアドレスを確認できる。</li>
+            <li><strong>BCC は他のどの受信者からも見えない</strong>：To や CC の受信者には、BCC に誰かが指定されていたこと自体が通知されない。また、BCC 欄に複数人が指定されていても、BCC 受信者同士は互いが受信していることを通常は確認できない。</li>
+          </ol>
+
+          <h3>BCCを使って複数人へ一斉送信する</h3>
+          <p>複数の顧客や互いに面識のないイベント参加者などへ同じ案内メールを一斉送信する場合、受信者同士に互いのメールアドレスを見せない配慮（情報漏洩の防止）が求められる。</p>
+          <p>そのため、対象者全員のメールアドレスを <strong>BCC 欄</strong> に入力して送信する方法がある。実務上は To 欄が空のままだと送信できないシステムや迷惑メールと判定されるケースを避けるため、To 欄に送信者自身（事務局など）のメールアドレスを入れ、参加者・顧客全員を BCC 欄に入れる方法が標準的である。</p>
+          <p>CC と BCC の一文字違いによる入力ミスは、個人情報の誤送信事故として非常に多いため、送信前に宛先欄を必ず再確認することが重要である。</p>
+        </section>
+      </div>
+
+      <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
+      </div>
+
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"メールアドレスとは","description":"メールアドレスの構成（ローカル部・@・ドメイン部）、メール配送の仕組みとエラー検出のタイミング、宛先欄（To・CC・BCC）の役割と見え方の違い、BCCを使った一斉送信を高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/email-address/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"メールアドレス","item":"https://mei-chan-nel.com/terms/email-address/"}]}</script>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <a class="brand footer-brand" href="../../" aria-label="情報Ⅰ Study Atlas トップ"><span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span></a>
+        <nav aria-label="フッターナビゲーション">
+          <a href="../../">トップページ</a>
+          <a href="../../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../../mock-exams/">実戦演習</a>
+          <a href="../../lab/">ラボ</a>
+          <a href="../../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../">用語一覧</a>
+          <a href="../../program-trace/">プログラムトレース</a>
+          <a href="../../archive/">解説動画</a>
+          <a href="../../LectureNote/">講義ノート</a>
+          <a href="../../about.html">このサイトについて</a>
+          <a href="../../study-guide.html">使い方</a>
+          <a href="../../books/">書籍案内</a>
+          <a href="../../privacy.html">プライバシーポリシー</a>
+          <a href="../../sitemap.html">サイトマップ</a>
+        </nav>
+      </div>
+      <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+    </footer>
+    <script src="../../assets/site-header.js?v=20261101-nav-order"></script>
+  </body>
+</html>

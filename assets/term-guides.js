@@ -153,6 +153,9 @@ window.StudyAtlasTermGuides = Object.freeze({
   "メディアリテラシ": {
     "url": "/terms/media-literacy/"
   },
+  "メールアドレス": {
+    "url": "/terms/email-address/"
+  },
   "ユニバーサルデザイン": {
     "url": "/terms/universal-design/"
   },

@@ -32,6 +32,7 @@ export const termLectures = {
   dns: "network-dns",
   "domain-name": "network-dns",
   email: "network-web-mail",
+  "email-address": "network-web-mail",
   encoding: "digital-signed-float-text",
   encryption: "network-cryptography",
   filtering: "society-law-safety",
@@ -368,6 +369,7 @@ export const termVideos = {
   "structuring": 53,
   "copyrighted-work": 16,
   "visualization": 54,
+  "email-address": 61,
 };
 
 export const videoTerms = {

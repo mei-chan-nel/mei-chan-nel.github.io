@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 302" width="100%" style="max-width:720px;height:auto;display:block;margin:1.2em auto;" role="img" aria-label="メールアドレスの構成：ローカル部とドメイン部の図解">
+  <style>
+    .ms-font { font-family: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif; }
+    .ms-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+
+  
+  <rect x="2" y="2" width="716" height="298" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+
+  
+  <rect x="2" y="2" width="716" height="40" rx="12" fill="#1E3A5F" />
+  <rect x="2" y="26" width="716" height="16" fill="#1E3A5F" />
+  <text x="20" y="28" class="ms-font" font-size="15" font-weight="700" fill="#FFFFFF">メールアドレスの構成：ローカル部とドメイン部</text>
+
+  
+  
+  <rect x="108" y="60" width="128" height="48" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+  <text x="172" y="93" text-anchor="middle" class="ms-mono" font-size="28" font-weight="700" fill="#1D4ED8">taro</text>
+
+  
+  <rect x="248" y="60" width="52" height="48" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="2" />
+  <text x="274" y="93" text-anchor="middle" class="ms-mono" font-size="28" font-weight="700" fill="#334155">@</text>
+
+  
+  <rect x="312" y="60" width="300" height="48" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2" />
+  <text x="462" y="93" text-anchor="middle" class="ms-mono" font-size="28" font-weight="700" fill="#047857">example.ed.jp</text>
+
+  
+  <path d="M 172 108 L 172 126 L 130 126 L 130 142" fill="none" stroke="#2563EB" stroke-width="2" />
+  <circle cx="130" cy="142" r="3.5" fill="#2563EB" />
+
+  <path d="M 274 108 L 274 126 L 302 126 L 302 142" fill="none" stroke="#64748B" stroke-width="2" />
+  <circle cx="302" cy="142" r="3.5" fill="#64748B" />
+
+  <path d="M 462 108 L 462 126 L 532 126 L 532 142" fill="none" stroke="#059669" stroke-width="2" />
+  <circle cx="532" cy="142" r="3.5" fill="#059669" />
+
+  
+  <rect x="24" y="146" width="212" height="96" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.5" />
+  <text x="130" y="169" text-anchor="middle" class="ms-font" font-size="13.5" font-weight="700" fill="#1D4ED8">ローカル部（ユーザ名）</text>
+  <text x="130" y="190" text-anchor="middle" class="ms-font" font-size="11.5" fill="#334155">特定の利用者やメールボックスを識別</text>
+  <rect x="38" y="204" width="184" height="26" rx="5" fill="#DBEAFE" />
+  <text x="130" y="221" text-anchor="middle" class="ms-font" font-size="11" font-weight="600" fill="#1E40AF">郵便の例：受取人の氏名・部屋番号</text>
+
+  
+  <rect x="248" y="146" width="108" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="302" y="169" text-anchor="middle" class="ms-font" font-size="13.5" font-weight="700" fill="#334155">区切り記号</text>
+  <text x="302" y="191" text-anchor="middle" class="ms-font" font-size="11.5" fill="#475569">アットマーク</text>
+  <text x="302" y="210" text-anchor="middle" class="ms-font" font-size="11" fill="#64748B">英語の at に由来</text>
+  <text x="302" y="228" text-anchor="middle" class="ms-font" font-size="10.5" fill="#64748B">前後を区切る</text>
+
+  
+  <rect x="368" y="146" width="328" height="96" rx="8" fill="#F8FAFC" stroke="#6EE7B7" stroke-width="1.5" />
+  <text x="532" y="169" text-anchor="middle" class="ms-font" font-size="13.5" font-weight="700" fill="#047857">ドメイン部（ドメイン名）</text>
+  <text x="532" y="190" text-anchor="middle" class="ms-font" font-size="11.5" fill="#334155">配送先となる組織やメールサーバ側を識別</text>
+  <rect x="400" y="204" width="264" height="26" rx="5" fill="#D1FAE5" />
+  <text x="532" y="221" text-anchor="middle" class="ms-font" font-size="11" font-weight="600" fill="#065F46">郵便の例：都道府県・市区町村・建物名</text>
+
+  
+  <rect x="24" y="254" width="672" height="32" rx="6" fill="#FEF9C3" stroke="#FACC15" stroke-width="1" />
+  <text x="360" y="274" text-anchor="middle" class="ms-font" font-size="12" font-weight="700" fill="#854D0E">注意：ドット（ . ）が複数あっても、@ より後ろの文字列全体が一つのドメイン名になる</text>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" width="100%" style="max-width:720px;height:auto;display:block;margin:1.2em auto;" role="img" aria-label="メール配送の流れと送信側・受信側サーバによるエラー検出のタイミング">
+  <defs>
+    <marker id="md-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6" />
+    </marker>
+    <marker id="md-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626" />
+    </marker>
+  </defs>
+  <style>
+    .md-font { font-family: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif; }
+    .md-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+
+  
+  <rect x="2" y="2" width="716" height="388" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+
+  
+  <rect x="2" y="2" width="716" height="40" rx="12" fill="#1E3A5F" />
+  <rect x="2" y="26" width="716" height="16" fill="#1E3A5F" />
+  <text x="20" y="28" class="md-font" font-size="15" font-weight="700" fill="#FFFFFF">メール配送の流れとエラー検出のタイミング</text>
+
+  
+  
+  <rect x="18" y="60" width="114" height="96" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" />
+  <rect x="18" y="60" width="114" height="24" rx="8" fill="#475569" />
+  <rect x="18" y="74" width="114" height="10" fill="#475569" />
+  <text x="75" y="76" text-anchor="middle" class="md-font" font-size="11.5" font-weight="700" fill="#FFFFFF">① 送信者</text>
+  <text x="75" y="106" text-anchor="middle" class="md-mono" font-size="12" font-weight="700" fill="#1E293B">kaoru</text>
+  <text x="75" y="123" text-anchor="middle" class="md-mono" font-size="10.5" fill="#475569">@example.ac.jp</text>
+  <text x="75" y="144" text-anchor="middle" class="md-font" font-size="10.5" fill="#64748B">メール作成・送信</text>
+
+  
+  <line x1="132" y1="108" x2="156" y2="108" stroke="#3B82F6" stroke-width="2.5" marker-end="url(#md-arrow-blue)" />
+
+  
+  <rect x="162" y="60" width="166" height="96" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+  <rect x="162" y="60" width="166" height="24" rx="8" fill="#2563EB" />
+  <rect x="162" y="74" width="166" height="10" fill="#2563EB" />
+  <text x="245" y="76" text-anchor="middle" class="md-font" font-size="11.5" font-weight="700" fill="#FFFFFF">② 送信側メールサーバ</text>
+  <text x="245" y="102" text-anchor="middle" class="md-mono" font-size="11" font-weight="700" fill="#1E40AF">example.ac.jp 側</text>
+  <text x="245" y="123" text-anchor="middle" class="md-font" font-size="11" font-weight="700" fill="#1E293B">@ の後ろ（ドメイン部）</text>
+  <text x="245" y="140" text-anchor="middle" class="md-font" font-size="11" fill="#334155">から配送先サーバを探索</text>
+
+  
+  <line x1="328" y1="108" x2="386" y2="108" stroke="#3B82F6" stroke-width="2.5" marker-end="url(#md-arrow-blue)" />
+  <rect x="339" y="96" width="38" height="24" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="358" y="112" text-anchor="middle" class="md-font" font-size="10.5" font-weight="700" fill="#1D4ED8">DNS</text>
+
+  
+  <rect x="392" y="60" width="166" height="96" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2" />
+  <rect x="392" y="60" width="166" height="24" rx="8" fill="#059669" />
+  <rect x="392" y="74" width="166" height="10" fill="#059669" />
+  <text x="475" y="76" text-anchor="middle" class="md-font" font-size="11.5" font-weight="700" fill="#FFFFFF">③ 受信側メールサーバ</text>
+  <text x="475" y="102" text-anchor="middle" class="md-mono" font-size="11" font-weight="700" fill="#065F46">example.ed.jp 側</text>
+  <text x="475" y="123" text-anchor="middle" class="md-font" font-size="11" font-weight="700" fill="#1E293B">@ の前（ローカル部）</text>
+  <text x="475" y="140" text-anchor="middle" class="md-font" font-size="11" fill="#334155">のユーザが存在するか照合</text>
+
+  
+  <line x1="558" y1="108" x2="582" y2="108" stroke="#3B82F6" stroke-width="2.5" marker-end="url(#md-arrow-blue)" />
+
+  
+  <rect x="588" y="60" width="114" height="96" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" />
+  <rect x="588" y="60" width="114" height="24" rx="8" fill="#475569" />
+  <rect x="588" y="74" width="114" height="10" fill="#475569" />
+  <text x="645" y="76" text-anchor="middle" class="md-font" font-size="11.5" font-weight="700" fill="#FFFFFF">④ 受信者</text>
+  <text x="645" y="106" text-anchor="middle" class="md-mono" font-size="12" font-weight="700" fill="#1E293B">shinobu</text>
+  <text x="645" y="123" text-anchor="middle" class="md-mono" font-size="10.5" fill="#475569">@example.ed.jp</text>
+  <text x="645" y="144" text-anchor="middle" class="md-font" font-size="10.5" fill="#64748B">メールボックスへ配送</text>
+
+  
+  <line x1="245" y1="156" x2="245" y2="196" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#md-arrow-red)" />
+  <text x="255" y="182" class="md-font" font-size="11" font-weight="700" fill="#DC2626">エラー検出！</text>
+
+  <line x1="475" y1="156" x2="475" y2="196" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#md-arrow-red)" />
+  <text x="485" y="182" class="md-font" font-size="11" font-weight="700" fill="#DC2626">エラー検出！</text>
+
+  
+  <rect x="20" y="204" width="330" height="170" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5" />
+  <rect x="20" y="204" width="330" height="30" rx="8" fill="#DC2626" />
+  <rect x="20" y="222" width="330" height="12" fill="#DC2626" />
+  <text x="185" y="224" text-anchor="middle" class="md-font" font-size="12.5" font-weight="700" fill="#FFFFFF">送信側メールサーバが最初に検出</text>
+
+  <text x="34" y="254" class="md-font" font-size="12" font-weight="700" fill="#991B1B">原因：受信側のドメイン名が存在しない</text>
+
+  <rect x="34" y="264" width="302" height="54" rx="6" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1" />
+  <text x="44" y="284" class="md-font" font-size="11.5" fill="#334155">例1：<tspan class="md-mono" fill="#334155">sinobu@</tspan><tspan class="md-mono" font-weight="700" fill="#DC2626">exmple.ed.jp</tspan><tspan font-size="10.5" fill="#64748B">（綴りミス）</tspan></text>
+  <text x="44" y="306" class="md-font" font-size="11.5" fill="#334155">例2：<tspan class="md-mono" fill="#334155">example.ed.jp@</tspan><tspan class="md-mono" font-weight="700" fill="#DC2626">sinobu</tspan><tspan font-size="10.5" fill="#64748B">（前後逆転）</tspan></text>
+
+  <text x="34" y="338" class="md-font" font-size="11" fill="#475569">・@ の後ろがドメイン名として処理されるため、</text>
+  <text x="34" y="356" class="md-font" font-size="11" fill="#475569"> DNS探索の段階で配送先が見つからずエラーになる。</text>
+
+  
+  <rect x="370" y="204" width="330" height="170" rx="8" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5" />
+  <rect x="370" y="204" width="330" height="30" rx="8" fill="#EA580C" />
+  <rect x="370" y="222" width="330" height="12" fill="#EA580C" />
+  <text x="535" y="224" text-anchor="middle" class="md-font" font-size="12.5" font-weight="700" fill="#FFFFFF">受信側メールサーバが最初に検出</text>
+
+  <text x="384" y="254" class="md-font" font-size="12" font-weight="700" fill="#9A3412">原因：ドメインは実在するが、ユーザ名がない</text>
+
+  <rect x="384" y="264" width="302" height="54" rx="6" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1" />
+  <text x="394" y="286" class="md-font" font-size="11.5" fill="#334155">例：<tspan class="md-mono" font-weight="700" fill="#DC2626">sinobu</tspan><tspan class="md-mono" fill="#334155">@example.ed.jp</tspan></text>
+  <text x="394" y="306" class="md-font" font-size="10.5" fill="#64748B">（正しくは shinobu／example.ed.jp は実在する）</text>
+
+  <text x="384" y="338" class="md-font" font-size="11" fill="#475569">・送信側サーバは受信側サーバを見つけられるため、</text>
+  <text x="384" y="356" class="md-font" font-size="11" fill="#475569"> 受信側サーバが宛先確認時にエラーを検出する。</text>
+</svg>
