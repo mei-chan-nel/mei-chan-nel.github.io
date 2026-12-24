@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 426" width="100%" style="max-width:720px;height:auto;display:block;margin:1.2em auto;" role="img" aria-label="電子メールの宛先欄To・CC・BCCの可視性と一斉送信のルール">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 426" width="720" height="426" role="img" aria-label="電子メールの宛先欄To・CC・BCCの可視性と一斉送信のルール">
   <defs>
     <marker id="mv-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />

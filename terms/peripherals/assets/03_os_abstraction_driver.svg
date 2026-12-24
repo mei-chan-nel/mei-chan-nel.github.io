@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" style="max-width: 800px; height: auto; display: block; margin: 1.5rem auto;" role="img" aria-labelledby="p3-title p3-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-labelledby="p3-title p3-desc">
   <title id="p3-title">OSによる抽象化とデバイスドライバの役割</title>
   <desc id="p3-desc">アプリケーションがOSの共通印刷インタフェースへ印刷を要求し、各機種固有のデバイスドライバがメーカーごとの制御命令へ変換してプリンタを動作させる階層構造の図</desc>
   <defs>

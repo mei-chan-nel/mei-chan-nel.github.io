@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="記憶装置のデータ消去における通常の削除と有効な消去方法の違い" style="width:100%; max-width:800px; height:auto; display:block; margin:1.5em auto;" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="記憶装置のデータ消去における通常の削除と有効な消去方法の違い" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif">
   <!-- 背景 -->
   <rect x="1" y="1" width="798" height="418" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
 

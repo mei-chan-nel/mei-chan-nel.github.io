@@ -1,5 +1,6 @@
 import { availableTerms, chooseTerm } from "./term-order.js";
 import { createTermReadingProgress } from "./term-reading-progress.js";
+import { installTermImageLightbox } from "./term-image-lightbox.js?v=2026122402";
 
 const ARTICLE_SELECTOR = "[data-term-article]";
 
@@ -104,6 +105,7 @@ function mountArticleTools({ element }) {
 }
 
 export function createTermTools({ stream, registry, model, store, storage, loadQuestionTags, initialElement, visibleArticles }) {
+  installTermImageLightbox();
   const terms = Object.keys(registry);
   const controls = new Set();
   const events = new AbortController();

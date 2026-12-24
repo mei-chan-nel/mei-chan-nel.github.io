@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="100%" style="max-width: 800px; height: auto; display: block; margin: 0 auto;" role="img" aria-labelledby="vis6-title vis6-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="800" height="370" role="img" aria-labelledby="vis6-title vis6-desc">
   <title id="vis6-title">伝わるデザイン（UD・強調）と偏りの大きいデータの変換</title>
   <desc id="vis6-desc">強調色と線種・記号・直接ラベルによる白黒印刷対応の折れ線グラフ設計と、0・3・9・99・999の偏りの大きいデータをy=log(1+x)で対数変換して色差を確保する例。</desc>
   <defs>

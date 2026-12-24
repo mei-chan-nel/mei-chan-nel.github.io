@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" style="max-width: 800px; height: auto; display: block; margin: 1.5rem auto;" role="img" aria-labelledby="p1-title p1-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="p1-title p1-desc">
   <title id="p1-title">周辺機器の分類とコンピュータ本体との関係</title>
   <desc id="p1-desc">コンピュータ本体（CPU・主記憶装置）を中心に、入力装置、出力装置、外部記憶装置がデータや制御信号で結びつく構成図</desc>
   <defs>

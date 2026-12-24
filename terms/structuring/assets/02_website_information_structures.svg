@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 492" role="img" aria-labelledby="svg2-title svg2-desc" style="width:100%;height:auto;max-width:800px;display:block;margin:1.5em auto;font-family:&#39;Hiragino Kaku Gothic ProN&#39;,&#39;Hiragino Sans&#39;,&#39;Meiryo&#39;,&#39;Noto Sans JP&#39;,sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 492" width="800" height="492" role="img" aria-labelledby="svg2-title svg2-desc" style="font-family:&#39;Hiragino Kaku Gothic ProN&#39;,&#39;Hiragino Sans&#39;,&#39;Meiryo&#39;,&#39;Noto Sans JP&#39;,sans-serif;">
   <title id="svg2-title">Webサイトの4つの情報構造</title>
   <desc id="svg2-desc">階層構造、直線的構造、網状構造、ハブ＆スポーク型構造の4種類のページ遷移構造を比較した図解。</desc>
 

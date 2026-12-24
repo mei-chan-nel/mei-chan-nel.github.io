@@ -1,4 +1,4 @@
-<svg viewBox="0 0 820 535" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ca-flow-title ca-flow-desc">
+<svg viewBox="0 0 820 535" width="820" height="535" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ca-flow-title ca-flow-desc">
   <title id="ca-flow-title">電子証明書の発行と検証のしくみ</title>
   <desc id="ca-flow-desc">Webサーバが認証局へ申請し、認証局が認証局の秘密鍵で署名してサーバ証明書を発行する。ブラウザはサーバ証明書を受け取り、あらかじめ組み込まれた認証局の公開鍵を使って署名を検証する流れを示す図。</desc>
 

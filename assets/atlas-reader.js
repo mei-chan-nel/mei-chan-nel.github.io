@@ -6,9 +6,9 @@ import { extractArticle, preserveDocumentLinks, startContentReader } from "./con
 import { createReadingSelection } from "./reading-selection.js?v=2026121306";
 import { createReaderCourse } from "./reader-course.js?v=2026121002";
 import { mountReaderFrame, warmReaderFrame } from "./reader-lab.js?v=2026121311";
-import { createTermTools } from "./term-reading.js?v=2026122401";
+import { createTermTools } from "./term-reading.js?v=2026122402";
 
-const TERM_STYLE = "./term-page.css?v=2026121601";
+const TERM_STYLE = "./term-page.css?v=2026122402";
 const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=47";
 const TERM = "[data-term-article]";
 const LECTURE = "[data-lecture-unit]";

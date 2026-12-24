@@ -1,4 +1,4 @@
-<svg viewBox="0 0 820 390" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chain-title chain-desc">
+<svg viewBox="0 0 820 390" width="820" height="390" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chain-title chain-desc">
   <title id="chain-title">証明書チェーン（信頼の連鎖）の構造</title>
   <desc id="chain-desc">ルート認証局が中間認証局に署名し、中間認証局がサーバ証明書に署名する階層構造と、ブラウザがサーバ証明書からルート認証局へ向かって順に検証する向きを示す図。</desc>
 

@@ -27,7 +27,10 @@
   const saved = store.read()[tag];
   controls.addEventListener("click", onPreference);
   render(controls, tag, saved?.manualUnread ? store.beginReading(tag) : saved);
-  import("./atlas-reader.js?v=2026121601").then(async ({ startAtlasReading }) => {
+  import("./term-image-lightbox.js?v=2026122402")
+    .then(({ installTermImageLightbox }) => installTermImageLightbox())
+    .catch(() => {});
+  import("./atlas-reader.js?v=2026122402").then(async ({ startAtlasReading }) => {
     if (await startAtlasReading({ type: "term", element, tag, model, store, storage })) {
       controls.removeEventListener("click", onPreference);
     }

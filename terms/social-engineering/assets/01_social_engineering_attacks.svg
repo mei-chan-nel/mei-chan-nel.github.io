@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="100%" style="max-width: 800px; height: auto; display: block; margin: 0 auto;" role="img" aria-labelledby="se1-title se1-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-labelledby="se1-title se1-desc">
   <title id="se1-title">ソーシャルエンジニアリングの仕組みと代表的な4つの手口</title>
   <desc id="se1-desc">システムの弱点を突く技術的な攻撃と、人間の心理・行動の隙を突くソーシャルエンジニアリングの比較、およびなりすまし電話・ショルダーハッキング・トラッシング・偽の感染警告の4手口を図解。</desc>
   <defs>
