@@ -131,11 +131,12 @@ function validSnapshot(snapshot) {
   );
 }
 
-async function fetchStaticSnapshot(request, hasStored, now) {
+async function fetchStaticSnapshot(request, hasStored, now, priority = "auto") {
   const response = await request(MOCK_STATS_URL, {
     method: "GET",
     mode: "same-origin",
     cache: hasStored ? "no-cache" : "default",
+    priority,
     signal: AbortSignal.timeout(10000),
   });
   if (!response.ok) throw Error("統計を取得できませんでした");
@@ -145,24 +146,7 @@ async function fetchStaticSnapshot(request, hasStored, now) {
   return { savedAt: now(), generatedAt, exams: payload.exams };
 }
 
-function applyAdditions(rows, additions) {
-  const byId = new Map(rows.map((row) => [row.scoring_id, row]));
-  for (const { scoring_id, section_id, points, correct } of additions) {
-    const row = byId.get(scoring_id);
-    byId.set(scoring_id, {
-      scoring_id,
-      section_id,
-      answered_count: Number(row?.answered_count ?? 0) + 1,
-      correct_count: Number(row?.correct_count ?? 0) + Number(correct),
-      points_sum: Math.round((Number(row?.points_sum ?? 0) + points) * 100) / 100,
-    });
-  }
-  return [...byId.values()];
-}
-
-export async function loadResultStats(exam, delivery, storage, request = fetch, now = Date.now, onCached) {
-  validateExamIdentity(exam);
-  const examKey = exam.id + ":" + exam.version;
+function snapshotStore(storage) {
   const fallbackKey = storage && typeof storage === "object" ? storage : NULL_STORAGE;
   const readSnapshot = () => {
     let cached = memoryFallback.get(fallbackKey);
@@ -181,6 +165,75 @@ export async function loadResultStats(exam, delivery, storage, request = fetch, 
       memoryFallback.set(fallbackKey, snapshot);
     }
   };
+  return { fallbackKey, readSnapshot, writeSnapshot };
+}
+
+async function withStatsLock(fallbackKey, run) {
+  if (globalThis.navigator?.locks) {
+    let started = false;
+    try {
+      return await navigator.locks.request(STORAGE_KEY, () => {
+        started = true;
+        return run();
+      });
+    } catch (error) {
+      if (started) throw error;
+    }
+  }
+  const next = (resultQueues.get(fallbackKey) ?? Promise.resolve()).then(run);
+  const pending = next.catch(() => {});
+  resultQueues.set(fallbackKey, pending);
+  try {
+    return await next;
+  } finally {
+    if (resultQueues.get(fallbackKey) === pending) resultQueues.delete(fallbackKey);
+  }
+}
+
+function applyAdditions(rows, additions) {
+  const byId = new Map(rows.map((row) => [row.scoring_id, row]));
+  for (const { scoring_id, section_id, points, correct } of additions) {
+    const row = byId.get(scoring_id);
+    byId.set(scoring_id, {
+      scoring_id,
+      section_id,
+      answered_count: Number(row?.answered_count ?? 0) + 1,
+      correct_count: Number(row?.correct_count ?? 0) + Number(correct),
+      points_sum: Math.round((Number(row?.points_sum ?? 0) + points) * 100) / 100,
+    });
+  }
+  return [...byId.values()];
+}
+
+export async function preloadResultStats(storage, request = fetch, now = Date.now) {
+  if (globalThis.navigator?.connection?.saveData) return null;
+  const { fallbackKey, readSnapshot, writeSnapshot } = snapshotStore(storage);
+  const initial = readSnapshot();
+  if (validSnapshot(initial) && initial.savedAt <= now() && now() - initial.savedAt < MOCK_STATS_AGE) {
+    return null;
+  }
+  try {
+    return await withStatsLock(fallbackKey, async () => {
+      const cached = readSnapshot();
+      const hasValidCache = validSnapshot(cached) && cached.savedAt <= now();
+      if (hasValidCache && now() - cached.savedAt < MOCK_STATS_AGE) return null;
+      const fresh = await fetchStaticSnapshot(request, hasValidCache, now, "low");
+      const sameBatch = hasValidCache && Boolean(fresh.generatedAt) && cached.generatedAt === fresh.generatedAt;
+      const next = sameBatch
+        ? { savedAt: fresh.savedAt, generatedAt: fresh.generatedAt, exams: cached.exams }
+        : fresh;
+      writeSnapshot(next);
+      return next;
+    });
+  } catch {
+    return null;
+  }
+}
+
+export async function loadResultStats(exam, delivery, storage, request = fetch, now = Date.now, onCached) {
+  validateExamIdentity(exam);
+  const examKey = exam.id + ":" + exam.version;
+  const { fallbackKey, readSnapshot, writeSnapshot } = snapshotStore(storage);
   if (onCached) {
     const previous = readSnapshot();
     if (validSnapshot(previous) && previous.savedAt <= now()) {
@@ -189,7 +242,7 @@ export async function loadResultStats(exam, delivery, storage, request = fetch, 
       } catch { /* Ignore invalid snapshots. */ }
     }
   }
-  const run = async () => {
+  return withStatsLock(fallbackKey, async () => {
     // Read again after delivery so another tab's updates are preserved.
     const ack = await delivery;
     const cached = readSnapshot();
@@ -243,24 +296,5 @@ export async function loadResultStats(exam, delivery, storage, request = fetch, 
     exams[examKey] = rows;
     writeSnapshot({ savedAt: fresh.savedAt, generatedAt: fresh.generatedAt, exams });
     return rows;
-  };
-  if (globalThis.navigator?.locks) {
-    let started = false;
-    try {
-      return await navigator.locks.request(STORAGE_KEY, () => {
-        started = true;
-        return run();
-      });
-    } catch (error) {
-      if (started) throw error;
-    }
-  }
-  const next = (resultQueues.get(fallbackKey) ?? Promise.resolve()).then(run);
-  const pending = next.catch(() => {});
-  resultQueues.set(fallbackKey, pending);
-  try {
-    return await next;
-  } finally {
-    if (resultQueues.get(fallbackKey) === pending) resultQueues.delete(fallbackKey);
-  }
+  });
 }

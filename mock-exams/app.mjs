@@ -21,7 +21,7 @@ import { fitBookFrame } from "./ui/book-frame.mjs";
 import { bookFrameSrcdoc } from "./ui/book-srcdoc.mjs";
 import { prepareBookDocument, updateTableHints } from "./ui/book-document.mjs";
 import { sendUnsentUnits } from "./engine/submission.mjs?v=2026121802";
-import { loadResultStats } from "./engine/stats.mjs?v=2026122402";
+import { loadResultStats, preloadResultStats } from "./engine/stats.mjs?v=2026122403";
 import { trackExamAction, trackQuickTryGrade } from "./analytics.mjs";
 import { catalogSections, isInterrupted, examLabel } from "./engine/catalog.mjs";
 import {
@@ -1153,6 +1153,9 @@ function scheduleQuickSessionPrefetch(seq) {
         return;
       }
       const tasks = [];
+      if (!quickSession.result && shouldAutoPrefetch()) {
+        tasks.push(preloadResultStats(store.storage));
+      }
       if (!hasFallback && shouldAutoPrefetch()) {
         tasks.push(
           prefetchQuickTryExplanation({
@@ -2092,21 +2095,36 @@ function renderWorkspace() {
       currentIdx >= 0
         ? [...sections.slice(currentIdx + 1), ...sections.slice(0, currentIdx)]
         : [];
-    if (remaining.length) {
+    const shouldPreloadStats = !reading && !reviewing;
+    if (remaining.length || shouldPreloadStats) {
       const prefetchMode = reading ? "reading" : "problem";
       const prefetchIncludeProblem = Boolean(reading && (split || interleaved));
       const examBaseUrl = base.href;
       let cancelStep = null;
+      let cancelStats = null;
       let active = true;
       cancelWorkspacePrefetch = () => {
         active = false;
         cancelStep?.();
         cancelStep = null;
+        cancelStats?.();
+        cancelStats = null;
       };
       bookReady.then(() => {
         if (!active || seq !== uiSequence || !exam || !attempt) return;
-        const [firstNext, ...rest] = remaining;
         if (!shouldAutoPrefetch()) return;
+        if (shouldPreloadStats) {
+          cancelStats = scheduleIdleWork(
+            () => {
+              cancelStats = null;
+              if (!active || seq !== uiSequence || !exam || !attempt) return;
+              return preloadResultStats(store.storage);
+            },
+            { delayMs: 120, timeoutMs: 1200 },
+          );
+        }
+        if (!remaining.length) return;
+        const [firstNext, ...rest] = remaining;
         const scheduleRest = (queue) => {
           if (!active || seq !== uiSequence || !queue.length) return;
           const [targetSec, ...tail] = queue;

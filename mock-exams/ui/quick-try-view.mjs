@@ -3,7 +3,7 @@ import {
   formatChoiceToken,
 } from "../engine/quick-try.mjs?v=2026122002";
 import { calculateStats } from "../engine/scoring.mjs";
-import { loadResultStats } from "../engine/stats.mjs?v=2026122402";
+import { loadResultStats } from "../engine/stats.mjs?v=2026122403";
 
 const VERDICT_LABEL = {
   correct: "正解",

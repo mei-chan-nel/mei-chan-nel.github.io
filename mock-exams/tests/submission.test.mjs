@@ -11,7 +11,7 @@ import {
   AttemptStore,
 } from "../engine/attempt.mjs";
 import { sendUnsentUnits } from "../engine/submission.mjs";
-import { fetchStats, loadResultStats, recordBody } from "../engine/stats.mjs";
+import { fetchStats, loadResultStats, preloadResultStats, recordBody } from "../engine/stats.mjs";
 import { calculateStats, grade } from "../engine/scoring.mjs";
 export const exam = JSON.parse(
   readFileSync(new URL("../exams/001/1/exam.json", import.meta.url)),
@@ -474,3 +474,88 @@ test("a cold result cache applies confirmed additions only when the fetched batc
   () => t1);
   assert.equal(rows2[0].answered_count, 1);
 });
+
+test("preloadResultStats warms the shared snapshot with low priority, respects saveData, shares concurrent reads, and preserves local votes on same batch", async () => {
+  const { store, storage } = memoryStore();
+  const a = graded({ "q1-ア": "0" });
+  store.save(a);
+  const batchTime = Date.parse("2026-12-24T00:00:00.000Z");
+  let time = batchTime + 60000;
+  const now = () => time;
+  const calls = [];
+  const payload = {
+    generatedAt: new Date(batchTime).toISOString(),
+    exams: {
+      "001:1": [{ scoring_id: "q1-01", section_id: "q1", answered_count: 2, correct_count: 1, points_sum: 2 }],
+    },
+  };
+  const request = async (url, init) => {
+    calls.push({ url, method: init.method, cache: init.cache, priority: init.priority });
+    return Response.json(payload);
+  };
+
+  // Preload while solving fetches once with low priority.
+  await preloadResultStats(storage, request, now);
+  assert.equal(calls.length, 1);
+  assert.ok(calls[0].url.endsWith("/data/mock-exam-stats.json"));
+  assert.equal(calls[0].method, "GET");
+  assert.equal(calls[0].priority, "low");
+
+  // Grading uses the warmed snapshot with 0 extra fetches and adds confirmed units immediately.
+  const delivery = sendUnsentUnits(exam, a, store, { now, request: async () => ok(1) });
+  const rows = await loadResultStats(exam, delivery, storage, request, now);
+  assert.equal(calls.length, 1);
+  assert.equal(rows[0].answered_count, 3);
+  assert.equal(rows[0].correct_count, 2);
+
+  // Revalidating after 12h with the same generatedAt preserves local votes.
+  time += 12 * 3600000;
+  await preloadResultStats(storage, request, now);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[1].cache, "no-cache");
+  const afterSameBatch = await loadResultStats(exam, null, storage, request, now);
+  assert.equal(calls.length, 2);
+  assert.equal(afterSameBatch[0].answered_count, 3);
+
+  // Failure during preload returns null silently and does not break later loadResultStats.
+  time += 12 * 3600000;
+  const failed = await preloadResultStats(storage, async () => Response.error(), now);
+  assert.equal(failed, null);
+  assert.equal((await loadResultStats(exam, null, storage, request, now))[0].answered_count, 3);
+
+  // Concurrent preload + loadResultStats on a cold cache share one single GET request.
+  const { storage: coldStorage } = memoryStore();
+  let concurrentReads = 0;
+  const slowRequest = async () => {
+    concurrentReads++;
+    await new Promise((r) => setTimeout(r, 10));
+    return Response.json(payload);
+  };
+  const [, loadedRows] = await Promise.all([
+    preloadResultStats(coldStorage, slowRequest, now),
+    loadResultStats(exam, null, coldStorage, slowRequest, now),
+  ]);
+  assert.equal(concurrentReads, 1);
+  assert.equal(loadedRows[0].answered_count, 2);
+
+  // saveData skips preload completely.
+  const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  let saveDataReads = 0;
+  try {
+    Object.defineProperty(globalThis, "navigator", {
+      configurable: true,
+      value: { connection: { saveData: true } },
+    });
+    const { storage: sdStorage } = memoryStore();
+    const skipped = await preloadResultStats(sdStorage, async () => {
+      saveDataReads++;
+      return Response.json(payload);
+    }, now);
+    assert.equal(skipped, null);
+    assert.equal(saveDataReads, 0);
+  } finally {
+    if (originalNavigator) Object.defineProperty(globalThis, "navigator", originalNavigator);
+    else delete globalThis.navigator;
+  }
+});
+
