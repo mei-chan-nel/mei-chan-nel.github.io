@@ -86,7 +86,8 @@
   width: 1.5rem;
   height: 1.5rem;
   background: currentColor;
-  mask: url("./home-icons.png") var(--icon-position) center / 1100% 100% no-repeat;
+  -webkit-mask: url("./home-icons.webp") var(--icon-position) center / 1100% 100% no-repeat;
+  mask: url("./home-icons.webp") var(--icon-position) center / 1100% 100% no-repeat;
 }
 .icon-learn { --icon-position: 0%; }
 .icon-exam { --icon-position: 10%; }

@@ -110,6 +110,7 @@ function canWarm() {
 // Only run on entry pages. The app and individual articles already request
 // their own data; the reading stream uses small per-article question pools.
 export async function warmStudyData() {
+  if (navigator.connection?.saveData) return;
   if (!canWarm()) return;
   const key = "studyAtlasWarm:v1";
   let bulk = navigator.connection?.effectiveType !== "3g";
@@ -130,11 +131,11 @@ export async function warmStudyData() {
   if (!bulk || !canWarm()) return;
   const [stats, order] = await Promise.all([
     import("./question-stats.mjs"), import("./term-order.js"),
-    import("../info1-quiz-app/app/question-data.js?v=2026121401"),
+    import("../info1-quiz-app/app/question-data.js?v=2026122401"),
   ]);
   if (!canWarm()) return;
   const questions = await window.StudyAtlasQuestionData.preload();
-  if (!canWarm()) return;
+  if (!questions || !canWarm()) return;
   const { records, complete, savedAt } = await stats.readQuestionStats(
     questions.map(q => q.id), { partial: true, signal: AbortSignal.timeout(15000) },
   );

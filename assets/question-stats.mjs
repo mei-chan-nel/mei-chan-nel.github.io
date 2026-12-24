@@ -1,26 +1,49 @@
-const STATS_URL = "https://yygezzpowsvpzarqdtls.supabase.co/rest/v1/rpc/get_question_stats";
-const PUBLISHABLE_KEY = "sb_publishable_rQmX7MCx_8W3nz-xWXQBpA_CHzdRQSk";
+const STATS_URL = new URL("../data/question-stats.json", import.meta.url).href;
 
 // Only public aggregate counts belong here. Never store a learner's answers,
 // session, term history or account in this database.
 const DATABASE = "study-atlas-public-stats-v1";
-const STATS_AGE = 23 * 60 * 60 * 1000;
-const BATCH = 200;
+const DB_VERSION = 2;
+const STORE = "snapshots";
+const SNAPSHOT_KEY = "all";
+export const STATS_AGE = 12 * 60 * 60 * 1000;
+
 // If browser storage is denied, still share one snapshot in this document or worker.
-let memoryRows;
+let memorySnapshot;
 let localQueue = Promise.resolve();
+
+function isPlainObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
 
 function validCounts(record) {
   return Number.isSafeInteger(record?.attempts) && record.attempts >= 0
     && Number.isSafeInteger(record.correct) && record.correct >= 0 && record.correct <= record.attempts
-    && (record.choices == null || (typeof record.choices === "object" && !Array.isArray(record.choices)
+    && (record.choices == null || (isPlainObject(record.choices)
       && Object.values(record.choices).every(n => Number.isSafeInteger(n) && n >= 0 && n <= record.attempts)));
+}
+
+function validSnapshot(snapshot) {
+  return isPlainObject(snapshot)
+    && snapshot.id === SNAPSHOT_KEY
+    && Number.isFinite(snapshot.savedAt)
+    && (snapshot.generatedAt === null || typeof snapshot.generatedAt === "string")
+    && isPlainObject(snapshot.questions);
+}
+
+function normalizeCounts(record) {
+  const { attempts, correct, choices } = record;
+  return choices == null ? { attempts, correct } : { attempts, correct, choices };
 }
 
 function openDatabase() {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DATABASE, 1);
-    request.onupgradeneeded = () => request.result.createObjectStore("questions", { keyPath: "id" });
+    const request = indexedDB.open(DATABASE, DB_VERSION);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (db.objectStoreNames.contains("questions")) db.deleteObjectStore("questions");
+      if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });
+    };
     let blocked = false;
     request.onblocked = () => {
       blocked = true;
@@ -35,8 +58,8 @@ async function transaction(mode, operation) {
   const db = await openDatabase();
   try {
     return await new Promise((resolve, reject) => {
-      const tx = db.transaction("questions", mode);
-      const result = operation(tx.objectStore("questions"));
+      const tx = db.transaction(STORE, mode);
+      const result = operation(tx.objectStore(STORE));
       tx.oncomplete = () => resolve(result());
       tx.onabort = () => reject(tx.error);
     });
@@ -45,124 +68,126 @@ async function transaction(mode, operation) {
   }
 }
 
-function readRows(ids) {
+function readSnapshot() {
+  if (memorySnapshot) return Promise.resolve(memorySnapshot);
   return transaction("readonly", store => {
-    if (ids.length > 50) {
-      const all = store.getAll();
-      return () => all.result;
-    }
-    const requests = ids.map(id => store.get(id));
-    return () => requests.map(r => r.result).filter(Boolean);
-  });
+    const req = store.get(SNAPSHOT_KEY);
+    return () => req.result ?? null;
+  }).catch(() => null);
 }
 
-function saveRows(rows, expired) {
+function saveSnapshot(snapshot) {
   return transaction("readwrite", store => {
-    for (const id of expired) store.delete(id);
-    for (const row of rows) store.put(row);
+    store.put(snapshot);
     return () => {};
   });
 }
 
-async function fetchBatch(ids, fetchImpl, signal, priority) {
+async function fetchSnapshot(fetchImpl, signal, priority, hasStored) {
   const response = await fetchImpl(STATS_URL, {
-    method: "POST", signal, priority,
-    headers: {
-      apikey: PUBLISHABLE_KEY, Authorization: "Bearer " + PUBLISHABLE_KEY,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ p_ids: ids }),
+    method: "GET",
+    mode: "same-origin",
+    cache: hasStored ? "no-cache" : "default",
+    signal,
+    priority,
   });
   if (!response.ok) throw Error("HTTP " + response.status);
-  const { questions } = await response.json();
-  if (!questions || typeof questions !== "object" || Array.isArray(questions)) throw Error("Invalid aggregate response");
-  return ids.map(id => {
-    // A successful response omits questions without any recorded attempts.
-    const record = Object.hasOwn(questions, id) ? questions[id] : { attempts: 0, correct: 0 };
+  const payload = await response.json();
+  if (!isPlainObject(payload?.questions)) throw Error("Invalid aggregate response");
+  const questions = {};
+  for (const [id, record] of Object.entries(payload.questions)) {
     if (!validCounts(record)) throw Error("Invalid question counts");
-    const { attempts, correct, choices } = record;
-    return { id, savedAt: Date.now(), counts: { attempts, correct, choices } };
-  });
+    questions[id] = normalizeCounts(record);
+  }
+  const generatedAt = typeof payload.generatedAt === "string" ? payload.generatedAt : null;
+  return { id: SNAPSHOT_KEY, savedAt: Date.now(), generatedAt, questions };
+}
+
+function extractRecords(ids, questionsMap) {
+  const records = new Map();
+  for (const id of ids) {
+    // A successful response omits questions without any recorded attempts.
+    const record = Object.hasOwn(questionsMap, id) ? questionsMap[id] : { attempts: 0, correct: 0 };
+    if (!validCounts(record)) throw Error("Invalid question counts");
+    records.set(id, normalizeCounts(record));
+  }
+  return records;
 }
 
 // A worker and its parent page can request overlapping sets in different
-// orders. Recheck the database *inside* the origin lock, then fetch only gaps.
+// orders. Recheck the database *inside* the origin lock before fetching.
 export async function readQuestionStats(questionIds, {
   detail = false, partial = false, onCached,
   signal = AbortSignal.timeout(8000), onProgress = () => {}, fetchImpl = fetch,
 } = {}) {
   const ids = [...new Set(questionIds.map(String))];
-  const requested = new Set(ids);
-  const snapshot = () => memoryRows ? [...memoryRows.values()] : readRows(ids).catch(() => []);
   // A refresh in another tab can hold the network lock. Paint the local
-  // snapshot before waiting, then recheck the missing IDs inside the lock.
+  // snapshot before waiting, then recheck inside the lock.
   if (onCached) {
-    const rows = await snapshot();
+    const cached = await readSnapshot();
     const now = Date.now();
-    const records = new Map();
-    let savedAt = now;
-    for (const row of rows) {
-      if (!requested.has(row.id) || !validCounts(row.counts) ||
-          !Number.isFinite(row.savedAt) || row.savedAt > now) continue;
-      records.set(row.id, row.counts);
-      savedAt = Math.min(savedAt, row.savedAt);
+    if (validSnapshot(cached) && cached.savedAt <= now) {
+      let records;
+      try {
+        records = extractRecords(ids, cached.questions);
+      } catch { /* Ignore a malformed cached entry and refresh below. */ }
+      if (records) {
+        const expiresAt = cached.savedAt + STATS_AGE;
+        if (expiresAt > now) {
+          return { records, complete: true, savedAt: cached.savedAt, expiresAt };
+        }
+        onCached(records);
+      }
     }
-    const expiresAt = savedAt + STATS_AGE;
-    if (records.size === ids.length && expiresAt > now) {
-      return { records, complete: true, savedAt, expiresAt };
-    }
-    if (records.size) onCached(records);
   }
   const run = async () => {
-    const records = new Map();
-    const expired = [];
-    const rows = await snapshot();
+    const cached = await readSnapshot();
     const now = Date.now();
-    let oldest = now;
-    for (const { id, savedAt, counts } of rows) {
-      const age = now - savedAt;
-      if (!Number.isFinite(savedAt) || age < 0 || !validCounts(counts)) {
-        expired.push(id);
-      } else if (age < STATS_AGE && requested.has(id)) {
-        oldest = Math.min(oldest, savedAt);
-        records.set(id, counts);
-      }
+    const usable = validSnapshot(cached) && cached.savedAt <= now;
+    if (usable && now - cached.savedAt < STATS_AGE) {
+      try {
+        const records = extractRecords(ids, cached.questions);
+        return { records, complete: true, savedAt: cached.savedAt, expiresAt: cached.savedAt + STATS_AGE };
+      } catch { /* Refetch if a stored entry is malformed. */ }
     }
-    const missing = ids.filter(id => !records.has(id));
-    const updates = [];
-    const batches = Math.ceil(missing.length / BATCH);
-    let next = 0, completed = 0, failure;
-    async function worker() {
-      while (!failure && next < missing.length) {
-        const batch = missing.slice(next, next + BATCH);
-        next += BATCH;
+    try {
+      signal.throwIfAborted();
+      const fresh = await fetchSnapshot(fetchImpl, signal, detail ? "auto" : "low", usable);
+      // When revalidating against the same generated batch, preserve locally
+      // applied votes from applySubmittedAnswers while advancing savedAt.
+      const next = usable && fresh.generatedAt && cached.generatedAt === fresh.generatedAt
+        ? { id: SNAPSHOT_KEY, savedAt: fresh.savedAt, generatedAt: fresh.generatedAt, questions: cached.questions }
+        : fresh;
+      if (!memorySnapshot) {
         try {
-          signal.throwIfAborted();
-          const fresh = await fetchBatch(batch, fetchImpl, signal, detail ? "auto" : "low");
-          for (const row of fresh) records.set(row.id, row.counts);
-          updates.push(...fresh);
-          onProgress(++completed, batches);
-        } catch (error) {
-          failure = error;
-        }
-      }
-    }
-    await Promise.all(Array.from({ length: Math.min(3, batches) }, worker));
-    if (updates.length || expired.length) {
-      if (!memoryRows) {
-        try {
-          await saveRows(updates, expired);
+          await saveSnapshot(next);
         } catch {
-          if (globalThis.location) memoryRows = new Map(rows.map(row => [row.id, row]));
+          if (globalThis.location) memorySnapshot = next;
         }
+      } else {
+        memorySnapshot = next;
       }
-      if (memoryRows) {
-        for (const id of expired) memoryRows.delete(id);
-        for (const row of updates) memoryRows.set(row.id, row);
+      onProgress(1, 1);
+      return {
+        records: extractRecords(ids, next.questions),
+        complete: true,
+        savedAt: next.savedAt,
+        expiresAt: next.savedAt + STATS_AGE,
+      };
+    } catch (error) {
+      if (!partial) throw error;
+      if (usable) {
+        try {
+          return {
+            records: extractRecords(ids, cached.questions),
+            complete: false,
+            savedAt: cached.savedAt,
+            expiresAt: cached.savedAt + STATS_AGE,
+          };
+        } catch { /* Fall through to empty partial response. */ }
       }
+      return { records: new Map(), complete: false, savedAt: now, expiresAt: now + STATS_AGE };
     }
-    if (failure && !partial) throw failure;
-    return { records, complete: !failure, savedAt: oldest, expiresAt: oldest + STATS_AGE };
   };
   return withStatsLock(run, signal);
 }
@@ -188,7 +213,7 @@ async function withStatsLock(run, signal) {
 }
 
 // Only update existing snapshots after a confirmed write. Keep the original
-// fetch time so frequent practice never hides other learners' newer results.
+// fetch time and generatedAt so frequent practice never hides newer batches.
 export async function applySubmittedAnswers(responses, submittedAt) {
   const deltas = new Map();
   for (const { questionId, selectedChoiceId, isCorrect } of responses) {
@@ -201,34 +226,39 @@ export async function applySubmittedAnswers(responses, submittedAt) {
     deltas.set(id, delta);
   }
   if (!deltas.size) return;
-  await withStatsLock(() => {
-    if (memoryRows) {
-      for (const [id, delta] of deltas) {
-        const updated = addCounts(memoryRows.get(id), delta, submittedAt);
-        if (updated) memoryRows.set(id, updated);
+  await withStatsLock(async () => {
+    const snapshot = await readSnapshot();
+    if (!validSnapshot(snapshot)) return;
+    if (snapshot.savedAt > submittedAt || Date.now() - snapshot.savedAt >= STATS_AGE) return;
+    if (snapshot.generatedAt) {
+      const generatedTime = Date.parse(snapshot.generatedAt);
+      if (Number.isFinite(generatedTime) && generatedTime > submittedAt) return;
+    }
+    const questions = { ...snapshot.questions };
+    let changed = false;
+    for (const [id, delta] of deltas) {
+      const base = Object.hasOwn(questions, id) ? questions[id] : { attempts: 0, correct: 0 };
+      const updated = addCounts(base, delta);
+      if (updated) {
+        questions[id] = updated;
+        changed = true;
       }
+    }
+    if (!changed) return;
+    const next = { ...snapshot, questions };
+    if (memorySnapshot) {
+      memorySnapshot = next;
       return;
     }
-    return transaction("readwrite", store => {
-      for (const [id, delta] of deltas) {
-        const request = store.get(id);
-        request.onsuccess = () => {
-          const updated = addCounts(request.result, delta, submittedAt);
-          if (updated) store.put(updated);
-        };
-      }
-      return () => {};
-    });
+    await saveSnapshot(next);
   });
 }
 
-function addCounts(row, delta, submittedAt) {
-  if (!row || !Number.isFinite(row.savedAt) || !validCounts(row.counts)) return;
-  // A concurrent server read may already include these answers.
-  if (row.savedAt > submittedAt || Date.now() - row.savedAt >= STATS_AGE) return;
-  const counts = { ...row.counts };
-  if (counts.choices || !counts.attempts) {
-    const choices = new Map(Object.entries(counts.choices ?? {}));
+function addCounts(base, delta) {
+  if (!validCounts(base)) return;
+  const counts = { attempts: base.attempts, correct: base.correct };
+  if (base.choices || !base.attempts) {
+    const choices = new Map(Object.entries(base.choices ?? {}));
     for (const [choice, number] of delta.choices) {
       choices.set(choice, (choices.get(choice) ?? 0) + number);
     }
@@ -236,5 +266,5 @@ function addCounts(row, delta, submittedAt) {
   }
   counts.attempts += delta.attempts;
   counts.correct += delta.correct;
-  return { ...row, counts };
+  return counts;
 }

@@ -578,7 +578,7 @@ test('search title and excerpt entries still continue when paint and ranking not
 });
 
 const rankingKey = "studyAtlasGlobalTermRanking:v1";
-const statsRoute = "**/rest/v1/rpc/get_question_stats";
+const statsRoute = "**/data/question-stats.json";
 const nextTermCard = page => page.locator(".term-reading-status [data-reader-default]").first();
 
 test("term cards do not wait for aggregate statistics and reuse a complete ranking on reload", async () => {
@@ -590,9 +590,8 @@ test("term cards do not wait for aggregate statistics and reuse a complete ranki
     await context.route(statsRoute, async route => {
       calls++;
       await gate;
-      const ids = route.request().postDataJSON().p_ids;
-      const questions = Object.fromEntries(ids.map(id => [id, {attempts: 10, correct: 4}]));
-      await route.fulfill({json: {questions}, headers: {"access-control-allow-origin": "*"}});
+      const questions = { center_style_seed_0005: { attempts: 10, correct: 4 } };
+      await route.fulfill({json: {generatedAt: "2026-12-24T00:00:00.000Z", questions}});
     });
     await page.goto(base + "/terms/ai/");
     const card = nextTermCard(page);
@@ -606,7 +605,7 @@ test("term cards do not wait for aggregate statistics and reuse a complete ranki
     assert.deepEqual(Object.keys(cached).sort(), ["order", "savedAt"]);
     assert.equal(await card.getAttribute("href"), initial);
     const fetched = calls;
-    assert.ok(fetched > 0);
+    assert.equal(fetched, 1);
     await page.reload();
     await card.waitFor({state: "attached"});
     const expected = await page.evaluate(order => window.StudyAtlasTermGuides[order.find(tag => tag !== "AI")].url, cached.order);
@@ -620,8 +619,8 @@ test("term cards do not wait for aggregate statistics and reuse a complete ranki
   }
 });
 
-test("a stale ranking remains usable after a partial refresh", async () => {
-  const stale = {order: ["2進数"], savedAt: Date.now() - 23 * 3600000};
+test("a stale ranking remains usable after a failed refresh", async () => {
+  const stale = {order: ["2進数"], savedAt: Date.now() - 12 * 3600000};
   const {context, page, errors} = await setup({[rankingKey]: stale});
   try {
     await context.addInitScript(() => {
@@ -634,16 +633,10 @@ test("a stale ranking remains usable after a partial refresh", async () => {
         }
       };
     });
-    let calls = 0;
-    await context.route(statsRoute, route => {
-      if (++calls === 2) return route.abort();
-      const id = route.request().postDataJSON().p_ids[0];
-      return route.fulfill({json: {questions: {[id]: {attempts: 3, correct: 1}}},
-        headers: {"access-control-allow-origin": "*"}});
-    });
+    await context.route(statsRoute, route => route.abort());
     await page.goto(base + "/terms/ai/");
     assert.equal(new URL(await nextTermCard(page).getAttribute("href")).pathname, "/terms/binary/");
-    await page.waitForFunction(() => window.refreshResult?.order.length > 0);
+    await page.waitForFunction(() => window.refreshResult !== undefined);
     assert.equal(await page.evaluate(() => window.refreshResult.complete), false);
     assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), rankingKey), stale);
     assert.deepEqual(errors, []);
@@ -687,11 +680,8 @@ test("broken ranking storage does not block reading or cause an uncaught write e
         return original.call(this, name, value);
       };
     }, rankingKey);
-    await context.route(statsRoute, route => {
-      const id = route.request().postDataJSON().p_ids[0];
-      return route.fulfill({json: {questions: {[id]: {attempts: 3, correct: 1}}},
-        headers: {"access-control-allow-origin": "*"}});
-    });
+    await context.route(statsRoute, route =>
+      route.fulfill({json: {generatedAt: "2026-12-24T00:00:00.000Z", questions: {center_style_seed_0005: {attempts: 3, correct: 1}}}}));
     await page.goto(base + "/terms/ai/");
     await page.waitForFunction(() => window.rankingWriteAttempted);
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
@@ -749,33 +739,31 @@ for (const kind of ["lab", "app"]) {
 
 test("shared stats skip record views, reuse app counts on the map and in the ranking worker, and add submitted answers without another read", async () => {
   const {context, page, errors} = await setup();
-  const reads = [], writes = [];
+  let reads = 0;
+  const writes = [];
+  const sampleId = "center_style_seed_0005";
   let similar = 0;
   try {
     page.on("request", req => {
       if (req.url().includes("similar_questions_compact.json")) similar++;
     });
     await context.route(statsRoute, route => {
-      const ids = route.request().postDataJSON().p_ids;
-      reads.push(ids);
-      const questions = Object.fromEntries(ids.map(id => [id, {attempts: 4, correct: 2, choices: {a: 4}}]));
-      return route.fulfill({json: {questions}, headers: {"access-control-allow-origin": "*"}});
+      reads++;
+      const questions = { [sampleId]: { attempts: 4, correct: 2, choices: { a: 4 } } };
+      return route.fulfill({json: {generatedAt: "2026-12-24T00:00:00.000Z", questions}});
     });
     await context.route("**/rest/v1/rpc/record_quiz_results", route => {
       writes.push(route.request().postDataJSON());
-      return route.fulfill({json: {}, headers: {"access-control-allow-origin": "*"}});
+      return route.fulfill({json: {ok: true}, headers: {"access-control-allow-origin": "*"}});
     });
     const app = base + "/info1-quiz-app/app/";
     await page.goto(app + "?view=record");
     await page.waitForLoadState("networkidle");
-    assert.equal(reads.length, 0);
+    assert.equal(reads, 0);
     await page.goto(app);
     await page.waitForLoadState("networkidle");
-    assert.ok(reads.length > 0);
-    assert.ok(reads.every(batch => batch.length > 0 && batch.length <= 200));
-    const all = reads.flat();
-    assert.equal(new Set(all).size, all.length);
-    reads.length = 0;
+    assert.equal(reads, 1);
+    reads = 0;
     await page.goto(base + "/lab/question-map/");
     await page.locator("#map-status").waitFor({state: "hidden"});
     await page.locator("#score-global").evaluate(button => button.click());
@@ -783,8 +771,8 @@ test("shared stats skip record views, reuse app counts on the map and in the ran
     assert.ok(await page.locator("#score-retry").isHidden());
     await page.goto(base + "/terms/ai/");
     await page.waitForFunction(key => localStorage.getItem(key), rankingKey);
-    assert.equal(reads.length, 0);
-    await page.goto(app + "?challenge=" + all[0]);
+    assert.equal(reads, 0);
+    await page.goto(app + "?challenge=" + sampleId);
     await page.locator(".choice-button").first().click();
     const submitted = page.waitForResponse("**/rest/v1/rpc/record_quiz_results");
     await page.locator("#nextButton").click();
@@ -794,14 +782,14 @@ test("shared stats skip record views, reuse app counts on the map and in the ran
       const stats = await import("/assets/question-stats.mjs");
       const {records} = await stats.readQuestionStats([id]);
       return records.get(id)?.attempts === 5;
-    }, all[0]);
+    }, sampleId);
     const counts = await page.evaluate(async id => {
       const stats = await import("/assets/question-stats.mjs");
       return (await stats.readQuestionStats([id])).records.get(id);
-    }, all[0]);
+    }, sampleId);
     assert.equal(counts.correct, 2 + Number(answer.isCorrect));
     assert.equal(counts.choices[answer.selectedChoiceId], 1);
-    assert.deepEqual(reads, []);
+    assert.equal(reads, 0);
     assert.equal(writes.length, 1);
     assert.equal(similar, 0);
     assert.deepEqual(errors, []);
@@ -821,7 +809,7 @@ test("shared stats survive blocked storage and a failed submission without an ex
     });
     await context.route(statsRoute, route => {
       reads++;
-      return route.fulfill({json: {questions: {}}, headers: {"access-control-allow-origin": "*"}});
+      return route.fulfill({json: {generatedAt: "2026-12-24T00:00:00.000Z", questions: {}}});
     });
     await context.route("**/rest/v1/rpc/record_quiz_results", route => {
       writes++;
@@ -848,7 +836,7 @@ test("shared stats survive blocked storage and a failed submission without an ex
   }
 });
 
-test("shared stats expire per question, deduplicate concurrent reads and survive a failed refresh", async () => {
+test("shared stats expire after 12h, deduplicate concurrent reads and survive a failed refresh", async () => {
   const {context, page} = await setup();
   try {
     await page.goto(base + "/");
@@ -858,20 +846,19 @@ test("shared stats expire per question, deduplicate concurrent reads and survive
       let minutes = 0;
       Date.now = () => start + minutes * 60000;
       const calls = [];
-      const read = (ids, options) => readQuestionStats(ids, {fetchImpl: async (_, init) => {
-        const batch = JSON.parse(init.body).p_ids;
-        calls.push(batch);
-        return Response.json({questions: {}});
+      const read = (ids, options) => readQuestionStats(ids, {fetchImpl: async (url, init) => {
+        calls.push({ url, method: init.method });
+        return Response.json({generatedAt: "2026-12-24T00:00:00.000Z", questions: {}});
       }, ...options});
       await Promise.all([read(["a", "b"]), read(["b", "a"])]);
       minutes = 6;
       await read(["a", "b"]);
       await read(["a"], {detail: true});
-      minutes = 1379;
+      minutes = 719;
       await applySubmittedAnswers([{questionId: "a", selectedChoiceId: "x", isCorrect: true}], Date.now());
       const before = await read(["a", "b", "c"], {detail: true});
       if (before.records.get("a").choices.x !== 1) throw Error("Local addition missing");
-      minutes = 1380;
+      minutes = 720;
       const failed = await read(["a", "b"], {partial: true, fetchImpl: async () => Response.error()});
       if (failed.complete) throw Error("A failed refresh must not be marked complete");
       let cached;
@@ -880,7 +867,8 @@ test("shared stats expire per question, deduplicate concurrent reads and survive
       if (cached?.get("a")?.choices?.x !== 1) throw Error("A failed refresh removed the stale snapshot");
       return calls;
     });
-    assert.deepEqual(calls, [["a", "b"], ["c"], ["a", "b"]]);
+    assert.equal(calls.length, 2);
+    assert.ok(calls.every(call => call.method === "GET" && call.url.endsWith("/data/question-stats.json")));
   } finally {
     await context.close();
   }
@@ -897,11 +885,11 @@ test("record summaries only need the field index until the learner opens a quest
     await page.locator('#recordView[aria-busy="false"]').waitFor();
     assert.match(await page.locator("#recordMetrics").innerText(), /1\/[1-9]\d+/);
     assert.equal(requests.filter(p => p.endsWith("/record-index.json")).length, 1);
-    assert.ok(!requests.some(p => /completed_questions|similar_questions|term-guides|get_question_stats/.test(p)));
+    assert.ok(!requests.some(p => /completed_questions|similar_questions|term-guides|question-stats\.json/.test(p)));
     await page.locator("#checkedQuestionsButton").click();
     await page.locator("#checkedView").waitFor();
     assert.equal(requests.filter(p => p.endsWith("/completed_questions.json")).length, 1);
-    assert.ok(!requests.some(p => p.endsWith("/get_question_stats")));
+    assert.ok(!requests.some(p => p.endsWith("/question-stats.json")));
     assert.deepEqual(errors, []);
   } finally {
     await context.close();
@@ -910,17 +898,17 @@ test("record summaries only need the field index until the learner opens a quest
 
 test("record index failure falls back to the catalog without starting a stats download", async () => {
   const {context, page, errors} = await setup();
-  const reads = [];
+  let reads = 0;
   try {
     await context.route("**/record-index.json", route => route.abort());
     await context.route(statsRoute, route => {
-      reads.push(route.request().postDataJSON().p_ids);
-      return route.fulfill({json: {questions: {}}, headers: {"access-control-allow-origin":"*"}});
+      reads++;
+      return route.fulfill({json: {generatedAt: "2026-12-24T00:00:00.000Z", questions: {}}});
     });
     await page.goto(base + "/info1-quiz-app/app/?view=record");
     await page.locator('#recordView[aria-busy="false"]').waitFor();
     assert.match(await page.locator("#recordMetrics").innerText(), /0\/[1-9]\d+/);
-    assert.equal(reads.length, 0);
+    assert.equal(reads, 0);
     const stats = page.waitForRequest(statsRoute);
     await page.locator("#recordBackButton").click();
     await stats;
@@ -933,15 +921,14 @@ test("record index failure falls back to the catalog without starting a stats do
 
 test("first visit warms the catalog and recommendation inputs; a slow refresh never blocks the next card or search", async () => {
   const {context, page, errors} = await setup();
-  const stats = [], json = [];
+  let statsCalls = 0;
+  const json = [];
   let release;
   const gate = new Promise(resolve => { release = resolve; });
   try {
     await context.route(statsRoute, route => {
-      const ids = route.request().postDataJSON().p_ids;
-      stats.push(...ids);
-      const questions = Object.fromEntries(ids.map(id => [id, {attempts: 4, correct: 1}]));
-      return route.fulfill({json: {questions}, headers: {"access-control-allow-origin": "*"}});
+      statsCalls++;
+      return route.fulfill({json: {generatedAt: "2026-12-24T00:00:00.000Z", questions: {center_style_seed_0005: {attempts: 4, correct: 1}}}});
     });
     page.on("request", request => {
       const path = new URL(request.url()).pathname;
@@ -950,17 +937,15 @@ test("first visit warms the catalog and recommendation inputs; a slow refresh ne
     await page.goto(base + "/");
     await page.waitForFunction(() => localStorage.getItem("studyAtlasWarm:v1"));
     await page.waitForLoadState("networkidle");
-    assert.ok(stats.length > 1000);
-    assert.equal(new Set(stats).size, stats.length);
+    assert.equal(statsCalls, 1);
     assert.equal(json.length, 4);
-    const count = stats.length;
     await page.goto(base + "/terms/");
     await page.locator("#term-search").fill("ビット");
     await page.locator(".term-search-excerpt:visible").first().waitFor();
     await page.goto(base + "/terms/ai/");
     await nextTermCard(page).waitFor({state: "attached"});
     assert.equal(json.length, 4);
-    assert.equal(stats.length, count);
+    assert.equal(statsCalls, 1);
     await page.evaluate(async () => {
       const cache = await caches.open("study-atlas-reader-v1");
       for (const req of await cache.keys()) {

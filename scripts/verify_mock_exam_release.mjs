@@ -58,6 +58,8 @@ try {
     "assets/content-reader.js",
     "assets/atlas-reader.css",
     "assets/site.css",
+    "assets/home.css",
+    "assets/home-icons.webp",
     "assets/video-reader.js",
     "assets/term-reader.js",
     "assets/term-page.css",
@@ -143,6 +145,27 @@ try {
       await delay(Math.min(15000, deadline - Date.now()));
     }
   }
+  // Verify CI-generated static question statistics without pinning a git SHA-256.
+  const statsResponse = await fetch(
+    new URL("data/question-stats.json?release=" + encodeURIComponent(report.revision || report.at), origin),
+    { cache: "no-store", signal: AbortSignal.timeout(20000) },
+  );
+  if (!statsResponse.ok) throw Error(`data/question-stats.json: HTTP ${statsResponse.status}`);
+  const statsJson = await statsResponse.json();
+  if (
+    typeof statsJson?.generatedAt !== "string" ||
+    !statsJson.questions ||
+    typeof statsJson.questions !== "object" ||
+    Array.isArray(statsJson.questions) ||
+    !Object.keys(statsJson.questions).length
+  ) {
+    throw Error("data/question-stats.json: invalid payload");
+  }
+  report.questionStats = {
+    generatedAt: statsJson.generatedAt,
+    count: Object.keys(statsJson.questions).length,
+  };
+  console.log(`PASS production static question stats (${report.questionStats.count} questions, generatedAt=${report.questionStats.generatedAt})`);
   // Read current real statistics without changing them.
   report.statistics = [];
   for (const entry of catalog) {

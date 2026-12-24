@@ -4,7 +4,7 @@ import { createTermReadingProgress } from "./term-reading-progress.js";
 const ARTICLE_SELECTOR = "[data-term-article]";
 
 const RANKING_KEY = "studyAtlasGlobalTermRanking:v1";
-const RANKING_TTL = 23 * 60 * 60 * 1000;
+const RANKING_TTL = 12 * 60 * 60 * 1000;
 const PERSONAL_WAIT_MS = 350;
 
 function readRanking(storage, terms) {

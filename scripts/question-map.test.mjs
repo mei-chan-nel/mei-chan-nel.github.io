@@ -140,23 +140,26 @@ test("周辺問題は距離順で、学習アプリの最大10問に収まる", 
 });
 test("全体成績は取得した集計だけを正規化し、不正な応答を拒否する", async () => {
   const load = questions => loadQuestionStats(["a", "b", "missing"], {
-    fetchImpl: async () => Response.json({questions}),
+    fetchImpl: async () => Response.json({ generatedAt: "2026-12-24T00:00:00.000Z", questions }),
   });
   const {rates: records} = await load({a:{attempts:20,correct:15},b:{attempts:0,correct:0},unknown:{attempts:99,correct:99}});
   assert.equal(records.get("a").rate,.75);assert.equal(records.size,1);
   await assert.rejects(load([]));
   await assert.rejects(load({a:{attempts:2,correct:3}}));
 });
-test("全体成績は200問ずつ読み取り専用で取得し、バッチ失敗を隠さない", async () => {
+test("全体成績は静的JSONを1回のGETで取得し、失敗を隠さない", async () => {
   const ids=Array.from({length:451},(_,i)=>"q"+i),calls=[];
   const fetchImpl=async (url,init)=>{
-    assert.ok(url.endsWith("/rpc/get_question_stats"));
-    calls.push(init);const batch=JSON.parse(init.body).p_ids;
-    return new Response(JSON.stringify({questions:Object.fromEntries(batch.map(id=>[id,{attempts:10,correct:8}]))}));
+    assert.ok(url.endsWith("/data/question-stats.json"));
+    calls.push(init);
+    return new Response(JSON.stringify({
+      generatedAt: "2026-12-24T00:00:00.000Z",
+      questions: Object.fromEntries(ids.map(id=>[id,{attempts:10,correct:8}])),
+    }));
   };
   const {rates: records}=await loadQuestionStats(ids,{fetchImpl});assert.equal(records.size,451);
-  assert.deepEqual(calls.map(c=>JSON.parse(c.body).p_ids.length),[200,200,51]);
-  for(const c of calls){assert.equal(c.method,"POST");assert.deepEqual(Object.keys(JSON.parse(c.body)),["p_ids"]);}
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].method,"GET");
   await assert.rejects(loadQuestionStats(ids,{fetchImpl:async ()=>new Response("offline",{status:503})}));
 });
 test("移動先の問題から言葉を選び、小さな移動では地理的アンカーを維持する", () => {

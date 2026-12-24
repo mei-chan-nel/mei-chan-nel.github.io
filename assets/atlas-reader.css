@@ -249,8 +249,8 @@ html[data-reader-limit] body {
   flex: none;
   display: inline-block;
   background: currentColor;
-  -webkit-mask: url("./home-icons.png") var(--reader-icon-pos, 0%) center / 1100% 100% no-repeat;
-  mask: url("./home-icons.png") var(--reader-icon-pos, 0%) center / 1100% 100% no-repeat;
+  -webkit-mask: url("./home-icons.webp") var(--reader-icon-pos, 0%) center / 1100% 100% no-repeat;
+  mask: url("./home-icons.webp") var(--reader-icon-pos, 0%) center / 1100% 100% no-repeat;
 }
 
 [data-reader-kind="app"] { --reader-icon-pos: 0%; }

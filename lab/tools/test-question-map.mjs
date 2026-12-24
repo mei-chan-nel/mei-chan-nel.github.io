@@ -38,13 +38,12 @@ try{
   const context=await browser.newContext({viewport:{width,height:1000},isMobile:width<600,hasTouch:width<600});
   await context.route('**/*',route=>{
    const url=new URL(route.request().url());
-   if(url.origin===new URL(base).origin)return route.continue();
-   if(url.pathname.endsWith('/get_question_stats')){
-    const body=route.request().postDataJSON();requests.push(body);
-    assert.deepEqual(Object.keys(body),['p_ids']);assert.ok(body.p_ids.length<=200);
-    const data={questions:Object.fromEntries(body.p_ids.map(id=>[id,{attempts:100,correct:Math.round(70+coordinates[id][0]*.12)}]))};
-    return route.fulfill({contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify(data)});
+   if(url.pathname.endsWith('/data/question-stats.json')){
+    requests.push(url.pathname);
+    const data={generatedAt:'2026-12-24T00:00:00.000Z',questions:Object.fromEntries(Object.keys(coordinates).map(id=>[id,{attempts:100,correct:Math.round(70+coordinates[id][0]*.12)}]))};
+    return route.fulfill({contentType:'application/json',body:JSON.stringify(data)});
    }
+   if(url.origin===new URL(base).origin)return route.continue();
    return route.fulfill({body:'',contentType:'application/javascript'});
   });
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
@@ -272,11 +271,15 @@ try{
   await context.close();
  }
  const context=await browser.newContext();
- await context.route('**/*',route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.fulfill({status:503,body:'offline',headers:{'Access-Control-Allow-Origin':'*'}}));
+ await context.route('**/*',route=>{
+  const url=new URL(route.request().url());
+  if(url.pathname.endsWith('/data/question-stats.json')||url.origin!==new URL(base).origin)return route.fulfill({status:503,body:'offline'});
+  return route.continue();
+ });
  const page=await context.newPage();await page.goto(base+'/lab/question-map/');await ready(page);await page.locator('#score-global').click();
  await page.waitForSelector('#score-retry:not([hidden])');assert.ok((await page.locator('#history-summary').textContent()).includes('まだ取得できていません'));
  assert.ok(!(await page.locator('#history-summary').textContent()).includes('個人成績'));
  await page.locator('#score-personal').click();assert.ok((await page.locator('#history-summary').textContent()).startsWith('個人成績'));
  console.log('PASS failed aggregate request stays explicitly unavailable and never uses personal data as global data');
- await context.close();assert.deepEqual(errors,[]);assert.ok(requests.length>=widths.length*Math.ceil(questions.length/200));
+ await context.close();assert.deepEqual(errors,[]);assert.equal(requests.length,widths.length);
 }finally{await browser.close();}

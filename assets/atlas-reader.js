@@ -6,7 +6,7 @@ import { extractArticle, preserveDocumentLinks, startContentReader } from "./con
 import { createReadingSelection } from "./reading-selection.js?v=2026121306";
 import { createReaderCourse } from "./reader-course.js?v=2026121002";
 import { mountReaderFrame, warmReaderFrame } from "./reader-lab.js?v=2026121311";
-import { createTermTools } from "./term-reading.js?v=2026121310";
+import { createTermTools } from "./term-reading.js?v=2026122401";
 
 const TERM_STYLE = "./term-page.css?v=2026121601";
 const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=47";
@@ -169,7 +169,7 @@ export async function startAtlasReading({
 
   // Start CSS and data together. A warm data cache can win this race, in
   // which case moving the sidebar first puts the lesson in the 270px column.
-  const readerStyle = loadStyle("./atlas-reader.css?v=2026121306");
+  const readerStyle = loadStyle("./atlas-reader.css?v=2026122401");
   const entryUrl = new URL(location.href);
   const [loadedFields, loadedVideoCurriculum, readerQuestions] = await Promise.all([
     fields ?? readerData("sections", {timeout: 2500}).catch(() => ({})),
