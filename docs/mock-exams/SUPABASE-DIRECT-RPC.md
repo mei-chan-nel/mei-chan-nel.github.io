@@ -6,7 +6,7 @@
 
 ## 接続契約
 
-`engine/stats.mjs`が次の2つの既存RPCへ直接POSTする。問題版はJSONの正の整数。No.001の現行版は **2**（`exams/001/2/`）。改訂前の **1** も旧履歴用に保持する。取得・記録とも受験時の問題版を送り、版をまたいで統計を混ぜない。
+`engine/stats.mjs`は、表示用（結果画面・クイックトライ）には GitHub Actions が1日2回 `get_mock_exam_stats` から生成する静的JSON（`/data/mock-exam-stats.json`）を1回の GET で読み込み、12時間キャッシュします。回答記録（`record_mock_exam_results`）および接続テスト・公開検証（`get_mock_exam_stats`）は引き続き次の2つの既存RPCへ直接POSTする。問題版はJSONの正の整数。No.001の現行版は **2**（`exams/001/2/`）。改訂前の **1** も旧履歴用に保持する。取得・記録とも受験時の問題版を送り、版をまたいで統計を混ぜない。
 
 ```json
 {

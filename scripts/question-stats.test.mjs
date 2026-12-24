@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { normalizeQuestionStats } from "./fetch_question_stats.mjs";
+import { collectCatalogEditions, normalizeMockExamStats } from "./fetch_mock_exam_stats.mjs";
 import { STATS_AGE, applySubmittedAnswers, readQuestionStats } from "../assets/question-stats.mjs";
 import { warmStudyData } from "../assets/study-data.mjs";
 
@@ -237,3 +238,41 @@ test("home-icons sprite uses WebP and no PNG references remain in stylesheets", 
     assert.ok(!css.includes("home-icons.png"), `${rel} must not reference home-icons.png`);
   }
 });
+
+test("collectCatalogEditions and normalizeMockExamStats validate editions, strip extra fields, and sort rows", () => {
+  const editions = collectCatalogEditions([
+    { id: "001", version: 2, versions: [{ version: 1 }] },
+    { id: "002", version: 1 },
+    { id: "001", version: 2 },
+  ]);
+  assert.deepEqual(editions.map((e) => e.key), ["001:1", "001:2", "002:1"]);
+
+  const normalized = normalizeMockExamStats(
+    {
+      "002:1": [],
+      "001:1": [
+        { section_id: "q2a", scoring_id: "q2a-01", answered_count: 3, correct_count: 1, points_sum: 3, extra: "drop" },
+        { section_id: "q1", scoring_id: "q1-01", answered_count: 2, correct_count: 2, points_sum: 4 },
+      ],
+    },
+    { generatedAt: "2026-12-24T00:00:00.000Z", expectedKeys: ["001:1", "002:1"] },
+  );
+  assert.deepEqual(Object.keys(normalized.exams), ["001:1", "002:1"]);
+  assert.deepEqual(normalized.exams["001:1"], [
+    { section_id: "q1", scoring_id: "q1-01", answered_count: 2, correct_count: 2, points_sum: 4 },
+    { section_id: "q2a", scoring_id: "q2a-01", answered_count: 3, correct_count: 1, points_sum: 3 },
+  ]);
+
+  assert.throws(() => normalizeMockExamStats({}, { expectedKeys: ["001:1"] }));
+  assert.throws(() => normalizeMockExamStats({ "001:1": [{ section_id: "q1", scoring_id: "q1-01", answered_count: 1, correct_count: 2, points_sum: 0 }] }));
+  assert.throws(() => normalizeMockExamStats({ "001:1": [{ section_id: "q1", scoring_id: "q1-01", answered_count: 0, correct_count: 0, points_sum: 1 }] }));
+  assert.throws(() =>
+    normalizeMockExamStats({
+      "001:1": [
+        { section_id: "q1", scoring_id: "q1-01", answered_count: 1, correct_count: 1, points_sum: 2 },
+        { section_id: "q1", scoring_id: "q1-01", answered_count: 1, correct_count: 1, points_sum: 2 },
+      ],
+    }),
+  );
+});
+

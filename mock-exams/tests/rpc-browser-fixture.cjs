@@ -2,6 +2,11 @@ const assert = require("node:assert/strict");
 module.exports = async (context, { dropAt = 0 } = {}) => {
   const submissions = [],
     tables = new Map();
+  await context.route("**/data/mock-exam-stats.json", async (route) => {
+    await route.fulfill({
+      json: { generatedAt: "2026-01-01T00:00:00.000Z", exams: {} },
+    });
+  });
   await context.route("https://*.supabase.co/**", async (route) => {
     const req = route.request(),
       body = req.postDataJSON();

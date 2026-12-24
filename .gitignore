@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 Thumbs.db
 data/question-stats.json
+data/mock-exam-stats.json

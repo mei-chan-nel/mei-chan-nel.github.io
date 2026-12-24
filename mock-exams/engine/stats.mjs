@@ -110,72 +110,157 @@ function validateRows(exam, rows) {
 }
 
 // The diagnostic RPC and connection checks always use fetchStats directly.
-// Only the results UI reuses public aggregates, isolated by exam and edition.
-const resultCache = new Map();
+// Only the results UI reuses the twice-daily static aggregate snapshot.
+export const MOCK_STATS_URL = new URL("../../data/mock-exam-stats.json", import.meta.url).href;
+export const MOCK_STATS_AGE = 12 * 60 * 60 * 1000;
+const STORAGE_KEY = "studyAtlasMockExamStats:v1";
+const NULL_STORAGE = {};
+const memoryFallback = new WeakMap();
 const resultQueues = new Map();
-const maxAge = 23 * 3600000;
+
+function isPlainObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function validSnapshot(snapshot) {
+  return (
+    isPlainObject(snapshot) &&
+    Number.isFinite(snapshot.savedAt) &&
+    (snapshot.generatedAt === null || typeof snapshot.generatedAt === "string") &&
+    isPlainObject(snapshot.exams)
+  );
+}
+
+async function fetchStaticSnapshot(request, hasStored, now) {
+  const response = await request(MOCK_STATS_URL, {
+    method: "GET",
+    mode: "same-origin",
+    cache: hasStored ? "no-cache" : "default",
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!response.ok) throw Error("統計を取得できませんでした");
+  const payload = await response.json();
+  if (!isPlainObject(payload?.exams)) throw Error("統計の応答形式が不正です");
+  const generatedAt = typeof payload.generatedAt === "string" ? payload.generatedAt : null;
+  return { savedAt: now(), generatedAt, exams: payload.exams };
+}
+
+function applyAdditions(rows, additions) {
+  const byId = new Map(rows.map((row) => [row.scoring_id, row]));
+  for (const { scoring_id, section_id, points, correct } of additions) {
+    const row = byId.get(scoring_id);
+    byId.set(scoring_id, {
+      scoring_id,
+      section_id,
+      answered_count: Number(row?.answered_count ?? 0) + 1,
+      correct_count: Number(row?.correct_count ?? 0) + Number(correct),
+      points_sum: Math.round((Number(row?.points_sum ?? 0) + points) * 100) / 100,
+    });
+  }
+  return [...byId.values()];
+}
 
 export async function loadResultStats(exam, delivery, storage, request = fetch, now = Date.now, onCached) {
   validateExamIdentity(exam);
-  const key = "studyAtlasExamStats:v1:" + exam.id + ":" + exam.version;
-  const snapshot = () => {
-    let cached = resultCache.get(key);
+  const examKey = exam.id + ":" + exam.version;
+  const fallbackKey = storage && typeof storage === "object" ? storage : NULL_STORAGE;
+  const readSnapshot = () => {
+    let cached = memoryFallback.get(fallbackKey);
     try {
-      const raw = storage.getItem(key);
+      const raw = storage?.getItem?.(STORAGE_KEY);
       if (raw && !cached) cached = JSON.parse(raw);
     } catch { /* The in-memory copy also works without storage. */ }
     return cached;
   };
+  const writeSnapshot = (snapshot) => {
+    try {
+      if (!storage?.setItem) throw Error("Storage unavailable");
+      storage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+      memoryFallback.delete(fallbackKey);
+    } catch {
+      memoryFallback.set(fallbackKey, snapshot);
+    }
+  };
   if (onCached) {
-    const previous = snapshot();
-    if (Number.isFinite(previous?.savedAt) && previous.savedAt <= now()) {
-      try { onCached(validateRows(exam, previous.rows)); } catch { /* Ignore invalid snapshots. */ }
+    const previous = readSnapshot();
+    if (validSnapshot(previous) && previous.savedAt <= now()) {
+      try {
+        onCached(validateRows(exam, previous.exams[examKey] ?? []));
+      } catch { /* Ignore invalid snapshots. */ }
     }
   }
   const run = async () => {
     // Read again after delivery so another tab's updates are preserved.
     const ack = await delivery;
-    let cached = snapshot();
-    let rows;
-    if (Number.isFinite(cached?.savedAt) && now() >= cached.savedAt && now() - cached.savedAt < maxAge) {
-      try { rows = validateRows(exam, cached.rows); } catch { /* Replace invalid data. */ }
-    }
-    if (!rows) {
-      rows = await fetchStats(exam, request);
-      cached = { savedAt: now(), rows };
-    } else if (ack?.status === "sent" && ack.additions && cached.savedAt <= ack.attemptedAt) {
-      const byId = new Map(rows.map(row => [row.scoring_id, row]));
-      for (const { scoring_id, section_id, points, correct } of ack.additions) {
-        const row = byId.get(scoring_id);
-        byId.set(scoring_id, {
-          scoring_id, section_id,
-          answered_count: Number(row?.answered_count ?? 0) + 1,
-          correct_count: Number(row?.correct_count ?? 0) + Number(correct),
-          points_sum: Math.round((Number(row?.points_sum ?? 0) + points) * 100) / 100,
-        });
+    const cached = readSnapshot();
+    const hasValidCache = validSnapshot(cached) && cached.savedAt <= now();
+    const isFresh = hasValidCache && now() - cached.savedAt < MOCK_STATS_AGE;
+    const shouldApplyToBatch = (generatedAt) => {
+      if (ack?.status !== "sent" || !ack.additions) return false;
+      if (!generatedAt) return true;
+      const genMs = Date.parse(generatedAt);
+      return !Number.isFinite(genMs) || genMs <= ack.attemptedAt;
+    };
+    if (isFresh) {
+      let rows;
+      try {
+        rows = validateRows(exam, cached.exams[examKey] ?? []);
+      } catch {
+        rows = null;
       }
-      cached = { savedAt: cached.savedAt, rows: [...byId.values()] };
-    } else {
-      return rows;
+      if (rows !== null) {
+        if (shouldApplyToBatch(cached.generatedAt) && cached.savedAt <= ack.attemptedAt) {
+          rows = applyAdditions(rows, ack.additions);
+          writeSnapshot({
+            savedAt: cached.savedAt,
+            generatedAt: cached.generatedAt,
+            exams: { ...cached.exams, [examKey]: rows },
+          });
+        }
+        return rows;
+      }
     }
-    try {
-      storage.setItem(key, JSON.stringify(cached));
-      resultCache.delete(key);
-    } catch { resultCache.set(key, cached); }
-    return cached.rows;
+    const fresh = await fetchStaticSnapshot(request, hasValidCache, now);
+    const freshRows = validateRows(exam, fresh.exams[examKey] ?? []);
+    const sameBatch = hasValidCache && Boolean(fresh.generatedAt) && cached.generatedAt === fresh.generatedAt;
+    const exams = sameBatch ? { ...cached.exams } : { ...fresh.exams };
+    let rows;
+    if (sameBatch) {
+      try {
+        rows = validateRows(exam, exams[examKey] ?? freshRows);
+      } catch {
+        rows = freshRows;
+      }
+    } else {
+      rows = freshRows;
+    }
+    const applyAfterFetch = sameBatch
+      ? shouldApplyToBatch(fresh.generatedAt) && cached.savedAt <= ack.attemptedAt
+      : shouldApplyToBatch(fresh.generatedAt);
+    if (applyAfterFetch) {
+      rows = applyAdditions(rows, ack.additions);
+    }
+    exams[examKey] = rows;
+    writeSnapshot({ savedAt: fresh.savedAt, generatedAt: fresh.generatedAt, exams });
+    return rows;
   };
   if (globalThis.navigator?.locks) {
     let started = false;
     try {
-      return await navigator.locks.request(key, () => { started = true; return run(); });
+      return await navigator.locks.request(STORAGE_KEY, () => {
+        started = true;
+        return run();
+      });
     } catch (error) {
       if (started) throw error;
     }
   }
-  const next = (resultQueues.get(key) ?? Promise.resolve()).then(run);
+  const next = (resultQueues.get(fallbackKey) ?? Promise.resolve()).then(run);
   const pending = next.catch(() => {});
-  resultQueues.set(key, pending);
-  try { return await next; } finally {
-    if (resultQueues.get(key) === pending) resultQueues.delete(key);
+  resultQueues.set(fallbackKey, pending);
+  try {
+    return await next;
+  } finally {
+    if (resultQueues.get(fallbackKey) === pending) resultQueues.delete(fallbackKey);
   }
 }

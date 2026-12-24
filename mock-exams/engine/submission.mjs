@@ -1,6 +1,6 @@
 import { grade } from "./scoring.mjs";
 import { mergeDelivery } from "./delivery.mjs";
-import { statsConfig, recordBody, rpcOptions } from "./stats.mjs?v=2026121312";
+import { statsConfig, recordBody, rpcOptions } from "./stats.mjs?v=2026122402";
 const inFlight = new Map();
 export async function sendUnsentUnits(
   exam,

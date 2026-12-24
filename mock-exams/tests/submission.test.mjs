@@ -374,49 +374,103 @@ test("Sites sample histories preserve grades, never submit, and stay deleted", a
   }
 });
 
-test("result statistics share one read per edition for 23 hours and add only confirmed units", async () => {
+test("result statistics share one static JSON read across editions for 12 hours and add only confirmed units", async () => {
   const { store, storage } = memoryStore();
   const a = graded({ "q1-ア": "0" });
   store.save(a);
-  let time = 1000, reads = 0;
+  const batch1Time = Date.parse("2026-12-24T00:00:00.000Z");
+  const batch2Time = Date.parse("2026-12-24T12:00:00.000Z");
+  let time = batch1Time + 60000;
+  let reads = 0;
+  let activePayload = {
+    generatedAt: new Date(batch1Time).toISOString(),
+    exams: {
+      "001:1": [],
+      "001:2": [{ scoring_id: "q1-01", section_id: "q1", answered_count: 5, correct_count: 2, points_sum: 4 }],
+    },
+  };
   const now = () => time;
-  const read = async () => {
+  const read = async (url, init) => {
     reads++;
-    return Response.json({ items: [] });
+    assert.ok(url.endsWith("/data/mock-exam-stats.json"));
+    assert.equal(init.method, "GET");
+    return Response.json(activePayload);
   };
   const load = (delivery, edition = exam) => loadResultStats(edition, delivery, storage, read, now);
   await Promise.all([load(), load()]);
   assert.equal(reads, 1);
-  time += 23 * 3600000 - 1;
-  const send = () => sendUnsentUnits(exam, a, store, {request: async () => ok(1), now});
+
+  // Reading another edition within 12 hours reuses the single cached snapshot.
+  const v2Rows = await load(null, { ...exam, version: 2 });
+  assert.equal(v2Rows[0].answered_count, 5);
+  assert.equal(reads, 1);
+
+  time = batch1Time + 12 * 3600000; // still < 12h since savedAt (batch1Time + 60000)
+  const send = () => sendUnsentUnits(exam, a, store, { request: async () => ok(1), now });
   const rows = await load(send());
   assert.deepEqual(rows, [{ scoring_id: "q1-01", section_id: "q1", answered_count: 1, correct_count: 1, points_sum: 2 }]);
   assert.deepEqual(await load(send()), rows);
-  assert.deepEqual(await load({status: "unknown", count: 1}), rows);
+  assert.deepEqual(await load({ status: "unknown", count: 1 }), rows);
   assert.equal(reads, 1);
-  await load(null, {...exam, version: 2});
-  assert.equal(reads, 2);
-  time++;
+
+  // Expire cache (savedAt + 12h): same generatedAt preserves local votes.
+  time = batch1Time + 60000 + 12 * 3600000;
   let stale;
-  const next = loadResultStats(exam, null, storage, read, now, previous => { stale = previous; });
+  const sameBatch = await loadResultStats(exam, null, storage, read, now, (previous) => { stale = previous; });
   assert.deepEqual(stale, rows);
-  assert.deepEqual(await next, []);
+  assert.deepEqual(sameBatch, rows);
+  assert.equal(reads, 2);
+
+  // Expire again with a newer generatedAt: replaces local counts with fresh batch.
+  time += 12 * 3600000;
+  activePayload = {
+    generatedAt: new Date(batch2Time).toISOString(),
+    exams: {
+      "001:1": [{ scoring_id: "q1-01", section_id: "q1", answered_count: 3, correct_count: 2, points_sum: 4 }],
+    },
+  };
+  const updated = await load(null);
+  assert.deepEqual(updated, [{ scoring_id: "q1-01", section_id: "q1", answered_count: 3, correct_count: 2, points_sum: 4 }]);
   assert.equal(reads, 3);
 });
 
-test("a cold result cache reads once after submission and never adds the same answer twice", async () => {
-  const { store, storage } = memoryStore();
-  const a = graded({ "q1-ア": "0" });
-  store.save(a);
+test("a cold result cache applies confirmed additions only when the fetched batch predates submission", async () => {
+  const { store: s1, storage: st1 } = memoryStore();
+  const a1 = graded({ "q1-ア": "0" });
+  s1.save(a1);
   const events = [];
-  const delivery = sendUnsentUnits(exam, a, store, { request: async () => {
-    events.push("send");
-    return ok(1);
-  } });
-  const rows = await loadResultStats(exam, delivery, storage, async () => {
-    events.push("read");
-    return Response.json({ items: [{ scoring_id: "q1-01", section_id: "q1", answered_count: 1, correct_count: 1, points_sum: 2 }] });
+  const t1 = Date.parse("2026-12-24T01:00:00.000Z");
+  const delivery1 = sendUnsentUnits(exam, a1, s1, {
+    now: () => t1,
+    request: async () => {
+      events.push("send");
+      return ok(1);
+    },
   });
+  const rows1 = await loadResultStats(exam, delivery1, st1, async () => {
+    events.push("read");
+    return Response.json({
+      generatedAt: "2026-12-24T00:00:00.000Z",
+      exams: { "001:1": [{ scoring_id: "q1-01", section_id: "q1", answered_count: 1, correct_count: 0, points_sum: 0 }] },
+    });
+  }, () => t1);
   assert.deepEqual(events, ["send", "read"]);
-  assert.equal(rows[0].answered_count, 1);
+  assert.equal(rows1[0].answered_count, 2);
+  assert.equal(rows1[0].correct_count, 1);
+
+  // If the fetched batch was generated AFTER attemptedAt, never double-count.
+  const { store: s2, storage: st2 } = memoryStore();
+  const a2 = graded({ "q1-ア": "0" });
+  s2.save(a2);
+  const delivery2 = sendUnsentUnits(exam, a2, s2, {
+    now: () => t1,
+    request: async () => ok(1),
+  });
+  const rows2 = await loadResultStats(exam, delivery2, st2, async () =>
+    Response.json({
+      generatedAt: "2026-12-24T02:00:00.000Z",
+      exams: { "001:1": [{ scoring_id: "q1-01", section_id: "q1", answered_count: 1, correct_count: 1, points_sum: 2 }] },
+    }),
+  () => t1);
+  assert.equal(rows2[0].answered_count, 1);
 });

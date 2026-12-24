@@ -35,7 +35,7 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Generate static question stats
+      - name: Generate static stats
         shell: bash
         run: |
           set -euo pipefail
@@ -43,13 +43,21 @@ jobs:
             node scripts/fetch_question_stats.mjs \
               --out data/question-stats.json \
               --min-count 1000
+            node scripts/fetch_mock_exam_stats.mjs \
+              --catalog mock-exams/catalog.json \
+              --out data/mock-exam-stats.json
           else
             node scripts/fetch_question_stats.mjs \
               --out data/question-stats.json \
               --min-count 1000 \
               --fallback-url https://mei-chan-nel.com/data/question-stats.json
+            node scripts/fetch_mock_exam_stats.mjs \
+              --catalog mock-exams/catalog.json \
+              --out data/mock-exam-stats.json \
+              --fallback-url https://mei-chan-nel.com/data/mock-exam-stats.json
           fi
           test -s data/question-stats.json
+          test -s data/mock-exam-stats.json
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

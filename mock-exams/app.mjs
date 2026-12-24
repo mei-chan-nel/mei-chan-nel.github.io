@@ -21,7 +21,7 @@ import { fitBookFrame } from "./ui/book-frame.mjs";
 import { bookFrameSrcdoc } from "./ui/book-srcdoc.mjs";
 import { prepareBookDocument, updateTableHints } from "./ui/book-document.mjs";
 import { sendUnsentUnits } from "./engine/submission.mjs?v=2026121802";
-import { loadResultStats } from "./engine/stats.mjs?v=2026121312";
+import { loadResultStats } from "./engine/stats.mjs?v=2026122402";
 import { trackExamAction, trackQuickTryGrade } from "./analytics.mjs";
 import { catalogSections, isInterrupted, examLabel } from "./engine/catalog.mjs";
 import {

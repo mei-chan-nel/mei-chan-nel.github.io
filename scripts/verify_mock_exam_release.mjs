@@ -166,6 +166,32 @@ try {
     count: Object.keys(statsJson.questions).length,
   };
   console.log(`PASS production static question stats (${report.questionStats.count} questions, generatedAt=${report.questionStats.generatedAt})`);
+  // Verify CI-generated static mock-exam statistics without pinning a git SHA-256.
+  const mockStatsResponse = await fetch(
+    new URL("data/mock-exam-stats.json?release=" + encodeURIComponent(report.revision || report.at), origin),
+    { cache: "no-store", signal: AbortSignal.timeout(20000) },
+  );
+  if (!mockStatsResponse.ok) throw Error(`data/mock-exam-stats.json: HTTP ${mockStatsResponse.status}`);
+  const mockStatsJson = await mockStatsResponse.json();
+  if (
+    typeof mockStatsJson?.generatedAt !== "string" ||
+    !mockStatsJson.exams ||
+    typeof mockStatsJson.exams !== "object" ||
+    Array.isArray(mockStatsJson.exams)
+  ) {
+    throw Error("data/mock-exam-stats.json: invalid payload");
+  }
+  for (const entry of catalog) {
+    const key = `${entry.id}:${entry.version}`;
+    if (!Array.isArray(mockStatsJson.exams[key])) {
+      throw Error(`data/mock-exam-stats.json: missing edition ${key}`);
+    }
+  }
+  report.mockExamStats = {
+    generatedAt: mockStatsJson.generatedAt,
+    editions: Object.keys(mockStatsJson.exams).length,
+  };
+  console.log(`PASS production static mock-exam stats (${report.mockExamStats.editions} editions, generatedAt=${report.mockExamStats.generatedAt})`);
   // Read current real statistics without changing them.
   report.statistics = [];
   for (const entry of catalog) {
