@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" style="max-width: 800px; height: auto; display: block; margin: 1.5rem auto;" role="img" aria-labelledby="p1-title p1-desc">
+  <title id="p1-title">周辺機器の分類とコンピュータ本体との関係</title>
+  <desc id="p1-desc">コンピュータ本体（CPU・主記憶装置）を中心に、入力装置、出力装置、外部記憶装置がデータや制御信号で結びつく構成図</desc>
+  <defs>
+    <style>
+      .p1-font { font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif; }
+    </style>
+    <marker id="p1-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="p1-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="p1-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="p1-arrow-amber-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="800" height="420" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- タイトル -->
+  <text x="400" y="34" text-anchor="middle" class="p1-font" font-size="18" font-weight="bold" fill="#0f172a">周辺機器の分類とコンピュータ本体との関係</text>
+  <text x="400" y="54" text-anchor="middle" class="p1-font" font-size="12" fill="#475569">本体とデータの「入力・出力・保存」をやり取りして機能を拡張する</text>
+
+  <!-- 入力装置エリア -->
+  <rect x="24" y="72" width="218" height="236" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="24" y="72" width="218" height="34" rx="10" fill="#2563eb"/>
+  <rect x="24" y="96" width="218" height="10" fill="#2563eb"/>
+  <text x="133" y="94" text-anchor="middle" class="p1-font" font-size="14" font-weight="bold" fill="#ffffff">入力装置（取り込む）</text>
+
+  <!-- 入力装置：スキャナ -->
+  <rect x="36" y="118" width="194" height="82" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="46" y="137" class="p1-font" font-size="13" font-weight="bold" fill="#1e3a8a">イメージスキャナ</text>
+  <text x="46" y="155" class="p1-font" font-size="11" fill="#334155">紙面に光を当て反射光を読取</text>
+  <text x="46" y="171" class="p1-font" font-size="11" fill="#334155">文書・図面を電子ファイル化</text>
+  <rect x="46" y="178" width="174" height="17" rx="4" fill="#dbeafe"/>
+  <text x="133" y="190" text-anchor="middle" class="p1-font" font-size="10.5" font-weight="bold" fill="#1d4ed8">解像度の単位：dpi（≠bps）</text>
+
+  <!-- 入力装置：その他 -->
+  <rect x="36" y="210" width="194" height="86" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="46" y="229" class="p1-font" font-size="12" font-weight="bold" fill="#1e3a8a">その他の代表的な装置</text>
+  <text x="46" y="247" class="p1-font" font-size="11" fill="#334155">・キーボード（文字・命令）</text>
+  <text x="46" y="264" class="p1-font" font-size="11" fill="#334155">・マウス（移動量・方向）</text>
+  <text x="46" y="281" class="p1-font" font-size="11" fill="#334155">・タッチパネル／ペン／マイク</text>
+
+  <!-- 中央：コンピュータ本体 -->
+  <rect x="304" y="122" width="192" height="124" rx="12" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <text x="400" y="150" text-anchor="middle" class="p1-font" font-size="15" font-weight="bold" fill="#ffffff">コンピュータ本体</text>
+  <rect x="322" y="164" width="156" height="32" rx="6" fill="#334155" stroke="#64748b" stroke-width="1"/>
+  <text x="400" y="185" text-anchor="middle" class="p1-font" font-size="12.5" font-weight="bold" fill="#f8fafc">CPU（制御・演算）</text>
+  <rect x="322" y="204" width="156" height="30" rx="6" fill="#334155" stroke="#64748b" stroke-width="1"/>
+  <text x="400" y="224" text-anchor="middle" class="p1-font" font-size="12" font-weight="bold" fill="#f8fafc">主記憶装置（メモリ）</text>
+
+  <!-- 出力装置エリア -->
+  <rect x="558" y="72" width="218" height="236" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <rect x="558" y="72" width="218" height="34" rx="10" fill="#059669"/>
+  <rect x="558" y="96" width="218" height="10" fill="#059669"/>
+  <text x="667" y="94" text-anchor="middle" class="p1-font" font-size="14" font-weight="bold" fill="#ffffff">出力装置（外へ出す）</text>
+
+  <!-- 出力装置：3Dプリンタ -->
+  <rect x="570" y="118" width="194" height="82" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="580" y="137" class="p1-font" font-size="13" font-weight="bold" fill="#065f46">3Dプリンタ</text>
+  <text x="580" y="155" class="p1-font" font-size="11" fill="#334155">3Dデータをもとに樹脂などの</text>
+  <text x="580" y="171" class="p1-font" font-size="11" fill="#334155">材料を積み重ねて立体を造形</text>
+  <rect x="580" y="178" width="174" height="17" rx="4" fill="#d1fae5"/>
+  <text x="667" y="190" text-anchor="middle" class="p1-font" font-size="10.5" font-weight="bold" fill="#047857">スキャナ・映像投影とは別役割</text>
+
+  <!-- 出力装置：その他 -->
+  <rect x="570" y="210" width="194" height="86" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="580" y="229" class="p1-font" font-size="12" font-weight="bold" fill="#065f46">その他の代表的な装置</text>
+  <text x="580" y="247" class="p1-font" font-size="11" fill="#334155">・プリンタ（紙へ印刷／dpi）</text>
+  <text x="580" y="264" class="p1-font" font-size="11" fill="#334155">・ディスプレイ（映像表示）</text>
+  <text x="580" y="281" class="p1-font" font-size="11" fill="#334155">・スピーカー／イヤホン（音）</text>
+
+  <!-- 下部：外部記憶装置 -->
+  <rect x="230" y="324" width="340" height="78" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="230" y="324" width="340" height="28" rx="10" fill="#d97706"/>
+  <rect x="230" y="342" width="340" height="10" fill="#d97706"/>
+  <text x="400" y="343" text-anchor="middle" class="p1-font" font-size="13" font-weight="bold" fill="#ffffff">外部記憶装置（補助記憶装置）</text>
+  <text x="400" y="372" text-anchor="middle" class="p1-font" font-size="12" font-weight="bold" fill="#92400e">USBメモリ ／ 外付けSSD・HDD</text>
+  <text x="400" y="391" text-anchor="middle" class="p1-font" font-size="11" fill="#78350f">電源を切ってもデータを保持し、大容量の保存・持ち運びが可能</text>
+
+  <!-- 矢印：入力→本体 -->
+  <line x1="244" y1="184" x2="298" y2="184" stroke="#2563eb" stroke-width="3" marker-end="url(#p1-arrow-blue)"/>
+  <text x="272" y="174" text-anchor="middle" class="p1-font" font-size="11" font-weight="bold" fill="#1d4ed8">データ</text>
+  <text x="272" y="201" text-anchor="middle" class="p1-font" font-size="10.5" fill="#1d4ed8">入力</text>
+
+  <!-- 矢印：本体→出力 -->
+  <line x1="498" y1="184" x2="552" y2="184" stroke="#059669" stroke-width="3" marker-end="url(#p1-arrow-green)"/>
+  <text x="526" y="174" text-anchor="middle" class="p1-font" font-size="11" font-weight="bold" fill="#047857">データ</text>
+  <text x="526" y="201" text-anchor="middle" class="p1-font" font-size="10.5" fill="#047857">出力</text>
+
+  <!-- 矢印：本体⇔外部記憶装置 -->
+  <line x1="400" y1="252" x2="400" y2="318" stroke="#d97706" stroke-width="3" marker-start="url(#p1-arrow-amber-rev)" marker-end="url(#p1-arrow-amber)"/>
+  <rect x="410" y="274" width="94" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="457" y="289" text-anchor="middle" class="p1-font" font-size="11" font-weight="bold" fill="#92400e">保存・読込</text>
+</svg>

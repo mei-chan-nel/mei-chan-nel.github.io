@@ -204,6 +204,9 @@ window.StudyAtlasTermGuides = Object.freeze({
   "可視化": {
     "url": "/terms/visualization/"
   },
+  "周辺機器": {
+    "url": "/terms/peripherals/"
+  },
   "問題解決": {
     "url": "/terms/problem-solving/"
   },

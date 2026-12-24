@@ -61,6 +61,7 @@ export const termLectures = {
   os: "digital-computer",
   packet: "network-routing",
   password: "network-security",
+  peripherals: "digital-computer",
   "personal-information": "society-personal-data",
   phishing: "network-security",
   pixel: "digital-image",
@@ -370,6 +371,7 @@ export const termVideos = {
   "copyrighted-work": 16,
   "visualization": 54,
   "email-address": 61,
+  "peripherals": 130,
 };
 
 export const videoTerms = {
