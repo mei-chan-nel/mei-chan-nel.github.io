@@ -842,6 +842,29 @@ html:has(.atlas-reader-frame[data-reader-lab-overlay]) { overflow: hidden; }
   .atlas-reader-edge[data-reader-preview] [data-reader-selected] :is(.atlas-reader-sheet, .atlas-reader-sheet-copy, .atlas-reader-preview) { opacity: 1; }
 }
 
+.atlas-reader-return-mirror {
+  pointer-events: none;
+}
+
+.app-shell.atlas-reader-stream > [data-reader-article="app"],
+.app-shell.atlas-reader-stream > [data-reader-article="app"] + .atlas-reader-edge {
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+@media (min-width: 1081px) {
+  .app-shell.atlas-reader-stream:has(> .atlas-reader-course:not([hidden])) {
+    width: min(1500px, calc(100% - 40px));
+    max-width: none;
+  }
+
+  .app-shell.atlas-reader-stream > [data-reader-article="term"],
+  .app-shell.atlas-reader-stream > [data-reader-article="term"] + .atlas-reader-edge {
+    max-width: 1040px;
+    margin-inline: auto;
+  }
+}
+
 @media print {
   .atlas-reader-edge, .lecture-toc-trigger, .lecture-toc-dialog { display: none !important; }
   .atlas-reader-stream > [data-reader-article="lecture"] { margin-inline-start: 0; }

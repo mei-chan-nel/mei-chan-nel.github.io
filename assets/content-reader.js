@@ -1,5 +1,5 @@
-import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026121307";
-import { createReadingRoute } from "./reading-route.js?v=2026121104";
+import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026122601";
+import { createReadingRoute } from "./reading-route.js?v=2026122601";
 
 const LOAD_AHEAD_PX = 450;
 const ACTIVE_MARGIN_PX = 20;
@@ -20,7 +20,7 @@ export async function fetchReadingResource(url, { format = "text", timeout = 100
 }
 
 export function startContentReader({
-  first, stream, defaultNext, related, practice, previous, prepare, preloadStyles, warmReaderFrame, onMount, onUnmount, onActive, onViewportChange, onDispose,
+  first, stream, defaultNext, related, practice, previous, prepare, preloadStyles, warmReaderFrame, onMount, onUnmount, onActive, onViewportChange, onReturnToOrigin, onDispose,
 }) {
   const route = createReadingRoute({
     defaultNext: (point) => defaultNext(point, active.candidate),
@@ -29,6 +29,7 @@ export function startContentReader({
   });
   const initial = route.node({
     kind: first.kind, key: first.key, label: first.label, url: first.canonicalUrl,
+    ...(first.isAppSummary ? { isAppSummary: true, subtitle: first.subtitle, excerpt: first.excerpt } : {}),
   });
   const points = [initial];
   const cache = new Map();
@@ -173,6 +174,13 @@ export function startContentReader({
         cancelAnimationFrame(frame);
         frame = 0;
       }
+      if (point.next?.candidate?.isAppSummary && point.next !== initial) {
+        completeReturnToOrigin(point.next);
+        const heading = initial.article.element.querySelector("h1, h2") ?? initial.article.element;
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+        return;
+      }
       update();
       const heading = nextElement.querySelector("h1, h2") ?? nextElement;
       heading.tabIndex = -1;
@@ -202,6 +210,10 @@ export function startContentReader({
     const distance = initialGoal - startY;
     if (distance <= 2) {
       stopAutoScroll();
+      if (point.next?.candidate?.isAppSummary && point.next !== initial) {
+        completeReturnToOrigin(point.next);
+        return;
+      }
       update();
       return;
     }
@@ -281,6 +293,13 @@ export function startContentReader({
           cancelAnimationFrame(frame);
           frame = 0;
         }
+        if (point.next?.candidate?.isAppSummary && point.next !== initial) {
+          completeReturnToOrigin(point.next);
+          const heading = initial.article.element.querySelector("h1, h2") ?? initial.article.element;
+          heading.tabIndex = -1;
+          heading.focus({ preventScroll: true });
+          return;
+        }
         update();
         const heading = nextElement.querySelector("h1, h2") ?? nextElement;
         heading.tabIndex = -1;
@@ -288,6 +307,37 @@ export function startContentReader({
       }
     };
     autoScrollFrame = requestAnimationFrame(step);
+  }
+
+  function completeReturnToOrigin(returnPoint, { offset = null } = {}) {
+    if (disposed || !initial.candidate.isAppSummary || !initial.article) return;
+    const preservedOffset = offset ?? (returnPoint?.article?.element
+      ? Math.max(0, -layoutBox(returnPoint.article.element).top)
+      : 0);
+    withoutScrollAnchor(() => {
+      stopAutoScroll();
+      sheets.reset();
+      for (const removed of points.splice(1)) unmount(removed);
+      initial.next = null;
+      initial.children.clear();
+      initial.initialNext = null;
+      initial.plan = { primary: null, options: [] };
+      if (initial.down) {
+        initial.down.nav.removeAttribute("data-reader-preview");
+        initial.down.render([], null, () => {});
+        initial.down.setStatus(null);
+      }
+      active = initial;
+      document.title = initial.article.title;
+      writeHistory(initial, null, "replaceState");
+      onActive?.(initial.article);
+      onReturnToOrigin?.();
+      const targetY = Math.max(0, window.scrollY + layoutBox(initial.article.element).top + preservedOffset);
+      window.scrollTo({ top: targetY, behavior: "instant" });
+      preservedY = lastScrollY = window.scrollY;
+      upward = false;
+    });
+    schedule();
   }
 
   function handleChoice(point, candidate, open = false) {
@@ -364,7 +414,7 @@ export function startContentReader({
     stageObserver?.observe?.(point.down.nav);
     element.after(point.down.nav);
     if (article.kind === "term") point.down.nav.classList.add("term-reading-status");
-    if (article.kind === "app") {
+    if (article.kind === "app" && !article.isAppSummary && point.origin) {
       article.continuation = point.origin.plan.primary;
       // Keep the original candidate URL as the identity of this branch. Only
       // the mounted article and its history entry follow subsequent draws.
@@ -528,6 +578,10 @@ export function startContentReader({
       scrollToPointOffset(point, override.offset, override.trigger, true);
       return;
     }
+    if (point === initial && initial.candidate.isAppSummary && points.length > 1) {
+      completeReturnToOrigin(null, { offset: typeof saved.offset === "number" && Number.isFinite(saved.offset) ? saved.offset : 0 });
+      return;
+    }
     if (typeof saved.offset === "number" && Number.isFinite(saved.offset)) {
       scrollToPointOffset(point, saved.offset, point.lastReturnTrigger, true);
       return;
@@ -662,6 +716,25 @@ export function startContentReader({
     return true;
   }
 
+  async function openTarget(candidate) {
+    if (!initial.article || !candidate || disposed) return false;
+    stopAutoScroll();
+    staged = null;
+    cancelChoice();
+    initial.initialNext = candidate;
+    initial.plan = { primary: candidate, options: [candidate] };
+    initial.down.nav.toggleAttribute("data-reader-preview", true);
+    initial.down.nav.setAttribute("data-reader-awaiting", "");
+    renderChoices(initial);
+    initial.down.select(candidate);
+    const choice = { point: initial, candidate, y: window.scrollY, autoScroll: true, returnToOrigin: true };
+    switching = choice;
+    const mounted = await extend(initial, candidate, choice);
+    if (!mounted || disposed || initial.next?.candidate.url !== candidate.url) return false;
+    void scrollAcrossEdge(initial, { revealCards: true });
+    return true;
+  }
+
   async function prepend(retry = false) {
     if (prependPending || !start || (prependFailed && !retry)) return;
     const firstPoint = points[0];
@@ -750,6 +823,21 @@ export function startContentReader({
       if (low >= points.indexOf(active) || activeTop > readingLine + ACTIVE_MARGIN_PX) activate(points[low]);
     }
     paintBoundary();
+    if (
+      initial.candidate.isAppSummary
+      && points.length > 1
+      && active !== initial
+      && active.candidate.isAppSummary
+      && !autoScrollFrame
+      && (
+        motion.matches
+        || active.before?.down?.nav?.hasAttribute("data-reader-settled")
+        || layoutBox(active.article.element).top <= 32
+      )
+    ) {
+      completeReturnToOrigin(active);
+      return;
+    }
     onViewportChange?.();
     const last = points.at(-1);
     const bounds = last.down.nav.hidden ? layoutBox(last.article.element) : last.down.nav.getBoundingClientRect();
@@ -943,18 +1031,43 @@ export function startContentReader({
   window.addEventListener("touchstart", onTouchStart, { passive: false, signal });
   window.addEventListener("touchmove", onTouchMove, { passive: true, signal });
   window.addEventListener("keydown", onKeyDown, { signal });
-  window.addEventListener("pagehide", (event) => {
-    if (event.persisted) return;
+  function teardown({ detachInitial = false } = {}) {
+    if (disposed) return;
     disposed = true;
     stopAutoScroll();
     events.abort();
     cache.clear();
     cancelAnimationFrame(frame);
+    frame = 0;
     resize?.disconnect();
     stageObserver?.disconnect?.();
     visibleStages.clear();
     sheets.reset();
+    if (detachInitial) {
+      for (const removed of points.splice(1)) unmount(removed);
+      if (initial.article) {
+        onUnmount?.(initial.article);
+        initial.article.element.classList.remove("atlas-reader-article");
+        initial.article.element.removeAttribute("data-reader-article");
+      }
+      stageObserver?.unobserve?.(initial.down?.nav);
+      initial.down?.nav?.remove();
+      start?.nav?.remove();
+      initial.next = null;
+      initial.children.clear();
+      if (history.state?.atlasReader?.session === historySession && initial.article?.url) {
+        const nextState = { ...history.state };
+        delete nextState.atlasReader;
+        history.replaceState(nextState, "", initial.article.url);
+      }
+      if (initial.article?.title) document.title = initial.article.title;
+    }
     onDispose?.();
+  }
+
+  window.addEventListener("pagehide", (event) => {
+    if (event.persisted) return;
+    teardown({ detachInitial: false });
   }, { signal });
   history.scrollRestoration = "manual";
   mount(initial, first);
@@ -963,7 +1076,13 @@ export function startContentReader({
   updateBoundary();
   onActive?.(first);
   schedule();
-  return { visibleArticles, followMounted, openInlineTerm };
+  return {
+    visibleArticles,
+    followMounted,
+    openInlineTerm,
+    openTarget,
+    dispose: () => teardown({ detachInitial: true }),
+  };
 }
 
 const ID_REFERENCES = [

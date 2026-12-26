@@ -130,6 +130,7 @@ export function createReadingSelection({ registry, fields, videoCurriculum, read
     terms,
     lectures,
     videos,
+    lab,
     previous: (candidate) => neighbor(candidate, -1),
     defaultNext(point, current) {
       return point.candidate.kind === "term" ? nextTerm(point, (tag) => terms.get(tag),

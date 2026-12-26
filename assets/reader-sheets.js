@@ -9,7 +9,10 @@ function plainText(node) {
 }
 
 // Copy only text from the inert document. Previewing a lab never creates a frame or form.
-function readOpening(root, { kind, description, fieldLabel, count, question, label }) {
+function readOpening(root, { kind, isAppSummary, subtitle, description, excerpt: customExcerpt, fieldLabel, count, question, label }) {
+  if (isAppSummary) {
+    return { number: "", subtitle: subtitle || "", excerpt: customExcerpt || "今回の結果と解説へ戻ります" };
+  }
   if (kind === "app") return { excerpt: `${label}の問題をランダムに${count}問出題します` };
   if (kind === "video") {
     const firstQuestion = plainText(root.querySelector(question ? "#q-" + question + " h2" : ".video-question-card h2"));
@@ -91,9 +94,9 @@ export function createSheetEdge(direction, load) {
       link.dataset.readerKind = option.kind;
       link.dataset.readerCandidate = "";
       link.toggleAttribute("data-reader-default", option === primary);
-      const detail = option.kind === "app" ? option.count + "問" : option.question ? "Q" + option.question : "";
+      const detail = option.isAppSummary ? "" : option.kind === "app" ? option.count + "問" : option.question ? "Q" + option.question : "";
       const caption = [TYPES[option.kind], detail].filter(Boolean).join(" · ");
-      const heading = option.kind === "app" ? `${option.label}の確認テスト` : option.label;
+      const heading = option.isAppSummary ? option.label : option.kind === "app" ? `${option.label}の確認テスト` : option.label;
       link.setAttribute("aria-label", caption + "、" + heading);
 
       const type = document.createElement("span");

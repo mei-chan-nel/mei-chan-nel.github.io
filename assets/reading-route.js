@@ -15,6 +15,13 @@ export function createReadingRoute({ defaultNext, related, previous, practice })
 
   function choices(point) {
     return point.choices ??= (async () => {
+      if (point.candidate.isAppSummary) {
+        if (!point.origin) {
+          const next = point.initialNext ?? null;
+          return { primary: next, options: next ? [next] : [] };
+        }
+        return { primary: null, options: [] };
+      }
       if (point.candidate.kind === "app") {
         // Copy the actual plan, including nested returns and the last video choice.
         // Recalculating it would reroll the term or lose the original default.
@@ -31,7 +38,7 @@ export function createReadingRoute({ defaultNext, related, previous, practice })
       for (const option of others) {
         if (option && !options.some((item) => item.kind === option.kind)) options.push(option);
       }
-      if (point.candidate.kind !== "lab") {
+      if (point.candidate.kind !== "lab" && !options.some((item) => item.kind === "app")) {
         const app = point.practice ??= practice?.(point);
         if (app) options.push(app);
       }
