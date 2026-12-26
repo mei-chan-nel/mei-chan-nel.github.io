@@ -19,6 +19,34 @@ export async function fetchReadingResource(url, { format = "text", timeout = 100
   }
 }
 
+const PREWARM_CACHE_SIZE = 6;
+const prewarmedSources = new Map();
+
+export function prewarmReadingDocument(targetUrl) {
+  let url;
+  try {
+    url = new URL(targetUrl, location.href);
+  } catch {
+    return null;
+  }
+  if (url.origin !== location.origin) return null;
+  const key = url.pathname + url.search + url.hash;
+  if (prewarmedSources.has(key)) return prewarmedSources.get(key);
+  const source = fetchReadingResource(url, { priority: "low" }).then((html) => {
+    const template = document.createElement("template");
+    template.innerHTML = html;
+    return template.content;
+  });
+  source.catch(() => {
+    if (prewarmedSources.get(key) === source) prewarmedSources.delete(key);
+  });
+  prewarmedSources.set(key, source);
+  if (prewarmedSources.size > PREWARM_CACHE_SIZE) {
+    prewarmedSources.delete(prewarmedSources.keys().next().value);
+  }
+  return source;
+}
+
 export function startContentReader({
   first, stream, defaultNext, related, practice, previous, prepare, preloadStyles, warmReaderFrame, onMount, onUnmount, onActive, onViewportChange, onReturnToOrigin, onDispose,
 }) {
@@ -93,7 +121,7 @@ export function startContentReader({
     const key = url.pathname + url.search + url.hash;
     let pending = retry ? null : cache.get(key);
     if (!pending) {
-      const source = fetchReadingResource(url, { priority }).then((html) => {
+      const source = (!retry && prewarmedSources.get(key)) || fetchReadingResource(url, { priority }).then((html) => {
         const template = document.createElement("template");
         template.innerHTML = html;
         return template.content;

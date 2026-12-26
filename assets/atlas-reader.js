@@ -2,7 +2,7 @@ import { readerData } from "./study-data.mjs";
 import "./video-embeds.js?v=2026121102";
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026121005";
-import { extractArticle, preserveDocumentLinks, startContentReader } from "./content-reader.js?v=2026122601";
+import { extractArticle, preserveDocumentLinks, prewarmReadingDocument, startContentReader } from "./content-reader.js?v=2026122602";
 import { createReadingSelection } from "./reading-selection.js?v=2026122601";
 import { createReaderCourse } from "./reader-course.js?v=2026121002";
 import { mountReaderFrame, warmReaderFrame } from "./reader-lab.js?v=2026121311";
@@ -592,4 +592,19 @@ export async function startAppSummaryReader({
       return { kind: "lab", key: labId, label: labId, url: new URL(`/lab/${labId}/`, location.origin).href };
     },
   };
+}
+
+export function prewarmAppSummaryReader({ kind, url } = {}) {
+  loadStyle(READER_STYLE, null, true);
+  if (kind === "term") loadStyle(TERM_STYLE, null, true);
+  if (!window.StudyAtlasTerms) void ensureScript(TERM_STATE_SCRIPT);
+  void readerData("sections", { timeout: 2500 }).catch(() => {});
+  void readerData("videos", { timeout: 2500 }).catch(() => {});
+  void readerData("questions", { timeout: 2500 }).catch(() => {});
+  if (url) {
+    const source = prewarmReadingDocument(url);
+    if (kind === "lab" && source) {
+      warmReaderFrame({ kind: "lab", url }, source);
+    }
+  }
 }
