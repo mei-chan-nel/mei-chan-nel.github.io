@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 415" width="760" height="415" role="img" aria-labelledby="bs-svg-title bs-svg-desc">
+  <title id="bs-svg-title">2分探索（バイナリサーチ）の仕組み</title>
+  <desc id="bs-svg-desc">昇順配列[5,10,14,20,26,33,45]から33を探す手順と、中央の添字の求め方・継続条件left&lt;=rightを図解。</desc>
+  <defs>
+    <marker id="bs-arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <style>
+    .bs-text { font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif; fill: #1e293b; }
+    .bs-title { font-size: 16px; font-weight: bold; }
+    .bs-val { font-size: 16px; font-weight: bold; text-anchor: middle; }
+    .bs-idx { font-size: 12px; font-weight: bold; fill: #475569; text-anchor: middle; font-family: monospace; }
+    .bs-badge { font-size: 11px; font-weight: bold; text-anchor: middle; font-family: monospace; }
+  </style>
+
+  <!-- 背景 -->
+  <rect x="4" y="4" width="752" height="407" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- タイトル -->
+  <text x="24" y="34" class="bs-text bs-title">図2：2分探索（バイナリサーチ）の仕組み ― 昇順配列から「33」を探す</text>
+
+  <!-- ==================== 1回目 ==================== -->
+  <rect x="24" y="96" width="68" height="32" rx="6" fill="#e2e8f0" />
+  <text x="58" y="117" class="bs-text" font-size="13" font-weight="bold" text-anchor="middle">1回目</text>
+
+  <!-- 範囲ポインタバッジ (x中心: 158, 232, 306, 380, 454, 528, 602) -->
+  <rect x="128" y="52" width="60" height="20" rx="4" fill="#dbeafe" stroke="#2563eb" />
+  <text x="158" y="66" class="bs-badge" fill="#1d4ed8">left=0</text>
+
+  <rect x="352" y="52" width="56" height="20" rx="4" fill="#fef3c7" stroke="#d97706" />
+  <text x="380" y="66" class="bs-badge" fill="#b45309">m=3</text>
+
+  <rect x="570" y="52" width="64" height="20" rx="4" fill="#dbeafe" stroke="#2563eb" />
+  <text x="602" y="66" class="bs-badge" fill="#1d4ed8">right=6</text>
+
+  <!-- 添字 -->
+  <text x="158" y="88" class="bs-idx">0</text>
+  <text x="232" y="88" class="bs-idx">1</text>
+  <text x="306" y="88" class="bs-idx">2</text>
+  <text x="380" y="88" class="bs-idx" fill="#b45309">3</text>
+  <text x="454" y="88" class="bs-idx">4</text>
+  <text x="528" y="88" class="bs-idx">5</text>
+  <text x="602" y="88" class="bs-idx">6</text>
+
+  <!-- セル -->
+  <rect x="121" y="94" width="74" height="42" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+  <rect x="195" y="94" width="74" height="42" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+  <rect x="269" y="94" width="74" height="42" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+  <rect x="343" y="94" width="74" height="42" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+  <rect x="417" y="94" width="74" height="42" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+  <rect x="491" y="94" width="74" height="42" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+  <rect x="565" y="94" width="74" height="42" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+
+  <!-- 値 -->
+  <text x="158" y="121" class="bs-text bs-val">5</text>
+  <text x="232" y="121" class="bs-text bs-val">10</text>
+  <text x="306" y="121" class="bs-text bs-val">14</text>
+  <text x="380" y="121" class="bs-text bs-val" fill="#b45309">20</text>
+  <text x="454" y="121" class="bs-text bs-val">26</text>
+  <text x="528" y="121" class="bs-text bs-val">33</text>
+  <text x="602" y="121" class="bs-text bs-val">45</text>
+
+  <!-- 1回目解説 -->
+  <text x="380" y="156" class="bs-text" font-size="13" text-anchor="middle">中央 m = (0 + 6) ÷ 2 = 3 の値「20」と「33」を比較</text>
+  <text x="380" y="176" class="bs-text" font-size="13" font-weight="bold" fill="#b45309" text-anchor="middle">33 &gt; 20 なので、中央(3)と左側(0〜2)を除外し、右側(4〜6)へ絞る（left = m + 1）</text>
+
+  <!-- 遷移矢印 -->
+  <line x1="528" y1="184" x2="528" y2="206" stroke="#475569" stroke-width="2" marker-end="url(#bs-arrow-down)" />
+
+  <!-- ==================== 2回目 ==================== -->
+  <rect x="24" y="250" width="68" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" />
+  <text x="58" y="271" class="bs-text" font-size="13" font-weight="bold" fill="#15803d" text-anchor="middle">2回目</text>
+
+  <!-- ポインタバッジ -->
+  <rect x="424" y="208" width="60" height="20" rx="4" fill="#dbeafe" stroke="#2563eb" />
+  <text x="454" y="222" class="bs-badge" fill="#1d4ed8">left=4</text>
+
+  <rect x="500" y="208" width="56" height="20" rx="4" fill="#dcfce7" stroke="#16a34a" />
+  <text x="528" y="222" class="bs-badge" fill="#15803d">m=5</text>
+
+  <rect x="570" y="208" width="64" height="20" rx="4" fill="#dbeafe" stroke="#2563eb" />
+  <text x="602" y="222" class="bs-badge" fill="#1d4ed8">right=6</text>
+
+  <!-- 除外ラベル -->
+  <text x="269" y="223" class="bs-text" font-size="12" fill="#94a3b8" text-anchor="middle">探索対象から除外（中央の 20 も含めない）</text>
+
+  <!-- 添字 -->
+  <text x="158" y="242" class="bs-idx" fill="#94a3b8">0</text>
+  <text x="232" y="242" class="bs-idx" fill="#94a3b8">1</text>
+  <text x="306" y="242" class="bs-idx" fill="#94a3b8">2</text>
+  <text x="380" y="242" class="bs-idx" fill="#94a3b8">3</text>
+  <text x="454" y="242" class="bs-idx">4</text>
+  <text x="528" y="242" class="bs-idx" fill="#15803d">5</text>
+  <text x="602" y="242" class="bs-idx">6</text>
+
+  <!-- セル（除外＋有効） -->
+  <rect x="121" y="248" width="74" height="42" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="195" y="248" width="74" height="42" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="269" y="248" width="74" height="42" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="343" y="248" width="74" height="42" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="417" y="248" width="74" height="42" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+  <rect x="491" y="248" width="74" height="42" fill="#bbf7d0" stroke="#16a34a" stroke-width="2.5" />
+  <rect x="565" y="248" width="74" height="42" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+
+  <!-- 値 -->
+  <text x="158" y="275" class="bs-text bs-val" fill="#94a3b8">5</text>
+  <text x="232" y="275" class="bs-text bs-val" fill="#94a3b8">10</text>
+  <text x="306" y="275" class="bs-text bs-val" fill="#94a3b8">14</text>
+  <text x="380" y="275" class="bs-text bs-val" fill="#94a3b8">20</text>
+  <text x="454" y="275" class="bs-text bs-val">26</text>
+  <text x="528" y="275" class="bs-text bs-val" fill="#15803d">33</text>
+  <text x="602" y="275" class="bs-text bs-val">45</text>
+
+  <!-- 2回目解説 -->
+  <text x="528" y="312" class="bs-text" font-size="13" font-weight="bold" fill="#15803d" text-anchor="middle">m = (4 + 6) ÷ 2 = 5 → A[5] = 33 で一致（発見！）</text>
+
+  <!-- 重要ポイント枠 -->
+  <rect x="24" y="330" width="712" height="66" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5" />
+  <text x="42" y="354" class="bs-text" font-size="13" font-weight="bold" fill="#3730a3">押さえるべき2つの式</text>
+  <text x="42" y="376" class="bs-text" font-size="12.5" fill="#1e1b4b">① 中央の添字：m = (left + right) ÷ 2（小数点以下切り捨て） ② 継続条件：left &lt;= right（left = right でも1個残る）</text>
+</svg>

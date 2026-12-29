@@ -4,6 +4,7 @@ export const termLectures = {
   "access-rights": "society-law-safety",
   ai: "statistics-modeling",
   algorithm: "programming-algorithm",
+  "array-list": "programming-data-structures",
   authentication: "network-security",
   availability: "network-integrity",
   backup: "network-integrity",
@@ -372,6 +373,7 @@ export const termVideos = {
   "visualization": 54,
   "email-address": 61,
   "peripherals": 130,
+  "array-list": 241,
 };
 
 export const videoTerms = {

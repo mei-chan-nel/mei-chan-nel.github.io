@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../assets/site-analytics.js?v=2026101201" defer></script>
+    <title>配列・リストとは｜用語解説｜情報Ⅰ Study Atlas</title>
+    <meta name="description" content="配列とリストの仕組み、要素と添字、メモリ構造の特徴（直接アクセス・途中挿入や削除の移動・未使用領域）、連結リストとの違い、2分探索、バブルソートを高校「情報Ⅰ」向けに解説します。" />
+    <meta name="study-atlas-term-tag" content="配列・リスト" />
+    <meta name="theme-color" content="#102f35" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
+    <meta property="og:title" content="配列・リストとは｜用語解説｜情報Ⅰ Study Atlas" />
+    <meta property="og:description" content="配列とリストの仕組み、要素と添字、メモリ構造の特徴（直接アクセス・途中挿入や削除の移動・未使用領域）、連結リストとの違い、2分探索、バブルソートを高校「情報Ⅰ」向けに解説します。" />
+    <meta property="og:url" content="https://mei-chan-nel.com/terms/array-list/" />
+    <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://mei-chan-nel.com/terms/array-list/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../assets/site.css?v=2026121601" />
+    <link rel="stylesheet" href="../../assets/term-page.css?v=2026122402" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257644709224446" crossorigin="anonymous"></script>
+    <script src="../../assets/manual-ads.js?v=2026121701" defer></script>
+    <link rel="modulepreload" href="../../assets/atlas-reader.js?v=2026122402" />
+    <script src="../../assets/term-state.js?v=2026120204" defer></script>
+    <script src="../../assets/term-reader.js?v=2026122402" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../../" aria-label="情報Ⅰ Study Atlas トップ">
+          <span class="brand-mark" aria-hidden="true">I</span>
+          <span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span>
+        </a>
+        <nav class="global-nav" aria-label="メインナビゲーション">
+          <a href="../../">トップページ</a>
+          <a href="../../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../../mock-exams/">実戦演習</a>
+          <a href="../../lab/">ラボ</a>
+          <a href="../../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../" aria-current="page">用語一覧</a>
+          <a href="../../program-trace/">プログラムトレース</a>
+          <a href="../../archive/">解説動画</a>
+          <a href="../../LectureNote/">講義ノート</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="subpage term-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../">学習トップ</a><span aria-hidden="true">/</span><a href="../../terms/">用語一覧</a><span aria-hidden="true">/</span><span aria-current="page">配列・リスト</span>
+      </nav>
+
+      <div data-term-article>
+      <section class="page-hero compact-hero term-hero" aria-labelledby="term-heading">
+        <p class="eyebrow">TERM GUIDE · PROGRAMMING</p>
+        <h1 id="term-heading">配列・リスト</h1>
+        <!-- term-learning:start -->
+        <a class="term-heading-link" href="../../terms/">用語一覧</a>
+        <div class="term-page-state" data-term-page-state hidden data-nosnippet>
+          <button class="term-read-status" type="button" data-term-read-status aria-pressed="false" aria-label="既読にする">未読</button>
+          <button class="term-favorite" type="button" data-term-favorite aria-pressed="false" aria-label="お気に入りに登録"><span aria-hidden="true">☆</span></button>
+        </div>
+        <p class="term-storage-message" data-term-storage-message role="status"></p>
+        <!-- term-learning:end -->
+      </section>
+
+      <div class="prose-content term-copy" id="term-explanation">
+        <section>
+          <h2>「配列・リスト」とは</h2>
+          <p><strong>配列（Array）</strong>および<strong>リスト（List）</strong>とは、複数のデータを1つのまとまりとして順序付きで管理するデータ構造である。1つの変数に1つの値しか入れられない通常の変数と異なり、点数の一覧や顧客名簿のように同じ性質をもつ多数のデータをまとめて扱い、繰り返し処理（ループ）によって効率よく操作できる。</p>
+          <p>データが順序よく並んだ論理的な構造をリストと呼び、それをコンピュータの記憶領域上で連続した場所を使って実現する仕組みを配列と区別することもあるが、同じようなものとして扱われることもある。</p>
+          <p>配列の中の個々のデータを<strong>要素</strong>といい、各要素の位置を指定する番号を<strong>添字（インデックス）</strong>と呼ぶ。たとえば、配列 <code>A</code> の要素は <code>A[0]</code>、<code>A[1]</code>、<code>A[2]</code> のように表す。</p>
+          <p>添字は <code>0</code> から始める場合と <code>1</code> から始める場合もあるため、添字の開始番号と範囲（例：<code>A[0]</code>〜<code>A[9]</code> の計10個なのか、<code>A[1]</code>〜<code>A[10]</code> の計10個）を最初に確認することが重要である。</p>
+        </section>
+
+        <section>
+          <h2>配列のメモリ構造と特徴</h2>
+          <p>リストを配列で実現する場合、各要素はコンピュータの主記憶装置（メモリ）上の連続した領域に隙間なく並べられる。この構造によって、配列には明確な長所と短所が生まれる。</p>
+          <ul>
+            <li><strong>直接アクセス（ランダムアクセス）が高速である</strong>：要素が先頭から等間隔で連続して並んでいるため、添字（位置）を指定すれば「先頭の位置 ＋ 添字 × 1要素の大きさ」の計算だけで目的の要素の場所が即座に分かる。先頭から順番にたどる必要がなく、どの位置の要素でも同じ手間で参照できる。</li>
+            <li><strong>途中への挿入・削除には要素の移動が必要になる</strong>：配列の先頭や途中に新しい要素を挿入したい場合、その位置より後ろにある既存の要素をすべて1つずつ後ろへずらす必要がある。逆に、途中の要素を削除した場合は、後ろの要素を前に詰める移動が発生する。</li>
+            <li><strong>確保した領域の上限と、使われない領域の発生</strong>：配列はあらかじめ連続した領域を確保して使うため、格納できる要素数には上限がある。データの増加を見込んで実際の要素数より多めに領域を確保しておくことも多いが、その場合、最大個数に合わせて確保した領域の一部が使われないまま残る（メモリに空きが生じる）ことがある。</li>
+          </ul>
+          <p>参考までに、配列による実現と、各要素が「次の要素の場所」を指し示すことでつなぐ連結リストとの違いを整理すると次のようになる。</p>
+          <div class="term-table-wrap">
+            <table class="term-scale-table">
+              <caption>配列と連結リストの違い</caption>
+              <thead>
+                <tr><th scope="col">比較項目</th><th scope="col">配列</th><th scope="col">連結リスト</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">メモリ上の配置</th><td>連続した領域に隙間なく格納する</td><td>ばらばらの場所に格納でき、次の要素の場所を指し示してつなぐ</td></tr>
+                <tr><th scope="row">要素へのアクセス</th><td>添字を指定して直接アクセスできる（高速）</td><td>任意の位置は先頭から順にたどる必要がある</td></tr>
+                <tr><th scope="row">途中への挿入・削除</th><td>後ろの要素を移動する必要がある</td><td>つなぎ替えだけで行え、既存要素の移動が不要</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="term-note-figure term-note-figure--framed">
+            <img src="assets/01_array_memory_structure.svg" width="760" height="434" loading="lazy" decoding="async" alt="配列のメモリ構造と特徴：連続配置による直接アクセスと未使用領域、途中挿入時の要素移動、連結リストとの比較" />
+          </figure>
+        </section>
+
+        <section>
+          <h2>配列を使った探索：2分探索（バイナリサーチ）</h2>
+          <p>配列の中から目的のデータを探す方法のうち、高速な手法として<strong>2分探索</strong>がある。2分探索を使うためには、配列のデータがあらかじめ昇順（小さい順）または降順（大きい順）に整列済みであることが必須の前提条件となる。</p>
+
+          <h3>探索範囲と中央の添字の求め方</h3>
+          <p>2分探索では、現在の探索範囲の先頭添字を <code>left</code>（または <code>x</code>）、末尾添字を <code>right</code>（または <code>y</code>）で表し、範囲の中央にある要素の添字 <code>m</code> を求める（小数点以下は切り捨て）。</p>
+          <p>たとえば <code>left = 4</code>、<code>right = 6</code> のとき、中央の添字は <code>(4 + 6) ÷ 2 = 5</code> となる。</p>
+
+          <h3>探索範囲の絞り込み方</h3>
+          <p>昇順に並んだ配列 <code>A</code> で、中央の要素 <code>A[m]</code> と探したい値 <code>target</code> を比較する。</p>
+          <ul>
+            <li><code>A[m]</code> と <code>target</code> が等しければ、見つかったので探索を終了する。</li>
+            <li><code>target</code> の方が <code>A[m]</code> より大きければ、中央より左側に答えは存在しない。したがって、探索範囲を中央より右側（<code>m + 1</code> から <code>right</code> まで）に絞る（<code>left</code> を <code>m + 1</code> に更新する）。</li>
+            <li><code>target</code> の方が <code>A[m]</code> より小さければ、探索範囲を中央より左側（<code>left</code> から <code>m - 1</code> まで）に絞る（<code>right</code> を <code>m - 1</code> に更新する）。</li>
+          </ul>
+          <p>このとき、中央の要素 <code>A[m]</code> 自体はすでに比較済みなので、次の探索範囲には含めないのがポイントである。</p>
+          <p>具体例として、昇順の配列 <code>[5, 10, 14, 20, 26, 33, 45]</code> から <code>33</code> を探す場合を考える。</p>
+          <ul>
+            <li>初期範囲は全体（添字 <code>0</code> 〜 <code>6</code>）であり、中央は添字 <code>(0 + 6) / 2 = 3</code> の値 <code>20</code> である。</li>
+            <li>探したい <code>33</code> は <code>20</code> より大きいため、<code>20</code> より右側の <code>[26, 33, 45]</code>（添字 <code>4</code> 〜 <code>6</code>）に範囲を絞り、値を見つけるか候補がなくなるまで同じ手順を繰り返す。</li>
+          </ul>
+          <figure class="term-note-figure term-note-figure--framed">
+            <img src="assets/02_binary_search.svg" width="760" height="415" loading="lazy" decoding="async" alt="2分探索の仕組み：昇順配列[5,10,14,20,26,33,45]から33を探す手順と継続条件left<=right" />
+          </figure>
+        </section>
+
+        <section>
+          <h2>配列を使った整列：基本的なソートアルゴリズム</h2>
+          <p>配列内の要素を昇順や降順に並べ替える操作を<strong>整列（ソート）</strong>という。ここでは配列操作の基本のアルゴリズムを1つ確認する。</p>
+
+          <h3>バブルソート（隣接交換法）</h3>
+          <p>隣り合う2つの要素を比較し、大小関係が目的の順序と逆であれば入れ替える操作を繰り返す方法である。昇順に並べる場合は、左から順に隣り合う要素を比べ、左の値が右の値より大きければ入れ替える操作を末尾に向かって行う。</p>
+          <ul>
+            <li>1回の走査を終えると、未確定範囲の中で最大の値が一番右へ移動して確定する。</li>
+            <li>この操作を必要な回数繰り返すことで、小さい値が前へ、大きい値が後ろへ移動し、全体が昇順に整列される。</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="manual-ad-slot manual-ad-slot--article" data-manual-ad="article" hidden></div>
+      </div>
+
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"配列・リストとは","description":"配列とリストの仕組み、要素と添字、メモリ構造の特徴（直接アクセス・途中挿入や削除の移動・未使用領域）、連結リストとの違い、2分探索、バブルソートを高校「情報Ⅰ」向けに解説します。","url":"https://mei-chan-nel.com/terms/array-list/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"用語一覧","item":"https://mei-chan-nel.com/terms/"},{"@type":"ListItem","position":3,"name":"配列・リスト","item":"https://mei-chan-nel.com/terms/array-list/"}]}</script>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <a class="brand footer-brand" href="../../" aria-label="情報Ⅰ Study Atlas トップ"><span><strong>情報Ⅰ Study Atlas</strong><small>知識を、ひろげ、つなげる</small></span></a>
+        <nav aria-label="フッターナビゲーション">
+          <a href="../../">トップページ</a>
+          <a href="../../info1-quiz-app/app/">学習アプリ</a>
+          <a href="../../mock-exams/">実戦演習</a>
+          <a href="../../lab/">ラボ</a>
+          <a href="../../info1-quiz-app/questions/">問題を探す</a>
+          <a href="../">用語一覧</a>
+          <a href="../../program-trace/">プログラムトレース</a>
+          <a href="../../archive/">解説動画</a>
+          <a href="../../LectureNote/">講義ノート</a>
+          <a href="../../about.html">このサイトについて</a>
+          <a href="../../study-guide.html">使い方</a>
+          <a href="../../books/">書籍案内</a>
+          <a href="../../privacy.html">プライバシーポリシー</a>
+          <a href="../../sitemap.html">サイトマップ</a>
+        </nav>
+      </div>
+      <p class="copyright"><small>&copy; 2026 めいちゃんねる</small></p>
+    </footer>
+    <script src="../../assets/site-header.js?v=20261101-nav-order"></script>
+  </body>
+</html>

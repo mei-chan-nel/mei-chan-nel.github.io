@@ -276,6 +276,9 @@ window.StudyAtlasTermGuides = Object.freeze({
   "選択・射影・結合": {
     "url": "/terms/selection-projection-join/"
   },
+  "配列・リスト": {
+    "url": "/terms/array-list/"
+  },
   "量子化": {
     "url": "/terms/quantization/"
   },
