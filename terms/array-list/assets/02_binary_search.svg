@@ -18,7 +18,7 @@
   <rect x="4" y="4" width="752" height="407" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
 
   <!-- タイトル -->
-  <text x="24" y="34" class="bs-text bs-title">図2：2分探索（バイナリサーチ）の仕組み ― 昇順配列から「33」を探す</text>
+  <text x="24" y="34" class="bs-text bs-title">2分探索（バイナリサーチ）の仕組み ― 昇順配列から「33」を探す</text>
 
   <!-- ==================== 1回目 ==================== -->
   <rect x="24" y="96" width="68" height="32" rx="6" fill="#e2e8f0" />

@@ -25,7 +25,7 @@
   <rect x="4" y="4" width="752" height="426" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
 
   <!-- タイトル -->
-  <text x="24" y="34" class="arr-text arr-title">図1：配列のメモリ構造と特徴</text>
+  <text x="24" y="34" class="arr-text arr-title">配列のメモリ構造と特徴</text>
 
   <!-- 上段：連続領域と直接アクセス -->
   <text x="24" y="62" class="arr-text arr-sub" fill="#1d4ed8">① 連続配置による直接アクセスと未使用領域</text>
