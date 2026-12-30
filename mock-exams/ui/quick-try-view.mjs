@@ -64,6 +64,8 @@ export function renderQuickTryWorkspace({
   },
   mockExamsRootUrl = "",
   prepareProblemDoc,
+  prepareExplanationDoc,
+  onRefitFrame,
   fitFrame,
   enableLinks,
   onOpenField,
@@ -156,7 +158,10 @@ export function renderQuickTryWorkspace({
   let explanationObserver = null;
 
   const setupFrameAutoHeight = (frame, doc, isProblem) => {
-    const refit = () => fitFrame?.(frame);
+    const refit = () => {
+      onRefitFrame?.(doc, frame);
+      fitFrame?.(frame);
+    };
     refit();
     if (typeof ResizeObserver === "function") {
       const obs = new ResizeObserver(refit);
@@ -349,6 +354,7 @@ export function renderQuickTryWorkspace({
         if (destroyed) return;
         const doc = explanationFrame.contentDocument;
         if (!doc) return;
+        prepareExplanationDoc?.(doc, explanationFrame);
         enableLinks?.(doc);
         setupFrameAutoHeight(explanationFrame, doc, false);
       });

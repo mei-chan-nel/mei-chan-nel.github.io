@@ -18,9 +18,9 @@
       content="情報Ⅰの実戦演習。60分の通し受験、大問別演習、採点と復習に取り組めます。"
     />
     <link rel="stylesheet" href="../assets/site.css?v=2026121103" />
-    <link rel="stylesheet" href="app.css?v=2026122002" />
+    <link rel="stylesheet" href="app.css?v=2026123009" />
     <script src="../assets/site-analytics.js?v=2026101201" defer></script>
-    <script type="module" src="entry.mjs?v=2026123008"></script>
+    <script type="module" src="entry.mjs?v=2026123009"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -196,12 +196,21 @@
       <button id="close-action">戻る</button>
     </dialog>
     <dialog id="figure-dialog" aria-labelledby="figure-title" data-nosnippet>
-      <header>
+      <header class="media-viewer__header">
         <h2 id="figure-title">図を拡大</h2>
-        <button id="close-figure">閉じる</button>
+        <div class="media-viewer__controls" role="group" aria-label="表示操作">
+          <button type="button" id="figure-zoom-out" class="media-viewer__btn" aria-label="縮小">−</button>
+          <span id="figure-zoom-level" class="media-viewer__zoom-level" aria-live="polite">100%</span>
+          <button type="button" id="figure-zoom-in" class="media-viewer__btn" aria-label="拡大">＋</button>
+          <button type="button" id="figure-zoom-reset" class="media-viewer__btn">全体</button>
+          <button type="button" id="figure-rotate" class="media-viewer__btn" aria-pressed="false">回転</button>
+          <button type="button" id="close-figure" class="media-viewer__btn">閉じる</button>
+        </div>
       </header>
-      <p>横・縦にスクロールして確認できます。</p>
-      <div class="figure-stage"></div>
+      <div class="figure-stage media-viewer__viewport" tabindex="0" role="group" aria-label="拡大表示領域">
+        <div class="media-viewer__canvas"></div>
+      </div>
+      <p id="figure-hint" class="media-viewer__hint">ピンチまたは＋−で拡大・ドラッグで移動・ダブルタップで切替できます。</p>
     </dialog>
     <noscript
       >受験にはJavaScriptが必要です。紙で取り組む場合は、<a

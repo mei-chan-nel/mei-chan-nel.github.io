@@ -56,7 +56,8 @@ import {
   prefetchQuickTryExplanation,
   prefetchExamSection,
 } from "./engine/prefetch.mjs?v=2026122002";
-import { renderQuickTryWorkspace } from "./ui/quick-try-view.mjs?v=2026123001";
+import { renderQuickTryWorkspace } from "./ui/quick-try-view.mjs?v=2026123002";
+import { createMediaViewer, wireMediaZoom } from "./ui/media-viewer.mjs?v=2026123009";
 const emptyGridState = () => ({
   sort: { key: "date", direction: "desc" },
   filters: {},
@@ -696,7 +697,7 @@ function ask(title, choices) {
   );
   d.showModal();
 }
-$("#close-figure").onclick = () => $("#figure-dialog").close();
+const mediaViewer = createMediaViewer($("#figure-dialog"));
 $("#close-action").onclick = () => $("#action-dialog").close();
 $("#close-answer").onclick = closeAnswer;
 $("#confirm-answer").onclick = closeAnswer;
@@ -1260,19 +1261,7 @@ function prepareQuickTryDoc(doc) {
   doc.addEventListener("pointerdown", () => {
     if ($("#answer-dialog").classList.contains("keypad-popup")) closeAnswer();
   });
-  doc.querySelectorAll("[data-zoom]").forEach((b) => {
-    b.onclick = () => {
-      const source = doc.getElementById(b.dataset.zoom);
-      const visual = source?.matches("svg,img")
-        ? source
-        : source?.querySelector("svg,img");
-      if (!visual) return;
-      const clone = visual.cloneNode(true);
-      if (clone.tagName === "IMG") clone.src = visual.src;
-      $("#figure-dialog .figure-stage").replaceChildren(clone);
-      $("#figure-dialog").showModal();
-    };
-  });
+  wireMediaZoom(doc, mediaViewer);
   doc.querySelectorAll("[data-field]").forEach((e) => {
     e.tabIndex = 0;
     e.setAttribute("role", "button");
@@ -1379,6 +1368,11 @@ async function renderQuickTrySelection({
     sessionStats: quickSession.sessionStats,
     mockExamsRootUrl: new URL(".", location.href).href,
     prepareProblemDoc: prepareQuickTryDoc,
+    prepareExplanationDoc: (doc) => {
+      prepareBookDocument(doc);
+      wireMediaZoom(doc, mediaViewer);
+    },
+    onRefitFrame: (doc) => updateTableHints(doc),
     fitFrame: fitBookFrame,
     enableLinks: enableQuickTryLinks,
     onOpenField: (fid, anchor) => openField(fid, anchor),
@@ -1980,6 +1974,10 @@ function renderWorkspace() {
             frame,
             explanationHTML,
             explanationURL,
+            (contentDoc) => {
+              prepareBookDocument(contentDoc);
+              wireMediaZoom(contentDoc, mediaViewer);
+            },
           );
           inlineReady = readingAlignment.ready;
         }
@@ -1993,19 +1991,7 @@ function renderWorkspace() {
           a.target = "_blank";
           a.rel = "noopener";
         });
-        d.querySelectorAll("[data-zoom]").forEach((b) => {
-          b.onclick = () => {
-            const source = d.getElementById(b.dataset.zoom);
-            const visual = source?.matches("svg,img")
-              ? source
-              : source?.querySelector("svg,img");
-            if (!visual) return;
-            const clone = visual.cloneNode(true);
-            if (clone.tagName === "IMG") clone.src = visual.src;
-            $("#figure-dialog .figure-stage").replaceChildren(clone);
-            $("#figure-dialog").showModal();
-          };
-        });
+        wireMediaZoom(d, mediaViewer);
         if (!reading && !reviewing) {
           d.querySelectorAll("[data-field]").forEach((e) => {
             e.tabIndex = 0;
@@ -2103,6 +2089,7 @@ function renderWorkspace() {
           }
           syncBook(d);
           prepareBookDocument(d);
+          wireMediaZoom(d, mediaViewer);
           const resize = () => {
             updateTableHints(d);
             fitBookFrame(other);

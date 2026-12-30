@@ -897,3 +897,180 @@ body[data-section] table [data-explanation-prose] {
   }
 }
 
+/* Mobile figure/table readability & tap-to-zoom controls. */
+@media screen {
+  [data-zoomable-visual="true"] {
+    cursor: zoom-in;
+  }
+  .media-zoom-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin: 6px 0 8px;
+  }
+  .media-zoom-bar--table {
+    margin-top: 6px;
+  }
+  .table-scroll:not([data-table-fitted="true"]):not([data-overflow="true"]) > .media-zoom-bar--table {
+    display: none;
+  }
+  .media-zoom-btn,
+  .figure-tools button[data-zoom] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 36px;
+    padding: 4px 12px;
+    border: 1px solid #c5d6e2;
+    border-radius: 999px;
+    background: #edf3f9;
+    color: #234c71;
+    font: 600 12px/1.2 "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, sans-serif !important;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .media-zoom-btn:hover,
+  .figure-tools button[data-zoom]:hover {
+    background: #dfe9f3;
+  }
+  .media-zoom-btn:focus-visible,
+  .figure-tools button[data-zoom]:focus-visible {
+    outline: 3px solid #326596;
+    outline-offset: 2px;
+  }
+  .media-zoom-btn--choice {
+    display: inline-flex;
+    min-height: 30px;
+    padding: 2px 10px;
+    margin-top: 6px;
+    font-size: 11px !important;
+  }
+  .figure-tools {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 6px;
+  }
+}
+
+@media screen and (min-width: 801px) and (hover: hover) {
+  .media-zoom-bar:not(.media-zoom-bar--table) {
+    display: none;
+  }
+  .media-zoom-btn--choice {
+    min-height: 28px;
+    padding: 2px 8px;
+    opacity: 0.85;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .diagram-scroll,
+  .chart-scroll,
+  .figure-scroll,
+  .fig-scroll,
+  .gantt,
+  .seatmap {
+    overflow-x: visible !important;
+    max-width: 100% !important;
+  }
+  .diagram-scroll svg,
+  .chart-scroll svg,
+  .figure-scroll svg,
+  .fig-scroll .diagram,
+  .smallfig .diagram,
+  .gantt svg,
+  .seatmap svg,
+  .figure.expanded svg {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  .video-frame-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .table-scroll > table,
+  .table-fit-inner > table {
+    display: table !important;
+  }
+  .table-wrap table {
+    min-width: 0;
+  }
+  .solution .audit-group th:first-child,
+  .solution .option-audit th:first-child,
+  .solution .audit-group td:first-child,
+  .solution .option-audit td:first-child {
+    width: auto !important;
+    min-width: 3.3em !important;
+    white-space: nowrap !important;
+  }
+  .solution .audit-group td:nth-child(2),
+  .solution .option-audit td:nth-child(2) {
+    width: auto !important;
+  }
+  .table-scroll[data-table-fitted="true"] {
+    overflow-x: visible !important;
+  }
+  .table-scroll[data-table-fitted="true"] .table-fit-stage {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #d5e0e8;
+    border-radius: 8px;
+    background: #fff;
+    cursor: zoom-in;
+  }
+  .table-scroll[data-table-fitted="true"] .table-fit-inner {
+    transform-origin: top left;
+    padding: 6px;
+    box-sizing: border-box;
+  }
+  .table-scroll[data-table-fitted="true"] .table-fit-inner table,
+  html[data-quick-try] .table-scroll[data-table-fitted="true"] .table-fit-inner table {
+    display: table !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    overflow-x: visible !important;
+  }
+  .table-fit-measure {
+    display: table !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+  .table-fit-measure th {
+    white-space: nowrap !important;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .graph-choice-row {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .graphic-choices .past-diagram {
+    width: min(140px, 100%) !important;
+  }
+}
+
+@media print {
+  .media-zoom-bar,
+  .media-zoom-btn,
+  .figure-tools,
+  [data-zoom],
+  .table-hint {
+    display: none !important;
+  }
+  .table-fit-stage,
+  .table-fit-inner {
+    height: auto !important;
+    width: auto !important;
+    transform: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+}

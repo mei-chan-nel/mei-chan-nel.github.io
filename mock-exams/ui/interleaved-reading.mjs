@@ -1,5 +1,5 @@
 import { bookFrameSrcdoc } from "./book-srcdoc.mjs";
-import { enableReadingLinks } from "./book-document.mjs";
+import { enableReadingLinks, updateTableHints } from "./book-document.mjs";
 import { fitBookFrame } from "./book-frame.mjs";
 
 // Partition by the same boundaries used for desktop alignment. Keep the
@@ -77,6 +77,7 @@ export function mountInterleavedExplanations(
   problemFrame,
   solutionHTML,
   solutionURL,
+  onPrepareDocument = null,
 ) {
   const d = problemFrame.contentDocument;
   const source = new DOMParser().parseFromString(solutionHTML, "text/html");
@@ -130,8 +131,10 @@ export function mountInterleavedExplanations(
         a.rel = "noopener";
       });
       enableReadingLinks(content);
+      onPrepareDocument?.(content);
       const resize = () => {
         if (closed) return;
+        updateTableHints(content);
         fitBookFrame(frame);
         fitBookFrame(problemFrame);
       };
