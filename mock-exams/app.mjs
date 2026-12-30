@@ -41,9 +41,10 @@ import {
   isQuickTryWrong,
 } from "./engine/quick-try.mjs?v=2026122002";
 import {
+  markReturnToEnd,
   parseQuickTryLaunchParams,
   sanitizeReturnPath,
-} from "./engine/quick-try-launch.mjs?v=2026123001";
+} from "./engine/quick-try-launch.mjs?v=2026123003";
 import {
   shouldAutoPrefetch,
   scheduleIdleWork,
@@ -1680,6 +1681,7 @@ function finishQuickTry({ confirmIfSolving = false } = {}) {
   const dest = quickSession?.origin || navigationContext.origin || "catalog";
   const go = () => {
     if (returnUrl) {
+      markReturnToEnd(returnUrl, { origin: location.origin });
       location.assign(returnUrl);
       return;
     }

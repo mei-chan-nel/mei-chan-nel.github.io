@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  MOCK_RETURN_SCROLL_KEY,
   MOCK_WARM_HINT_KEY,
   consumeWarmHintSelection,
+  markReturnToEnd,
   parseQuickTryLaunchParams,
   quickTryWarmKey,
   sanitizeReturnPath,
 } from "../engine/quick-try-launch.mjs";
+import { consumeReturnToEnd } from "../../assets/content-reader.js";
 import { quickTryHistorySignature } from "../engine/quick-try.mjs";
 
 const ORIGIN = "https://mei-chan-nel.com";
@@ -112,5 +115,37 @@ test("consumeWarmHintSelection returns valid matching item and clears storage", 
   assert.equal(
     consumeWarmHintSelection({ items, settings, historyItems, storage, now: 2000 }),
     null,
+  );
+});
+
+test("markReturnToEnd and consumeReturnToEnd round-trip safely and consume once", () => {
+  const storage = memoryStorage();
+  assert.equal(markReturnToEnd("https://evil.example/archive/foo.html", { origin: ORIGIN, storage, now: 1000 }), false);
+  assert.equal(storage.getItem(MOCK_RETURN_SCROLL_KEY), null);
+
+  assert.equal(
+    markReturnToEnd("/archive/programming-shortest-course.html#q-231", { origin: ORIGIN, storage, now: 1000 }),
+    true,
+  );
+  // Wrong pathname clears the flag and returns false.
+  assert.equal(consumeReturnToEnd("/archive/programming-simulation.html", { storage, now: 2000 }), false);
+  assert.equal(storage.getItem(MOCK_RETURN_SCROLL_KEY), null);
+
+  // Matching pathname returns true and consumes the flag.
+  assert.equal(
+    markReturnToEnd("/archive/programming-simulation.html", { origin: ORIGIN, storage, now: 1000 }),
+    true,
+  );
+  assert.equal(consumeReturnToEnd("/archive/programming-simulation.html", { storage, now: 2000 }), true);
+  assert.equal(consumeReturnToEnd("/archive/programming-simulation.html", { storage, now: 2000 }), false);
+
+  // Expired flag is rejected.
+  assert.equal(
+    markReturnToEnd("/LectureNote/programming-for.html", { origin: ORIGIN, storage, now: 1000 }),
+    true,
+  );
+  assert.equal(
+    consumeReturnToEnd("/LectureNote/programming-for.html", { storage, now: 1000 + 6 * 60 * 1000 }),
+    false,
   );
 });

@@ -7,6 +7,31 @@ const CACHE_SIZE = 12;
 const EDGE_VIEW_MS = 400;
 const WHEEL_GAP_MS = 180;
 
+export const MOCK_RETURN_SCROLL_KEY = "study-atlas:reader:v1:return-to-end";
+const RETURN_SCROLL_MAX_AGE_MS = 5 * 60 * 1000;
+
+export function consumeReturnToEnd(
+  pathname = globalThis.location?.pathname,
+  {
+    storage = typeof sessionStorage === "undefined" ? null : sessionStorage,
+    now = Date.now(),
+  } = {},
+) {
+  if (!pathname || !storage) return false;
+  try {
+    const raw = storage.getItem(MOCK_RETURN_SCROLL_KEY);
+    if (!raw) return false;
+    storage.removeItem(MOCK_RETURN_SCROLL_KEY);
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return false;
+    if (parsed.pathname !== pathname) return false;
+    if (typeof parsed.ts === "number" && now - parsed.ts > RETURN_SCROLL_MAX_AGE_MS) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function resolveMockHref(candidate, articleUrl) {
   try {
     const target = new URL(candidate.url, location.origin);
@@ -109,6 +134,16 @@ export function startContentReader({
   let preparingElement = null;
   let scrollToken = 0;
   let stopAutoScrollListeners = null;
+  let pendingReturnToEnd = consumeReturnToEnd(location.pathname);
+  let holdAutoExtend = pendingReturnToEnd;
+  function scrollInitialToEnd() {
+    if (disposed || !initial.down?.nav) return;
+    const rect = initial.down.nav.getBoundingClientRect();
+    const top = Math.max(0, Math.round(window.scrollY + rect.bottom - window.innerHeight + 24));
+    window.scrollTo({ top, left: 0, behavior: "instant" });
+    preservedY = lastScrollY = window.scrollY;
+    upward = false;
+  }
   const historySession = performance.timeOrigin;
   const historyPoints = new Map([[0, initial]]);
   initial.historyId = 0;
@@ -385,6 +420,7 @@ export function startContentReader({
 
   function handleChoice(point, candidate, open = false) {
     if (!point.article || disposed) return;
+    holdAutoExtend = false;
     if (candidate.kind === "mock") {
       location.assign(resolveMockHref(candidate, point.article.url));
       return;
@@ -488,6 +524,19 @@ export function startContentReader({
       point.down.nav.toggleAttribute("data-reader-preview", plan.options.length > 0);
       if (plan.primary) void load(plan.primary, false, "auto").source.catch(() => {});
       renderChoices(point);
+      if (point === initial && pendingReturnToEnd) {
+        pendingReturnToEnd = false;
+        scrollInitialToEnd();
+        requestAnimationFrame(() => {
+          if (holdAutoExtend) scrollInitialToEnd();
+        });
+        document.fonts?.ready?.then(() => {
+          if (holdAutoExtend) scrollInitialToEnd();
+        }).catch(() => {});
+        article.stylesReady?.then?.(() => {
+          if (holdAutoExtend) scrollInitialToEnd();
+        }).catch(() => {});
+      }
       schedule();
     };
     if (article.kind === "video") {
@@ -897,7 +946,7 @@ export function startContentReader({
     // Wait for its real size before building a second, usually offscreen article.
     if (edgeTop <= window.innerHeight + LOAD_AHEAD_PX && !last.article.element.hasAttribute("aria-busy")) {
       if (last.plan?.primary?.kind === "mock") warmReaderFrame?.(last.plan.primary);
-      else if (last.plan?.primary && staged?.point !== last && switching?.point !== last) void extend(last, last.plan.primary);
+      else if (last.plan?.primary && (!holdAutoExtend || last !== initial) && staged?.point !== last && switching?.point !== last) void extend(last, last.plan.primary);
       else if (!last.plan) last.down.setStatus("loading");
     }
     if (start && upward) {
@@ -1016,6 +1065,10 @@ export function startContentReader({
 
   function onWheel(event) {
     if (event.ctrlKey || event.defaultPrevented || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (holdAutoExtend) {
+      holdAutoExtend = false;
+      schedule();
+    }
     if (event.deltaY > 0) {
       guarding = true;
       const now = performance.now();
@@ -1039,6 +1092,10 @@ export function startContentReader({
   }
 
   function onTouchMove(event) {
+    if (holdAutoExtend) {
+      holdAutoExtend = false;
+      schedule();
+    }
     if (stoppedAt && performance.now() - visibleSince >= EDGE_VIEW_MS) checkBoundary(true);
     if (start && touchY !== null && event.touches.length === 1 && event.touches[0].clientY - touchY > 12) {
       upward = true;
@@ -1047,6 +1104,10 @@ export function startContentReader({
   }
 
   function onKeyDown(event) {
+    if (holdAutoExtend && ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
+      holdAutoExtend = false;
+      schedule();
+    }
     releaseBoundary();
     if (start && ["ArrowUp", "PageUp", "Home"].includes(event.key) && !event.defaultPrevented
       && !event.target.closest?.("input, textarea, select, [contenteditable], dialog[open]")) {

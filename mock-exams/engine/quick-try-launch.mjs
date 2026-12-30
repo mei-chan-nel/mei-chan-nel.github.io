@@ -10,7 +10,30 @@ import {
 } from "./quick-try.mjs?v=2026122002";
 
 export const MOCK_WARM_HINT_KEY = "study-atlas:quick-try:v1:warm-hint";
+export const MOCK_RETURN_SCROLL_KEY = "study-atlas:reader:v1:return-to-end";
 const WARM_HINT_MAX_AGE_MS = 10 * 60 * 1000;
+
+export function markReturnToEnd(
+  returnUrl,
+  {
+    origin = globalThis.location?.origin,
+    storage = typeof sessionStorage === "undefined" ? null : sessionStorage,
+    now = Date.now(),
+  } = {},
+) {
+  const safe = sanitizeReturnPath(returnUrl, origin);
+  if (!safe || !storage) return false;
+  try {
+    const parsed = new URL(safe, origin);
+    storage.setItem(
+      MOCK_RETURN_SCROLL_KEY,
+      JSON.stringify({ pathname: parsed.pathname, ts: now }),
+    );
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export function quickTryWarmKey(settings) {
   const normalized = normalizeQuickTrySettings(settings);
