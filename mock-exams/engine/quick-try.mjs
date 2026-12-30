@@ -685,6 +685,7 @@ export function buildQuickTryItemsFromSummary(summary, catalog = []) {
   if (!itemIdsByKey || typeof itemIdsByKey !== "object") return [];
   const catalogById = new Map((catalog || []).map((entry) => [entry.id, entry]));
   const seen = new Set();
+  const groupOrderCount = new Map();
   const items = [];
   for (const [key, ids] of Object.entries(itemIdsByKey)) {
     const [examKind] = key.split(":");
@@ -696,7 +697,10 @@ export function buildQuickTryItemsFromSummary(summary, catalog = []) {
       );
       if (!match) continue;
       seen.add(id);
-      const [, examId, sectionId, orderStr] = match;
+      const [, examId, sectionId] = match;
+      const groupKey = `${examId}:${sectionId}`;
+      const order = (groupOrderCount.get(groupKey) || 0) + 1;
+      groupOrderCount.set(groupKey, order);
       const entry = catalogById.get(examId);
       const label =
         entry?.shortTitle || (/^\d+$/.test(examId) ? `No.${examId}` : examId);
@@ -709,7 +713,7 @@ export function buildQuickTryItemsFromSummary(summary, catalog = []) {
         examTitle: entry?.title || label,
         sectionId,
         sectionTitle: SECTION_TITLES[sectionId] || sectionId,
-        order: Number(orderStr),
+        order,
         dataFile: `quick-try/exams/${examId}.json`,
         problemFile: `quick-try/runtime/${examId}/${sectionId}.problem.json`,
         explanationFile: `quick-try/runtime/${examId}/${sectionId}.explanation.json`,

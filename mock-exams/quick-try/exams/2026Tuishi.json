@@ -114,9 +114,9 @@
       "fieldLabels": [
         "イ"
       ],
-      "status": "excluded",
-      "itemId": null,
-      "reason": "IPアドレス・LAN・TCP・パケット交換に関する基礎知識を問う単純な知識問題のため除外"
+      "status": "adopted",
+      "itemId": "2026Tuishi-q1-10",
+      "reason": "IPアドレス・LAN・TCP・パケット交換に関する基礎知識問題として採用"
     },
     {
       "scoringId": "q1-03",
@@ -339,9 +339,9 @@
       "fieldLabels": [
         "ケ"
       ],
-      "status": "excluded",
-      "itemId": null,
-      "reason": "偽装メッセージによるアカウント情報詐取（フィッシング）と不正ログインに適用される法律（不正アクセス禁止法）の用語・法令名を問う単純な知識問題のため除外"
+      "status": "adopted",
+      "itemId": "2026Tuishi-q2a-06",
+      "reason": "偽装メッセージによるアカウント情報詐取（フィッシング）と不正ログインに適用される法律（不正アクセス禁止法）を問う用語・法令問題として採用"
     },
     {
       "scoringId": "q2b-01",
@@ -739,13 +739,49 @@
       }
     },
     {
-      "id": "2026Tuishi-q1-02",
+      "id": "2026Tuishi-q1-10",
       "examId": "2026Tuishi",
       "examVersion": 1,
       "examKind": "past",
       "sectionId": "q1",
       "sectionTitle": "第1問",
       "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-02"
+      ],
+      "fieldIds": [
+        "q1-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "IPアドレス・LAN・TCP・パケット交換の基礎知識",
+      "mergeReason": null,
+      "problemHtml": "<p data-source-page=\"2\" data-reading-units=\"q1-02\" data-reading-for=\"q1-02\">情報通信ネットワークに関する説明として最も適当なものを，次の⓪～③のうちから一つ選べ。<span class=\"blank\" data-field=\"q1-イ\" data-original=\"イ\" data-input-type=\"choice\" aria-label=\"空欄イ\">イ</span></p>\n<div class=\"choices inline-choices\" data-choice-presentation=\"inline\" role=\"group\" aria-label=\"選択肢\" data-source-columns=\"1\" style=\"--choice-columns:1\" data-source-page=\"2\" data-reading-for=\"q1-02\"><div class=\"choice-grid\"><div class=\"option\" data-choice-fields=\"q1-イ\" data-choice-value=\"0\"><span class=\"option-number\">⓪</span><span class=\"option-text\">同一ネットワークにある複数のコンピュータ間で通信するためには，それらのコンピュータに同一のIPアドレスを割り当てる必要がある。</span></div><div class=\"option\" data-choice-fields=\"q1-イ\" data-choice-value=\"1\"><span class=\"option-number\">①</span><span class=\"option-text\">ルータ，ハブ，DNSサーバがそろっていなければ，LANを構築することはできない。</span></div><div class=\"option\" data-choice-fields=\"q1-イ\" data-choice-value=\"2\"><span class=\"option-number\">②</span><span class=\"option-text\">通信プロトコルの一つであるTCPには，通信経路においてデータが失われた場合，失われたデータを送り直す機能が備わっている。</span></div><div class=\"option\" data-choice-fields=\"q1-イ\" data-choice-value=\"3\"><span class=\"option-number\">③</span><span class=\"option-text\">パケット交換方式による通信では，データを結合してパケットという形式にすることで，回線を占有することを可能にしている。</span></div></div></div>",
+      "explanationHtml": "<section class=\"explanation-unit\" id=\"2026_supp-q1-02\" data-solution-heading=\"1\" data-answer-labels=\"イ\"><h2 class=\"solution-unit-heading\">イ の解説</h2><p class=\"solution-unit-answer\"><strong>正答　イ：②（2点）</strong></p><p>TCPは，送ったデータが相手へ届いたかを確認し，失われたデータを再送する働きをもつ。したがって②が適当である。</p><div class=\"table-wrap\"><table class=\"option-table\"><thead><tr><th scope=\"col\">選択肢</th><th scope=\"col\" data-explanation-prose=\"\">判断の根拠</th></tr></thead><tbody><tr><td>⓪</td><td data-explanation-prose=\"\">(誤)同じネットワークの機器でも，通常は各機器を区別できるIPアドレスを割り当てる。同じアドレスの重複は通信の支障になる。</td></tr><tr><td>①</td><td data-explanation-prose=\"\">(誤)小規模なLAN内の通信は，DNSサーバや外部へ接続するルータを用意しなくても行える。</td></tr><tr><td>②</td><td data-explanation-prose=\"\">(正)TCPはデータの欠落を確認し，必要な再送を行う。</td></tr><tr><td>③</td><td data-explanation-prose=\"\">(誤)パケット交換では，データを小さなパケットに分けて送り，複数の通信で回線を共有する。</td></tr></tbody></table></div></section>",
+      "source": {
+        "examManifest": "exams/2026Tuishi/1/exam.json",
+        "examVersion": 1,
+        "problemFile": "screen/q1.html",
+        "solutionFile": "screen/q1-solution.html",
+        "problemSha256": "c334ad9421f28278cb48621849103f2a23fbce1aa35ae9a33795981dcb2f0216",
+        "solutionSha256": "d5a40620e640a6aaea936354d3176ab9e389e4dca8eced42644d25c09d66c5d3",
+        "examScoringSha256": "e236e8cef3215664a287af4b15c8826f2aec779ceff417927044d1e7725b10db",
+        "unitProblemSha256": "673e5c237d3af4d344ece70a7d7c1896910373ed55ee448fadbe444b87fc40e1",
+        "unitSolutionSha256": "821d092dd9e540c3ad9139e728c29e2eed4b510101a75eb32f14bff2c42624a4"
+      }
+    },
+    {
+      "id": "2026Tuishi-q1-02",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
       "questions": [
         2
       ],
@@ -781,7 +817,7 @@
       "examKind": "past",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 3,
+      "order": 4,
       "questions": [
         2
       ],
@@ -817,7 +853,7 @@
       "examKind": "past",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 4,
+      "order": 5,
       "questions": [
         3
       ],
@@ -856,7 +892,7 @@
       "examKind": "past",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 5,
+      "order": 6,
       "questions": [
         3
       ],
@@ -894,7 +930,7 @@
       "examKind": "past",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 6,
+      "order": 7,
       "questions": [
         3
       ],
@@ -930,7 +966,7 @@
       "examKind": "past",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 7,
+      "order": 8,
       "questions": [
         4
       ],
@@ -966,7 +1002,7 @@
       "examKind": "past",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 8,
+      "order": 9,
       "questions": [
         4
       ],
@@ -1002,7 +1038,7 @@
       "examKind": "past",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 9,
+      "order": 10,
       "questions": [
         4
       ],
@@ -1218,6 +1254,42 @@
         "examScoringSha256": "0622ee0f0344323fac7285eeebc3ca428c3bd4398ca4600a8fa56b74266ea161",
         "unitProblemSha256": "6092e20b7ed4712c3088f15bd3884dccad6caf2e892bae81e3d614123b07611b",
         "unitSolutionSha256": "5489c35d666698a70e7587b3b94cfa23941c7d8c6b627bc58d5051ce59bfcb8f"
+      }
+    },
+    {
+      "id": "2026Tuishi-q2a-06",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 6,
+      "questions": [
+        6
+      ],
+      "scoringIds": [
+        "q2a-09"
+      ],
+      "fieldIds": [
+        "q2a-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "フィッシングと不正アクセス禁止法",
+      "mergeReason": null,
+      "problemHtml": "<p class=\"exam-question\" data-source-page=\"15\" data-reading-units=\"q2a-09\" data-reading-for=\"q2a-09\">次の文章中の空欄<span class=\"term-blank\">あ</span>・<span class=\"term-blank\">い</span>に当てはまる語句の組合せとして最も適当なものを，後の⓪～⑤のうちから一つ選べ。<span class=\"blank\" data-field=\"q2a-ケ\" data-original=\"ケ\" data-input-type=\"choice\" aria-label=\"空欄ケ\">ケ</span></p>\n<p data-source-page=\"15\" data-reading-for=\"q2a-09\">SNS やメールを利用していると，日頃よく利用するサービスを提供している会社を偽装したメッセージやメールが送られてくることがある。このとき，適切な対応をしないと，パスワードなどのアカウント情報をだまし取られることがある。これを<span class=\"term-blank\">あ</span>という。アカウント情報をだまし取った人物が，このアカウント情報を使ってWeb サービスなどにログインする行為は，<span class=\"term-blank\">い</span>に違反すると考えられる。</p>\n<div class=\"choices inline-choices\" data-choice-presentation=\"inline\" role=\"group\" aria-label=\"選択肢\" data-source-columns=\"1\" style=\"--choice-columns:1\" data-source-page=\"15\" data-reading-for=\"q2a-09\"><div class=\"table-wrap\"><table class=\"choice-table\"><thead><tr><th scope=\"col\">選択肢</th><th scope=\"col\">あ</th><th scope=\"col\">い</th></tr></thead><tbody><tr class=\"option\" data-choice-fields=\"q2a-ケ\" data-choice-value=\"0\"><th scope=\"row\"><span class=\"option-number\">⓪</span></th><td>テキストマイニング</td><td>個人情報保護法</td></tr><tr class=\"option\" data-choice-fields=\"q2a-ケ\" data-choice-value=\"1\"><th scope=\"row\"><span class=\"option-number\">①</span></th><td>フィッシング</td><td>個人情報保護法</td></tr><tr class=\"option\" data-choice-fields=\"q2a-ケ\" data-choice-value=\"2\"><th scope=\"row\"><span class=\"option-number\">②</span></th><td>フィルタリング</td><td>個人情報保護法</td></tr><tr class=\"option\" data-choice-fields=\"q2a-ケ\" data-choice-value=\"3\"><th scope=\"row\"><span class=\"option-number\">③</span></th><td>テキストマイニング</td><td>不正アクセス禁止法</td></tr><tr class=\"option\" data-choice-fields=\"q2a-ケ\" data-choice-value=\"4\"><th scope=\"row\"><span class=\"option-number\">④</span></th><td>フィッシング</td><td>不正アクセス禁止法</td></tr><tr class=\"option\" data-choice-fields=\"q2a-ケ\" data-choice-value=\"5\"><th scope=\"row\"><span class=\"option-number\">⑤</span></th><td>フィルタリング</td><td>不正アクセス禁止法</td></tr></tbody></table></div></div>\n<p data-source-page=\"15\" data-reading-for=\"q2a-09\">（注）正式名称個人情報保護法（個人情報の保護に関する法律）不正アクセス禁止法（不正アクセス行為の禁止等に関する法律）</p>",
+      "explanationHtml": "<section class=\"explanation-unit\" id=\"2026_supp-q2a-09\" data-solution-heading=\"1\" data-answer-labels=\"ケ\"><h2 class=\"solution-unit-heading\">ケ の解説</h2><p class=\"solution-unit-answer\"><strong>正答　ケ：④（3点）</strong></p><p>実在する会社やサービスを装って，偽のサイトなどへ誘導し，ID・パスワードをだまし取る手口はフィッシングである。</p>\n<p>手に入れた他人の認証情報で，権限をもたずにサービスへログインする行為は，不正アクセス禁止法に違反すると考えられる。組合せは「フィッシング，不正アクセス禁止法」の④となる。</p></section>",
+      "source": {
+        "examManifest": "exams/2026Tuishi/1/exam.json",
+        "examVersion": 1,
+        "problemFile": "screen/q2a.html",
+        "solutionFile": "screen/q2a-solution.html",
+        "problemSha256": "a048fb81eaefa73282ddbfa59e86e9a41c1dbf3e6df7d983742a61d6973ca29d",
+        "solutionSha256": "93ac67715153a881658abf86fb54b4bd988f1891007b1b5bd9244e1d4e51f307",
+        "examScoringSha256": "c6010674fad4cecdc6c16b5bb21ba813fadd992b3c81532565d0b2e5fed7976c",
+        "unitProblemSha256": "093a10738b98538fa5736eee9288970dcb9f016823e74aae7b03ccc1bbbf7432",
+        "unitSolutionSha256": "14fac44cd10f945f9ee050808306251089200db16a1c70450f52e61bdc991ad4"
       }
     },
     {

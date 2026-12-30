@@ -106,9 +106,9 @@
       "fieldLabels": [
         "ア"
       ],
-      "status": "excluded",
-      "itemId": null,
-      "reason": "Webサイト公開時の他者イラストの著作権・利用条件に関する基礎知識を問う問題（単純な知識問題）のため除外"
+      "status": "adopted",
+      "itemId": "003-q1-09",
+      "reason": "Webサイト公開時の他者イラストの著作権・利用条件に関する基礎知識問題として採用"
     },
     {
       "scoringId": "q1-02",
@@ -117,9 +117,9 @@
       "fieldLabels": [
         "イ"
       ],
-      "status": "excluded",
-      "itemId": null,
-      "reason": "コンピュータにおけるOSの基本的な役割を問う定義・知識問題のため除外"
+      "status": "adopted",
+      "itemId": "003-q1-10",
+      "reason": "コンピュータにおけるOSの基本的な役割を問う基礎知識問題として採用"
     },
     {
       "scoringId": "q1-03",
@@ -635,6 +635,78 @@
   ],
   "items": [
     {
+      "id": "003-q1-09",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-01"
+      ],
+      "fieldIds": [
+        "q1-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "Webサイト公開時の他者イラストの著作権と利用条件",
+      "mergeReason": null,
+      "problemHtml": "<p class=\"subq\" data-reading-units=\"q1-01\">文化祭の案内用Webサイトを一般公開する。他人が制作したイラストの利用についての記述として最も適当なものを，次の<span class=\"mark\">⓪</span>～<span class=\"mark\">③</span>のうちから一つ選べ。　 <span class=\"blank\" data-field=\"q1-ア\" data-original=\"ア\" data-input-type=\"choice\">ア</span> </p><div class=\"answer-options\"><ol class=\"choices\"><li data-choice-fields=\"q1-ア\" data-choice-value=\"0\"><span class=\"mark\">⓪</span><div>出典を明記すれば，利用条件にかかわらず，イラスト全体を案内の装飾として掲載できる。</div></li><li data-choice-fields=\"q1-ア\" data-choice-value=\"1\"><span class=\"mark\">①</span><div>学校の行事の案内であれば，授業で使用する場合と同じように，常に許諾なく掲載できる。</div></li><li data-choice-fields=\"q1-ア\" data-choice-value=\"2\"><span class=\"mark\">②</span><div>無料でダウンロードできても，Webサイトへの掲載や加工を認めているか，利用条件を確認する必要がある。</div></li><li data-choice-fields=\"q1-ア\" data-choice-value=\"3\"><span class=\"mark\">③</span><div>作者名の表示がなければ，著作権が発生していないものとして，許諾なく掲載できる。</div></li></ol></div>",
+      "explanationHtml": "<section class=\"explanation-unit\" data-reading-units=\"q1-01\" data-solution-heading=\"1\"><h2 class=\"solution-unit-heading\">ア の解説</h2><p class=\"solution-unit-answer\"><strong>正答　ア：②（2点）</strong></p><p>無料で入手できることと，どのような利用でも認められることは異なる。掲載先や加工の可否，作者名の表示などの条件を確認する必要がある。</p><table class=\"\"><thead><tr><th data-column-align=\"center\">選択肢</th><th data-column-align=\"center\" data-explanation-prose=\"\">判断の根拠</th></tr></thead><tbody><tr><td data-column-align=\"center\">⓪</td><td data-column-align=\"left\" data-explanation-prose=\"\">（誤）出典を示すことだけでは，装飾に利用する許諾の代わりにはならない。引用などの例外にも要件がある。</td></tr><tr><td data-column-align=\"center\">①</td><td data-column-align=\"left\" data-explanation-prose=\"\">（誤）学校のWebサイトでの一般公開が，常に授業の過程での利用として扱われるわけではない。</td></tr><tr><td data-column-align=\"center\">②</td><td data-column-align=\"left\" data-explanation-prose=\"\">（正）入手の料金と利用許諾を区別しており，適当である。</td></tr><tr><td data-column-align=\"center\">③</td><td data-column-align=\"left\" data-explanation-prose=\"\">（誤）著作権は，作者名の表示や登録の有無によって発生するものではない。</td></tr></tbody></table></section>",
+      "source": {
+        "examManifest": "exams/003/1/exam.json",
+        "examVersion": 1,
+        "problemFile": "screen/q1.html",
+        "solutionFile": "screen/q1-solution.html",
+        "problemSha256": "fe8572cbdf31f930239ff2e8bcd423e43c219ede641a4812d85bfe687bf962df",
+        "solutionSha256": "733004690bf9f1d1dca256c15301cdcaf6c080bbe0f9e6e09b4648155d6badaf",
+        "examScoringSha256": "7d569bcd4328793004ad5d35248bda186e46ab10e3ca29e33512218747a381a3",
+        "unitProblemSha256": "4e02677054dc259c71032ba4be95670383019e3043ea90500a4e30e308b1052e",
+        "unitSolutionSha256": "db35e3ad9847f89205ffca6d61870260eb70192cb4f364f332a396a71e8e554d"
+      }
+    },
+    {
+      "id": "003-q1-10",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-02"
+      ],
+      "fieldIds": [
+        "q1-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "コンピュータにおけるOSの基本的な役割",
+      "mergeReason": null,
+      "problemHtml": "<p class=\"subq\" data-reading-units=\"q1-02\" data-reading-for=\"q1-02\">コンピュータのOSが担う役割として最も適当なものを，次の<span class=\"mark\">⓪</span>～<span class=\"mark\">③</span>のうちから一つ選べ。　 <span class=\"blank\" data-field=\"q1-イ\" data-original=\"イ\" data-input-type=\"choice\">イ</span> </p><div class=\"answer-options\" data-reading-for=\"q1-02\"><ol class=\"choices\"><li data-choice-fields=\"q1-イ\" data-choice-value=\"0\"><span class=\"mark\">⓪</span><div>複数のアプリケーションにCPUの処理時間やメモリを割り当て，動作を管理する。</div></li><li data-choice-fields=\"q1-イ\" data-choice-value=\"1\"><span class=\"mark\">①</span><div>WebページのHTMLを解釈し，文字や画像の配置を計算して画面に表示する。</div></li><li data-choice-fields=\"q1-イ\" data-choice-value=\"2\"><span class=\"mark\">②</span><div>表のセルに入力された数式を計算し，その結果をグラフにまとめる。</div></li><li data-choice-fields=\"q1-イ\" data-choice-value=\"3\"><span class=\"mark\">③</span><div>高水準言語で書かれたプログラムを解析し，機械語のプログラムに翻訳する。</div></li></ol></div>",
+      "explanationHtml": "<section class=\"explanation-unit\" data-reading-units=\"q1-02\" data-solution-heading=\"1\"><h2 class=\"solution-unit-heading\">イ の解説</h2><p class=\"solution-unit-answer\"><strong>正答　イ：⓪（2点）</strong></p><p>OSは基本ソフトウェアとして，CPUの処理時間やメモリなどの資源を管理し，アプリケーションの動作を支える。よって⓪が適当である。</p><p>①は主にWebブラウザ，②は表計算ソフトウェア，③はコンパイラが行う処理である。アプリケーションを実行する基盤と，個々の目的のために行う処理を区別する。</p></section>",
+      "source": {
+        "examManifest": "exams/003/1/exam.json",
+        "examVersion": 1,
+        "problemFile": "screen/q1.html",
+        "solutionFile": "screen/q1-solution.html",
+        "problemSha256": "fe8572cbdf31f930239ff2e8bcd423e43c219ede641a4812d85bfe687bf962df",
+        "solutionSha256": "733004690bf9f1d1dca256c15301cdcaf6c080bbe0f9e6e09b4648155d6badaf",
+        "examScoringSha256": "b52e3dc0dfbc594105e366e2354ec39ed184210630847bf46b30e31f315c2d7c",
+        "unitProblemSha256": "a2d6bb5ad1c95ae629da9b0a1ee2e5b77600bbc28374cff322180bac1bce2c08",
+        "unitSolutionSha256": "96a339e5b04d8b6a8fa9dc21c990f3eb30f2016771e57a8d3bbc30414f92511a"
+      }
+    },
+    {
       "id": "003-q1-01",
       "examId": "003",
       "examVersion": 1,
@@ -642,7 +714,7 @@
       "examLabel": "No.003",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 1,
+      "order": 3,
       "questions": [
         2
       ],
@@ -679,7 +751,7 @@
       "examLabel": "No.003",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 2,
+      "order": 4,
       "questions": [
         2
       ],
@@ -719,7 +791,7 @@
       "examLabel": "No.003",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 3,
+      "order": 5,
       "questions": [
         2
       ],
@@ -756,7 +828,7 @@
       "examLabel": "No.003",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 4,
+      "order": 6,
       "questions": [
         3
       ],
@@ -793,7 +865,7 @@
       "examLabel": "No.003",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 5,
+      "order": 7,
       "questions": [
         3
       ],
@@ -832,7 +904,7 @@
       "examLabel": "No.003",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 6,
+      "order": 8,
       "questions": [
         4
       ],
@@ -869,7 +941,7 @@
       "examLabel": "No.003",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 7,
+      "order": 9,
       "questions": [
         4
       ],
@@ -906,7 +978,7 @@
       "examLabel": "No.003",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 8,
+      "order": 10,
       "questions": [
         4
       ],

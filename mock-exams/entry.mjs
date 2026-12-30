@@ -10,7 +10,7 @@ import {
   resolveEffectiveQuickTrySettings,
   quickTryHistorySignature,
   quickTryChunkPaths,
-} from "./engine/quick-try.mjs?v=2026122002";
+} from "./engine/quick-try.mjs?v=2026123008";
 import {
   scheduleIdleWork,
   shouldAutoPrefetch,
@@ -107,7 +107,7 @@ function warmupQuickTry({ delayMs = 350 } = {}) {
     () => {
       cancelWarmup = null;
       if (application || view.mode !== "quick" || reservedFirst?.key !== key) return;
-      import("./app.mjs?v=2026123007").catch(() => {});
+      import("./app.mjs?v=2026123008").catch(() => {});
       const entry = entries.find((e) => e.id === item.examId);
       if (!entry) return;
       const rootUrl = new URL(".", location.href).href;
@@ -137,7 +137,7 @@ async function launch(action) {
   application = (async () => {
     if (action?.kind === "history" || (!action && location.hash))
       await sampleHistory();
-    const { initializeApp } = await import("./app.mjs?v=2026123007");
+    const { initializeApp } = await import("./app.mjs?v=2026123008");
     await initializeApp({ entries, view, action });
   })().catch((error) => {
     application = null;

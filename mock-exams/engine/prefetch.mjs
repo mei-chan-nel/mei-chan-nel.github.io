@@ -1,4 +1,4 @@
-import { expandQuickTryHtml } from "./quick-try.mjs?v=2026122002";
+import { expandQuickTryHtml } from "./quick-try.mjs?v=2026123008";
 
 export const manifestCache = new Map();
 export const documentCache = new Map();

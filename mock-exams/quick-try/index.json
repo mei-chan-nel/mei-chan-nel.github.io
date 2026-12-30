@@ -1,31 +1,33 @@
 {
   "schemaVersion": 1,
   "summary": {
-    "total": 306,
+    "total": 326,
     "byExamType": {
-      "all": 306,
-      "original": 182,
-      "past": 124
+      "all": 326,
+      "original": 191,
+      "past": 135
     },
     "byKey": {
-      "all:q1": 64,
-      "all:q2a": 56,
+      "all:q1": 81,
+      "all:q2a": 57,
       "all:q2b": 52,
       "all:q3": 53,
-      "all:q4": 81,
-      "original:q1": 38,
+      "all:q4": 83,
+      "original:q1": 47,
       "original:q2a": 33,
       "original:q2b": 31,
       "original:q3": 33,
       "original:q4": 47,
-      "past:q1": 26,
-      "past:q2a": 23,
+      "past:q1": 34,
+      "past:q2a": 24,
       "past:q2b": 21,
       "past:q3": 20,
-      "past:q4": 34
+      "past:q4": 36
     },
     "itemIdsByKey": {
       "original:q1": [
+        "001-q1-07",
+        "001-q1-08",
         "001-q1-01",
         "001-q1-02",
         "001-q1-03",
@@ -33,6 +35,7 @@
         "001-q1-05",
         "001-q1-06",
         "002-q1-01",
+        "002-q1-10",
         "002-q1-02",
         "002-q1-03",
         "002-q1-04",
@@ -41,6 +44,8 @@
         "002-q1-07",
         "002-q1-08",
         "002-q1-09",
+        "003-q1-09",
+        "003-q1-10",
         "003-q1-01",
         "003-q1-02",
         "003-q1-03",
@@ -49,6 +54,8 @@
         "003-q1-06",
         "003-q1-07",
         "003-q1-08",
+        "004-q1-09",
+        "004-q1-10",
         "004-q1-01",
         "004-q1-02",
         "004-q1-03",
@@ -57,6 +64,8 @@
         "004-q1-06",
         "004-q1-07",
         "004-q1-08",
+        "005-q1-08",
+        "005-q1-09",
         "005-q1-01",
         "005-q1-02",
         "005-q1-03",
@@ -218,24 +227,32 @@
         "005-q4-11"
       ],
       "past:q1": [
+        "2025Honshi-q1-07",
+        "2025Honshi-q1-08",
         "2025Honshi-q1-01",
         "2025Honshi-q1-02",
         "2025Honshi-q1-03",
         "2025Honshi-q1-04",
         "2025Honshi-q1-05",
         "2025Honshi-q1-06",
+        "2025Tuishi-q1-07",
+        "2025Tuishi-q1-08",
         "2025Tuishi-q1-01",
         "2025Tuishi-q1-02",
         "2025Tuishi-q1-03",
         "2025Tuishi-q1-04",
         "2025Tuishi-q1-05",
         "2025Tuishi-q1-06",
+        "2026Honshi-q1-06",
+        "2026Honshi-q1-07",
         "2026Honshi-q1-01",
         "2026Honshi-q1-02",
         "2026Honshi-q1-03",
         "2026Honshi-q1-04",
         "2026Honshi-q1-05",
+        "2026Honshi-q1-08",
         "2026Tuishi-q1-01",
+        "2026Tuishi-q1-10",
         "2026Tuishi-q1-02",
         "2026Tuishi-q1-03",
         "2026Tuishi-q1-04",
@@ -268,7 +285,8 @@
         "2026Tuishi-q2a-02",
         "2026Tuishi-q2a-03",
         "2026Tuishi-q2a-04",
-        "2026Tuishi-q2a-05"
+        "2026Tuishi-q2a-05",
+        "2026Tuishi-q2a-06"
       ],
       "past:q2b": [
         "2025Honshi-q2b-01",
@@ -334,6 +352,8 @@
         "2025Tuishi-q4-07",
         "2025Tuishi-q4-08",
         "2025Tuishi-q4-09",
+        "2026Honshi-q4-09",
+        "2026Honshi-q4-10",
         "2026Honshi-q4-01",
         "2026Honshi-q4-02",
         "2026Honshi-q4-03",
@@ -362,9 +382,9 @@
       "examTitle": "情報Ⅰ 実戦演習 No.001",
       "examManifest": "exams/001/2/exam.json",
       "dataFile": "quick-try/exams/001.json",
-      "itemCount": 33,
+      "itemCount": 35,
       "sectionCounts": {
-        "q1": 6,
+        "q1": 8,
         "q2a": 6,
         "q2b": 7,
         "q3": 5,
@@ -379,9 +399,9 @@
       "examTitle": "情報Ⅰ 実戦演習 No.002",
       "examManifest": "exams/002/1/exam.json",
       "dataFile": "quick-try/exams/002.json",
-      "itemCount": 37,
+      "itemCount": 38,
       "sectionCounts": {
-        "q1": 9,
+        "q1": 10,
         "q2a": 6,
         "q2b": 7,
         "q3": 6,
@@ -396,9 +416,9 @@
       "examTitle": "情報Ⅰ 実戦演習 No.003",
       "examManifest": "exams/003/1/exam.json",
       "dataFile": "quick-try/exams/003.json",
-      "itemCount": 40,
+      "itemCount": 42,
       "sectionCounts": {
-        "q1": 8,
+        "q1": 10,
         "q2a": 8,
         "q2b": 5,
         "q3": 10,
@@ -413,9 +433,9 @@
       "examTitle": "情報Ⅰ 実戦演習 No.004",
       "examManifest": "exams/004/1/exam.json",
       "dataFile": "quick-try/exams/004.json",
-      "itemCount": 35,
+      "itemCount": 37,
       "sectionCounts": {
-        "q1": 8,
+        "q1": 10,
         "q2a": 7,
         "q2b": 6,
         "q3": 5,
@@ -430,9 +450,9 @@
       "examTitle": "情報Ⅰ 実戦演習 No.005",
       "examManifest": "exams/005/1/exam.json",
       "dataFile": "quick-try/exams/005.json",
-      "itemCount": 37,
+      "itemCount": 39,
       "sectionCounts": {
-        "q1": 7,
+        "q1": 9,
         "q2a": 6,
         "q2b": 6,
         "q3": 7,
@@ -447,9 +467,9 @@
       "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
       "examManifest": "exams/2025Honshi/1/exam.json",
       "dataFile": "quick-try/exams/2025Honshi.json",
-      "itemCount": 33,
+      "itemCount": 35,
       "sectionCounts": {
-        "q1": 6,
+        "q1": 8,
         "q2a": 7,
         "q2b": 5,
         "q3": 6,
@@ -464,9 +484,9 @@
       "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
       "examManifest": "exams/2025Tuishi/1/exam.json",
       "dataFile": "quick-try/exams/2025Tuishi.json",
-      "itemCount": 31,
+      "itemCount": 33,
       "sectionCounts": {
-        "q1": 6,
+        "q1": 8,
         "q2a": 7,
         "q2b": 5,
         "q3": 4,
@@ -481,13 +501,13 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
       "examManifest": "exams/2026Honshi/1/exam.json",
       "dataFile": "quick-try/exams/2026Honshi.json",
-      "itemCount": 25,
+      "itemCount": 30,
       "sectionCounts": {
-        "q1": 5,
+        "q1": 8,
         "q2a": 4,
         "q2b": 4,
         "q3": 4,
-        "q4": 8
+        "q4": 10
       }
     },
     {
@@ -498,10 +518,10 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
       "examManifest": "exams/2026Tuishi/1/exam.json",
       "dataFile": "quick-try/exams/2026Tuishi.json",
-      "itemCount": 35,
+      "itemCount": 37,
       "sectionCounts": {
-        "q1": 9,
-        "q2a": 5,
+        "q1": 10,
+        "q2a": 6,
         "q2b": 7,
         "q3": 6,
         "q4": 8
@@ -509,6 +529,58 @@
     }
   ],
   "items": [
+    {
+      "id": "001-q1-07",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-01"
+      ],
+      "fieldIds": [
+        "q1-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "オープンソースソフトウェア（OSS）の定義とライセンス条件",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/001.json"
+    },
+    {
+      "id": "001-q1-08",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "examLabel": "No.001",
+      "examTitle": "情報Ⅰ 実戦演習 No.001",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-02"
+      ],
+      "fieldIds": [
+        "q1-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "オペレーティングシステム（OS）のCPU・主記憶管理",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/001.json"
+    },
     {
       "id": "001-q1-01",
       "examId": "001",
@@ -518,7 +590,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.001",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 1,
+      "order": 3,
       "questions": [
         2
       ],
@@ -546,7 +618,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.001",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 2,
+      "order": 4,
       "questions": [
         2
       ],
@@ -572,7 +644,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.001",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 3,
+      "order": 5,
       "questions": [
         3
       ],
@@ -600,7 +672,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.001",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 4,
+      "order": 6,
       "questions": [
         3
       ],
@@ -626,7 +698,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.001",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 5,
+      "order": 7,
       "questions": [
         4
       ],
@@ -652,7 +724,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.001",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 6,
+      "order": 8,
       "questions": [
         4
       ],
@@ -1431,7 +1503,7 @@
       "dataFile": "quick-try/exams/002.json"
     },
     {
-      "id": "002-q1-02",
+      "id": "002-q1-10",
       "examId": "002",
       "examVersion": 1,
       "examKind": "original",
@@ -1440,6 +1512,32 @@
       "sectionId": "q1",
       "sectionTitle": "第1問",
       "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-02"
+      ],
+      "fieldIds": [
+        "q1-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "本人認証の3要素の組合せ判定",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/002.json"
+    },
+    {
+      "id": "002-q1-02",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.002",
+      "examTitle": "情報Ⅰ 実戦演習 No.002",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
       "questions": [
         2
       ],
@@ -1467,7 +1565,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.002",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 3,
+      "order": 4,
       "questions": [
         2
       ],
@@ -1493,7 +1591,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.002",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 4,
+      "order": 5,
       "questions": [
         2
       ],
@@ -1519,7 +1617,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.002",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 5,
+      "order": 6,
       "questions": [
         3
       ],
@@ -1545,7 +1643,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.002",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 6,
+      "order": 7,
       "questions": [
         3
       ],
@@ -1571,7 +1669,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.002",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 7,
+      "order": 8,
       "questions": [
         4
       ],
@@ -1599,7 +1697,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.002",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 8,
+      "order": 9,
       "questions": [
         4
       ],
@@ -1625,7 +1723,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.002",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 9,
+      "order": 10,
       "questions": [
         4
       ],
@@ -2409,7 +2507,7 @@
       "dataFile": "quick-try/exams/002.json"
     },
     {
-      "id": "003-q1-01",
+      "id": "003-q1-09",
       "examId": "003",
       "examVersion": 1,
       "examKind": "original",
@@ -2418,6 +2516,58 @@
       "sectionId": "q1",
       "sectionTitle": "第1問",
       "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-01"
+      ],
+      "fieldIds": [
+        "q1-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "Webサイト公開時の他者イラストの著作権と利用条件",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q1-10",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-02"
+      ],
+      "fieldIds": [
+        "q1-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "コンピュータにおけるOSの基本的な役割",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/003.json"
+    },
+    {
+      "id": "003-q1-01",
+      "examId": "003",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.003",
+      "examTitle": "情報Ⅰ 実戦演習 No.003",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
       "questions": [
         2
       ],
@@ -2443,7 +2593,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.003",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 2,
+      "order": 4,
       "questions": [
         2
       ],
@@ -2472,7 +2622,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.003",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 3,
+      "order": 5,
       "questions": [
         2
       ],
@@ -2498,7 +2648,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.003",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 4,
+      "order": 6,
       "questions": [
         3
       ],
@@ -2524,7 +2674,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.003",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 5,
+      "order": 7,
       "questions": [
         3
       ],
@@ -2552,7 +2702,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.003",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 6,
+      "order": 8,
       "questions": [
         4
       ],
@@ -2578,7 +2728,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.003",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 7,
+      "order": 9,
       "questions": [
         4
       ],
@@ -2604,7 +2754,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.003",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 8,
+      "order": 10,
       "questions": [
         4
       ],
@@ -3477,7 +3627,7 @@
       "dataFile": "quick-try/exams/003.json"
     },
     {
-      "id": "004-q1-01",
+      "id": "004-q1-09",
       "examId": "004",
       "examVersion": 1,
       "examKind": "original",
@@ -3486,6 +3636,58 @@
       "sectionId": "q1",
       "sectionTitle": "第1問",
       "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-01"
+      ],
+      "fieldIds": [
+        "q1-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "補助記憶装置・主記憶装置・CPUの役割とプログラム実行の流れ",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q1-10",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-02"
+      ],
+      "fieldIds": [
+        "q1-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "公開鍵暗号方式による共通鍵の暗号化と復号の鍵の組",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/004.json"
+    },
+    {
+      "id": "004-q1-01",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.004",
+      "examTitle": "情報Ⅰ 実戦演習 No.004",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
       "questions": [
         2
       ],
@@ -3513,7 +3715,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.004",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 2,
+      "order": 4,
       "questions": [
         2
       ],
@@ -3539,7 +3741,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.004",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 3,
+      "order": 5,
       "questions": [
         2
       ],
@@ -3565,7 +3767,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.004",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 4,
+      "order": 6,
       "questions": [
         3
       ],
@@ -3591,7 +3793,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.004",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 5,
+      "order": 7,
       "questions": [
         3
       ],
@@ -3617,7 +3819,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.004",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 6,
+      "order": 8,
       "questions": [
         4
       ],
@@ -3643,7 +3845,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.004",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 7,
+      "order": 9,
       "questions": [
         4
       ],
@@ -3669,7 +3871,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.004",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 8,
+      "order": 10,
       "questions": [
         4
       ],
@@ -4410,7 +4612,7 @@
       "dataFile": "quick-try/exams/004.json"
     },
     {
-      "id": "005-q1-01",
+      "id": "005-q1-08",
       "examId": "005",
       "examVersion": 1,
       "examKind": "original",
@@ -4419,6 +4621,58 @@
       "sectionId": "q1",
       "sectionTitle": "第1問",
       "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-01"
+      ],
+      "fieldIds": [
+        "q1-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "オープンデータの利用条件",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q1-09",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-02"
+      ],
+      "fieldIds": [
+        "q1-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "情報セキュリティの3要素（機密性・完全性・可用性）と対策",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/005.json"
+    },
+    {
+      "id": "005-q1-01",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "examLabel": "No.005",
+      "examTitle": "情報Ⅰ 実戦演習 No.005",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
       "questions": [
         2
       ],
@@ -4444,7 +4698,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.005",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 2,
+      "order": 4,
       "questions": [
         2
       ],
@@ -4470,7 +4724,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.005",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 3,
+      "order": 5,
       "questions": [
         2
       ],
@@ -4496,7 +4750,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.005",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 4,
+      "order": 6,
       "questions": [
         3
       ],
@@ -4522,7 +4776,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.005",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 5,
+      "order": 7,
       "questions": [
         3
       ],
@@ -4548,7 +4802,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.005",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 6,
+      "order": 8,
       "questions": [
         4
       ],
@@ -4576,7 +4830,7 @@
       "examTitle": "情報Ⅰ 実戦演習 No.005",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 7,
+      "order": 9,
       "questions": [
         4
       ],
@@ -5392,7 +5646,7 @@
       "dataFile": "quick-try/exams/005.json"
     },
     {
-      "id": "2025Honshi-q1-01",
+      "id": "2025Honshi-q1-07",
       "examId": "2025Honshi",
       "examVersion": 1,
       "examKind": "past",
@@ -5401,6 +5655,58 @@
       "sectionId": "q1",
       "sectionTitle": "第1問",
       "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-01"
+      ],
+      "fieldIds": [
+        "q1-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "デジタル署名によって確認できる性質",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q1-08",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-02"
+      ],
+      "fieldIds": [
+        "q1-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "128ビットIPアドレス（IPv6）が利用されるようになった理由",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Honshi.json"
+    },
+    {
+      "id": "2025Honshi-q1-01",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
       "questions": [
         2
       ],
@@ -5430,7 +5736,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 2,
+      "order": 4,
       "questions": [
         2
       ],
@@ -5456,7 +5762,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 3,
+      "order": 5,
       "questions": [
         3
       ],
@@ -5482,7 +5788,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 4,
+      "order": 6,
       "questions": [
         3
       ],
@@ -5508,7 +5814,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 5,
+      "order": 7,
       "questions": [
         4
       ],
@@ -5534,7 +5840,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2025年度 本試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 6,
+      "order": 8,
       "questions": [
         4
       ],
@@ -6288,7 +6594,7 @@
       "dataFile": "quick-try/exams/2025Honshi.json"
     },
     {
-      "id": "2025Tuishi-q1-01",
+      "id": "2025Tuishi-q1-07",
       "examId": "2025Tuishi",
       "examVersion": 1,
       "examKind": "past",
@@ -6297,6 +6603,58 @@
       "sectionId": "q1",
       "sectionTitle": "第1問",
       "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-01"
+      ],
+      "fieldIds": [
+        "q1-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "日本の著作権法に基づく利用判断",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q1-08",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-02"
+      ],
+      "fieldIds": [
+        "q1-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "ラスタ形式とベクタ形式の特徴",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2025Tuishi.json"
+    },
+    {
+      "id": "2025Tuishi-q1-01",
+      "examId": "2025Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2025年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
       "questions": [
         2
       ],
@@ -6322,7 +6680,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 2,
+      "order": 4,
       "questions": [
         2
       ],
@@ -6348,7 +6706,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 3,
+      "order": 5,
       "questions": [
         3
       ],
@@ -6376,7 +6734,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 4,
+      "order": 6,
       "questions": [
         3
       ],
@@ -6404,7 +6762,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 5,
+      "order": 7,
       "questions": [
         4
       ],
@@ -6430,7 +6788,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2025年度 追・再試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 6,
+      "order": 8,
       "questions": [
         4
       ],
@@ -7133,7 +7491,7 @@
       "dataFile": "quick-try/exams/2025Tuishi.json"
     },
     {
-      "id": "2026Honshi-q1-01",
+      "id": "2026Honshi-q1-06",
       "examId": "2026Honshi",
       "examVersion": 1,
       "examKind": "past",
@@ -7142,6 +7500,60 @@
       "sectionId": "q1",
       "sectionTitle": "第1問",
       "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-01"
+      ],
+      "fieldIds": [
+        "q1-ア",
+        "q1-イ"
+      ],
+      "fieldLabels": [
+        "ア",
+        "イ"
+      ],
+      "title": "主記憶装置と補助記憶装置の読み書き速度・用途",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q1-07",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-02"
+      ],
+      "fieldIds": [
+        "q1-ウ"
+      ],
+      "fieldLabels": [
+        "ウ"
+      ],
+      "title": "情報セキュリティの要素（可用性）と関連対策・法令",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q1-01",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
       "questions": [
         2
       ],
@@ -7169,7 +7581,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 2,
+      "order": 4,
       "questions": [
         2
       ],
@@ -7201,7 +7613,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 3,
+      "order": 5,
       "questions": [
         3
       ],
@@ -7227,7 +7639,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 4,
+      "order": 6,
       "questions": [
         3
       ],
@@ -7253,7 +7665,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 5,
+      "order": 7,
       "questions": [
         4
       ],
@@ -7274,6 +7686,32 @@
       ],
       "title": "電子メールの誤りアドレスごとに配信不可を最初に検出するサーバと理由",
       "maxPoints": 5,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q1-08",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 8,
+      "questions": [
+        4
+      ],
+      "scoringIds": [
+        "q1-10"
+      ],
+      "fieldIds": [
+        "q1-ソ"
+      ],
+      "fieldLabels": [
+        "ソ"
+      ],
+      "title": "電子メール配送で通信先のIPアドレスを特定する仕組み（DNS）",
+      "maxPoints": 1,
       "dataFile": "quick-try/exams/2026Honshi.json"
     },
     {
@@ -7642,7 +8080,7 @@
       "dataFile": "quick-try/exams/2026Honshi.json"
     },
     {
-      "id": "2026Honshi-q4-01",
+      "id": "2026Honshi-q4-09",
       "examId": "2026Honshi",
       "examVersion": 1,
       "examKind": "past",
@@ -7651,6 +8089,58 @@
       "sectionId": "q4",
       "sectionTitle": "第4問",
       "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-01"
+      ],
+      "fieldIds": [
+        "q4-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "オープンデータの入手可能性と利用申請の正誤判定",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q4-10",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q4-02"
+      ],
+      "fieldIds": [
+        "q4-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "データ内の記録がない値を表す用語（欠損値）",
+      "maxPoints": 1,
+      "dataFile": "quick-try/exams/2026Honshi.json"
+    },
+    {
+      "id": "2026Honshi-q4-01",
+      "examId": "2026Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 本試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
+      "sectionId": "q4",
+      "sectionTitle": "第4問",
+      "order": 3,
       "questions": [
         1
       ],
@@ -7676,7 +8166,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
       "sectionId": "q4",
       "sectionTitle": "第4問",
-      "order": 2,
+      "order": 4,
       "questions": [
         2
       ],
@@ -7704,7 +8194,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
       "sectionId": "q4",
       "sectionTitle": "第4問",
-      "order": 3,
+      "order": 5,
       "questions": [
         2
       ],
@@ -7730,7 +8220,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
       "sectionId": "q4",
       "sectionTitle": "第4問",
-      "order": 4,
+      "order": 6,
       "questions": [
         3
       ],
@@ -7758,7 +8248,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
       "sectionId": "q4",
       "sectionTitle": "第4問",
-      "order": 5,
+      "order": 7,
       "questions": [
         3
       ],
@@ -7784,7 +8274,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
       "sectionId": "q4",
       "sectionTitle": "第4問",
-      "order": 6,
+      "order": 8,
       "questions": [
         3
       ],
@@ -7813,7 +8303,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
       "sectionId": "q4",
       "sectionTitle": "第4問",
-      "order": 7,
+      "order": 9,
       "questions": [
         4
       ],
@@ -7839,7 +8329,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 本試験",
       "sectionId": "q4",
       "sectionTitle": "第4問",
-      "order": 8,
+      "order": 10,
       "questions": [
         4
       ],
@@ -7883,7 +8373,7 @@
       "dataFile": "quick-try/exams/2026Tuishi.json"
     },
     {
-      "id": "2026Tuishi-q1-02",
+      "id": "2026Tuishi-q1-10",
       "examId": "2026Tuishi",
       "examVersion": 1,
       "examKind": "past",
@@ -7892,6 +8382,32 @@
       "sectionId": "q1",
       "sectionTitle": "第1問",
       "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-02"
+      ],
+      "fieldIds": [
+        "q1-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "IPアドレス・LAN・TCP・パケット交換の基礎知識",
+      "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q1-02",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
       "questions": [
         2
       ],
@@ -7917,7 +8433,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 3,
+      "order": 4,
       "questions": [
         2
       ],
@@ -7943,7 +8459,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 4,
+      "order": 5,
       "questions": [
         3
       ],
@@ -7972,7 +8488,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 5,
+      "order": 6,
       "questions": [
         3
       ],
@@ -8000,7 +8516,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 6,
+      "order": 7,
       "questions": [
         3
       ],
@@ -8026,7 +8542,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 7,
+      "order": 8,
       "questions": [
         4
       ],
@@ -8052,7 +8568,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 8,
+      "order": 9,
       "questions": [
         4
       ],
@@ -8078,7 +8594,7 @@
       "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 9,
+      "order": 10,
       "questions": [
         4
       ],
@@ -8232,6 +8748,32 @@
       ],
       "title": "見知らぬアカウントからのキャンペーンメッセージへの対応",
       "maxPoints": 2,
+      "dataFile": "quick-try/exams/2026Tuishi.json"
+    },
+    {
+      "id": "2026Tuishi-q2a-06",
+      "examId": "2026Tuishi",
+      "examVersion": 1,
+      "examKind": "past",
+      "examLabel": "2026年度 追・再試験",
+      "examTitle": "共通テスト 情報Ⅰ 2026年度 追・再試験",
+      "sectionId": "q2a",
+      "sectionTitle": "第2問A",
+      "order": 6,
+      "questions": [
+        6
+      ],
+      "scoringIds": [
+        "q2a-09"
+      ],
+      "fieldIds": [
+        "q2a-ケ"
+      ],
+      "fieldLabels": [
+        "ケ"
+      ],
+      "title": "フィッシングと不正アクセス禁止法",
+      "maxPoints": 3,
       "dataFile": "quick-try/exams/2026Tuishi.json"
     },
     {

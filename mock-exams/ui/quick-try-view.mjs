@@ -1,7 +1,7 @@
 import {
   buildQuickTryDocumentHtml,
   formatChoiceToken,
-} from "../engine/quick-try.mjs?v=2026122002";
+} from "../engine/quick-try.mjs?v=2026123008";
 import { calculateStats } from "../engine/scoring.mjs";
 import { loadResultStats } from "../engine/stats.mjs?v=2026122403";
 

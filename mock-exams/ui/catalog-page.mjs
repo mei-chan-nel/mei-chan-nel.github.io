@@ -19,7 +19,7 @@ import {
   defaultQuickTrySettings,
   normalizeQuickTrySettings,
   resolveEffectiveQuickTrySettings,
-} from "../engine/quick-try.mjs?v=2026122002";
+} from "../engine/quick-try.mjs?v=2026123008";
 
 export const defaultCatalogView = () => ({
   mode: "quick",

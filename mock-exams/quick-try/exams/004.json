@@ -96,9 +96,9 @@
       "fieldLabels": [
         "ア"
       ],
-      "status": "excluded",
-      "itemId": null,
-      "reason": "パソコンにおける補助記憶装置（SSD）・主記憶装置・CPUの役割とプログラムの起動・実行の流れを問う基礎知識問題のため除外"
+      "status": "adopted",
+      "itemId": "004-q1-09",
+      "reason": "補助記憶装置（SSD）・主記憶装置・CPUの役割とプログラム起動・実行の流れを問う基礎知識問題として採用"
     },
     {
       "scoringId": "q1-02",
@@ -107,9 +107,9 @@
       "fieldLabels": [
         "イ"
       ],
-      "status": "excluded",
-      "itemId": null,
-      "reason": "公開鍵暗号方式を用いて共通鍵を暗号化・復号する際の鍵の組を問う基礎知識問題のため除外"
+      "status": "adopted",
+      "itemId": "004-q1-10",
+      "reason": "公開鍵暗号方式を用いて共通鍵を暗号化・復号する際の鍵の組を問う基礎知識問題として採用"
     },
     {
       "scoringId": "q1-03",
@@ -577,13 +577,85 @@
   ],
   "items": [
     {
-      "id": "004-q1-01",
+      "id": "004-q1-09",
       "examId": "004",
       "examVersion": 1,
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
       "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-01"
+      ],
+      "fieldIds": [
+        "q1-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "補助記憶装置・主記憶装置・CPUの役割とプログラム実行の流れ",
+      "mergeReason": null,
+      "problemHtml": "<p class=\"stem\" data-reading-for=\"q1-01\">パソコンの補助記憶装置であるSSDに，文書作成ソフトが保存されている。このソフトの起動と実行についての基本的な説明として最も適当なものを，次の⓪～③のうちから一つ<span class=\"keep\">選べ。 <span class=\"blank\" data-field=\"q1-ア\" data-original=\"ア\" data-input-type=\"choice\">ア</span> </span></p><ol class=\"choices\" data-reading-for=\"q1-01\"><li data-choice-fields=\"q1-ア\" data-choice-value=\"0\"><span class=\"option-index\">⓪</span><span>実行に必要なプログラムを主記憶装置からSSDへ読み込み，CPUが命令を実行する。</span></li><li data-choice-fields=\"q1-ア\" data-choice-value=\"1\"><span class=\"option-index\">①</span><span>実行に必要なプログラムを主記憶装置からCPUへ読み込み，SSDが命令を実行する。</span></li><li data-choice-fields=\"q1-ア\" data-choice-value=\"2\"><span class=\"option-index\">②</span><span>実行に必要なプログラムをSSDから主記憶装置へ読み込み，CPUが命令を実行する。</span></li><li data-choice-fields=\"q1-ア\" data-choice-value=\"3\"><span class=\"option-index\">③</span><span>実行に必要なプログラムをSSDからCPUへ読み込み，主記憶装置が命令を実行する。</span></li></ol>",
+      "explanationHtml": "<section class=\"explanation-unit\" data-reading-units=\"q1-01\" data-solution-heading=\"1\"><h2 class=\"solution-unit-heading\">ア の解説</h2><p class=\"solution-unit-answer\"><strong>正答　ア：②（2点）</strong></p><p>SSDは，電源を切ってもプログラムを保存しておける補助記憶装置である。ソフトを起動すると，実行に必要なプログラムがSSDから主記憶装置に読み込まれる。CPUは主記憶装置に読み込まれたプログラムの命令を実行する。</p><table class=\"choice-reasons\"><thead><tr><th scope=\"col\" data-column-align=\"center\">選択肢</th><th scope=\"col\" data-column-align=\"center\">正誤</th><th scope=\"col\" data-column-align=\"center\" data-explanation-prose=\"\">判断の根拠</th></tr></thead><tbody><tr><td data-column-align=\"center\">⓪</td><td data-column-align=\"center\">誤</td><td data-column-align=\"left\" data-explanation-prose=\"\">読み込む向きが逆である。実行するプログラムはSSDから主記憶装置へ読み込む。</td></tr><tr><td data-column-align=\"center\">①・③</td><td data-column-align=\"center\">誤</td><td data-column-align=\"left\" data-explanation-prose=\"\">プログラムを読み込む先は主記憶装置であり，命令を実行するのはCPUである。SSDも主記憶装置も命令を実行しない。</td></tr><tr><td data-column-align=\"center\">②</td><td data-column-align=\"center\">正</td><td data-column-align=\"left\" data-explanation-prose=\"\">読み込み先が主記憶装置で，命令を実行する装置がCPUである。</td></tr></tbody></table></section>",
+      "source": {
+        "examManifest": "exams/004/1/exam.json",
+        "examVersion": 1,
+        "problemFile": "screen/q1.html",
+        "solutionFile": "screen/q1-solution.html",
+        "problemSha256": "628ec66b06ebb7e21caa6128bcf556f22f7a0a129bdf38fb0db69f60ad4d845d",
+        "solutionSha256": "b0f49e788baa7ab17b6584dbb918a6641bc8ee12f223af56fe66584973734467",
+        "examScoringSha256": "dcf3ce42f0890c2d030a21f5473df92037a45fd7502a13d6e4cda8dd38ce1b66",
+        "unitProblemSha256": "e1667bedda26dee4db29ddb2ed2697eed54350212a453b2757c45946c8bccc99",
+        "unitSolutionSha256": "53062dc1bf50651e55df613df13837bf48ea80f5f96cd6af4542a22750e88757"
+      }
+    },
+    {
+      "id": "004-q1-10",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-02"
+      ],
+      "fieldIds": [
+        "q1-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "公開鍵暗号方式による共通鍵の暗号化と復号の鍵の組",
+      "mergeReason": null,
+      "problemHtml": "<p class=\"stem\" data-reading-units=\"q1-02\" data-reading-for=\"q1-02\">A社とB社は，メールで送る資料を暗号化するため，それぞれ公開鍵と秘密鍵の組を管理している。</p><p data-reading-for=\"q1-02\">A社は，資料を共通鍵で暗号化し，さらに，その共通鍵を公開鍵暗号方式で暗号化する。こうして暗号化した二つをB社へ送る。A社が共通鍵の暗号化に使う鍵と，B社が共通鍵の復号に使う鍵の組合せとして最も適当なものを，次の⓪～⑦のうちから一つ<span class=\"keep\">選べ。 <span class=\"blank\" data-field=\"q1-イ\" data-original=\"イ\" data-input-type=\"choice\">イ</span> </span></p><table class=\"\" data-reading-for=\"q1-02\"><thead><tr><th scope=\"col\" data-column-align=\"center\">選択肢</th><th scope=\"col\" data-column-align=\"center\">A社が暗号化に使う鍵</th><th scope=\"col\" data-column-align=\"center\">B社が復号に使う鍵</th></tr></thead><tbody><tr data-choice-fields=\"q1-イ\" data-choice-value=\"0\"><td data-column-align=\"center\"><span class=\"option-index\">⓪</span></td><td data-column-align=\"center\">A社の公開鍵</td><td data-column-align=\"center\">A社の秘密鍵</td></tr><tr data-choice-fields=\"q1-イ\" data-choice-value=\"1\"><td data-column-align=\"center\"><span class=\"option-index\">①</span></td><td data-column-align=\"center\">A社の公開鍵</td><td data-column-align=\"center\">B社の秘密鍵</td></tr><tr data-choice-fields=\"q1-イ\" data-choice-value=\"2\"><td data-column-align=\"center\"><span class=\"option-index\">②</span></td><td data-column-align=\"center\">A社の秘密鍵</td><td data-column-align=\"center\">A社の公開鍵</td></tr><tr data-choice-fields=\"q1-イ\" data-choice-value=\"3\"><td data-column-align=\"center\"><span class=\"option-index\">③</span></td><td data-column-align=\"center\">A社の秘密鍵</td><td data-column-align=\"center\">B社の公開鍵</td></tr><tr data-choice-fields=\"q1-イ\" data-choice-value=\"4\"><td data-column-align=\"center\"><span class=\"option-index\">④</span></td><td data-column-align=\"center\">B社の公開鍵</td><td data-column-align=\"center\">A社の秘密鍵</td></tr><tr data-choice-fields=\"q1-イ\" data-choice-value=\"5\"><td data-column-align=\"center\"><span class=\"option-index\">⑤</span></td><td data-column-align=\"center\">B社の公開鍵</td><td data-column-align=\"center\">B社の秘密鍵</td></tr><tr data-choice-fields=\"q1-イ\" data-choice-value=\"6\"><td data-column-align=\"center\"><span class=\"option-index\">⑥</span></td><td data-column-align=\"center\">B社の秘密鍵</td><td data-column-align=\"center\">A社の公開鍵</td></tr><tr data-choice-fields=\"q1-イ\" data-choice-value=\"7\"><td data-column-align=\"center\"><span class=\"option-index\">⑦</span></td><td data-column-align=\"center\">B社の秘密鍵</td><td data-column-align=\"center\">B社の公開鍵</td></tr></tbody></table>",
+      "explanationHtml": "<section class=\"explanation-unit\" data-reading-units=\"q1-02\" data-solution-heading=\"1\"><h2 class=\"solution-unit-heading\">イ の解説</h2><p class=\"solution-unit-answer\"><strong>正答　イ：⑤（2点）</strong></p><p>A社は，資料に使った共通鍵を，受信者であるB社の公開鍵で暗号化する。B社は，それに対応する自社の秘密鍵で共通鍵を復号し，取り出した共通鍵で資料を復号する。</p><table class=\"choice-reasons\"><thead><tr><th scope=\"col\" data-column-align=\"center\">選択肢</th><th scope=\"col\" data-column-align=\"center\">正誤</th><th scope=\"col\" data-column-align=\"center\" data-explanation-prose=\"\">判断の根拠</th></tr></thead><tbody><tr><td data-column-align=\"center\">⓪</td><td data-column-align=\"center\">誤</td><td data-column-align=\"left\" data-explanation-prose=\"\">A社の公開鍵で暗号化すると，復号に必要なのはA社の秘密鍵である。受信者のB社はその鍵を持たない。</td></tr><tr><td data-column-align=\"center\">①・④</td><td data-column-align=\"center\">誤</td><td data-column-align=\"left\" data-explanation-prose=\"\">公開鍵と秘密鍵の持ち主が異なるため，復号に使える鍵の組になっていない。</td></tr><tr><td data-column-align=\"center\">②・③・⑥・⑦</td><td data-column-align=\"center\">誤</td><td data-column-align=\"left\" data-explanation-prose=\"\">共通鍵を受信者だけに渡すための暗号化には，受信者の公開鍵を使う。秘密鍵を使うという条件が誤りである。</td></tr><tr><td data-column-align=\"center\">⑤</td><td data-column-align=\"center\">正</td><td data-column-align=\"left\" data-explanation-prose=\"\">B社の公開鍵と秘密鍵は対になっており，B社だけが共通鍵を取り出せる。</td></tr></tbody></table></section>",
+      "source": {
+        "examManifest": "exams/004/1/exam.json",
+        "examVersion": 1,
+        "problemFile": "screen/q1.html",
+        "solutionFile": "screen/q1-solution.html",
+        "problemSha256": "628ec66b06ebb7e21caa6128bcf556f22f7a0a129bdf38fb0db69f60ad4d845d",
+        "solutionSha256": "b0f49e788baa7ab17b6584dbb918a6641bc8ee12f223af56fe66584973734467",
+        "examScoringSha256": "89622d23e183c859286c9742d1b9141c029b6a277fd5d6b5a6f819258644fa1d",
+        "unitProblemSha256": "e95a86321efc21026b8053fc30691c930a57d28e896362f492e977ae30279f6c",
+        "unitSolutionSha256": "8f17eabcfa1d7d50aa5608c712d8aea825fc6c1234b38606d43aee2dad80ed34"
+      }
+    },
+    {
+      "id": "004-q1-01",
+      "examId": "004",
+      "examVersion": 1,
+      "examKind": "original",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
       "questions": [
         2
       ],
@@ -621,7 +693,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 2,
+      "order": 4,
       "questions": [
         2
       ],
@@ -657,7 +729,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 3,
+      "order": 5,
       "questions": [
         2
       ],
@@ -693,7 +765,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 4,
+      "order": 6,
       "questions": [
         3
       ],
@@ -729,7 +801,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 5,
+      "order": 7,
       "questions": [
         3
       ],
@@ -765,7 +837,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 6,
+      "order": 8,
       "questions": [
         4
       ],
@@ -801,7 +873,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 7,
+      "order": 9,
       "questions": [
         4
       ],
@@ -837,7 +909,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 8,
+      "order": 10,
       "questions": [
         4
       ],

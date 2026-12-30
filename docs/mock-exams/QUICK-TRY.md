@@ -31,10 +31,10 @@
 {
   "schemaVersion": 1,
   "summary": {
-    "total": 306,
-    "byExamType": { "all": 306, "original": 182, "past": 124 },
-    "byKey": { "all:q1": 64, "original:q1": 38, "past:q1": 26 },
-    "itemIdsByKey": { "original:q1": ["001-q1-01", "..."] }
+    "total": 326,
+    "byExamType": { "all": 326, "original": 191, "past": 135 },
+    "byKey": { "all:q1": 81, "original:q1": 47, "past:q1": 34 },
+    "itemIdsByKey": { "original:q1": ["001-q1-07", "..."] }
   },
   "exams": [
     {
@@ -45,8 +45,8 @@
       "examTitle": "...",
       "examManifest": "exams/001/2/exam.json",
       "dataFile": "quick-try/exams/001.json",
-      "itemCount": 33,
-      "sectionCounts": { "q1": 6, "q2a": 6, "q2b": 7, "q3": 5, "q4": 9 }
+      "itemCount": 35,
+      "sectionCounts": { "q1": 8, "q2a": 6, "q2b": 7, "q3": 5, "q4": 9 }
     }
   ],
   "items": [
@@ -145,7 +145,7 @@ node scripts/check_quick_try_updates.mjs
    node scripts/quick_try_inspect.mjs <examId>
    ```
 3. 採用・除外・統合方針を決定し、`mock-exams/quick-try/exams/<examId>.json` を作成する（既存の `001.json` や `2025Honshi.json` を雛形にする）。
-   - **除外対象**: 単純な用語の意味・知識だけで即答できる問題（主に第1問 問1等）。
+   - **収録方針（全単位採用）**: 単純な用語の意味・知識だけで即答できる問題（第1問 問1等）も含め、元の採点単位はすべて採用する（網羅率100%・除外0単位）。既存公開済みの試験に採点単位を追加する場合は、学習履歴・クラウド同期との互換性を保つため既存の `item.id` を振り直さず、未使用の連番IDを割り当てて `order` のみ再計算する。
    - **統合ルール**: 同じプログラム・表・思考過程を構成し、分割すると前後でヒントや条件が損なわれる採点単位のみ統合する（解答欄数や時間合わせの結合はしない）。
    - **独立性ルール**:
      - 前提文章・図表・プログラム・変数条件・確定済みの前問結果をすべて問題内に明記する。

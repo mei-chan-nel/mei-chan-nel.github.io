@@ -108,9 +108,9 @@
       "fieldLabels": [
         "イ"
       ],
-      "status": "excluded",
-      "itemId": null,
-      "reason": "本人認証の3要素（知識・所持・身体的特徴）の分類を問う単純な知識問題のため除外"
+      "status": "adopted",
+      "itemId": "002-q1-10",
+      "reason": "本人認証の3要素（知識・所持・身体的特徴）の分類を問う基礎知識問題として採用"
     },
     {
       "scoringId": "q1-03",
@@ -644,13 +644,49 @@
       }
     },
     {
-      "id": "002-q1-02",
+      "id": "002-q1-10",
       "examId": "002",
       "examVersion": 1,
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
       "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-02"
+      ],
+      "fieldIds": [
+        "q1-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "本人認証の3要素の組合せ判定",
+      "mergeReason": null,
+      "problemHtml": "<p class=\"subq\" data-reading-units=\"q1-02\">本人を確認する認証では，記憶している知識，所持している物，身体的特徴などが使われる。これらの異なる種類を二つ組み合わせた認証として最も適当なものを，次の<span class=\"mark\">⓪</span>～<span class=\"mark\">③</span>のうちから一つ選べ。　 <span class=\"blank\" data-field=\"q1-イ\" data-original=\"イ\" data-input-type=\"choice\">イ</span> </p>\n<div class=\"answer-options\"><ol class=\"choices\"><li data-choice-fields=\"q1-イ\" data-choice-value=\"0\"><span class=\"mark\">⓪</span><div>パスワードを入力し，続けて，暗記している暗証番号を入力する。</div></li><li data-choice-fields=\"q1-イ\" data-choice-value=\"1\"><span class=\"mark\">①</span><div>パスワードを入力し，続けて，登録してある秘密の質問に回答する。</div></li><li data-choice-fields=\"q1-イ\" data-choice-value=\"2\"><span class=\"mark\">②</span><div>本人に発行されたICカードを読み取り，続けて，登録してある指紋と照合する。</div></li><li data-choice-fields=\"q1-イ\" data-choice-value=\"3\"><span class=\"mark\">③</span><div>登録してある指紋と照合し，続けて，登録してある顔の特徴と照合する。</div></li></ol></div>",
+      "explanationHtml": "<h2 class=\"solution-unit-heading\">イ の解説</h2><p class=\"solution-unit-answer\"><strong>正答　イ：②（2点）</strong></p><p>パスワード・暗証番号・秘密の質問への回答はいずれも知識に属する。ICカードは所持する物，指紋や顔の特徴は身体的特徴に属する。</p><table class=\" cols-2\"><thead><tr><th data-column-align=\"center\">選択肢</th><th data-column-align=\"center\">使われる種類</th></tr></thead><tbody><tr><td data-column-align=\"center\">⓪<br>誤</td><td data-column-align=\"left\">パスワードと暗証番号はどちらも知識であり，異なる種類を組み合わせていないため，不適である。</td></tr><tr><td data-column-align=\"center\">①<br>誤</td><td data-column-align=\"left\">パスワードと秘密の質問への回答はどちらも知識であり，異なる種類を組み合わせていないため，不適である。</td></tr><tr><td data-column-align=\"center\">②<br>正</td><td data-column-align=\"left\">所持する物と身体的特徴。異なる二種類であり正しい。</td></tr><tr><td data-column-align=\"center\">③<br>誤</td><td data-column-align=\"left\">指紋と顔はどちらも身体的特徴であり，異なる種類を組み合わせていないため，不適である。</td></tr></tbody></table>",
+      "source": {
+        "examManifest": "exams/002/1/exam.json",
+        "examVersion": 1,
+        "problemFile": "screen/q1.html",
+        "solutionFile": "screen/q1-solution.html",
+        "problemSha256": "85659fa966dd1d25341e5ac8827e258093d8833b021994ded402071c8791adb9",
+        "solutionSha256": "4bf317a071e7f894bfc945d239215454e242f7e1c02c280b7d67917a0f1cf1a2",
+        "examScoringSha256": "7912c57996d5a9eaaf8c12ad4df033421cb6e5fda817118d7e676f60b4f7abcf",
+        "unitProblemSha256": "028433c515907b3b303565294f5c2ff1be28daaf5ef3f0e47fd2454eb38a176b",
+        "unitSolutionSha256": "95878aa1e48322283de8af11cca33a0a4829fe9bf30085aa50f21f4b1d459289"
+      }
+    },
+    {
+      "id": "002-q1-02",
+      "examId": "002",
+      "examVersion": 1,
+      "examKind": "original",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
       "questions": [
         2
       ],
@@ -688,7 +724,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 3,
+      "order": 4,
       "questions": [
         2
       ],
@@ -724,7 +760,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 4,
+      "order": 5,
       "questions": [
         2
       ],
@@ -760,7 +796,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 5,
+      "order": 6,
       "questions": [
         3
       ],
@@ -796,7 +832,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 6,
+      "order": 7,
       "questions": [
         3
       ],
@@ -832,7 +868,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 7,
+      "order": 8,
       "questions": [
         4
       ],
@@ -870,7 +906,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 8,
+      "order": 9,
       "questions": [
         4
       ],
@@ -906,7 +942,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 9,
+      "order": 10,
       "questions": [
         4
       ],

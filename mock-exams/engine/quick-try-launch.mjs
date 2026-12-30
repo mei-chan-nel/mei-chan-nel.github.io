@@ -7,7 +7,7 @@ import {
   isQuickTryWrong,
   normalizeQuickTrySettings,
   quickTryHistorySignature,
-} from "./quick-try.mjs?v=2026122002";
+} from "./quick-try.mjs?v=2026123008";
 
 export const MOCK_WARM_HINT_KEY = "study-atlas:quick-try:v1:warm-hint";
 export const MOCK_RETURN_SCROLL_KEY = "study-atlas:reader:v1:return-to-end";

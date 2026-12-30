@@ -43,7 +43,7 @@ for (const forbidden of [
   assert.ok(!quickHtml.includes(forbidden), `Must not include ${forbidden}`);
 }
 assert.ok(quickHtml.includes('data-quick-status="wrong" aria-pressed="false" disabled>誤答復習（0）</button>'));
-assert.ok(quickHtml.includes('data-quick-status="unanswered" aria-pressed="false">未回答のみ（306）</button>'));
+assert.ok(quickHtml.includes('data-quick-status="unanswered" aria-pressed="false">未回答のみ（326）</button>'));
 
 for (const view of [
   { mode: "full", timeMode: "untimed", sectionId: "q1" },

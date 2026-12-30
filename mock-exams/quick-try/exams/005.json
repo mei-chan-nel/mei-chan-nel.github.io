@@ -92,9 +92,9 @@
       "fieldLabels": [
         "ア"
       ],
-      "status": "excluded",
-      "itemId": null,
-      "reason": "オープンデータの利用条件に関する基礎知識を問う問題（単純な知識問題）のため除外"
+      "status": "adopted",
+      "itemId": "005-q1-08",
+      "reason": "オープンデータの利用条件に関する基礎知識問題として採用"
     },
     {
       "scoringId": "q1-02",
@@ -103,9 +103,9 @@
       "fieldLabels": [
         "イ"
       ],
-      "status": "excluded",
-      "itemId": null,
-      "reason": "情報セキュリティの3要素（機密性・完全性・可用性）と代表対策の対応を問う知識問題のため除外"
+      "status": "adopted",
+      "itemId": "005-q1-09",
+      "reason": "情報セキュリティの3要素（機密性・完全性・可用性）と代表対策の対応を問う基礎知識問題として採用"
     },
     {
       "scoringId": "q1-03",
@@ -584,13 +584,85 @@
   ],
   "items": [
     {
-      "id": "005-q1-01",
+      "id": "005-q1-08",
       "examId": "005",
       "examVersion": 1,
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
       "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-01"
+      ],
+      "fieldIds": [
+        "q1-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "オープンデータの利用条件",
+      "mergeReason": null,
+      "problemHtml": "<p class=\"stem\" data-reading-for=\"q1-01\">市は，避難所の一覧を誰でも無償で取得できるCSVで公開している。この一覧をオープンデータとして公開する際の利用条件に関する記述として最も適当なものを，次の⓪～④のうちから一つ選べ。 <span class=\"blank\" aria-label=\"解答欄 ア\" data-original=\"ア\" data-field=\"q1-ア\" data-input-type=\"choice\">ア</span> </p><div class=\"choiceblock\" aria-label=\"アの選択肢\" data-reading-for=\"q1-01\"><ol class=\"choiceitems terms-1\"><li data-choice-fields=\"q1-ア\" data-choice-value=\"0\"><span class=\"mark\">⓪</span><span>CSVで公開されたデータは，利用条件にかかわらず再配布できる。</span></li><li data-choice-fields=\"q1-ア\" data-choice-value=\"1\"><span class=\"mark\">①</span><span>オープンデータでは，出典の表示を条件にしてはならない。</span></li><li data-choice-fields=\"q1-ア\" data-choice-value=\"2\"><span class=\"mark\">②</span><span>利用条件に従えば，営利目的でも加工や再配布ができる。</span></li><li data-choice-fields=\"q1-ア\" data-choice-value=\"3\"><span class=\"mark\">③</span><span>無償で公開すれば，加工後のデータの再配布を禁じてもよい。</span></li><li data-choice-fields=\"q1-ア\" data-choice-value=\"4\"><span class=\"mark\">④</span><span>加工や再配布を認めていれば，利用を非営利目的に限ってもよい。</span></li></ol></div>",
+      "explanationHtml": "<section class=\"explanation-unit\" data-reading-units=\"q1-01\" data-solution-heading=\"1\"><h2 class=\"solution-unit-heading\">ア の解説</h2><p class=\"solution-unit-answer\"><strong>正答　ア：②（2点）</strong></p><p>オープンデータには，<strong>無償で利用できること，コンピュータで処理しやすいこと，営利・非営利を問わず二次利用できること</strong>が求められる。設問で問われているのは，このうち利用条件である。例えば，公開された避難所の一覧を使って地図を作り，有料のサービスで提供することも，利用条件を守れば認められる。</p><table class=\"choice-reasons\"><thead><tr><th scope=\"col\" data-column-align=\"center\">選択肢</th><th scope=\"col\" data-column-align=\"center\">正誤</th><th scope=\"col\" data-column-align=\"center\" data-explanation-prose=\"\">判断の根拠</th></tr></thead><tbody><tr><td data-column-align=\"center\">⓪</td><td data-column-align=\"center\">誤</td><td data-column-align=\"left\" data-explanation-prose=\"\">CSVはデータの形式であり，再配布の許可は公開時の利用条件による。</td></tr><tr><td data-column-align=\"center\">①</td><td data-column-align=\"center\">誤</td><td data-column-align=\"left\" data-explanation-prose=\"\">出典を示すよう求めても，その条件を守れば営利・非営利を問わず二次利用できる。</td></tr><tr><td data-column-align=\"center\">②</td><td data-column-align=\"center\">正</td><td data-column-align=\"left\" data-explanation-prose=\"\">加工や再配布を営利目的でも認めており，二次利用の条件に合う。</td></tr><tr><td data-column-align=\"center\">③</td><td data-column-align=\"center\">誤</td><td data-column-align=\"left\" data-explanation-prose=\"\">無償で入手できても，加工後のデータの再配布を禁止すると，二次利用を制限することになる。</td></tr><tr><td data-column-align=\"center\">④</td><td data-column-align=\"center\">誤</td><td data-column-align=\"left\" data-explanation-prose=\"\">非営利目的に限ると，事業者が有料の地図サービスなどに利用できない。</td></tr></tbody></table></section>",
+      "source": {
+        "examManifest": "exams/005/1/exam.json",
+        "examVersion": 1,
+        "problemFile": "screen/q1.html",
+        "solutionFile": "screen/q1-solution.html",
+        "problemSha256": "c419afc6c9a769a93e35718606bb04b9cf059214b7109a4d182fa14befd9587b",
+        "solutionSha256": "32b1eb3662a1e635fe343b50412a6d77326d7ac6523b8c9f2d794259d62abf19",
+        "examScoringSha256": "d214ffb5dca14cff7e50e8292cca1385311971efb25129ebbce3e09be8133ea4",
+        "unitProblemSha256": "ceb239a0f88f5815529f8c81d23618f2a0da16228929c5d8ed29a7924d7d81da",
+        "unitSolutionSha256": "49657e5bc2f6bc082e198569c429a337fbe071abe4ce4d908cf17e44d0997e9d"
+      }
+    },
+    {
+      "id": "005-q1-09",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-02"
+      ],
+      "fieldIds": [
+        "q1-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "情報セキュリティの3要素（機密性・完全性・可用性）と対策",
+      "mergeReason": null,
+      "problemHtml": "<p class=\"stem\" data-reading-units=\"q1-02\" data-reading-for=\"q1-02\">情報セキュリティの対策に関する記述として最も適当なものを，次の⓪～④のうちから一つ選べ。 <span class=\"blank\" aria-label=\"解答欄 イ\" data-original=\"イ\" data-field=\"q1-イ\" data-input-type=\"choice\">イ</span> </p><div class=\"choiceblock\" aria-label=\"イの選択肢\" data-reading-for=\"q1-02\"><ol class=\"choiceitems terms-1\"><li data-choice-fields=\"q1-イ\" data-choice-value=\"0\"><span class=\"mark\">⓪</span><span>通信内容の暗号化は，主に情報の完全性を保つためのものである。</span></li><li data-choice-fields=\"q1-イ\" data-choice-value=\"1\"><span class=\"mark\">①</span><span>変更履歴は，主に機密性を保つために記録するものである。</span></li><li data-choice-fields=\"q1-イ\" data-choice-value=\"2\"><span class=\"mark\">②</span><span>バックアップは，主に機密性を保つために作成するものである。</span></li><li data-choice-fields=\"q1-イ\" data-choice-value=\"3\"><span class=\"mark\">③</span><span>編集権限の制限は，主にファイルの完全性を保つためのものである。</span></li><li data-choice-fields=\"q1-イ\" data-choice-value=\"4\"><span class=\"mark\">④</span><span>閲覧権限の制限は，主にファイルの可用性を保つためのものである。</span></li></ol></div>",
+      "explanationHtml": "<section class=\"explanation-unit\" data-reading-units=\"q1-02\" data-solution-heading=\"1\"><h2 class=\"solution-unit-heading\">イ の解説</h2><p class=\"solution-unit-answer\"><strong>正答　イ：③（2点）</strong></p><p><strong>機密性</strong>は許可された人だけが情報にアクセスできること，<strong>完全性</strong>は情報が正確で欠けていないこと，<strong>可用性</strong>は許可された人が必要なときに情報を使えることである。一つの対策が複数の要素に役立つこともある。この問では，それぞれの対策が主にどの要素を守るかを考える。</p><table class=\"choice-reasons\"><thead><tr><th scope=\"col\" data-column-align=\"center\">選択肢</th><th scope=\"col\" data-column-align=\"center\">正誤</th><th scope=\"col\" data-column-align=\"center\" data-explanation-prose=\"\">判断の根拠</th></tr></thead><tbody><tr><td data-column-align=\"center\">⓪</td><td data-column-align=\"center\">誤</td><td data-column-align=\"left\" data-explanation-prose=\"\">暗号化は，通信を盗み見られても内容を読み取られにくくする。ここで守るのは主に機密性である。</td></tr><tr><td data-column-align=\"center\">①</td><td data-column-align=\"center\">誤</td><td data-column-align=\"left\" data-explanation-prose=\"\">変更履歴は，書換えの箇所を調べる手掛かりになり，完全性の維持に役立つ。記録するだけで閲覧が制限されるわけではない。</td></tr><tr><td data-column-align=\"center\">②</td><td data-column-align=\"center\">誤</td><td data-column-align=\"left\" data-explanation-prose=\"\">バックアップから復元すれば，消失後に情報を再び利用できる。ここで守るのは主に可用性である。</td></tr><tr><td data-column-align=\"center\">③</td><td data-column-align=\"center\">正</td><td data-column-align=\"left\" data-explanation-prose=\"\">編集できる人を限定すると，権限のない人による書換えを防げるので，完全性の維持に役立つ。</td></tr><tr><td data-column-align=\"center\">④</td><td data-column-align=\"center\">誤</td><td data-column-align=\"left\" data-explanation-prose=\"\">閲覧できる人を限定するのは，許可されていない人に内容を見せないためであり，主に機密性を守る。</td></tr></tbody></table></section>",
+      "source": {
+        "examManifest": "exams/005/1/exam.json",
+        "examVersion": 1,
+        "problemFile": "screen/q1.html",
+        "solutionFile": "screen/q1-solution.html",
+        "problemSha256": "c419afc6c9a769a93e35718606bb04b9cf059214b7109a4d182fa14befd9587b",
+        "solutionSha256": "32b1eb3662a1e635fe343b50412a6d77326d7ac6523b8c9f2d794259d62abf19",
+        "examScoringSha256": "8f58d1034ceb80300c3f34c7765d276a210455a4ec27f4e43a22ac697c01dada",
+        "unitProblemSha256": "25cc5ed0f5be1190b883bc125f89e5b3db5ee6f6b275821ccbcce446a31d91c7",
+        "unitSolutionSha256": "9dd01cf85ee0ea7ca95bcf872a9b740b163a23bb34c1f6d0e0bf068c1c015dfa"
+      }
+    },
+    {
+      "id": "005-q1-01",
+      "examId": "005",
+      "examVersion": 1,
+      "examKind": "original",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
       "questions": [
         2
       ],
@@ -626,7 +698,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 2,
+      "order": 4,
       "questions": [
         2
       ],
@@ -662,7 +734,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 3,
+      "order": 5,
       "questions": [
         2
       ],
@@ -698,7 +770,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 4,
+      "order": 6,
       "questions": [
         3
       ],
@@ -734,7 +806,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 5,
+      "order": 7,
       "questions": [
         3
       ],
@@ -770,7 +842,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 6,
+      "order": 8,
       "questions": [
         4
       ],
@@ -808,7 +880,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 7,
+      "order": 9,
       "questions": [
         4
       ],

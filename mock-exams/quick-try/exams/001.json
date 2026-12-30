@@ -99,9 +99,9 @@
       "fieldLabels": [
         "ア"
       ],
-      "status": "excluded",
-      "itemId": null,
-      "reason": "オープンソースソフトウェア（OSS）の定義・ライセンスに関する基礎知識を問う単純な知識問題のため除外"
+      "status": "adopted",
+      "itemId": "001-q1-07",
+      "reason": "オープンソースソフトウェア（OSS）の定義・ライセンスに関する基礎知識問題として採用"
     },
     {
       "scoringId": "q1-02",
@@ -110,9 +110,9 @@
       "fieldLabels": [
         "イ"
       ],
-      "status": "excluded",
-      "itemId": null,
-      "reason": "オペレーティングシステム（OS）のCPU・主記憶管理に関する基礎知識を問う単純な知識問題のため除外"
+      "status": "adopted",
+      "itemId": "001-q1-08",
+      "reason": "オペレーティングシステム（OS）のCPU・主記憶管理に関する基礎知識問題として採用"
     },
     {
       "scoringId": "q1-03",
@@ -584,13 +584,85 @@
   ],
   "items": [
     {
-      "id": "001-q1-01",
+      "id": "001-q1-07",
       "examId": "001",
       "examVersion": 2,
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
       "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-01"
+      ],
+      "fieldIds": [
+        "q1-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "オープンソースソフトウェア（OSS）の定義とライセンス条件",
+      "mergeReason": null,
+      "problemHtml": "<p data-reading-units=\"q1-01\">オープンソースソフトウェア（OSS）に関する説明として最も適当なものを，次の<span class=\"option-mark\">⓪</span>～<span class=\"option-mark\">③</span>のうちから一つ選べ。　<span class=\"blank\" data-field=\"q1-ア\" data-original=\"ア\" data-input-type=\"choice\">ア</span></p><ol class=\"choices\" start=\"0\"><li data-choice-fields=\"q1-ア\" data-choice-value=\"0\">ソースコードを入手でき，ライセンスの条件に従って改変や再配布ができる。</li><li data-choice-fields=\"q1-ア\" data-choice-value=\"1\">著作権が放棄され，改変したものも条件なしに再配布できる。</li><li data-choice-fields=\"q1-ア\" data-choice-value=\"2\">ソースコードを入手でき，再配布を有償で行うことは禁じられている。</li><li data-choice-fields=\"q1-ア\" data-choice-value=\"3\">実行ファイルを無償で利用でき，ソースコードは開発者だけが閲覧できる。</li></ol>",
+      "explanationHtml": "<section class=\"explanation-unit\" data-reading-units=\"q1-01\" data-solution-heading=\"1\"><h2 class=\"solution-unit-heading\">ア の解説</h2><p class=\"solution-unit-answer\"><strong>正答　ア：⓪（2点）</strong></p><p class=\"solution-topic\">公開と利用条件／OSの機能</p><p>OSSはソースコードを入手でき，ライセンスに定められた条件に従って改変・再配布できる。ソースコードの公開，料金の有無，著作権の有無は別の事項である。</p><table><thead><tr><th>選択肢</th><th data-explanation-prose=\"\">正誤と理由</th></tr></thead><tbody><tr><td>0</td><td data-explanation-prose=\"\">正しい。ソースコードを入手できることと，ライセンス条件のもとで改変・再配布できることを述べている。</td></tr><tr><td>1</td><td data-explanation-prose=\"\">誤り。OSSだから著作権が放棄されているとは限らず，条件なしに配布できるとも限らない。</td></tr><tr><td>2</td><td data-explanation-prose=\"\">誤り。有償での再配布を一律に禁止するものではない。</td></tr><tr><td>3</td><td data-explanation-prose=\"\">誤り。無償で利用できることだけではOSSにならない。ソースコードを開発者だけに限定する説明も合わない。</td></tr></tbody></table></section>",
+      "source": {
+        "examManifest": "exams/001/2/exam.json",
+        "examVersion": 2,
+        "problemFile": "screen/q1.html",
+        "solutionFile": "screen/q1-solution.html",
+        "problemSha256": "6ac247091d736aecfc2b4c7a4230dfb52c3b42c552bf6e595b7374859a4a55c0",
+        "solutionSha256": "b7b03c77e041a6dc594c3eef93e705cf0692c1157daeb63ca7d71b134428a44c",
+        "examScoringSha256": "e8e4fc9c922c2af1cb14b6a658c02d57ad5b908a357187357733690da53b0673",
+        "unitProblemSha256": "2c94209fd3c65f217df0ac6b922493b7ae30f50ef918ba91189caace9d9ebe8e",
+        "unitSolutionSha256": "f5b69fe528ad53bcb48bf2b91ada58ba6a72a3ca0315869394bb2fbad8e2e9a4"
+      }
+    },
+    {
+      "id": "001-q1-08",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-02"
+      ],
+      "fieldIds": [
+        "q1-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "オペレーティングシステム（OS）のCPU・主記憶管理",
+      "mergeReason": null,
+      "problemHtml": "<p data-reading-units=\"q1-02\">複数のアプリケーションを同時に利用するPCのオペレーティングシステム（OS）に関する説明として最も適当なものを，次の<span class=\"option-mark\">⓪</span>～<span class=\"option-mark\">③</span>のうちから一つ選べ。　<span class=\"blank\" data-field=\"q1-イ\" data-original=\"イ\" data-input-type=\"choice\">イ</span></p><ol class=\"choices\" start=\"0\"><li data-choice-fields=\"q1-イ\" data-choice-value=\"0\">CPUの処理時間はOSが割り当て，主記憶装置の空き領域は各アプリケーションがOSを介さずに確保する。</li><li data-choice-fields=\"q1-イ\" data-choice-value=\"1\">主記憶装置の領域はOSが割り当て，CPUを利用する順序は各アプリケーションがOSを介さずに決める。</li><li data-choice-fields=\"q1-イ\" data-choice-value=\"2\">CPUの処理時間と主記憶装置の領域は，アプリケーションをインストールしたときに割り当てられ，実行中は変わらない。</li><li data-choice-fields=\"q1-イ\" data-choice-value=\"3\">CPUの処理時間と主記憶装置の領域は，実行中のアプリケーションの要求や状態に応じてOSが割り当てる。</li></ol>",
+      "explanationHtml": "<section class=\"explanation-unit\" data-reading-units=\"q1-02\" data-solution-heading=\"1\"><h2 class=\"solution-unit-heading\">イ の解説</h2><p class=\"solution-unit-answer\"><strong>正答　イ：③（2点）</strong></p><p>OSは，CPUの処理時間や主記憶装置の領域などを管理し，複数のアプリケーションに割り当てる。</p><table><thead><tr><th>選択肢</th><th data-explanation-prose=\"\">正誤と理由</th></tr></thead><tbody><tr><td>0</td><td data-explanation-prose=\"\">誤り。CPUの処理時間だけでなく，主記憶装置の領域もOSが管理する。アプリケーションがメモリを要求することと，OSを介さずに空き領域を管理・確保することは異なる。</td></tr><tr><td>1</td><td data-explanation-prose=\"\">誤り。主記憶装置だけでなく，CPUを利用する順序や処理時間もOSが管理する。</td></tr><tr><td>2</td><td data-explanation-prose=\"\">誤り。インストールはプログラムを利用できるように保存・設定すること。実行中のCPUや主記憶の割当てを，インストール時の値に固定することではない。</td></tr><tr><td>3</td><td data-explanation-prose=\"\">正しい。CPUと主記憶の資源を，アプリケーションの要求や実行状態に応じてOSが管理して割り当てる。</td></tr></tbody></table></section>",
+      "source": {
+        "examManifest": "exams/001/2/exam.json",
+        "examVersion": 2,
+        "problemFile": "screen/q1.html",
+        "solutionFile": "screen/q1-solution.html",
+        "problemSha256": "6ac247091d736aecfc2b4c7a4230dfb52c3b42c552bf6e595b7374859a4a55c0",
+        "solutionSha256": "b7b03c77e041a6dc594c3eef93e705cf0692c1157daeb63ca7d71b134428a44c",
+        "examScoringSha256": "18f040924490cc44c90592b47e182c96679c95a2a6d3bb78d46f66777396dd30",
+        "unitProblemSha256": "e85710de9fc049b0e9fac1539539abb7c6c83ee1e1551627517c744223bac34b",
+        "unitSolutionSha256": "95878aa1e48322283de8af11cca33a0a4829fe9bf30085aa50f21f4b1d459289"
+      }
+    },
+    {
+      "id": "001-q1-01",
+      "examId": "001",
+      "examVersion": 2,
+      "examKind": "original",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
       "questions": [
         2
       ],
@@ -628,7 +700,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 2,
+      "order": 4,
       "questions": [
         2
       ],
@@ -664,7 +736,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 3,
+      "order": 5,
       "questions": [
         3
       ],
@@ -702,7 +774,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 4,
+      "order": 6,
       "questions": [
         3
       ],
@@ -738,7 +810,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 5,
+      "order": 7,
       "questions": [
         4
       ],
@@ -774,7 +846,7 @@
       "examKind": "original",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 6,
+      "order": 8,
       "questions": [
         4
       ],

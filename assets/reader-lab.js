@@ -94,7 +94,7 @@ export function warmMockQuickTry(candidate) {
       const entries = JSON.parse(catalogEl.textContent);
       const summary = JSON.parse(summaryEl.textContent);
 
-      const qtMod = await import(new URL("engine/quick-try.mjs?v=2026122002", mockRootUrl).href);
+      const qtMod = await import(new URL("engine/quick-try.mjs?v=2026123008", mockRootUrl).href);
       const prefetchMod = await import(new URL("engine/prefetch.mjs?v=2026122002", mockRootUrl).href);
       hint(new URL("engine/quick-try-launch.mjs?v=2026123007", mockRootUrl));
       hint(new URL("ui/quick-try-view.mjs?v=2026123001", mockRootUrl));

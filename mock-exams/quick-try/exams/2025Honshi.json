@@ -102,9 +102,9 @@
       "fieldLabels": [
         "ア"
       ],
-      "status": "excluded",
-      "itemId": null,
-      "reason": "デジタル署名によって確認できる性質（改ざん検知）を問う基礎知識問題のため除外"
+      "status": "adopted",
+      "itemId": "2025Honshi-q1-07",
+      "reason": "デジタル署名によって確認できる性質（改ざん検知）を問う基礎知識問題として採用"
     },
     {
       "scoringId": "q1-02",
@@ -113,9 +113,9 @@
       "fieldLabels": [
         "イ"
       ],
-      "status": "excluded",
-      "itemId": null,
-      "reason": "128ビットIPアドレス（IPv6）が導入された理由を問う基礎知識問題のため除外"
+      "status": "adopted",
+      "itemId": "2025Honshi-q1-08",
+      "reason": "128ビットIPアドレス（IPv6）が導入された理由を問う基礎知識問題として採用"
     },
     {
       "scoringId": "q1-03",
@@ -559,13 +559,85 @@
   ],
   "items": [
     {
-      "id": "2025Honshi-q1-01",
+      "id": "2025Honshi-q1-07",
       "examId": "2025Honshi",
       "examVersion": 1,
       "examKind": "past",
       "sectionId": "q1",
       "sectionTitle": "第1問",
       "order": 1,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-01"
+      ],
+      "fieldIds": [
+        "q1-ア"
+      ],
+      "fieldLabels": [
+        "ア"
+      ],
+      "title": "デジタル署名によって確認できる性質",
+      "mergeReason": null,
+      "problemHtml": "<p data-source-page=\"1\" data-reading-for=\"q1-01 q1-02\">次の文章中の空欄 <span class=\"blank\" data-field=\"q1-ア\" data-original=\"ア\" data-input-type=\"choice\" aria-label=\"空欄ア\">ア</span> に入れるのに最も適当なものを，後の⓪～④のうちから一つ選べ。</p>\n<p data-source-page=\"1\" data-reading-for=\"q1-01 q1-02\">インターネットで情報をやり取りする際，発信者が本人であることを確認するためにデジタル署名が利用できる。また，デジタル署名を用いると，その情報が <span class=\"blank\" data-field=\"q1-ア\" data-original=\"ア\" data-input-type=\"choice\" aria-label=\"空欄ア\">ア</span> を確認できる。</p>\n<div class=\"choices inline-choices\" data-choice-presentation=\"inline\" role=\"group\" aria-label=\"選択肢\" data-source-columns=\"1\" style=\"--choice-columns:1\" data-source-page=\"1\" data-reading-for=\"q1-01 q1-02\">\n<div class=\"choice-grid\">\n<div class=\"option\" data-choice-fields=\"q1-ア\" data-choice-value=\"0\">\n<span class=\"option-number\">⓪</span><span class=\"option-text\">複製されていないか</span>\n</div>\n<div class=\"option\" data-choice-fields=\"q1-ア\" data-choice-value=\"1\">\n<span class=\"option-number\">①</span><span class=\"option-text\">暗号化されているか</span>\n</div>\n<div class=\"option\" data-choice-fields=\"q1-ア\" data-choice-value=\"2\">\n<span class=\"option-number\">②</span><span class=\"option-text\">改ざんされていないか</span>\n</div>\n<div class=\"option\" data-choice-fields=\"q1-ア\" data-choice-value=\"3\">\n<span class=\"option-number\">③</span><span class=\"option-text\">どのような経路で届いたか</span>\n</div>\n<div class=\"option\" data-choice-fields=\"q1-ア\" data-choice-value=\"4\">\n<span class=\"option-number\">④</span><span class=\"option-text\">盗聴されていないか</span>\n</div>\n</div>\n</div>",
+      "explanationHtml": "<section class=\"explanation-unit\" id=\"2025_main-q1-01\" data-solution-heading=\"1\" data-answer-labels=\"ア\"><h2 class=\"solution-unit-heading\">ア の解説</h2><p class=\"solution-unit-answer\"><strong>正答　ア：②（2点）</strong></p><p>デジタル署名では，受信した情報と署名を，署名者の公開鍵を使って検証する。情報の内容が途中で書き換えられると署名の検証が成功しなくなるため，改ざんされていないかを確認できる。</p>\n<p>署名者の公開鍵が本人のものであると確認できていれば，その人の秘密鍵で作られた署名かどうかも検証できる。</p><div class=\"table-wrap\"><table class=\"option-table\"><thead><tr><th scope=\"col\">選択肢</th><th scope=\"col\" data-explanation-prose=\"\">判断の根拠</th></tr></thead><tbody><tr><td>⓪</td><td data-explanation-prose=\"\">（誤）複製されても内容が同じなら署名の検証は成功する。複製の有無は分からない。</td></tr><tr><td>①</td><td data-explanation-prose=\"\">（誤）署名を付けても本文を暗号化したことにはならない。</td></tr><tr><td>②</td><td data-explanation-prose=\"\">（正）内容の書換えを検出できる。</td></tr><tr><td>③</td><td data-explanation-prose=\"\">（誤）署名には，通信で通った経路を確認する働きはない。</td></tr><tr><td>④</td><td data-explanation-prose=\"\">（誤）第三者が内容を読んだかどうかは検出できない。</td></tr></tbody></table></div></section>",
+      "source": {
+        "examManifest": "exams/2025Honshi/1/exam.json",
+        "examVersion": 1,
+        "problemFile": "screen/q1.html",
+        "solutionFile": "screen/q1-solution.html",
+        "problemSha256": "8be8320206c589edf67401c62699c27a3b25a2440f17b0578b5f6c83ec791e5e",
+        "solutionSha256": "8265fa0d0a501dcea93239aa5db503810331cb9b16ce2e90a31c420d956475a6",
+        "examScoringSha256": "2f94023737a430c38ab16acada235e22bff136602e496c32db48c5365672cf6d",
+        "unitProblemSha256": "fb4461fe4d06d5b2ef48ee082e52841ec0882f9aadc957f5a46186c3da43c71c",
+        "unitSolutionSha256": "785d4f1d4c85856263410ed816992986f1803c9af88486cb189d4d7cdfa86e22"
+      }
+    },
+    {
+      "id": "2025Honshi-q1-08",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 2,
+      "questions": [
+        1
+      ],
+      "scoringIds": [
+        "q1-02"
+      ],
+      "fieldIds": [
+        "q1-イ"
+      ],
+      "fieldLabels": [
+        "イ"
+      ],
+      "title": "128ビットIPアドレス（IPv6）が利用されるようになった理由",
+      "mergeReason": null,
+      "problemHtml": "<p data-source-page=\"2\" data-reading-units=\"q1-02\" data-reading-for=\"q1-02\">近年，128ビットで構成されるIP アドレスが利用されるようになった理由の一つとして最も適当なものを，次の⓪～④のうちから一つ選べ。 <span class=\"blank\" data-field=\"q1-イ\" data-original=\"イ\" data-input-type=\"choice\" aria-label=\"空欄イ\">イ</span> </p>\n<div class=\"choices inline-choices\" data-choice-presentation=\"inline\" role=\"group\" aria-label=\"選択肢\" data-source-columns=\"1\" style=\"--choice-columns:1\" data-source-page=\"2\" data-reading-for=\"q1-02\">\n<div class=\"choice-grid\">\n<div class=\"option\" data-choice-fields=\"q1-イ\" data-choice-value=\"0\">\n<span class=\"option-number\">⓪</span><span class=\"option-text\">有線LANだけでなく無線LANにも対応するため。</span>\n</div>\n<div class=\"option\" data-choice-fields=\"q1-イ\" data-choice-value=\"1\">\n<span class=\"option-number\">①</span><span class=\"option-text\">大容量データの送受信に対応するため。</span>\n</div>\n<div class=\"option\" data-choice-fields=\"q1-イ\" data-choice-value=\"2\">\n<span class=\"option-number\">②</span><span class=\"option-text\">インターネットに直接接続する機器の増加に対応するため。</span>\n</div>\n<div class=\"option\" data-choice-fields=\"q1-イ\" data-choice-value=\"3\">\n<span class=\"option-number\">③</span><span class=\"option-text\">漢字など英数字以外の文字で表されるドメイン名に対応するため。</span>\n</div>\n<div class=\"option\" data-choice-fields=\"q1-イ\" data-choice-value=\"4\">\n<span class=\"option-number\">④</span><span class=\"option-text\">HTMLの仕様変更に対応するため。</span>\n</div>\n</div>\n</div>",
+      "explanationHtml": "<section class=\"explanation-unit\" id=\"2025_main-q1-02\" data-solution-heading=\"1\" data-answer-labels=\"イ\"><h2 class=\"solution-unit-heading\">イ の解説</h2><p class=\"solution-unit-answer\"><strong>正答　イ：②（2点）</strong></p><p>IPv4のアドレスは32ビットで，表せる組合せは2³²通りである。インターネットに接続する機器が増え，利用できるアドレスの不足が問題になった。IPv6は128ビットを使い，2¹²⁸通りのアドレスを表せる。</p>\n<p>無線LANへの対応や通信速度の向上，ドメイン名に使う文字，HTMLの仕様は，アドレスのビット数を増やす直接の理由に当たらない。</p></section>",
+      "source": {
+        "examManifest": "exams/2025Honshi/1/exam.json",
+        "examVersion": 1,
+        "problemFile": "screen/q1.html",
+        "solutionFile": "screen/q1-solution.html",
+        "problemSha256": "8be8320206c589edf67401c62699c27a3b25a2440f17b0578b5f6c83ec791e5e",
+        "solutionSha256": "8265fa0d0a501dcea93239aa5db503810331cb9b16ce2e90a31c420d956475a6",
+        "examScoringSha256": "37266582580d095eb9c2bc58e2dd381e22397c63663ab18011c70c6ffb3dc80f",
+        "unitProblemSha256": "5955098ea83681f4674bbd8b574870ffbfbef81d7276e391dc0314c043cda34e",
+        "unitSolutionSha256": "5b7d78c752dab19fd601648ad2951cc28b0977910b237dc1dfeb6bacf3a9d71e"
+      }
+    },
+    {
+      "id": "2025Honshi-q1-01",
+      "examId": "2025Honshi",
+      "examVersion": 1,
+      "examKind": "past",
+      "sectionId": "q1",
+      "sectionTitle": "第1問",
+      "order": 3,
       "questions": [
         2
       ],
@@ -605,7 +677,7 @@
       "examKind": "past",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 2,
+      "order": 4,
       "questions": [
         2
       ],
@@ -641,7 +713,7 @@
       "examKind": "past",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 3,
+      "order": 5,
       "questions": [
         3
       ],
@@ -677,7 +749,7 @@
       "examKind": "past",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 4,
+      "order": 6,
       "questions": [
         3
       ],
@@ -713,7 +785,7 @@
       "examKind": "past",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 5,
+      "order": 7,
       "questions": [
         4
       ],
@@ -749,7 +821,7 @@
       "examKind": "past",
       "sectionId": "q1",
       "sectionTitle": "第1問",
-      "order": 6,
+      "order": 8,
       "questions": [
         4
       ],
