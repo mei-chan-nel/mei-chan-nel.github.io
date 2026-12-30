@@ -13,6 +13,32 @@ export const MOCK_WARM_HINT_KEY = "study-atlas:quick-try:v1:warm-hint";
 export const MOCK_RETURN_SCROLL_KEY = "study-atlas:reader:v1:return-to-end";
 const WARM_HINT_MAX_AGE_MS = 10 * 60 * 1000;
 
+const ARTICLE_RETURN_RE = /^\/(archive|LectureNote|terms)\//;
+const ALLOWED_RETURN_RE = /^\/(archive|LectureNote|terms|program-trace)\/|^\/info1-quiz-app\/app\//;
+
+export function isArticleReturnPath(returnUrl, origin = globalThis.location?.origin) {
+  const safe = sanitizeReturnPath(returnUrl, origin);
+  if (!safe) return false;
+  try {
+    return ARTICLE_RETURN_RE.test(new URL(safe, origin).pathname);
+  } catch {
+    return false;
+  }
+}
+
+export function exitLabelForReturnUrl(returnUrl, origin = globalThis.location?.origin) {
+  const safe = sanitizeReturnPath(returnUrl, origin);
+  if (!safe) return "演習を終了する";
+  try {
+    const { pathname } = new URL(safe, origin);
+    if (pathname.startsWith("/program-trace/")) return "トレースへ戻る";
+    if (pathname.startsWith("/info1-quiz-app/app/")) return "学習アプリへ戻る";
+    return "元の記事へ戻る";
+  } catch {
+    return "演習を終了する";
+  }
+}
+
 export function markReturnToEnd(
   returnUrl,
   {
@@ -21,8 +47,8 @@ export function markReturnToEnd(
     now = Date.now(),
   } = {},
 ) {
+  if (!isArticleReturnPath(returnUrl, origin) || !storage) return false;
   const safe = sanitizeReturnPath(returnUrl, origin);
-  if (!safe || !storage) return false;
   try {
     const parsed = new URL(safe, origin);
     storage.setItem(
@@ -51,7 +77,7 @@ export function sanitizeReturnPath(raw, origin = globalThis.location?.origin) {
   try {
     const parsed = new URL(raw, origin);
     if (parsed.origin !== origin) return null;
-    if (!/^\/(archive|LectureNote|terms)\//.test(parsed.pathname)) return null;
+    if (!ALLOWED_RETURN_RE.test(parsed.pathname)) return null;
     return parsed.pathname + parsed.search + parsed.hash;
   } catch {
     return null;

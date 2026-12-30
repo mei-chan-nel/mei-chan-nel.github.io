@@ -110,31 +110,38 @@ export function createReadingSelection({ registry, fields, videoCurriculum, read
     return detail ? { kind: "lab", key, ...detail, url: new URL(`/lab/${key}/`, location.origin).href } : null;
   }
 
-  function programmingMock() {
+  function sectionMock(sectionId, sectionLabel, theme) {
     const url = new URL("/mock-exams/", location.origin);
     url.searchParams.set("mode", "quick");
     url.searchParams.set("type", "original");
-    url.searchParams.set("section", "q3");
+    url.searchParams.set("section", sectionId);
     url.searchParams.set("order", "section-random");
     url.searchParams.set("autostart", "1");
     return {
       kind: "mock",
-      key: "original-q3",
-      label: "オリジナル模試（プログラミング）",
-      excerpt: "オリジナル模試の第3問を1回分、小問ごとに順番に解きます",
+      key: `original-${sectionId}`,
+      label: `オリジナル模試 ${sectionLabel}（${theme}）`,
+      excerpt: `オリジナル模試の${sectionLabel}を1回分、小問ごとに順番に解きます`,
       url: url.href,
       quickTry: {
         examType: "original",
-        sectionIds: ["q3"],
+        sectionIds: [sectionId],
         order: "section-random",
         answerStatus: "all",
       },
     };
   }
 
+  const programmingMock = () => sectionMock("q3", "第3問", "プログラミング");
+  const statisticsMock = () => sectionMock("q4", "第4問", "データの分析");
+
   function isProgrammingContent(candidate) {
     return (candidate?.kind === "lecture" || candidate?.kind === "video")
       && candidate?.field === "programming";
+  }
+
+  function isStatisticsLecture(candidate) {
+    return candidate?.kind === "lecture" && candidate?.field === "statistics";
   }
 
   function neighbor({ kind, key }, offset) {
@@ -165,7 +172,9 @@ export function createReadingSelection({ registry, fields, videoCurriculum, read
         : neighbor(point.candidate, 1);
     },
     mock({ candidate }) {
-      return isProgrammingContent(candidate) ? programmingMock() : null;
+      if (isProgrammingContent(candidate)) return programmingMock();
+      if (isStatisticsLecture(candidate)) return statisticsMock();
+      return null;
     },
     practice({ candidate }) {
       const { kind, key } = candidate;

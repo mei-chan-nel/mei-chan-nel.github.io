@@ -41,10 +41,11 @@ import {
   isQuickTryWrong,
 } from "./engine/quick-try.mjs?v=2026122002";
 import {
+  exitLabelForReturnUrl,
   markReturnToEnd,
   parseQuickTryLaunchParams,
   sanitizeReturnPath,
-} from "./engine/quick-try-launch.mjs?v=2026123003";
+} from "./engine/quick-try-launch.mjs?v=2026123004";
 import {
   shouldAutoPrefetch,
   scheduleIdleWork,
@@ -1384,7 +1385,7 @@ async function renderQuickTrySelection({
     onSkip: () => skipCurrentQuickTry(),
     onNext: () => loadNextQuickTryItem(),
     onFinish: (opts) => finishQuickTry(opts),
-    exitLabel: navigationContext.returnUrl ? "元の記事へ戻る" : "演習を終了する",
+    exitLabel: exitLabelForReturnUrl(navigationContext.returnUrl, location.origin),
   });
   resetTop();
   scheduleQuickSessionPrefetch(seq);
@@ -1689,7 +1690,7 @@ function finishQuickTry({ confirmIfSolving = false } = {}) {
   };
   if (confirmIfSolving && quickSession && !quickSession.result) {
     ask("演習を終了しますか？解答中の内容は記録されません。", [
-      [returnUrl ? "元の記事へ戻る" : "演習を終了する", go],
+      [exitLabelForReturnUrl(returnUrl, location.origin), go],
     ]);
     return;
   }

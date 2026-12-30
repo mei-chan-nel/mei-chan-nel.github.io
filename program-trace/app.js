@@ -24,7 +24,7 @@ const ui = Object.fromEntries([
   "status-text", "status-dot", "current-line-label", "step-count", "program-lines", "step-summary-bar", "panel-switcher",
   "variable-table", "variable-rows", "variables-body",
   "detail-label", "detail-title", "detail-explanation", "condition-result", "output-lines", "output-placeholder", "output-count",
-  "completion-message", "error-message", "screen-reader-status", "values-dialog", "values-form", "parameter-fields",
+  "completion-message", "completion-mock-link", "error-message", "screen-reader-status", "values-dialog", "values-form", "parameter-fields",
   "values-preview", "form-error",
   "input-dialog", "input-form", "input-fields", "input-description", "call-stack", "call-stack-frames", "call-stack-note", "return-value", "variable-scope",
   "example-navigation", "program-variants", "trace-breadcrumb", "value-inspector", "inspector-title", "inspector-content",
@@ -32,6 +32,7 @@ const ui = Object.fromEntries([
 ].map((id) => [id, $(id)]));
 
 const settings = new Map();
+let prewarmedCompletionMock = false;
 const assignmentFlow = createAssignmentFlow(ui["variable-table"], ui["variable-rows"]);
 const variableScroll = createVariableScroll(ui["variables-body"], ui["variable-rows"]);
 const runnerUI = createRunnerUI({
@@ -382,6 +383,29 @@ function render(animate = false) {
   ui["output-history-button"].hidden = state.output.length <= (workspacePlan?.outputLimit ?? 30);
   ui["output-history-button"].textContent = `すべての出力を見る（${state.output.length}件）`;
   ui["completion-message"].hidden = !state.completed;
+  if (state.completed && ui["completion-mock-link"]) {
+    const mockUrl = new URL("/mock-exams/", location.origin);
+    mockUrl.searchParams.set("mode", "quick");
+    mockUrl.searchParams.set("type", "original");
+    mockUrl.searchParams.set("section", "q3");
+    mockUrl.searchParams.set("order", "section-random");
+    mockUrl.searchParams.set("autostart", "1");
+    mockUrl.searchParams.set("return", location.pathname + location.search + location.hash);
+    ui["completion-mock-link"].href = mockUrl.href;
+    if (!prewarmedCompletionMock) {
+      prewarmedCompletionMock = true;
+      import("../assets/reader-lab.js?v=2026123004")
+        .then(({ warmMockQuickTry }) => warmMockQuickTry({
+          quickTry: {
+            examType: "original",
+            sectionIds: ["q3"],
+            order: "section-random",
+            answerStatus: "all",
+          },
+        }))
+        .catch(() => { prewarmedCompletionMock = false; });
+    }
+  }
   ui["error-message"].hidden = !executionError;
   ui["error-message"].textContent = executionError;
   if (animate && state.event) {

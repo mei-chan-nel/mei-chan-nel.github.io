@@ -19,7 +19,7 @@ import {
 import {
   parseQuickTryLaunchParams,
   consumeWarmHintSelection,
-} from "./engine/quick-try-launch.mjs?v=2026123003";
+} from "./engine/quick-try-launch.mjs?v=2026123004";
 import {
   defaultCatalogView,
   renderCatalogContents,
@@ -107,7 +107,7 @@ function warmupQuickTry({ delayMs = 350 } = {}) {
     () => {
       cancelWarmup = null;
       if (application || view.mode !== "quick" || reservedFirst?.key !== key) return;
-      import("./app.mjs?v=2026123003").catch(() => {});
+      import("./app.mjs?v=2026123005").catch(() => {});
       const entry = entries.find((e) => e.id === item.examId);
       if (!entry) return;
       const rootUrl = new URL(".", location.href).href;
@@ -137,7 +137,7 @@ async function launch(action) {
   application = (async () => {
     if (action?.kind === "history" || (!action && location.hash))
       await sampleHistory();
-    const { initializeApp } = await import("./app.mjs?v=2026123003");
+    const { initializeApp } = await import("./app.mjs?v=2026123005");
     await initializeApp({ entries, view, action });
   })().catch((error) => {
     application = null;

@@ -4,6 +4,8 @@ import {
   MOCK_RETURN_SCROLL_KEY,
   MOCK_WARM_HINT_KEY,
   consumeWarmHintSelection,
+  exitLabelForReturnUrl,
+  isArticleReturnPath,
   markReturnToEnd,
   parseQuickTryLaunchParams,
   quickTryWarmKey,
@@ -148,4 +150,26 @@ test("markReturnToEnd and consumeReturnToEnd round-trip safely and consume once"
     consumeReturnToEnd("/LectureNote/programming-for.html", { storage, now: 1000 + 6 * 60 * 1000 }),
     false,
   );
+});
+
+test("sanitizeReturnPath, exitLabelForReturnUrl, and isArticleReturnPath support program-trace and quiz app", () => {
+  assert.equal(
+    sanitizeReturnPath("/program-trace/run.html?from=programming-shortest-course#video-q-231", ORIGIN),
+    "/program-trace/run.html?from=programming-shortest-course#video-q-231",
+  );
+  assert.equal(sanitizeReturnPath("/info1-quiz-app/app/", ORIGIN), "/info1-quiz-app/app/");
+
+  assert.equal(exitLabelForReturnUrl("/program-trace/run.html#addition", ORIGIN), "トレースへ戻る");
+  assert.equal(exitLabelForReturnUrl("/info1-quiz-app/app/", ORIGIN), "学習アプリへ戻る");
+  assert.equal(exitLabelForReturnUrl("/archive/programming-shortest-course.html", ORIGIN), "元の記事へ戻る");
+  assert.equal(exitLabelForReturnUrl(null, ORIGIN), "演習を終了する");
+
+  const storage = memoryStorage();
+  assert.equal(isArticleReturnPath("/archive/programming-shortest-course.html", ORIGIN), true);
+  assert.equal(isArticleReturnPath("/LectureNote/statistics-normal.html", ORIGIN), true);
+  assert.equal(isArticleReturnPath("/program-trace/run.html#addition", ORIGIN), false);
+  assert.equal(isArticleReturnPath("/info1-quiz-app/app/", ORIGIN), false);
+  assert.equal(markReturnToEnd("/program-trace/run.html#addition", { origin: ORIGIN, storage }), false);
+  assert.equal(markReturnToEnd("/info1-quiz-app/app/", { origin: ORIGIN, storage }), false);
+  assert.equal(storage.getItem(MOCK_RETURN_SCROLL_KEY), null);
 });

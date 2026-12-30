@@ -497,7 +497,7 @@ test("programming mock cards replace lab at 5 cards and default only on shortest
     const course = selection.videos.get("programming-shortest-course");
     const coursePlan = await route.choices(route.node(course));
     assert.equal(coursePlan.primary.kind, "mock");
-    assert.equal(coursePlan.primary.label, "オリジナル模試（プログラミング）");
+    assert.equal(coursePlan.primary.label, "オリジナル模試 第3問（プログラミング）");
     assert.equal(coursePlan.options.some((o) => o.kind === "video" && o.key === "programming-variables-arrays"), true);
     assert.equal(coursePlan.options.length, 4);
 
@@ -515,6 +515,33 @@ test("programming mock cards replace lab at 5 cards and default only on shortest
     assert.equal(radixPlan.options.length, 5);
     assert.equal(radixPlan.options.some((o) => o.kind === "mock"), true);
     assert.equal(radixPlan.options.some((o) => o.kind === "lab"), true);
+
+    // Statistics lectures get original Q4 as an option; 5-card lectures replace lab.
+    const makeLecturePoint = (key) => {
+      const lecture = selection.lectures.get(key);
+      const pt = route.node(lecture);
+      pt.article = { element: { querySelectorAll: () => [{ getAttribute: () => "/terms/algorithm/" }] } };
+      return pt;
+    };
+    const statModelPlan = await route.choices(makeLecturePoint("statistics-modeling"));
+    assert.equal(statModelPlan.primary.kind, "lecture");
+    assert.equal(statModelPlan.options.length, 5);
+    const statMock = statModelPlan.options.find((o) => o.kind === "mock");
+    assert.equal(statMock?.key, "original-q4");
+    assert.equal(statMock?.label, "オリジナル模試 第4問（データの分析）");
+    assert.equal(statModelPlan.options.some((o) => o.kind === "lab"), false);
+
+    const statNormalPt = route.node(selection.lectures.get("statistics-normal"));
+    statNormalPt.article = { element: { querySelectorAll: () => [] } };
+    const statNormalPlan = await route.choices(statNormalPt);
+    assert.equal(statNormalPlan.options.some((o) => o.kind === "mock" && o.key === "original-q4"), true);
+    assert.equal(statNormalPlan.options.length < 5, true);
+
+    const statSummaryPt = route.node(selection.lectures.get("statistics-summary"));
+    statSummaryPt.article = { element: { querySelectorAll: () => [] } };
+    const statSummaryPlan = await route.choices(statSummaryPt);
+    assert.equal(statSummaryPlan.options.some((o) => o.kind === "mock" && o.key === "original-q4"), true);
+    assert.equal(statSummaryPlan.options.some((o) => o.kind === "lab"), true);
 
     // Non-programming video never gets the programming mock card.
     const logic = selection.videos.get("digital-logic-circuits");
@@ -536,7 +563,7 @@ test("programming mock cards replace lab at 5 cards and default only on shortest
     const mockOpt = {
       kind: "mock",
       key: "original-q3",
-      label: "オリジナル模試（プログラミング）",
+      label: "オリジナル模試 第3問（プログラミング）",
       excerpt: "オリジナル模試の第3問を1回分、小問ごとに順番に解きます",
       url: "https://mei-chan-nel.com/mock-exams/?mode=quick&type=original&section=q3&order=section-random&autostart=1",
     };
@@ -552,7 +579,7 @@ test("programming mock cards replace lab at 5 cards and default only on shortest
     assert.equal(link.dataset.readerUrl, mockOpt.url);
     assert.equal(link.href, mockOpt.url + "&return=%2Farchive%2Fprogramming-shortest-course.html");
     assert.equal(link.querySelector(".atlas-reader-kind-name").textContent, "実戦演習");
-    assert.equal(link.querySelector(".atlas-reader-sheet-title").textContent, "オリジナル模試（プログラミング）");
+    assert.equal(link.querySelector(".atlas-reader-sheet-title").textContent, "オリジナル模試 第3問（プログラミング）");
     assert.equal(link.querySelector(".atlas-reader-preview").children[1].textContent, "オリジナル模試の第3問を1回分、小問ごとに順番に解きます");
     assert.equal(link.getAttribute("aria-description"), "選択中・クリックで開始");
     link._listeners.get("pointerenter")?.[0]?.();

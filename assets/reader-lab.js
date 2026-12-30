@@ -39,9 +39,12 @@ function hint(url) {
 }
 
 const MOCK_WARM_HINT_KEY = "study-atlas:quick-try:v1:warm-hint";
-let warmedMockKey = null;
+const warmedMockKeys = new Set();
 
-function warmMockQuickTry(candidate) {
+export function warmMockQuickTry(candidate) {
+  if (typeof navigator !== "undefined" && (navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType))) {
+    return;
+  }
   const settings = candidate?.quickTry || {
     examType: "original",
     sectionIds: ["q3"],
@@ -54,8 +57,8 @@ function warmMockQuickTry(candidate) {
     settings.order,
     settings.answerStatus,
   ].join("|");
-  if (warmedMockKey === key) return;
-  warmedMockKey = key;
+  if (warmedMockKeys.has(key)) return;
+  warmedMockKeys.add(key);
 
   const mockRootUrl = new URL("/mock-exams/", location.origin);
   hint(mockRootUrl);
@@ -137,7 +140,7 @@ function warmMockQuickTry(candidate) {
         mockExamsRootUrl: mockRootUrl.href,
       });
     } catch {
-      warmedMockKey = null;
+      warmedMockKeys.delete(key);
     }
   };
 

@@ -3,9 +3,9 @@ import "./video-embeds.js?v=2026121102";
 import "./term-guides.js";
 import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026121005";
 import { extractArticle, preserveDocumentLinks, prewarmReadingDocument, startContentReader } from "./content-reader.js?v=2026123003";
-import { createReadingSelection } from "./reading-selection.js?v=2026123001";
+import { createReadingSelection } from "./reading-selection.js?v=2026123004";
 import { createReaderCourse } from "./reader-course.js?v=2026121002";
-import { mountReaderFrame, warmReaderFrame } from "./reader-lab.js?v=2026123001";
+import { mountReaderFrame, warmReaderFrame } from "./reader-lab.js?v=2026123004";
 import { createTermTools } from "./term-reading.js?v=2026122402";
 
 const TERM_STYLE = "./term-page.css?v=2026122402";
