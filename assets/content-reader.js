@@ -1057,6 +1057,9 @@ export function startContentReader({
 
   function onScroll() {
     if (window.scrollY !== lastScrollY) {
+      if (holdAutoExtend && Math.abs(window.scrollY - lastScrollY) > 24) {
+        holdAutoExtend = false;
+      }
       upward = window.scrollY < lastScrollY;
       lastScrollY = window.scrollY;
     }

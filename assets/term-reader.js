@@ -30,7 +30,7 @@
   import("./term-image-lightbox.js?v=2026122402")
     .then(({ installTermImageLightbox }) => installTermImageLightbox())
     .catch(() => {});
-  import("./atlas-reader.js?v=2026122402").then(async ({ startAtlasReading }) => {
+  import("./atlas-reader.js?v=2026123007").then(async ({ startAtlasReading }) => {
     if (await startAtlasReading({ type: "term", element, tag, model, store, storage })) {
       controls.removeEventListener("click", onPreference);
     }

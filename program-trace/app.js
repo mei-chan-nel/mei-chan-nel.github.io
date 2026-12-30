@@ -394,7 +394,7 @@ function render(animate = false) {
     ui["completion-mock-link"].href = mockUrl.href;
     if (!prewarmedCompletionMock) {
       prewarmedCompletionMock = true;
-      import("../assets/reader-lab.js?v=2026123004")
+      import("../assets/reader-lab.js?v=2026123007")
         .then(({ warmMockQuickTry }) => warmMockQuickTry({
           quickTry: {
             examType: "original",

@@ -122,9 +122,27 @@ export function consumeWarmHintSelection({
   try {
     const raw = storage.getItem(MOCK_WARM_HINT_KEY);
     if (!raw) return null;
-    storage.removeItem(MOCK_WARM_HINT_KEY);
-    hint = JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    const targetKey = quickTryWarmKey(settings);
+    if (parsed && typeof parsed === "object" && parsed.hints && typeof parsed.hints === "object") {
+      hint = parsed.hints[targetKey] || null;
+      if (targetKey in parsed.hints) {
+        const nextHints = { ...parsed.hints };
+        delete nextHints[targetKey];
+        if (Object.keys(nextHints).length > 0) {
+          storage.setItem(MOCK_WARM_HINT_KEY, JSON.stringify({ hints: nextHints }));
+        } else {
+          storage.removeItem(MOCK_WARM_HINT_KEY);
+        }
+      }
+    } else if (parsed && typeof parsed === "object") {
+      storage.removeItem(MOCK_WARM_HINT_KEY);
+      hint = parsed.key === targetKey ? parsed : null;
+    }
   } catch {
+    try {
+      storage.removeItem(MOCK_WARM_HINT_KEY);
+    } catch {}
     return null;
   }
   if (!hint || typeof hint !== "object") return null;

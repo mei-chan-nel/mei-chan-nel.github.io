@@ -45,7 +45,7 @@ import {
   markReturnToEnd,
   parseQuickTryLaunchParams,
   sanitizeReturnPath,
-} from "./engine/quick-try-launch.mjs?v=2026123004";
+} from "./engine/quick-try-launch.mjs?v=2026123007";
 import {
   shouldAutoPrefetch,
   scheduleIdleWork,
@@ -197,6 +197,7 @@ function setView(view) {
     view: kind,
     id: kind === "quick-try" ? null : attempt?.id || null,
     quickItemId: kind === "quick-try" ? quickSession?.item?.id || null : null,
+    quickSingleRetry: kind === "quick-try" ? Boolean(quickSession?.isSingleRetry) : false,
     sectionId,
     context: structuredClone(navigationContext),
     roots: { ...rootPositions },
@@ -450,6 +451,7 @@ async function restoreNavigation(state) {
       await startQuickTry(restoreSettings, targetItem, navigationContext.origin, null, {
         persist: !navigationContext.sessionQuickSettings,
         returnUrl: navigationContext.returnUrl,
+        singleRetry: Boolean(state?.quickSingleRetry),
       });
     } else if (
       state?.view === "history" ||
@@ -1396,7 +1398,7 @@ async function startQuickTry(
   specificItem = null,
   origin = null,
   initialSelection = null,
-  { persist = true, returnUrl = null } = {},
+  { persist = true, returnUrl = null, singleRetry = Boolean(specificItem) } = {},
 ) {
   stopCatalogWarmup();
   const safeReturnUrl = sanitizeReturnPath(returnUrl || "", location.origin);
@@ -1413,7 +1415,7 @@ async function startQuickTry(
   const activeSettings = persist
     ? (quickSettings = quickSettingsStore.save(normalizedSettings))
     : normalizedSettings;
-  const isSingleRetry = Boolean(specificItem);
+  const isSingleRetry = Boolean(singleRetry && specificItem);
   const isReviewMode = isSingleRetry || activeSettings.answerStatus === "wrong";
   const effectiveSettings = isSingleRetry
     ? { ...activeSettings, answerStatus: "all" }
@@ -2904,7 +2906,17 @@ export async function initializeApp({ entries, view, action } = {}) {
     )
       await restoreNavigation(saved);
     else if (fragment === "history") renderHistory();
-    else if (fragment === "quick-try") await startQuickTry(quickSettings);
+    else if (fragment === "quick-try") {
+      const launchParams = parseQuickTryLaunchParams(location.search, location.origin);
+      if (launchParams) {
+        await startQuickTry(launchParams.settings, null, null, null, {
+          persist: false,
+          returnUrl: launchParams.returnUrl,
+        });
+      } else {
+        await startQuickTry(quickSettings);
+      }
+    }
     else {
       const launchParams = !fragment
         ? parseQuickTryLaunchParams(location.search, location.origin)

@@ -61,7 +61,6 @@ export function warmMockQuickTry(candidate) {
   warmedMockKeys.add(key);
 
   const mockRootUrl = new URL("/mock-exams/", location.origin);
-  hint(mockRootUrl);
 
   const run = async () => {
     try {
@@ -97,9 +96,8 @@ export function warmMockQuickTry(candidate) {
 
       const qtMod = await import(new URL("engine/quick-try.mjs?v=2026122002", mockRootUrl).href);
       const prefetchMod = await import(new URL("engine/prefetch.mjs?v=2026122002", mockRootUrl).href);
-      if (entryVersion) {
-        hint(new URL(`ui/quick-try-view.mjs?v=${entryVersion}`, mockRootUrl));
-      }
+      hint(new URL("engine/quick-try-launch.mjs?v=2026123007", mockRootUrl));
+      hint(new URL("ui/quick-try-view.mjs?v=2026123001", mockRootUrl));
 
       const historyStore = new qtMod.QuickTryHistoryStore();
       let historyItems = {};
@@ -122,15 +120,33 @@ export function warmMockQuickTry(candidate) {
       const problemUrl = new URL(problemFile, mockRootUrl).href;
 
       try {
-        sessionStorage.setItem(MOCK_WARM_HINT_KEY, JSON.stringify({
+        const now = Date.now();
+        const maxAgeMs = 10 * 60 * 1000;
+        let nextHints = {};
+        try {
+          const prevRaw = sessionStorage.getItem(MOCK_WARM_HINT_KEY);
+          if (prevRaw) {
+            const prev = JSON.parse(prevRaw);
+            const source = prev?.hints && typeof prev.hints === "object"
+              ? prev.hints
+              : prev?.key ? { [prev.key]: prev } : {};
+            for (const [k, v] of Object.entries(source)) {
+              if (v && typeof v === "object" && (typeof v.ts !== "number" || now - v.ts <= maxAgeMs)) {
+                nextHints[k] = v;
+              }
+            }
+          }
+        } catch {}
+        nextHints[key] = {
           key,
           itemId: selection.item.id,
           examId: selection.item.examId,
           sectionId: selection.item.sectionId,
           groupKey: selection.groupKey,
           historySig: qtMod.quickTryHistorySignature(historyItems),
-          ts: Date.now(),
-        }));
+          ts: now,
+        };
+        sessionStorage.setItem(MOCK_WARM_HINT_KEY, JSON.stringify({ hints: nextHints }));
       } catch {}
 
       await prefetchMod.prefetchQuickTryProblem({

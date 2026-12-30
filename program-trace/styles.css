@@ -415,7 +415,15 @@ dialog form { padding: 30px; }
 html.trace-compact { scrollbar-gutter: auto; }
 html.trace-compact .breadcrumb,
 html.trace-compact .execution-status,
-html.trace-compact .completion-message { display: none !important; }
+html.trace-compact .completion-message:not(:has(.completion-mock-link)) { display: none !important; }
+#runner-view.is-compact-layout .completion-message:not([hidden]) {
+  flex: 0 0 auto; margin: 0; padding: 6px 10px; gap: 6px; font-size: .68rem; border-radius: 10px;
+}
+#runner-view.is-compact-layout .completion-message > span { width: 18px; height: 18px; font-size: .65rem; flex: 0 0 auto; }
+#runner-view.is-compact-layout .completion-hint { display: none; }
+#runner-view.is-compact-layout .completion-mock-link {
+  min-height: 32px; padding: 4px 10px; font-size: .68rem; white-space: normal; text-align: center;
+}
 html.trace-compact .trace-shell { width: calc(100% - 12px); padding-bottom: 16px; }
 #runner-view.is-compact-layout:not([hidden]) {
   display: flex; flex-direction: column;
