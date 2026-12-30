@@ -29,6 +29,7 @@ import {
   QuickTrySettingsStore,
   QuickTryHistoryStore,
   QuickTryDeliveryStore,
+  normalizeQuickTrySettings,
   buildQuickTryItemsFromSummary,
   quickTryChunkPaths,
   resolveEffectiveQuickTrySettings,
@@ -40,6 +41,10 @@ import {
   isQuickTryWrong,
 } from "./engine/quick-try.mjs?v=2026122002";
 import {
+  parseQuickTryLaunchParams,
+  sanitizeReturnPath,
+} from "./engine/quick-try-launch.mjs?v=2026123001";
+import {
   shouldAutoPrefetch,
   scheduleIdleWork,
   fetchExamManifest,
@@ -49,7 +54,7 @@ import {
   prefetchQuickTryExplanation,
   prefetchExamSection,
 } from "./engine/prefetch.mjs?v=2026122002";
-import { renderQuickTryWorkspace } from "./ui/quick-try-view.mjs?v=2026122102";
+import { renderQuickTryWorkspace } from "./ui/quick-try-view.mjs?v=2026123001";
 const emptyGridState = () => ({
   sort: { key: "date", direction: "desc" },
   filters: {},
@@ -411,6 +416,10 @@ async function restoreNavigation(state) {
       readingUnitId: ctx?.readingUnitId || null,
       readingUnitIds: ctx?.readingUnitIds || null,
       problemReturn: ctx?.problemReturn || null,
+      returnUrl: sanitizeReturnPath(ctx?.returnUrl || "", location.origin),
+      sessionQuickSettings: ctx?.sessionQuickSettings
+        ? normalizeQuickTrySettings(ctx.sessionQuickSettings)
+        : null,
     };
     historyTableScroll = Number(state?.historyTableScroll) || 0;
     historyExpanded = !!state?.expanded;
@@ -435,7 +444,11 @@ async function restoreNavigation(state) {
       const targetItem = state?.quickItemId
         ? (await ensureQuickTryItems()).find((x) => x.id === state.quickItemId) || null
         : null;
-      await startQuickTry(quickSettings, targetItem, navigationContext.origin);
+      const restoreSettings = navigationContext.sessionQuickSettings || quickSettings;
+      await startQuickTry(restoreSettings, targetItem, navigationContext.origin, null, {
+        persist: !navigationContext.sessionQuickSettings,
+        returnUrl: navigationContext.returnUrl,
+      });
     } else if (
       state?.view === "history" ||
       (interruptedTimedWorkspace && navigationContext.origin === "history")
@@ -1370,6 +1383,7 @@ async function renderQuickTrySelection({
     onSkip: () => skipCurrentQuickTry(),
     onNext: () => loadNextQuickTryItem(),
     onFinish: (opts) => finishQuickTry(opts),
+    exitLabel: navigationContext.returnUrl ? "元の記事へ戻る" : "演習を終了する",
   });
   resetTop();
   scheduleQuickSessionPrefetch(seq);
@@ -1380,21 +1394,28 @@ async function startQuickTry(
   specificItem = null,
   origin = null,
   initialSelection = null,
+  { persist = true, returnUrl = null } = {},
 ) {
   stopCatalogWarmup();
+  const safeReturnUrl = sanitizeReturnPath(returnUrl || "", location.origin);
+  const normalizedSettings = normalizeQuickTrySettings(settings);
   if (!navigationReplay) {
     navigationContext = {
       origin: origin || (document.body.dataset.view === "history" ? "history" : "catalog"),
       reviewReturn: null,
       readingReturn: null,
+      returnUrl: safeReturnUrl,
+      sessionQuickSettings: persist ? null : normalizedSettings,
     };
   }
-  quickSettings = quickSettingsStore.save(settings);
+  const activeSettings = persist
+    ? (quickSettings = quickSettingsStore.save(normalizedSettings))
+    : normalizedSettings;
   const isSingleRetry = Boolean(specificItem);
-  const isReviewMode = isSingleRetry || quickSettings.answerStatus === "wrong";
+  const isReviewMode = isSingleRetry || activeSettings.answerStatus === "wrong";
   const effectiveSettings = isSingleRetry
-    ? { ...quickSettings, answerStatus: "all" }
-    : quickSettings;
+    ? { ...activeSettings, answerStatus: "all" }
+    : activeSettings;
   const seq = ++uiSequence;
   const items = await ensureQuickTryItems();
   if (seq !== uiSequence) return;
@@ -1655,14 +1676,22 @@ function skipCurrentQuickTry() {
 }
 
 function finishQuickTry({ confirmIfSolving = false } = {}) {
+  const returnUrl = sanitizeReturnPath(navigationContext.returnUrl || "", location.origin);
   const dest = quickSession?.origin || navigationContext.origin || "catalog";
+  const go = () => {
+    if (returnUrl) {
+      location.assign(returnUrl);
+      return;
+    }
+    leave(dest, false);
+  };
   if (confirmIfSolving && quickSession && !quickSession.result) {
     ask("演習を終了しますか？解答中の内容は記録されません。", [
-      ["演習を終了する", () => leave(dest, false)],
+      [returnUrl ? "元の記事へ戻る" : "演習を終了する", go],
     ]);
     return;
   }
-  leave(dest, false);
+  go();
 }
 async function begin(entry, mode, sid) {
   captureOrigin();
@@ -2850,6 +2879,10 @@ export async function initializeApp({ entries, view, action } = {}) {
         null,
         null,
         action.initialSelection || null,
+        {
+          persist: action.persist !== false,
+          returnUrl: action.returnUrl || null,
+        },
       );
     } else if (action?.kind === "begin")
       await begin(
@@ -2870,11 +2903,21 @@ export async function initializeApp({ entries, view, action } = {}) {
     else if (fragment === "history") renderHistory();
     else if (fragment === "quick-try") await startQuickTry(quickSettings);
     else {
-      const stored = fragment ? store.load(fragment) : null;
-      if (stored?.mode === "timed" && stored.status === "paused" && !stored.result)
-        await renderCatalog();
-      else if (stored) await openAttempt(fragment);
-      else await renderCatalog();
+      const launchParams = !fragment
+        ? parseQuickTryLaunchParams(location.search, location.origin)
+        : null;
+      if (launchParams) {
+        await startQuickTry(launchParams.settings, null, null, null, {
+          persist: false,
+          returnUrl: launchParams.returnUrl,
+        });
+      } else {
+        const stored = fragment ? store.load(fragment) : null;
+        if (stored?.mode === "timed" && stored.status === "paused" && !stored.result)
+          await renderCatalog();
+        else if (stored) await openAttempt(fragment);
+        else await renderCatalog();
+      }
     }
     window.addEventListener("popstate", (event) => {
       const fragment = location.hash.slice(1);

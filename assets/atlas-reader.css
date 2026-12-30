@@ -202,7 +202,8 @@ html[data-reader-limit] body {
   pointer-events: none;
 }
 
-[data-reader-kind="app"] .atlas-reader-sheet {
+[data-reader-kind="app"] .atlas-reader-sheet,
+[data-reader-kind="mock"] .atlas-reader-sheet {
   border-inline-start-color: var(--atlas-accent, #326596);
 }
 
@@ -235,11 +236,13 @@ html[data-reader-limit] body {
 }
 
 [data-reader-kind="app"] .atlas-reader-choice-type,
+[data-reader-kind="mock"] .atlas-reader-choice-type,
 [data-reader-selected] .atlas-reader-choice-type {
   color: var(--atlas-action, #234c71);
 }
 
-[data-reader-kind="app"] .atlas-reader-choice-type {
+[data-reader-kind="app"] .atlas-reader-choice-type,
+[data-reader-kind="mock"] .atlas-reader-choice-type {
   font-weight: 800;
 }
 
@@ -254,6 +257,7 @@ html[data-reader-limit] body {
 }
 
 [data-reader-kind="app"] { --reader-icon-pos: 0%; }
+[data-reader-kind="mock"] { --reader-icon-pos: 10%; }
 [data-reader-kind="lab"] { --reader-icon-pos: 20%; }
 [data-reader-kind="term"] { --reader-icon-pos: 40%; }
 [data-reader-kind="video"] { --reader-icon-pos: 60%; }

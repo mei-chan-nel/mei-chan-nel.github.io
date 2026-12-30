@@ -1,11 +1,24 @@
-import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026122601";
-import { createReadingRoute } from "./reading-route.js?v=2026122601";
+import { createSheetEdge, createSheetMotion, layoutBox } from "./reader-sheets.js?v=2026123001";
+import { createReadingRoute } from "./reading-route.js?v=2026123001";
 
 const LOAD_AHEAD_PX = 450;
 const ACTIVE_MARGIN_PX = 20;
 const CACHE_SIZE = 12;
 const EDGE_VIEW_MS = 400;
 const WHEEL_GAP_MS = 180;
+
+function resolveMockHref(candidate, articleUrl) {
+  try {
+    const target = new URL(candidate.url, location.origin);
+    const current = new URL(articleUrl || location.href, location.origin);
+    if (current.origin === location.origin && /^\/(archive|LectureNote|terms)\//.test(current.pathname)) {
+      target.searchParams.set("return", current.pathname + current.search + current.hash);
+    }
+    return target.href;
+  } catch {
+    return candidate.url;
+  }
+}
 
 export async function fetchReadingResource(url, { format = "text", timeout = 10000, priority = "low" } = {}) {
   const controller = new AbortController();
@@ -48,15 +61,17 @@ export function prewarmReadingDocument(targetUrl) {
 }
 
 export function startContentReader({
-  first, stream, defaultNext, related, practice, previous, prepare, preloadStyles, warmReaderFrame, onMount, onUnmount, onActive, onViewportChange, onReturnToOrigin, onDispose,
+  first, stream, defaultNext, related, practice, mock, previous, prepare, preloadStyles, warmReaderFrame, onMount, onUnmount, onActive, onViewportChange, onReturnToOrigin, onDispose,
 }) {
   const route = createReadingRoute({
     defaultNext: (point) => defaultNext(point, active.candidate),
-    related, practice,
+    related, practice, mock,
     previous,
   });
   const initial = route.node({
     kind: first.kind, key: first.key, label: first.label, url: first.canonicalUrl,
+    ...(first.field ? { field: first.field } : {}),
+    ...(first.fieldLabel ? { fieldLabel: first.fieldLabel } : {}),
     ...(first.isAppSummary ? { isAppSummary: true, subtitle: first.subtitle, excerpt: first.excerpt } : {}),
   });
   const points = [initial];
@@ -114,9 +129,9 @@ export function startContentReader({
   function load(candidate, retry = false, priority = "low") {
     const url = new URL(candidate.url);
     if (url.origin !== location.origin) return { source: Promise.reject(new Error("Expected a same-origin article")) };
-    // App previews use only the local index. Load the real document on selection.
-    if (candidate.kind === "app") {
-      return { source: Promise.resolve(null), take: () => prepare(null, candidate) };
+    // App previews and direct mock-exam links use local metadata only.
+    if (candidate.kind === "app" || candidate.kind === "mock") {
+      return { source: Promise.resolve(null), take: () => (candidate.kind === "app" ? prepare(null, candidate) : null) };
     }
     const key = url.pathname + url.search + url.hash;
     let pending = retry ? null : cache.get(key);
@@ -370,6 +385,10 @@ export function startContentReader({
 
   function handleChoice(point, candidate, open = false) {
     if (!point.article || disposed) return;
+    if (candidate.kind === "mock") {
+      location.assign(resolveMockHref(candidate, point.article.url));
+      return;
+    }
     const selected = staged?.point === point
       ? staged.candidate
       : switching?.point === point
@@ -421,8 +440,12 @@ export function startContentReader({
     const edge = point.down;
     const { options, primary } = point.plan;
     edge.nav.toggleAttribute("data-reader-awaiting", staged?.point === point || switching?.point === point);
-    edge.render(options, primary, (candidate) => handleChoice(point, candidate));
+    edge.render(options, primary, (candidate) => handleChoice(point, candidate), {
+      resolveHref: (option) => option.kind === "mock" ? resolveMockHref(option, point.article?.url) : option.url,
+      onWarm: (option) => warmReaderFrame?.(option),
+    });
     edge.select(staged?.point === point ? staged.candidate : switching?.point === point ? switching.candidate : (point.next?.candidate ?? primary));
+    if (primary?.kind === "mock") warmReaderFrame?.(primary);
   }
 
   function updateStart() {
@@ -618,7 +641,7 @@ export function startContentReader({
   }
 
   async function extend(point, candidate, chosen = null, retry = false) {
-    if (!point.article || (!chosen && (point.next || point.pending || (point.failed && !retry)))) return false;
+    if (!point.article || candidate?.kind === "mock" || (!chosen && (point.next || point.pending || (point.failed && !retry)))) return false;
     const control = point.down;
     const pending = {};
     point.pending = pending;
@@ -689,7 +712,7 @@ export function startContentReader({
   }
 
   function commitChoice() {
-    if (!staged) return;
+    if (!staged || staged.candidate.kind === "mock") return;
     const { point, y, candidate } = staged;
     const { top } = point.down.nav.getBoundingClientRect();
     if (stoppedAt === point || window.scrollY <= y || top > innerHeight * .74) return;
@@ -873,7 +896,8 @@ export function startContentReader({
     // The temporary height of a loading frame is much smaller than a typical lab.
     // Wait for its real size before building a second, usually offscreen article.
     if (edgeTop <= window.innerHeight + LOAD_AHEAD_PX && !last.article.element.hasAttribute("aria-busy")) {
-      if (last.plan?.primary && staged?.point !== last && switching?.point !== last) void extend(last, last.plan.primary);
+      if (last.plan?.primary?.kind === "mock") warmReaderFrame?.(last.plan.primary);
+      else if (last.plan?.primary && staged?.point !== last && switching?.point !== last) void extend(last, last.plan.primary);
       else if (!last.plan) last.down.setStatus("loading");
     }
     if (start && upward) {

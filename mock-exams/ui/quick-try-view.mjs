@@ -72,6 +72,7 @@ export function renderQuickTryWorkspace({
   onSkip,
   onNext,
   onFinish,
+  exitLabel = "演習を終了する",
 }) {
   const fieldMap = new Map((exam.fields || []).map((f) => [f.id, f]));
   const problemAsset = sectionAsset || examData?.sectionAssets?.[item.sectionId];
@@ -112,7 +113,7 @@ export function renderQuickTryWorkspace({
   container.innerHTML = `
     <div class="quick-try-shell${isGraded ? " is-graded" : ""}">
       <div id="quick-try-top-exit" class="quick-try-top-exit" ${isGraded ? "hidden" : ""}>
-        <button type="button" id="quick-try-finish-top" class="secondary-action">演習を終了する</button>
+        <button type="button" id="quick-try-finish-top" class="secondary-action">${escapeHtml(exitLabel)}</button>
       </div>
       <section class="quick-try-problem-card" aria-label="問題表示">
         <div class="quick-try-problem-head">
@@ -316,7 +317,7 @@ export function renderQuickTryWorkspace({
 
       <div class="quick-try-result-footer">
         ${nextButtonHtml}
-        <button type="button" id="quick-try-finish" class="secondary-action" data-quick-try-finish>演習を終了する</button>
+        <button type="button" id="quick-try-finish" class="secondary-action" data-quick-try-finish>${escapeHtml(exitLabel)}</button>
       </div>
     `;
 

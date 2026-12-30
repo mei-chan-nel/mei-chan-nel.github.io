@@ -110,6 +110,33 @@ export function createReadingSelection({ registry, fields, videoCurriculum, read
     return detail ? { kind: "lab", key, ...detail, url: new URL(`/lab/${key}/`, location.origin).href } : null;
   }
 
+  function programmingMock() {
+    const url = new URL("/mock-exams/", location.origin);
+    url.searchParams.set("mode", "quick");
+    url.searchParams.set("type", "original");
+    url.searchParams.set("section", "q3");
+    url.searchParams.set("order", "section-random");
+    url.searchParams.set("autostart", "1");
+    return {
+      kind: "mock",
+      key: "original-q3",
+      label: "オリジナル模試（プログラミング）",
+      excerpt: "オリジナル模試の第3問を1回分、小問ごとに順番に解きます",
+      url: url.href,
+      quickTry: {
+        examType: "original",
+        sectionIds: ["q3"],
+        order: "section-random",
+        answerStatus: "all",
+      },
+    };
+  }
+
+  function isProgrammingContent(candidate) {
+    return (candidate?.kind === "lecture" || candidate?.kind === "video")
+      && candidate?.field === "programming";
+  }
+
   function neighbor({ kind, key }, offset) {
     if (kind === "video") {
       const entry = videos.get(key);
@@ -117,7 +144,7 @@ export function createReadingSelection({ registry, fields, videoCurriculum, read
         return videoOrder[(entry.index + offset + videoOrder.length) % videoOrder.length];
       }
       if (entry?.isCourse) {
-        return offset > 0 ? (videos.get("programming-variables-arrays") ?? videoOrder[0] ?? null) : null;
+        return offset > 0 ? programmingMock() : null;
       }
       return null;
     }
@@ -136,6 +163,9 @@ export function createReadingSelection({ registry, fields, videoCurriculum, read
       return point.candidate.kind === "term" ? nextTerm(point, (tag) => terms.get(tag),
         current.kind === "term" ? current.key : null)
         : neighbor(point.candidate, 1);
+    },
+    mock({ candidate }) {
+      return isProgrammingContent(candidate) ? programmingMock() : null;
     },
     practice({ candidate }) {
       const { kind, key } = candidate;
@@ -161,7 +191,10 @@ export function createReadingSelection({ registry, fields, videoCurriculum, read
       }
       if (candidate.kind === "video") {
         const relatedLecture = lectures.get(videoLectures[candidate.key]) ?? null;
-        return { alternatives: [relatedLecture, videoGuide(candidate.key, article?.openedQuestions), lab(videoLabs[candidate.key])] };
+        const nextCourseVideo = videos.get(candidate.key)?.isCourse
+          ? (videos.get("programming-variables-arrays") ?? videoOrder[0] ?? null)
+          : null;
+        return { alternatives: [nextCourseVideo, relatedLecture, videoGuide(candidate.key, article?.openedQuestions), lab(videoLabs[candidate.key])] };
       }
       if (candidate.kind !== "lecture") return { lab: null, alternatives: [] };
       linkTerms(article.element, registry);

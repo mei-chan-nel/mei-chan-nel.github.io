@@ -17,6 +17,10 @@ import {
   prefetchQuickTryProblem,
 } from "./engine/prefetch.mjs?v=2026122002";
 import {
+  parseQuickTryLaunchParams,
+  consumeWarmHintSelection,
+} from "./engine/quick-try-launch.mjs?v=2026123001";
+import {
   defaultCatalogView,
   renderCatalogContents,
 } from "./ui/catalog-page.mjs?v=2026122002";
@@ -103,7 +107,7 @@ function warmupQuickTry({ delayMs = 350 } = {}) {
     () => {
       cancelWarmup = null;
       if (application || view.mode !== "quick" || reservedFirst?.key !== key) return;
-      import("./app.mjs?v=2026122102").catch(() => {});
+      import("./app.mjs?v=2026123001").catch(() => {});
       const entry = entries.find((e) => e.id === item.examId);
       if (!entry) return;
       const rootUrl = new URL(".", location.href).href;
@@ -133,7 +137,7 @@ async function launch(action) {
   application = (async () => {
     if (action?.kind === "history" || (!action && location.hash))
       await sampleHistory();
-    const { initializeApp } = await import("./app.mjs?v=2026122102");
+    const { initializeApp } = await import("./app.mjs?v=2026123001");
     await initializeApp({ entries, view, action });
   })().catch((error) => {
     application = null;
@@ -200,8 +204,46 @@ window.addEventListener("atlas:applied", (event) => {
     if (!application && view.mode === "quick") warmupQuickTry({ delayMs: 200 });
   }
 });
+const launchParams = !location.hash
+  ? parseQuickTryLaunchParams(location.search, location.origin)
+  : null;
 if (location.hash) launch();
-else {
+else if (launchParams) {
+  const historyItems = loadQuickHistorySafe();
+  const initialSelection =
+    consumeWarmHintSelection({
+      items: quickSummaryItems,
+      settings: launchParams.settings,
+      historyItems,
+    }) ||
+    selectNextQuickTryItem({
+      items: quickSummaryItems,
+      settings: launchParams.settings,
+      historyItems,
+    });
+  if (initialSelection?.item && shouldAutoPrefetch()) {
+    const entry = entries.find((e) => e.id === initialSelection.item.examId);
+    if (entry) {
+      const rootUrl = new URL(".", location.href).href;
+      const manifestUrl = new URL(entry.manifest, rootUrl).href;
+      const { problemFile } = quickTryChunkPaths(initialSelection.item);
+      const problemUrl = new URL(problemFile, rootUrl).href;
+      prefetchQuickTryProblem({
+        item: initialSelection.item,
+        manifestUrl,
+        problemUrl,
+        mockExamsRootUrl: rootUrl,
+      }).catch(() => {});
+    }
+  }
+  launch({
+    kind: "quick-try",
+    settings: launchParams.settings,
+    persist: false,
+    returnUrl: launchParams.returnUrl,
+    initialSelection: initialSelection?.item ? initialSelection : null,
+  });
+} else {
   // Fresh visits start with the catalog defaults. The full app handles in-page navigation.
   render();
   warmupQuickTry({ delayMs: 350 });

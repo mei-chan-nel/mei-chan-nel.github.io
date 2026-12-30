@@ -59,6 +59,7 @@ test("video reading selection orders next/previous sections, branches, and retur
       defaultNext: (point) => selection.defaultNext(point, point.candidate),
       related: selection.related,
       previous: selection.previous,
+      mock: selection.mock,
     });
 
     const first = selection.videos.get("information-society-morals");
@@ -68,7 +69,8 @@ test("video reading selection orders next/previous sections, branches, and retur
 
     const course = selection.videos.get("programming-shortest-course");
     assert.equal(selection.previous(course), null);
-    assert.equal(selection.defaultNext({ candidate: course }, course).key, "programming-variables-arrays");
+    assert.equal(selection.defaultNext({ candidate: course }, course).kind, "mock");
+    assert.equal(selection.defaultNext({ candidate: course }, course).key, "original-q3");
 
     const logic = selection.videos.get("digital-logic-circuits");
     const logicPoint = route.node(logic);
@@ -465,6 +467,96 @@ test("createSheetEdge places primary first, renders clean cards without extra co
     await new Promise((resolve) => setTimeout(resolve, 0));
     const appCard = appEdge.sheets.querySelector("a[data-reader-candidate]");
     assert.equal(appCard.querySelector(".atlas-reader-preview").children[1].textContent, "基数変換の問題をランダムに5問出題します");
+  });
+});
+
+test("programming mock cards replace lab at 5 cards and default only on shortest course", async () => {
+  const { createReadingSelection } = await import("../assets/reading-selection.js");
+  const { createSheetEdge } = await import("../assets/reader-sheets.js");
+  const readerQuestions = JSON.parse(readFileSync(new URL("data/reader-questions.json", root), "utf8"));
+
+  await withLocation("https://mei-chan-nel.com", async () => {
+    const selection = createReadingSelection({
+      registry,
+      fields: sections,
+      videoCurriculum: curriculum,
+      readerQuestions,
+      nextTerm: () => null,
+      linkTerms: () => {},
+      selectLectureTerm: (guides) => guides[0],
+    });
+    const route = createReadingRoute({
+      defaultNext: (point) => selection.defaultNext(point, point.candidate),
+      related: selection.related,
+      previous: selection.previous,
+      practice: selection.practice,
+      mock: selection.mock,
+    });
+
+    // Shortest course: mock is primary, first regular video stays as an option.
+    const course = selection.videos.get("programming-shortest-course");
+    const coursePlan = await route.choices(route.node(course));
+    assert.equal(coursePlan.primary.kind, "mock");
+    assert.equal(coursePlan.primary.label, "オリジナル模試（プログラミング）");
+    assert.equal(coursePlan.options.some((o) => o.kind === "video" && o.key === "programming-variables-arrays"), true);
+    assert.equal(coursePlan.options.length, 4);
+
+    // 5-card programming video (including simulation): lab is replaced by mock, max remains 5.
+    const sim = selection.videos.get("programming-simulation");
+    const simPlan = await route.choices(route.node(sim));
+    assert.equal(simPlan.primary.kind, "video");
+    assert.equal(simPlan.options.length, 5);
+    assert.equal(simPlan.options.some((o) => o.kind === "mock"), true);
+    assert.equal(simPlan.options.some((o) => o.kind === "lab"), false);
+
+    // 4-card programming video keeps lab and adds mock as 5th card.
+    const radix = selection.videos.get("programming-radix");
+    const radixPlan = await route.choices(route.node(radix));
+    assert.equal(radixPlan.options.length, 5);
+    assert.equal(radixPlan.options.some((o) => o.kind === "mock"), true);
+    assert.equal(radixPlan.options.some((o) => o.kind === "lab"), true);
+
+    // Non-programming video never gets the programming mock card.
+    const logic = selection.videos.get("digital-logic-circuits");
+    const logicPlan = await route.choices(route.node(logic));
+    assert.equal(logicPlan.options.some((o) => o.kind === "mock"), false);
+
+    // Return-to-origin rule still applies when branching into shortest course.
+    const commonTest = selection.lectures.get("programming-common-test");
+    const originNode = route.node(commonTest);
+    const branchedCourse = route.child(originNode, course, selection.defaultNext({ candidate: commonTest }, commonTest));
+    const branchedPlan = await route.choices(branchedCourse);
+    assert.equal(branchedPlan.primary.kind, "lecture");
+    assert.equal(branchedPlan.primary.key, "programming-algorithm");
+    assert.equal(branchedPlan.options.some((o) => o.kind === "mock"), true);
+  });
+
+  await withDocument(createFakeDom(), async () => {
+    const edge = createSheetEdge("down", () => ({ source: Promise.resolve(null) }));
+    const mockOpt = {
+      kind: "mock",
+      key: "original-q3",
+      label: "オリジナル模試（プログラミング）",
+      excerpt: "オリジナル模試の第3問を1回分、小問ごとに順番に解きます",
+      url: "https://mei-chan-nel.com/mock-exams/?mode=quick&type=original&section=q3&order=section-random&autostart=1",
+    };
+    const warmed = [];
+    edge.render([mockOpt], mockOpt, () => {}, {
+      resolveHref: (opt) => opt.url + "&return=%2Farchive%2Fprogramming-shortest-course.html",
+      onWarm: (opt) => warmed.push(opt.key),
+    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    const link = edge.sheets.querySelector("a[data-reader-candidate]");
+    assert.ok(link);
+    assert.equal(link.dataset.readerKind, "mock");
+    assert.equal(link.dataset.readerUrl, mockOpt.url);
+    assert.equal(link.href, mockOpt.url + "&return=%2Farchive%2Fprogramming-shortest-course.html");
+    assert.equal(link.querySelector(".atlas-reader-kind-name").textContent, "実戦演習");
+    assert.equal(link.querySelector(".atlas-reader-sheet-title").textContent, "オリジナル模試（プログラミング）");
+    assert.equal(link.querySelector(".atlas-reader-preview").children[1].textContent, "オリジナル模試の第3問を1回分、小問ごとに順番に解きます");
+    assert.equal(link.getAttribute("aria-description"), "選択中・クリックで開始");
+    link._listeners.get("pointerenter")?.[0]?.();
+    assert.deepEqual(warmed, ["original-q3"]);
   });
 });
 

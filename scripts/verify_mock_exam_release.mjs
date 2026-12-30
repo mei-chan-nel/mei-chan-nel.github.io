@@ -85,6 +85,7 @@ try {
     "mock-exams/engine/submission.mjs",
     "mock-exams/engine/prefetch.mjs",
     "mock-exams/engine/quick-try.mjs",
+    "mock-exams/engine/quick-try-launch.mjs",
     "mock-exams/ui/quick-try-view.mjs",
     "mock-exams/ui/quick-try-history.mjs",
     "mock-exams/quick-try/index.json",

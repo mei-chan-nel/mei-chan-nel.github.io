@@ -38,9 +38,121 @@ function hint(url) {
   document.head.append(link);
 }
 
+const MOCK_WARM_HINT_KEY = "study-atlas:quick-try:v1:warm-hint";
+let warmedMockKey = null;
+
+function warmMockQuickTry(candidate) {
+  const settings = candidate?.quickTry || {
+    examType: "original",
+    sectionIds: ["q3"],
+    order: "section-random",
+    answerStatus: "all",
+  };
+  const key = [
+    settings.examType,
+    (settings.sectionIds || []).join(","),
+    settings.order,
+    settings.answerStatus,
+  ].join("|");
+  if (warmedMockKey === key) return;
+  warmedMockKey = key;
+
+  const mockRootUrl = new URL("/mock-exams/", location.origin);
+  hint(mockRootUrl);
+
+  const run = async () => {
+    try {
+      const htmlRes = await fetch(mockRootUrl.href, {
+        mode: "same-origin",
+        priority: "low",
+      });
+      if (!htmlRes.ok) return;
+      const html = await htmlRes.text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+
+      for (const node of doc.querySelectorAll('link[rel="stylesheet"][href], script[type="module"][src]')) {
+        const ref = node.getAttribute("href") || node.getAttribute("src");
+        if (!ref) continue;
+        const assetUrl = new URL(ref, mockRootUrl);
+        if (assetUrl.origin === location.origin) hint(assetUrl);
+      }
+
+      const entryScript = doc.querySelector('script[type="module"][src^="entry.mjs"]');
+      const entrySrc = entryScript?.getAttribute("src") || "";
+      const entryVersion = /\?v=([^&]+)/.exec(entrySrc)?.[1] || "";
+      const appUrl = new URL(
+        entryVersion ? `app.mjs?v=${entryVersion}` : "app.mjs",
+        mockRootUrl,
+      );
+      hint(appUrl);
+
+      const catalogEl = doc.querySelector("#exam-catalog");
+      const summaryEl = doc.querySelector("#quick-try-summary");
+      if (!catalogEl?.textContent || !summaryEl?.textContent) return;
+      const entries = JSON.parse(catalogEl.textContent);
+      const summary = JSON.parse(summaryEl.textContent);
+
+      const qtMod = await import(new URL("engine/quick-try.mjs?v=2026122002", mockRootUrl).href);
+      const prefetchMod = await import(new URL("engine/prefetch.mjs?v=2026122002", mockRootUrl).href);
+      if (entryVersion) {
+        hint(new URL(`ui/quick-try-view.mjs?v=${entryVersion}`, mockRootUrl));
+      }
+
+      const historyStore = new qtMod.QuickTryHistoryStore();
+      let historyItems = {};
+      try {
+        historyItems = historyStore.load().items;
+      } catch {}
+
+      const items = qtMod.buildQuickTryItemsFromSummary(summary, entries);
+      const selection = qtMod.selectNextQuickTryItem({
+        items,
+        settings,
+        historyItems,
+      });
+      if (!selection?.item) return;
+
+      const entry = entries.find((e) => e.id === selection.item.examId);
+      if (!entry) return;
+      const { problemFile } = qtMod.quickTryChunkPaths(selection.item);
+      const manifestUrl = new URL(entry.manifest, mockRootUrl).href;
+      const problemUrl = new URL(problemFile, mockRootUrl).href;
+
+      try {
+        sessionStorage.setItem(MOCK_WARM_HINT_KEY, JSON.stringify({
+          key,
+          itemId: selection.item.id,
+          examId: selection.item.examId,
+          sectionId: selection.item.sectionId,
+          groupKey: selection.groupKey,
+          historySig: qtMod.quickTryHistorySignature(historyItems),
+          ts: Date.now(),
+        }));
+      } catch {}
+
+      await prefetchMod.prefetchQuickTryProblem({
+        item: selection.item,
+        manifestUrl,
+        problemUrl,
+        mockExamsRootUrl: mockRootUrl.href,
+      });
+    } catch {
+      warmedMockKey = null;
+    }
+  };
+
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(() => void run(), { timeout: 2000 });
+  } else {
+    setTimeout(() => void run(), 120);
+  }
+}
+
 export function warmReaderFrame(candidate, source) {
   if (navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType)) return;
-  if (candidate.kind === "app") {
+  if (candidate.kind === "mock") {
+    warmMockQuickTry(candidate);
+  } else if (candidate.kind === "app") {
     questionPool(candidate.poolFile);
     hint(new URL(candidate.url));
   } else if (candidate.kind === "lab") {

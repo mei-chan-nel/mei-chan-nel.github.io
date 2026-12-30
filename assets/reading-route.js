@@ -1,5 +1,5 @@
 // Each node represents one occurrence. A URL can appear anywhere on the route.
-export function createReadingRoute({ defaultNext, related, previous, practice }) {
+export function createReadingRoute({ defaultNext, related, previous, practice, mock }) {
   function node(candidate, before = null, origin = null, returnToOrigin = false) {
     return { candidate, before, origin, returnToOrigin, next: null, children: new Map() };
   }
@@ -41,6 +41,16 @@ export function createReadingRoute({ defaultNext, related, previous, practice })
       if (point.candidate.kind !== "lab" && !options.some((item) => item.kind === "app")) {
         const app = point.practice ??= practice?.(point);
         if (app) options.push(app);
+      }
+      if (point.candidate.kind !== "lab" && !options.some((item) => item.kind === "mock")) {
+        const mockCard = point.mock ??= mock?.(point);
+        if (mockCard) {
+          if (options.length >= 5) {
+            const labIndex = options.findIndex((item) => item.kind === "lab");
+            if (labIndex >= 0) options.splice(labIndex, 1);
+          }
+          if (options.length < 5) options.push(mockCard);
+        }
       }
       return { primary, options };
     })();

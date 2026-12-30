@@ -1,4 +1,4 @@
-const TYPES = { term: "用語解説", video: "解説動画", lecture: "講義ノート", lab: "ラボ", app: "学習アプリ" };
+const TYPES = { term: "用語解説", video: "解説動画", lecture: "講義ノート", lab: "ラボ", app: "学習アプリ", mock: "実戦演習" };
 const ORDER = Object.keys(TYPES);
 const clamp = (value) => Math.max(0, Math.min(1, value));
 const ease = (value) => value * value * (3 - 2 * value);
@@ -12,6 +12,9 @@ function plainText(node) {
 function readOpening(root, { kind, isAppSummary, subtitle, description, excerpt: customExcerpt, fieldLabel, count, question, label }) {
   if (isAppSummary) {
     return { number: "", subtitle: subtitle || "", excerpt: customExcerpt || "今回の結果と解説へ戻ります" };
+  }
+  if (kind === "mock") {
+    return { number: "", subtitle: subtitle || "", excerpt: customExcerpt || "オリジナル模試の第3問を1回分、小問ごとに順番に解きます" };
   }
   if (kind === "app") return { excerpt: `${label}の問題をランダムに${count}問出題します` };
   if (kind === "video") {
@@ -73,15 +76,18 @@ export function createSheetEdge(direction, load) {
 
   function select(candidate) {
     for (const link of sheets.children) {
-      const selected = candidate ? link.href === candidate.url : link.hasAttribute("data-reader-default");
+      const targetUrl = link.dataset.readerUrl || link.href;
+      const selected = candidate ? targetUrl === candidate.url : link.hasAttribute("data-reader-default");
       link.toggleAttribute("data-reader-selected", selected);
       link.setAttribute("aria-description", selected
-        ? "選択中・もう一度クリックまたはスクロールで表示"
+        ? (link.dataset.readerKind === "mock"
+          ? "選択中・クリックで開始"
+          : "選択中・もう一度クリックまたはスクロールで表示")
         : "クリックで選択");
     }
   }
 
-  function render(options, primary, choose) {
+  function render(options, primary, choose, { resolveHref, onWarm } = {}) {
     nav.dataset.readerCount = options.length;
     const rest = options
       .filter((option) => option !== primary)
@@ -90,13 +96,14 @@ export function createSheetEdge(direction, load) {
     const ordered = hasPrimary ? [primary, ...rest] : rest;
     sheets.replaceChildren(...ordered.map((option) => {
       const link = document.createElement("a");
-      link.href = option.url;
+      link.href = resolveHref ? resolveHref(option) : option.url;
+      link.dataset.readerUrl = option.url;
       link.dataset.readerKind = option.kind;
       link.dataset.readerCandidate = "";
       link.toggleAttribute("data-reader-default", option === primary);
-      const detail = option.isAppSummary ? "" : option.kind === "app" ? option.count + "問" : option.question ? "Q" + option.question : "";
+      const detail = option.isAppSummary || option.kind === "mock" ? "" : option.kind === "app" ? option.count + "問" : option.question ? "Q" + option.question : "";
       const caption = [TYPES[option.kind], detail].filter(Boolean).join(" · ");
-      const heading = option.isAppSummary ? option.label : option.kind === "app" ? `${option.label}の確認テスト` : option.label;
+      const heading = option.isAppSummary || option.kind === "mock" ? option.label : option.kind === "app" ? `${option.label}の確認テスト` : option.label;
       link.setAttribute("aria-label", caption + "、" + heading);
 
       const type = document.createElement("span");
@@ -139,6 +146,12 @@ export function createSheetEdge(direction, load) {
         subtitle.textContent = text || "";
         excerpt.textContent = body || "";
       });
+      if (option.kind === "mock" && onWarm) {
+        const triggerWarm = () => onWarm(option);
+        link.addEventListener("pointerenter", triggerWarm, { once: true, passive: true });
+        link.addEventListener("focusin", triggerWarm, { once: true, passive: true });
+        link.addEventListener("touchstart", triggerWarm, { once: true, passive: true });
+      }
       link.addEventListener("click", (event) => {
         if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();

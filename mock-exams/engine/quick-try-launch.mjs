@@ -1,0 +1,127 @@
+import {
+  ANSWER_STATUSES,
+  EXAM_TYPES,
+  ORDER_MODES,
+  SECTION_ORDER,
+  groupKeyForItem,
+  isQuickTryWrong,
+  normalizeQuickTrySettings,
+  quickTryHistorySignature,
+} from "./quick-try.mjs?v=2026122002";
+
+export const MOCK_WARM_HINT_KEY = "study-atlas:quick-try:v1:warm-hint";
+const WARM_HINT_MAX_AGE_MS = 10 * 60 * 1000;
+
+export function quickTryWarmKey(settings) {
+  const normalized = normalizeQuickTrySettings(settings);
+  return [
+    normalized.examType,
+    normalized.sectionIds.join(","),
+    normalized.order,
+    normalized.answerStatus,
+  ].join("|");
+}
+
+export function sanitizeReturnPath(raw, origin = globalThis.location?.origin) {
+  if (typeof raw !== "string" || !raw || !origin) return null;
+  if (!raw.startsWith("/") || raw.startsWith("//")) return null;
+  try {
+    const parsed = new URL(raw, origin);
+    if (parsed.origin !== origin) return null;
+    if (!/^\/(archive|LectureNote|terms)\//.test(parsed.pathname)) return null;
+    return parsed.pathname + parsed.search + parsed.hash;
+  } catch {
+    return null;
+  }
+}
+
+export function parseQuickTryLaunchParams(search = "", origin = globalThis.location?.origin) {
+  const params = new URLSearchParams(search);
+  if (params.get("mode") !== "quick" || params.get("autostart") !== "1") {
+    return null;
+  }
+  const rawSections = (params.get("section") || params.get("sections") || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s) => SECTION_ORDER.includes(s));
+  const rawType = params.get("type") || "all";
+  const rawOrder = params.get("order") || "section-random";
+  const rawStatus = params.get("status") || "all";
+
+  const settings = normalizeQuickTrySettings({
+    sectionIds: rawSections.length ? rawSections : [...SECTION_ORDER],
+    examType: EXAM_TYPES.includes(rawType) ? rawType : "all",
+    order: ORDER_MODES.includes(rawOrder) ? rawOrder : "section-random",
+    answerStatus: ANSWER_STATUSES.includes(rawStatus) ? rawStatus : "all",
+  });
+  return {
+    settings,
+    persist: false,
+    returnUrl: sanitizeReturnPath(params.get("return") || "", origin),
+  };
+}
+
+export function consumeWarmHintSelection({
+  items = [],
+  settings,
+  historyItems = {},
+  storage = typeof sessionStorage === "undefined" ? null : sessionStorage,
+  now = Date.now(),
+} = {}) {
+  if (!storage || !items.length || !settings) return null;
+  let hint = null;
+  try {
+    const raw = storage.getItem(MOCK_WARM_HINT_KEY);
+    if (!raw) return null;
+    storage.removeItem(MOCK_WARM_HINT_KEY);
+    hint = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!hint || typeof hint !== "object") return null;
+  if (hint.key !== quickTryWarmKey(settings)) return null;
+  if (hint.historySig !== quickTryHistorySignature(historyItems)) return null;
+  if (typeof hint.ts === "number" && now - hint.ts > WARM_HINT_MAX_AGE_MS) return null;
+
+  const allowedSections = new Set(settings.sectionIds);
+  const basePool = items.filter(
+    (item) =>
+      allowedSections.has(item.sectionId) &&
+      (settings.examType === "all" || item.examKind === settings.examType),
+  );
+  let activePool = basePool;
+  if (settings.answerStatus === "wrong") {
+    activePool = basePool.filter((item) => isQuickTryWrong(historyItems?.[item.id]));
+  } else if (settings.answerStatus === "unanswered") {
+    activePool = basePool.filter((item) => Number(historyItems?.[item.id]?.attempts || 0) === 0);
+  }
+  if (!activePool.length) return null;
+
+  let minAttempts = 0;
+  let candidatePool = activePool;
+  if (settings.answerStatus === "all") {
+    minAttempts = Infinity;
+    for (const item of activePool) {
+      const attempts = Number(historyItems?.[item.id]?.attempts || 0);
+      if (attempts < minAttempts) minAttempts = attempts;
+    }
+    candidatePool = activePool.filter(
+      (item) => Number(historyItems?.[item.id]?.attempts || 0) === minAttempts,
+    );
+  }
+
+  const matched = candidatePool.find((item) => item.id === hint.itemId);
+  if (!matched) return null;
+
+  const groups = new Set(candidatePool.map((item) => groupKeyForItem(item)));
+  return {
+    item: matched,
+    groupKey: groupKeyForItem(matched),
+    exhausted: false,
+    roundMinAttempts: minAttempts,
+    roundWrapped: settings.answerStatus === "all" && minAttempts > 0,
+    remainingCount: candidatePool.length,
+    totalMatching: activePool.length,
+    remainingGroups: groups.size,
+  };
+}
