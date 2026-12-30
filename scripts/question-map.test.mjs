@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { prepareMap, verifySourceText, SpatialIndex, fitCamera, project, unproject, zoomAbout, viewBounds,
-  stageAt, labelCandidates, placeLabels, spatialOrder, overlaps, historyRecords, heatField, rateColor, colorRate, regionalColorRange, coastContours, labelPresentation, questionPresentation, cardFocus, surroundingQuestions, placeQuestionCards, practiceCandidates, samplePractice, initialPracticeCircle } from "../lab/question-map/map-model.mjs";
+  stageAt, labelCandidates, placeLabels, spatialOrder, overlaps, historyRecords, propagateRecords, WEAKNESS_PROPAGATION_CONFIG, heatField, rateColor, colorRate, regionalColorRange, coastContours, labelPresentation, questionPresentation, cardFocus, surroundingQuestions, placeQuestionCards, practiceCandidates, samplePractice, initialPracticeCircle } from "../lab/question-map/map-model.mjs";
 import { loadQuestionStats } from "../lab/question-map/question-stats.mjs";
 
 // Local checkouts use the repository name; integrated CI checks out to app/.
@@ -52,7 +52,7 @@ test("出題の初期表示は以前の横方向の距離感と現在の中心�
 });
 test("実データの全ID・座標・用語索引・メタデータが対応する", async () => {
   const app = new URL("data/questions/", appRoot);
-  const data = await Promise.all(["completed_questions.json", "map_points.json", "map_terms.json", "map_metadata.json"].map(async name => JSON.parse(await readFile(new URL(name, app), "utf8"))));
+  const data = await Promise.all(["completed_questions.json", "map_points.json", "map_terms.json", "map_metadata.json", "similar_questions_compact.json"].map(async name => JSON.parse(await readFile(new URL(name, app), "utf8"))));
   const model = prepareMap(...data);
   const source = await readFile(new URL("completed_questions.json", app), "utf8");
   assert.equal(await verifySourceText(source, data[3].source_sha256), true);
@@ -61,6 +61,10 @@ test("実データの全ID・座標・用語索引・メタデータが対応す
   assert.equal(model.points.length, data[3].count);
   assert.ok(model.terms.size > 500);
   assert.strictEqual(model.points[0].question, data[0][0]);
+  assert.strictEqual(model.similar, data[4]);
+  const sampleRecords = new Map([[model.points[0].id, { attempts: 1, correct: 0, rate: 0, lastCorrect: false }]]);
+  const field = heatField(model, sampleRecords, 120, { propagation: true, propagationMode: "weakness" });
+  assert.equal(field.pixels.length, field.width * field.height * 4);
   for (const width of [320, 390, 1280]) {
     const camera = fitCamera(model.bounds, width, 500);
     assert.equal(model.index.query(viewBounds(camera, width, 500)).length, model.points.length);
@@ -73,6 +77,8 @@ test("破損した座標・古い索引・異なる世代のデータを拒否�
   assert.throws(() => prepareMap(questions, { ...points, points: { a: [NaN, 0] } }, terms, metadata));
   assert.throws(() => prepareMap(questions, points, { ...terms, terms: { "不明": ["missing"] } }, metadata));
   assert.throws(() => prepareMap(questions, { ...points, points: { a: [0, 0], b: [1, 1] } }, terms, metadata));
+  assert.throws(() => prepareMap(questions, points, terms, metadata, []));
+  assert.throws(() => prepareMap(questions, points, terms, metadata, "bad"));
 });
 test("空間索引は境界・負座標・狭い表示範囲で全走査と一致する", () => {
   const points = Array.from({ length: 500 }, (_, i) => ({ x: Math.sin(i * 7) * 80, y: Math.cos(i * 3) * 40, id: i }));
@@ -187,13 +193,17 @@ test("文字幅と操作ボタン・カードの予約領域から重なりを�
   }
 });
 test("学習履歴の現在形式・旧形式・消去・破損を読み取り専用で扱う", () => {
-  const raw = { v: 1, q: { a: [10, 8, 1, 0, "111", 0], b: [2, 8], c: [-1, 2], d: "bad" } };
+  const raw = { v: 1, q: { a: [10, 8, 1, 0, "111", 0], b: [2, 8], c: [-1, 2], d: "bad", e: [3, 1, 0, 0, "100", 0] } };
   const before = JSON.stringify(raw);
   const records = historyRecords(raw, { old: { attempts: 20, correct: 10 } });
-  assert.equal(records.get("a").rate, .8); assert.equal(records.get("b").rate, 1); assert.equal(records.size, 2);
+  assert.equal(records.get("a").rate, .8); assert.equal(records.get("a").lastCorrect, true);
+  assert.equal(records.get("b").rate, 1); assert.equal(records.get("b").lastCorrect, null);
+  assert.equal(records.get("e").lastCorrect, false);
+  assert.equal(records.size, 3);
   assert.equal(JSON.stringify(raw), before);
   assert.equal(historyRecords({ v: 1, q: {} }, { old: { attempts: 20, correct: 10 } }).size, 0);
-  assert.equal(historyRecords(null, { old: { attempts: 20, correct: 10 } }).get("old").rate, .5);
+  const legacyRecord = historyRecords(null, { old: { attempts: 20, correct: 10 } }).get("old");
+  assert.equal(legacyRecord.rate, .5); assert.equal(legacyRecord.lastCorrect, null);
   assert.equal(historyRecords(null, null).size, 0);
 });
 test("地形は回答数で重み付けし、未挑戦を中立色に保つ", () => {
@@ -263,4 +273,78 @@ test("一地域の高得点候補より先に、別の表示地域へ枠を配�
   const placed=placeQuestionCards(spatialOrder(candidates,1060,690),1060,690,[],new Map(),44);
   assert.ok(placed.length>=20,`Expected many readable windows, got ${placed.length}`);
   assert.ok(new Set(placed.map(p=>Math.floor(p.x/265))).size>=4);
+});
+
+test("propagateRecords は学習アプリの苦手度伝播と一致する", async () => {
+  const { buildWeaknessWeights, WEAKNESS_SELECTION_CONFIG } = await import(new URL("app/weakness-selection.js", appRoot));
+  for (const key of Object.keys(WEAKNESS_PROPAGATION_CONFIG)) {
+    assert.equal(WEAKNESS_PROPAGATION_CONFIG[key], WEAKNESS_SELECTION_CONFIG[key]);
+  }
+  const app = new URL("data/questions/", appRoot);
+  const data = await Promise.all([
+    "completed_questions.json", "map_points.json", "map_terms.json", "map_metadata.json", "similar_questions_compact.json",
+  ].map(async name => JSON.parse(await readFile(new URL(name, app), "utf8"))));
+  const model = prepareMap(...data);
+  const questionIds = model.points.map(p => p.id);
+  const records = new Map();
+  // Seed wrong, recovered, legacy-wrong (lastCorrect=null), and correct answers across the real graph.
+  for (let i = 0; i < 120; i += 3) {
+    const id = questionIds[i];
+    const kind = (i / 3) % 4;
+    if (kind === 0) records.set(id, { attempts: 1, correct: 0, rate: 0, lastCorrect: false });
+    else if (kind === 1) records.set(id, { attempts: 2, correct: 1, rate: .5, lastCorrect: true });
+    else if (kind === 2) records.set(id, { attempts: 2, correct: 1, rate: .5, lastCorrect: null });
+    else records.set(id, { attempts: 2, correct: 2, rate: 1, lastCorrect: true });
+  }
+  const expected = buildWeaknessWeights({
+    questionIds,
+    getRecord: id => records.get(id) || { attempts: 0, correct: 0, lastCorrect: null },
+    similarData: data[4],
+  }).propagatedWeights;
+  const actual = propagateRecords(model, records, { mode: "weakness" });
+  let maxDiff = 0;
+  for (let i = 0; i < questionIds.length; i++) {
+    const exp = expected.get(questionIds[i]) || 0;
+    const diff = Math.abs(actual.propagatedWeakness[i] - exp);
+    if (diff > maxDiff) maxDiff = diff;
+  }
+  assert.ok(maxDiff < 1e-12, `Expected parity within 1e-12, got maxDiff=${maxDiff}`);
+});
+
+test("heatField は類題グラフに沿って1・2ホップ先へ誤答・正答を伝播し、海岸線を変えない", () => {
+  const questions = [
+    question("src", ["出発"]), question("hop1", ["1ホップ"]), question("hop2", ["2ホップ"]), question("iso", ["孤立"]),
+  ];
+  const common = { schema_version: 1, source_sha256: "fixture" };
+  const points = { ...common, points: { src: [-40, 0], hop1: [0, 0], hop2: [40, 0], iso: [40, 40] } };
+  const similar = { src: { top5: ["hop1"] }, hop1: { top5: ["hop2"] }, hop2: { top5: [] }, iso: { top5: [] } };
+  const model = prepareMap(questions, points, { ...common, terms: {} }, { ...common, count: 4 }, similar);
+  const pixelAt = (field, id) => {
+    const p = model.byId.get(id);
+    const x = Math.round((p.x - field.bounds.minX) / (field.bounds.maxX - field.bounds.minX) * field.width);
+    const y = Math.round((p.y - field.bounds.minY) / (field.bounds.maxY - field.bounds.minY) * field.height);
+    const i = (y * field.width + x) * 4;
+    return [...field.pixels.slice(i, i + 4)];
+  };
+  const neutralRgb = rateColor(null);
+  const neutralField = heatField(model, new Map(), 160, { spread: .02 });
+  const wrongRecords = new Map([["src", { attempts: 1, correct: 0, rate: 0, lastCorrect: false }]]);
+  const wrongField = heatField(model, wrongRecords, 160, { spread: .02, propagation: true, propagationMode: "weakness" });
+  const wrongHop1 = pixelAt(wrongField, "hop1");
+  const wrongHop2 = pixelAt(wrongField, "hop2");
+  const wrongIso = pixelAt(wrongField, "iso");
+  assert.ok(wrongHop1[0] > neutralRgb[0] + 10, `1-hop wrong should shift red: ${wrongHop1} vs ${neutralRgb}`);
+  assert.ok(wrongHop2[0] > neutralRgb[0] + 5, `2-hop wrong should shift red: ${wrongHop2} vs ${neutralRgb}`);
+  assert.deepEqual(wrongIso.slice(0, 3), neutralRgb);
+  assert.deepEqual(coastContours(wrongField), coastContours(neutralField));
+
+  const correctRecords = new Map([["src", { attempts: 10, correct: 10, rate: 1, lastCorrect: true }]]);
+  const rateField = heatField(model, correctRecords, 160, { spread: .02, propagation: true, propagationMode: "rate" });
+  const correctHop1 = pixelAt(rateField, "hop1");
+  const correctHop2 = pixelAt(rateField, "hop2");
+  const correctIso = pixelAt(rateField, "iso");
+  assert.ok(correctHop1[2] > neutralRgb[2] + 10, `1-hop correct should shift blue: ${correctHop1} vs ${neutralRgb}`);
+  assert.ok(correctHop2[2] > neutralRgb[2] + 5, `2-hop correct should shift blue: ${correctHop2} vs ${neutralRgb}`);
+  assert.deepEqual(correctIso.slice(0, 3), neutralRgb);
+  assert.deepEqual(coastContours(rateField), coastContours(neutralField));
 });

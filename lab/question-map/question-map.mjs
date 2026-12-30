@@ -1,5 +1,5 @@
 import { STAGES, STAGE_ZOOMS, clamp, stageAt, prepareMap, verifySourceText, fitCamera, project, unproject,
-  viewBounds, zoomAbout, labelCandidates, placeLabels, spatialOrder, historyRecords, rateColor, colorRate, heatField, coastContours, labelPresentation, questionPresentation, cardFocus, surroundingQuestions, placeQuestionCards, practiceCandidates, samplePractice, initialPracticeCircle, PRACTICE_LIMIT } from "./map-model.mjs?v=10";
+  viewBounds, zoomAbout, labelCandidates, placeLabels, spatialOrder, historyRecords, rateColor, colorRate, heatField, coastContours, labelPresentation, questionPresentation, cardFocus, surroundingQuestions, placeQuestionCards, practiceCandidates, samplePractice, initialPracticeCircle, PRACTICE_LIMIT } from "./map-model.mjs?v=11";
 import { RegionPicker } from "./region-picker.mjs?v=4";
 
 import { loadQuestionStats } from "./question-stats.mjs?v=3";
@@ -27,7 +27,7 @@ async function load(cache = "default") {
   status.textContent = "問題の地図を読み込んでいます…";
   const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 20000);
   try {
-    const files = ["completed_questions.json", "map_points.json", "map_terms.json", "map_metadata.json"];
+    const files = ["completed_questions.json", "map_points.json", "map_terms.json", "map_metadata.json", "similar_questions_compact.json"];
     const catalog = window.StudyAtlasQuestionData;
     const questionUrl = catalog?.url || new URL(files[0], dataRoot);
     const read = async mode => {
@@ -501,7 +501,12 @@ function updateScore() {
   const mode = state.heatModes[state.scoreSource], signature = state.scoreSource + mode + JSON.stringify([...records]);
   if (signature !== state.historySignature) {
     state.historySignature = signature; state.records = records;
-    const field = heatField(state.model, records, 320, { contrast: mode === "distribution", spread: .014 });
+    const field = heatField(state.model, records, 320, {
+      contrast: mode === "distribution",
+      spread: .014,
+      propagation: true,
+      propagationMode: state.scoreSource === "personal" ? "weakness" : "rate",
+    });
     const heatCanvas = document.createElement("canvas"); heatCanvas.width = field.width; heatCanvas.height = field.height;
     heatCanvas.getContext("2d").putImageData(new ImageData(field.pixels, field.width, field.height), 0, 0);
     state.heat = { ...field, canvas: heatCanvas };

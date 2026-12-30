@@ -3,6 +3,16 @@
 export const STAGES = ["タグ", "単語", "問題文"];
 export const STAGE_ZOOMS = [2.1, 4.5, 9];
 const CUTS = [1.5, 3.1, 6];
+export const WEAKNESS_PROPAGATION_CONFIG = Object.freeze({
+  INITIAL_WRONG: 1,
+  INITIAL_RECOVERED: 0,
+  INITIAL_CORRECT: -0.3,
+  SELF_SHARE: 0.3,
+  DIRECT_SHARE: 0.6,
+  SECOND_SHARE: 0.1,
+  NEIGHBOR_LIMIT: 5,
+  HUB_DAMPING_EXPONENT: 0.5,
+});
 export const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
 export async function verifySourceText(text, expectedHash) {
@@ -22,7 +32,7 @@ export function stageAt(zoom, previous = -1) {
   return stage;
 }
 
-export function prepareMap(questions, pointData, termData, metadata) {
+export function prepareMap(questions, pointData, termData, metadata, similarData = null) {
   if (!Array.isArray(questions) || !questions.length ||
       [pointData, termData, metadata].some(d => d?.schema_version !== 1) ||
       !pointData.points || !termData.terms || metadata.count !== questions.length ||
@@ -30,6 +40,9 @@ export function prepareMap(questions, pointData, termData, metadata) {
       pointData.source_sha256 !== metadata.source_sha256 ||
       termData.source_sha256 !== metadata.source_sha256) {
     throw new Error("地図と問題データの組み合わせが一致しません。");
+  }
+  if (similarData != null && (typeof similarData !== "object" || Array.isArray(similarData))) {
+    throw new Error("類題データの形式が正しくありません。");
   }
   const byId = new Map();
   const tags = new Map();
@@ -60,7 +73,7 @@ export function prepareMap(questions, pointData, termData, metadata) {
     minX: Math.min(...points.map(p => p.x)), maxX: Math.max(...points.map(p => p.x)),
     minY: Math.min(...points.map(p => p.y)), maxY: Math.max(...points.map(p => p.y)),
   };
-  return { points, byId, tags, terms, bounds, index: new SpatialIndex(points), metadata };
+  return { points, byId, tags, terms, bounds, index: new SpatialIndex(points), metadata, similar: similarData };
 }
 
 export function isDisplayTerm(term) {
@@ -238,15 +251,154 @@ export function historyRecords(current, legacy) {
     for (const [id, raw] of Object.entries(current.q)) {
       if (!Array.isArray(raw)) continue;
       const attempts = count(raw[0]), correct = Math.min(count(raw[1]), attempts);
-      if (attempts) records.set(id, { attempts, correct, rate: correct / attempts });
+      const lastCorrect = raw[2] === 1 ? true : raw[2] === 0 ? false : null;
+      if (attempts) records.set(id, { attempts, correct, rate: correct / attempts, lastCorrect });
     }
   } else if (legacy && typeof legacy === "object") {
     for (const [id, raw] of Object.entries(legacy)) {
       const attempts = count(raw?.attempts), correct = Math.min(count(raw?.correct), attempts);
-      if (attempts) records.set(id, { attempts, correct, rate: correct / attempts });
+      if (attempts) records.set(id, { attempts, correct, rate: correct / attempts, lastCorrect: null });
     }
   }
   return records;
+}
+
+const similarityGraphCache = new WeakMap();
+function getSimilarityGraph(model, limit) {
+  const normalizedLimit = Math.max(0, Math.floor(Number(limit) || 0));
+  const cached = similarityGraphCache.get(model);
+  if (cached && cached.limit === normalizedLimit) return cached;
+
+  const { points, similar } = model;
+  const count = points.length;
+  const idToIndex = new Map();
+  for (let i = 0; i < count; i++) idToIndex.set(points[i].id, i);
+  const stride = Math.max(1, normalizedLimit);
+  const neighbors = new Int32Array(count * stride).fill(-1);
+  const edgeWeights = new Float64Array(count * stride);
+  const degrees = new Uint8Array(count);
+  const inDegrees = new Uint16Array(count);
+
+  if (normalizedLimit > 0 && similar && typeof similar === "object") {
+    for (let i = 0; i < count; i++) {
+      const top5 = similar[points[i].id]?.top5;
+      if (!Array.isArray(top5) || !top5.length) continue;
+      const base = i * stride;
+      const sliceEnd = Math.min(normalizedLimit, top5.length);
+      let deg = 0, rawSum = 0;
+      for (let j = 0; j < sliceEnd; j++) {
+        const targetIndex = idToIndex.get(String(top5[j]));
+        if (targetIndex === undefined) continue;
+        let duplicate = false;
+        for (let k = 0; k < deg; k++) {
+          if (neighbors[base + k] === targetIndex) { duplicate = true; break; }
+        }
+        if (duplicate) continue;
+        const rankWeight = normalizedLimit - j;
+        neighbors[base + deg] = targetIndex;
+        edgeWeights[base + deg] = rankWeight;
+        rawSum += rankWeight;
+        inDegrees[targetIndex] += 1;
+        deg += 1;
+      }
+      if (rawSum > 0) {
+        for (let k = 0; k < deg; k++) edgeWeights[base + k] /= rawSum;
+      }
+      degrees[i] = deg;
+    }
+  }
+
+  const graph = { limit: normalizedLimit, stride, neighbors, edgeWeights, degrees, inDegrees };
+  similarityGraphCache.set(model, graph);
+  return graph;
+}
+
+export function propagateRecords(model, records, { mode = "weakness", config = WEAKNESS_PROPAGATION_CONFIG } = {}) {
+  const { points } = model;
+  const count = points.length;
+  const limit = Number(config?.NEIGHBOR_LIMIT ?? WEAKNESS_PROPAGATION_CONFIG.NEIGHBOR_LIMIT);
+  const { stride, neighbors, edgeWeights, degrees, inDegrees } = getSimilarityGraph(model, limit);
+  const initialWrong = Number(config?.INITIAL_WRONG ?? WEAKNESS_PROPAGATION_CONFIG.INITIAL_WRONG);
+  const initialRecovered = Number(config?.INITIAL_RECOVERED ?? WEAKNESS_PROPAGATION_CONFIG.INITIAL_RECOVERED);
+  const initialCorrect = Number(config?.INITIAL_CORRECT ?? WEAKNESS_PROPAGATION_CONFIG.INITIAL_CORRECT);
+  const selfShare = Number(config?.SELF_SHARE ?? WEAKNESS_PROPAGATION_CONFIG.SELF_SHARE);
+  const directShare = Number(config?.DIRECT_SHARE ?? WEAKNESS_PROPAGATION_CONFIG.DIRECT_SHARE);
+  const secondShare = Number(config?.SECOND_SHARE ?? WEAKNESS_PROPAGATION_CONFIG.SECOND_SHARE);
+  const hubExponent = Number(config?.HUB_DAMPING_EXPONENT ?? WEAKNESS_PROPAGATION_CONFIG.HUB_DAMPING_EXPONENT);
+  const dampHubs = limit > 0 && Number.isFinite(hubExponent) && hubExponent > 0;
+  const span = initialWrong - initialCorrect;
+
+  const w0 = new Float64Array(count), s0 = new Float64Array(count);
+  for (let i = 0; i < count; i++) {
+    const record = records.get(points[i].id);
+    if (!(record?.attempts > 0)) continue;
+    if (mode === "weakness") {
+      s0[i] = 1;
+      if (record.attempts > record.correct) {
+        w0[i] = record.lastCorrect === true ? initialRecovered : initialWrong;
+      } else {
+        w0[i] = initialCorrect;
+      }
+    } else {
+      const rate = record.correct / record.attempts;
+      s0[i] = record.attempts;
+      w0[i] = s0[i] * (initialWrong - rate * span);
+    }
+  }
+
+  const d1w = new Float64Array(count), d1s = new Float64Array(count);
+  for (let i = 0; i < count; i++) {
+    const deg = degrees[i];
+    if (deg === 0 || (w0[i] === 0 && s0[i] === 0)) continue;
+    const base = i * stride;
+    for (let j = 0; j < deg; j++) {
+      const target = neighbors[base + j], ew = edgeWeights[base + j];
+      d1w[target] += w0[i] * ew;
+      d1s[target] += s0[i] * ew;
+    }
+  }
+  if (dampHubs) {
+    for (let i = 0; i < count; i++) {
+      if (inDegrees[i] > limit) {
+        const factor = (limit / inDegrees[i]) ** hubExponent;
+        if (d1w[i] !== 0) d1w[i] *= factor;
+        if (d1s[i] !== 0) d1s[i] *= factor;
+      }
+    }
+  }
+
+  const d2w = new Float64Array(count), d2s = new Float64Array(count);
+  for (let i = 0; i < count; i++) {
+    const deg = degrees[i];
+    if (deg === 0 || (d1w[i] === 0 && d1s[i] === 0)) continue;
+    const base = i * stride;
+    for (let j = 0; j < deg; j++) {
+      const target = neighbors[base + j], ew = edgeWeights[base + j];
+      d2w[target] += d1w[i] * ew;
+      d2s[target] += d1s[i] * ew;
+    }
+  }
+  if (dampHubs) {
+    for (let i = 0; i < count; i++) {
+      if (inDegrees[i] > limit) {
+        const factor = (limit / inDegrees[i]) ** hubExponent;
+        if (d2w[i] !== 0) d2w[i] *= factor;
+        if (d2s[i] !== 0) d2s[i] *= factor;
+      }
+    }
+  }
+
+  const propagatedWeakness = new Float64Array(count);
+  const propagatedSupport = new Float64Array(count);
+  const propagatedRates = new Float32Array(count).fill(-1);
+  for (let i = 0; i < count; i++) {
+    const pw = selfShare * w0[i] + directShare * d1w[i] + secondShare * d2w[i];
+    const ps = selfShare * s0[i] + directShare * d1s[i] + secondShare * d2s[i];
+    propagatedWeakness[i] = pw;
+    propagatedSupport[i] = ps;
+    if (ps > 0) propagatedRates[i] = clamp((initialWrong - pw / ps) / span, 0, 1);
+  }
+  return { propagatedWeakness, propagatedSupport, propagatedRates };
 }
 
 export function rateColor(rate) {
@@ -272,15 +424,58 @@ export function regionalColorRange(rates) {
   return [min, Math.min(1, min + span)];
 }
 
-export function heatField(model, records, resolution = 240, { contrast = false, spread = .018 } = {}) {
+export function heatField(model, records, resolution = 240, { contrast = false, spread = .018, propagation = Boolean(model.similar), propagationMode = "weakness" } = {}) {
   const spanX = Math.max(1, model.bounds.maxX - model.bounds.minX), spanY = Math.max(1, model.bounds.maxY - model.bounds.minY);
   const padding = Math.max(spanX, spanY) * .055;
   const bounds = { minX: model.bounds.minX - padding, maxX: model.bounds.maxX + padding,
     minY: model.bounds.minY - padding, maxY: model.bounds.maxY + padding };
   const width = resolution, height = Math.round(resolution * (spanY + 2 * padding) / (spanX + 2 * padding));
-  const density = new Float32Array(width * height), attempts = new Float32Array(width * height), correct = new Float32Array(width * height);
+  const density = new Float32Array(width * height);
   const sx = width / (bounds.maxX - bounds.minX), sy = height / (bounds.maxY - bounds.minY);
   const sigma = Math.max(spanX, spanY) * spread * sx, radius = Math.ceil(sigma * 3);
+  const usePropagation = Boolean(propagation && model.similar);
+
+  if (usePropagation) {
+    const { propagatedSupport, propagatedRates } = propagateRecords(model, records, { mode: propagationMode });
+    const supportField = new Float32Array(width * height), scoreField = new Float32Array(width * height);
+    for (let idx = 0; idx < model.points.length; idx++) {
+      const point = model.points[idx];
+      const px = (point.x - bounds.minX) * sx, py = (point.y - bounds.minY) * sy;
+      const support = propagatedSupport[idx], score = support > 0 ? support * propagatedRates[idx] : 0;
+      for (let y = Math.max(0, Math.floor(py - radius)); y <= Math.min(height - 1, Math.ceil(py + radius)); y++) {
+        for (let x = Math.max(0, Math.floor(px - radius)); x <= Math.min(width - 1, Math.ceil(px + radius)); x++) {
+          const weight = Math.exp(-((x - px) ** 2 + (y - py) ** 2) / (2 * sigma ** 2)), i = y * width + x;
+          density[i] += weight;
+          if (support > 0) { supportField[i] += weight * support; scoreField[i] += weight * score; }
+        }
+      }
+    }
+    const rates = new Float32Array(density.length).fill(-1);
+    const minimums = [4, 2, 1, .25, .05];
+    const sampleBands = minimums.map(() => []);
+    for (let i = 0; i < density.length; i++) {
+      if (supportField[i] > 1e-6) rates[i] = scoreField[i] / supportField[i];
+      if (density[i] >= .8) {
+        for (let band = 0; band < minimums.length; band++) {
+          if (supportField[i] >= minimums[band]) sampleBands[band].push(rates[i]);
+        }
+      }
+    }
+    const samples = sampleBands.find(b => b.length >= 32) || sampleBands[sampleBands.length - 1];
+    const colorRange = contrast ? regionalColorRange(samples) : [0, 1];
+    const neutralRgb = rateColor(null), targetAlpha = contrast ? 178 : 140;
+    const pixels = new Uint8ClampedArray(width * height * 4);
+    for (let i = 0; i < density.length; i++) {
+      const rate = rates[i] >= 0 ? rates[i] : null;
+      const confidence = rate == null ? 0 : clamp(Math.sqrt((supportField[i] / Math.max(density[i], 1)) * 4), 0, 1);
+      const rgb = rateColor(colorRate(rate, colorRange));
+      for (let c = 0; c < 3; c++) pixels[i * 4 + c] = Math.round(neutralRgb[c] + (rgb[c] - neutralRgb[c]) * confidence);
+      pixels[i * 4 + 3] = (1 - Math.exp(-density[i] * .35)) * (50 + (targetAlpha - 50) * confidence);
+    }
+    return { width, height, bounds, pixels, density, colorRange };
+  }
+
+  const attempts = new Float32Array(width * height), correct = new Float32Array(width * height);
   for (const point of model.points) {
     const px = (point.x - bounds.minX) * sx, py = (point.y - bounds.minY) * sy;
     const record = records.get(point.id);
