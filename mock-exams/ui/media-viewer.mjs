@@ -450,8 +450,8 @@ export function createMediaViewer(dialog) {
     }
     if (hintEl) {
       hintEl.textContent = rotated
-        ? "ピンチまたは＋−で拡大・ドラッグで移動できます。「回転」で元に戻ります。"
-        : "ピンチまたは＋−で拡大・ドラッグで移動・ダブルタップで切替できます。";
+        ? "ピンチ・ドラッグで拡大移動／画像の外をタップで閉じる（「回転」で元に戻ります）"
+        : "ピンチ・ドラッグで拡大移動／画像の外をタップで閉じる";
     }
   };
 
@@ -803,6 +803,7 @@ export function createMediaViewer(dialog) {
         startX: event.clientX,
         startY: event.clientY,
         moved: false,
+        target: event.target,
       });
       try {
         viewport.setPointerCapture?.(event.pointerId);
@@ -859,6 +860,9 @@ export function createMediaViewer(dialog) {
     const endPointer = (event) => {
       const pointer = activePointers.get(event.pointerId);
       const wasTap = Boolean(pointer && !pointer.moved);
+      const startedOnBackdrop =
+        pointer?.target === viewport ||
+        (pointer?.target instanceof Node && !canvas?.contains(pointer.target));
       activePointers.delete(event.pointerId);
       if (viewport.hasPointerCapture?.(event.pointerId)) {
         try {
@@ -881,6 +885,12 @@ export function createMediaViewer(dialog) {
         panStart = null;
         pinchStart = null;
         if (wasTap && !pinchInProgress) {
+          if (event.type === "pointerup" && startedOnBackdrop) {
+            lastTap = null;
+            pinchInProgress = false;
+            close();
+            return;
+          }
           const now = performance.now();
           const closeToPrev =
             lastTap &&
@@ -906,6 +916,12 @@ export function createMediaViewer(dialog) {
 
     viewport.addEventListener("dblclick", (event) => {
       if (performance.now() - lastDoubleTapAt < DOUBLE_TAP_MS) return;
+      if (
+        event.target === viewport ||
+        (event.target instanceof Node && !canvas?.contains(event.target))
+      ) {
+        return;
+      }
       toggleDoubleZoom(event.clientX, event.clientY);
     });
 

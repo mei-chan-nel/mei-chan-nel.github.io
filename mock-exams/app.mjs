@@ -57,7 +57,7 @@ import {
   prefetchExamSection,
 } from "./engine/prefetch.mjs?v=2026122002";
 import { renderQuickTryWorkspace } from "./ui/quick-try-view.mjs?v=2026123002";
-import { createMediaViewer, wireMediaZoom } from "./ui/media-viewer.mjs?v=2026123009";
+import { createMediaViewer, wireMediaZoom } from "./ui/media-viewer.mjs?v=2026123010";
 const emptyGridState = () => ({
   sort: { key: "date", direction: "desc" },
   filters: {},

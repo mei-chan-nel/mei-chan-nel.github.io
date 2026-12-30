@@ -944,7 +944,7 @@ html:has(#figure-dialog[open]) {
   max-height: none;
   max-width: 100%;
   overflow: hidden;
-  background: #fff;
+  background: rgba(16, 37, 45, 0.94);
   touch-action: none;
   overscroll-behavior: contain;
   -webkit-user-select: none;
@@ -960,6 +960,9 @@ html:has(#figure-dialog[open]) {
   top: 50%;
   transform: translate(-50%, -50%);
   transform-origin: center;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
 }
 .media-viewer__image {
   display: block;
