@@ -283,7 +283,7 @@ def programming_tools(number: int, section_id: str) -> str:
     href = f"../program-trace/run.html?from={section_id}#{program_id}"
     flow_href = f"../lab/flowchart/?from={section_id}&question={program_id}#run"
     return f'''          <div class="video-question-tools"><div class="video-action-row">
-              <a class="program-trace-link" href="{e(href)}">実行する</a>
+              <a class="program-trace-link" href="{e(href)}">プログラムを実行する</a>
               <a class="program-flowchart-link program-trace-link" href="{e(flow_href)}">フローチャートで表示する</a></div></div>'''
 
 

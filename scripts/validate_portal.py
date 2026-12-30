@@ -300,7 +300,7 @@ def main() -> int:
                 frame_ids = re.findall(r'<div class="video-frame" id="video-\d+-\d+" data-video-id="([^"]+)"[^>]*\bhidden\b', panel_html)
                 if frame_ids != expected_videos:
                     errors.append(f'archive/{page_id}.html Q{number}: answer panel videos {frame_ids} do not match {expected_videos}')
-            links = re.findall(r'<a class="program-trace-link" href="([^"]+)">実行する</a>', card)
+            links = re.findall(r'<a class="program-trace-link" href="([^"]+)">プログラムを実行する</a>', card)
             expected = [f'../program-trace/run.html?from={page_id}#video-q-{number}'] if number >= 231 else []
             if links != expected:
                 errors.append(f'archive/{page_id}.html Q{number}: trace link is missing or incorrect')
@@ -313,7 +313,7 @@ def main() -> int:
             flow_expected = [f'../lab/flowchart/?from={page_id}&amp;question=video-q-{number}#run'] if expected else []
             if flow_links != flow_expected:
                 errors.append(f'archive/{page_id}.html Q{number}: flowchart link is missing or incorrect')
-            if expected and not re.search(r'>実行する</a>\s*<a class="program-flowchart-link program-trace-link"', card):
+            if expected and not re.search(r'>プログラムを実行する</a>\s*<a class="program-flowchart-link program-trace-link"', card):
                 errors.append(f'archive/{page_id}.html Q{number}: flowchart link must follow the trace link')
             flowchart_link_count += len(flow_links)
 

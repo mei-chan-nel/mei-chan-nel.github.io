@@ -101,13 +101,13 @@ test('すべての動画ページで各問題の解答解説内に動画を配�
    assert.match(panel,/class="video-explanation-row"[\s\S]*class="video-answer-videos" hidden/);
    const frameIds=[...panel.matchAll(/<div class="video-frame"[^>]*data-video-id="([^"]+)"/g)].map(m=>m[1]);
    assert.deepEqual(frameIds,expectedVideos,`Q${number} answer panel videos`);
-   const matches=[...card.matchAll(/<a class="program-trace-link" href="([^"]+)">実行する<\/a>/g)];
+   const matches=[...card.matchAll(/<a class="program-trace-link" href="([^"]+)">プログラムを実行する<\/a>/g)];
    const flowLinks=[...card.matchAll(/<a class="program-flowchart-link program-trace-link" href="([^"]+)">フローチャートで表示する<\/a>/g)];
    assert.equal(matches.length,number>=231?1:0,`Q${number} links`);
    assert.equal(flowLinks.length,matches.length,`Q${number} flowchart links`);
    if(number>=231){
     assert.equal(flowLinks[0][1],`../lab/flowchart/?from=${page.id}&amp;question=video-q-${number}#run`);
-    assert.match(card,/>実行する<\/a>\s*<a class="program-flowchart-link program-trace-link"/);
+    assert.match(card,/>プログラムを実行する<\/a>\s*<a class="program-flowchart-link program-trace-link"/);
     assert.equal(matches[0][1],href);
     assert.match(card,/<div class="video-action-row">\s*<a class="program-trace-link"/);
     links++;

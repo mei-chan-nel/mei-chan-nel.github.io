@@ -119,7 +119,7 @@ export async function renderLectureProgram(entry) {
       `<div class="lecture-program__bar">` +
         `<figcaption class="lecture-program__title">${escapedTitle}</figcaption>` +
         `<a class="lecture-program__run" href="../program-trace/studio/share.html${escapeHtml(shareHash)}" data-program-run data-program-title="${escapedTitle}">` +
-          `<span aria-hidden="true">▶</span> 実行する` +
+          `<span aria-hidden="true">▶</span> プログラムを実行する` +
         `</a>` +
       `</div>` +
       `<ol class="lecture-program__lines" aria-label="${escapedTitle}のプログラム">${listItems.join("")}</ol>` +
