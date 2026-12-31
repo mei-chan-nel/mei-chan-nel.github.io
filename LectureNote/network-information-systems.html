@@ -23,7 +23,7 @@
   <title>情報システム：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/network-information-systems.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=47">
+  <link rel="stylesheet" href="./lecture-note.css?v=48">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
 </head>
 <body data-field="network">
@@ -82,16 +82,22 @@
     <div class="table-wrap"><table class="lecture-table"><thead><tr><th>システム</th><th>入力</th><th>処理・出力</th></tr></thead><tbody><tr><td>POS</td><td>商品コード、時刻、店舗、数量</td><td>会計、在庫更新、売上分析、発注</td></tr><tr><td>予約</td><td>利用者、日時、座席・施設</td><td>空き状況の更新、重複防止、確認通知</td></tr><tr><td>金融</td><td>口座、金額、認証情報</td><td>残高・取引履歴の整合性を保って更新</td></tr><tr><td>交通系IC</td><td>識別情報、乗降地点、時刻</td><td>運賃計算、精算、利用履歴</td></tr><tr><td>電子商取引</td><td>商品、注文、決済、配送先</td><td>在庫・決済・配送を複数システムで連携</td></tr></tbody></table></div>
     <p>止められないシステムでは、機器や回線を二重化し、障害を検知したら待機系へ切り替えます。単にサーバを二台置くだけでなく、データの同期、切替手順、復旧後の戻し方、訓練まで設計します。</p>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>IoTとサイバーフィジカルシステム</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">IoTとサイバーフィジカルシステム</p>
+      </div>
       <div class="deep-dive-body"><p><span class="lecture-emphasis">IoT</span>では、センサを備えた機器をネットワークへ接続し、状態を収集して遠隔制御や予測へ使います。温度センサから空調を制御する、機械の振動から故障を予測するなどが例です。</p><p>実世界のデータをサイバー空間で分析し、結果を実世界へ戻す仕組みでは、誤ったデータや通信断が物理的な事故につながる可能性があります。安全側へ停止する設計、手動操作、更新と認証が重要です。</p></div>
-    </details>
+    </aside>
 
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>POS・交通IC・ECは入力の時点から情報システム</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">POS・交通IC・ECは入力の時点から情報システム</p>
+      </div>
       <div class="deep-dive-body"><p>POSでは商品コードと販売時刻、店舗などを記録し、在庫補充や売上分析へ使います。交通系ICでは乗降や決済を処理し、運行計画や混雑分析へ利用できる場合があります。ECでは注文、在庫、決済、配送、問い合わせが連携します。</p><p>画面やサーバだけでなく、バーコードを正しく読む、返品を登録する、障害時に手作業へ切り替える、誤入力を訂正するなど、人の手順まで含めてシステムです。入力データが誤れば、高度な分析をしても結論は改善しません。</p></div>
-    </details>
+    </aside>
   </div>
 <!-- lecture-body:end -->
             </section>
@@ -115,6 +121,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"ネットワーク","item":"https://mei-chan-nel.com/LectureNote/network.html"},{"@type":"ListItem","position":4,"name":"情報システム","item":"https://mei-chan-nel.com/LectureNote/network-information-systems.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=68"></script>
+  <script type="module" src="./lecture.js?v=69"></script>
 </body>
 </html>

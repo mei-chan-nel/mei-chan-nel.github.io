@@ -23,7 +23,7 @@
   <title>正規分布と標準化：統計｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/statistics-normal.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=47">
+  <link rel="stylesheet" href="./lecture-note.css?v=48">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
 </head>
 <body data-field="statistics">
@@ -80,22 +80,31 @@
             <div class="warning"><strong>すべての分布が正規分布ではない</strong><p>人数の少ないデータ、強く歪んだデータ、上限・下限があるデータに68-95-99.7則を機械的に当てはめません。</p></div>
     <p>正規分布の曲線は、高さそのものではなく、区間の下にある<span class="lecture-emphasis">面積</span>が確率を表し、全体の面積は1です。</p>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>標本から母集団を推測する</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">標本から母集団を推測する</p>
+      </div>
       <div class="deep-dive-body"><p>標本平均は標本を取り直すたびに変わります。標本数が大きいほど標本平均のばらつきは一般に小さくなり、その不確かさを考慮した区間が<span class="lecture-emphasis">信頼区間</span>です。95%信頼区間は「この一回の区間に母平均が95%の確率で入る」という意味ではなく、同じ手順を繰り返した時に作られる区間の約95%が真の値を含むという性質です。</p><p><span class="lecture-emphasis">仮説検定</span>では、差がないという帰無仮説の下で観測結果以上の極端さが出る確率をp値として計算します。p値が小さくても効果が大きいとは限らず、標本数、効果量、信頼区間、事前に決めた分析計画と合わせて判断します。</p></div>
-    </details>
+    </aside>
 
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>カイ二乗検定はカテゴリの度数を比べる</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">カイ二乗検定はカテゴリの度数を比べる</p>
+      </div>
       <div class="deep-dive-body"><p><span class="lecture-emphasis">カイ二乗検定</span>は、カテゴリ別の観測度数と、独立などの仮説から期待される度数のずれを調べる方法です。アンケートの選択肢と学年に関係があるか、といったクロス集計表で使います。</p><p>期待度数が小さすぎる場合や、同じ人を独立な複数回答として数えた場合には近似が適切でなくなります。有意差の有無だけでなく、どのセルがどの方向へずれたか、差の大きさ、標本設計も確認します。</p></div>
-    </details>
+    </aside>
 
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>二群の平均を比べるt検定は、対応の有無を先に決める</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">二群の平均を比べるt検定は、対応の有無を先に決める</p>
+      </div>
       <div class="deep-dive-body"><p>別々の人からなる二群を比べる場合は独立な二標本として扱い、同じ人の前後や対応づけた組を比べる場合は各組の差を分析します。後者を<span class="lecture-emphasis">対応のあるt検定</span>といい、個人差を差し引ける場合があります。</p><p>標本の独立性、外れ値、分布、分散の違いを確認し、条件に応じた方法を選びます。p値だけでなく、平均差、信頼区間、効果量、測定単位を示し、「統計的に有意」と「実際に重要」を分けて解釈します。</p></div>
-    </details>
+    </aside>
   </div>
 <!-- lecture-body:end -->
             </section>
@@ -119,6 +128,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"統計","item":"https://mei-chan-nel.com/LectureNote/statistics.html"},{"@type":"ListItem","position":4,"name":"正規分布と標準化","item":"https://mei-chan-nel.com/LectureNote/statistics-normal.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=68"></script>
+  <script type="module" src="./lecture.js?v=69"></script>
 </body>
 </html>

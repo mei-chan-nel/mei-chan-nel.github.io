@@ -130,7 +130,7 @@ test("all 57 static lessons and 5 tables of contents work with JavaScript disabl
   }
 });
 
-test("old fragment URLs preserve the section and the position inside collapsed content", async () => {
+test("old fragment URLs preserve the section and the position inside deep-dive columns", async () => {
   const context = await createContext();
   try {
     const page = await context.newPage();
@@ -141,7 +141,8 @@ test("old fragment URLs preserve the section and the position inside collapsed c
     await page.waitForURL(base + lesson("society-data") + "?from=legacy#keyword-society-reliability");
     const bounds = await page.locator("#keyword-society-reliability").boundingBox();
     assert.ok(bounds && bounds.y >= 0 && bounds.y < 700);
-    assert.ok(await page.locator("#keyword-society-reliability").evaluate(el => el.closest("details").open));
+    assert.ok(await page.locator("#keyword-society-reliability").evaluate(el => el.closest("aside.deep-dive") !== null && el.closest("details") === null));
+    assert.equal(await page.locator("details.deep-dive").count(), 0);
     await page.goto(base + lesson("network"));
     await page.evaluate(() => { location.hash = "network-database"; });
     await page.waitForURL(base + lesson("network-database") + "#network-database");

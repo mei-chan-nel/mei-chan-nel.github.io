@@ -23,7 +23,7 @@
   <title>散布図と相関：統計｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/statistics-correlation.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=47">
+  <link rel="stylesheet" href="./lecture-note.css?v=48">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
 </head>
 <body data-field="statistics">
@@ -79,16 +79,22 @@
             <p><span class="lecture-emphasis" data-term-tags="相関係数">相関係数r</span>は−1から1の範囲で、直線的な関係の向きと強さを表します。単位を変えても値は変わりませんが、外れ値の影響を強く受ける場合があります。</p>
             <div class="key-point"><strong><span data-term-tags="相関関係">相関関係</span>≠<span id="keyword-statistics-causation"><span data-term-tags="因果関係">因果関係</span></span></strong><p>第三の変数が両方に影響している、偶然一致した、原因と結果の向きが逆である可能性があります。時系列・比較群・実験計画など追加の根拠が必要です。</p></div>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>相関関係から因果関係を断定できない三つの理由</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">相関関係から因果関係を断定できない三つの理由</p>
+      </div>
       <div class="deep-dive-body"><ol><li><strong><span id="keyword-statistics-confounding">交絡</span>：</strong>第三の変数が両方を変化させる。</li><li><strong>逆因果：</strong>AがBを変えるのではなくBがAを変えている。</li><li><strong>偶然・選択：</strong>多数の組合せから都合のよい関係だけを見つける。</li></ol><p>因果を主張するには、時間順序、仕組み、他の説明、実験や追加データを検討します。</p></div>
-    </details>
+    </aside>
 
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>全体の相関と、グループ内の相関が逆になることがある</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">全体の相関と、グループ内の相関が逆になることがある</p>
+      </div>
       <div class="deep-dive-body"><p>複数の集団をまとめた時の傾向と、各集団の内部での傾向が反対になる現象を<span class="lecture-emphasis">シンプソンのパラドックス</span>と呼びます。例えば学年ごとには学習時間が長いほど得点が高いのに、学年を混ぜると逆の相関に見える場合があります。</p><p>散布図を色や小図でグループ分けし、集団構成、割合、交絡変数を確認します。全体の相関係数一つだけでは、データの構造を見落とすことがあります。</p></div>
-    </details>
+    </aside>
   </div>
 <!-- lecture-body:end -->
             </section>
@@ -112,6 +118,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"統計","item":"https://mei-chan-nel.com/LectureNote/statistics.html"},{"@type":"ListItem","position":4,"name":"散布図と相関","item":"https://mei-chan-nel.com/LectureNote/statistics-correlation.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=68"></script>
+  <script type="module" src="./lecture.js?v=69"></script>
 </body>
 </html>

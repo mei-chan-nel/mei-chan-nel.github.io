@@ -23,7 +23,7 @@
   <title>画像のデジタル化：デジタル｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/digital-image.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=47">
+  <link rel="stylesheet" href="./lecture-note.css?v=48">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
 </head>
 <body data-field="digital">
@@ -88,32 +88,47 @@
     <p>上の式を1920×1080画素、RGB各8 bitへ当てはめると、非圧縮では1920×1080×24＝49,766,400 bit、約6.22 MBです。実際のファイル容量は、形式と画像内容、圧縮方法によって変わります。</p>
     <div class="table-wrap"><table class="lecture-table"><thead><tr><th>形式</th><th>特徴</th><th>向く用途</th></tr></thead><tbody><tr><td>JPEG</td><td>写真向けの非可逆圧縮。繰返し保存で劣化し得る</td><td>写真、Web掲載</td></tr><tr><td>PNG</td><td>可逆圧縮、透過を扱える</td><td>図、文字を含む画像、画面</td></tr><tr><td>GIF</td><td>色数が限られるが簡単なアニメーションを扱える</td><td>小さな図や短い動き</td></tr><tr><td>SVG</td><td>図形を数式・属性で表すベクタ形式</td><td>ロゴ、アイコン、拡大する図</td></tr></tbody></table></div>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>画像処理では元に戻せるかを意識する</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">画像処理では元に戻せるかを意識する</p>
+      </div>
       <div class="deep-dive-body"><p>明るさ・コントラスト・色調の補正、トリミング、回転、拡大縮小、フィルタ処理などがあります。画素を間引いた後に拡大しても失った細部は戻りません。編集用の元データを残し、公開用のサイズや圧縮率は別に調整します。</p><p>印刷物ではCMYK、ディスプレイではRGBが基本ですが、機器ごとに表せる色の範囲が異なるため、同じ数値でも完全に同じ色になるとは限りません。</p></div>
-    </details>
+    </aside>
 
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>可逆圧縮と非可逆圧縮の中にも複数の考え方がある</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">可逆圧縮と非可逆圧縮の中にも複数の考え方がある</p>
+      </div>
       <div class="deep-dive-body"><p>同じ値が続く長さを記録するランレングス法、出現頻度の高い記号へ短い符号を割り当てるハフマン法、既出の並びを辞書として参照する方式などがあります。これらは元データへ戻せる<span class="lecture-emphasis" data-term-tags="圧縮">可逆圧縮</span>です。</p><p>JPEGなどの非可逆圧縮は、人が気付きにくい細部を減らして大きく圧縮できます。ただし、保存を繰り返すと劣化が重なります。編集用は元データや可逆形式、配布用は用途に合う圧縮率というように使い分けます。</p></div>
-    </details>
+    </aside>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>解像度・色深度・画像サイズを一つの式で結ぶ</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">解像度・色深度・画像サイズを一つの式で結ぶ</p>
+      </div>
       <div class="deep-dive-body"><p>圧縮前のラスタ画像のおよそのデータ量は、横画素数×縦画素数×1画素当たりのbit数で求めます。RGB各8 bitなら1画素24 bitです。透明度を8 bit追加する形式では32 bitになります。</p><p>印刷のdpiは1 inch当たりの画素数です。横3000画素の画像を300 dpiで印刷すると横10 inchになります。画素数、物理的な大きさ、dpiのうち二つを決めると残りが決まります。</p></div>
-    </details>
+    </aside>
 
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>輪郭のぎざぎざを減らすアンチエイリアシング</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">輪郭のぎざぎざを減らすアンチエイリアシング</p>
+      </div>
       <div class="deep-dive-body"><p>斜線や曲線を画素の格子へ置くと、境界が階段状に見える<span class="lecture-emphasis">ジャギー</span>が生じます。アンチエイリアシングは、境界付近の画素へ中間色や透明度を与え、滑らかな輪郭に見せる処理です。</p><p>元の解像度が増えたわけではなく、周囲との平均で見え方を調整しています。小さな文字ではぼやける場合もあるため、表示倍率、背景色、フォントのヒンティングと合わせて調整します。図を縮小する時も、単純な間引きではなく適切な再標本化を使います。</p></div>
-    </details>
+    </aside>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>ディザリングで、少ない色から中間の見え方を作る</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">ディザリングで、少ない色から中間の見え方を作る</p>
+      </div>
       <div class="deep-dive-body"><p><span class="lecture-emphasis">ディザリング</span>は、使える色が少ない時に異なる色の画素を規則的または確率的に配置し、離れて見た時に中間色や階調があるように感じさせる方法です。新聞写真の網点も似た考え方です。</p><p>色数を増やす処理ではないため、拡大すると点の模様が見えます。滑らかな階調を優先するか、輪郭や細部を残すかで配置方法を選び、表示装置や印刷方法に合わせて評価します。</p></div>
-    </details>
+    </aside>
   </div>
 <!-- lecture-body:end -->
             </section>
@@ -137,6 +152,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"デジタル","item":"https://mei-chan-nel.com/LectureNote/digital.html"},{"@type":"ListItem","position":4,"name":"画像のデジタル化","item":"https://mei-chan-nel.com/LectureNote/digital-image.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=68"></script>
+  <script type="module" src="./lecture.js?v=69"></script>
 </body>
 </html>

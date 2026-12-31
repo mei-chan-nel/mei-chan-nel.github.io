@@ -23,7 +23,7 @@
   <title>表計算での処理：統計｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/statistics-spreadsheet.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=47">
+  <link rel="stylesheet" href="./lecture-note.css?v=48">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
 </head>
 <body data-field="statistics">
@@ -79,16 +79,22 @@
       <p>並べ替えでは行全体を選び、フィルタでは非表示になった行が計算へ含まれるかを確認します。グラフは、カテゴリ比較なら棒、時間変化なら折れ線、分布ならヒストグラム、二変量なら散布図というように目的から選びます。</p>
       <div class="warning"><strong>見た目の数値と保存された値</strong><p>小数点以下を2桁表示しても、内部の値が丸められたとは限りません。表示形式、ROUND<span id="keyword-statistics-function">関数</span>による丸め、文字列として保存された数値を区別します。</p></div>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>再現できる表の作り方</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">再現できる表の作り方</p>
+      </div>
       <div class="deep-dive-body"><p>一枚の表へ元データ、途中計算、最終結果を混在させず、シートや領域を分けます。元データを変更せず、加工列へ式を置き、列名・単位・出典・取得日を記録します。</p><p>複雑な式は補助列へ分け、途中結果を確認します。コピーした式の参照範囲、欠測値、文字列の数字、フィルタ後の集計範囲を点検し、代表的な数行を手計算と照合します。</p></div>
-    </details>
+    </aside>
 
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>式の監査は、結果ではなく依存関係をたどる</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">式の監査は、結果ではなく依存関係をたどる</p>
+      </div>
       <div class="deep-dive-body"><p>数式をコピーした時の参照ずれ、範囲から外れた最終行、文字列として保存された数値、非表示行、手入力で上書きしたセルは、見た目だけでは気付きにくい誤りです。</p><p>入力セル・計算セル・出力セルを分け、式を表示して参照先を確認します。代表的な数行は手計算と照合し、合計値だけでなく件数、最小・最大、欠測数も確認します。定数を式の中へ何度も書かず、一か所の設定セルを参照すると変更を追跡しやすくなります。</p></div>
-    </details>
+    </aside>
   </div>
 <!-- lecture-body:end -->
             </section>
@@ -112,6 +118,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"統計","item":"https://mei-chan-nel.com/LectureNote/statistics.html"},{"@type":"ListItem","position":4,"name":"表計算での処理","item":"https://mei-chan-nel.com/LectureNote/statistics-spreadsheet.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=68"></script>
+  <script type="module" src="./lecture.js?v=69"></script>
 </body>
 </html>

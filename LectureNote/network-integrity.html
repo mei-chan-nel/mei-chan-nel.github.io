@@ -23,7 +23,7 @@
   <title>保全技術と安全対策：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/network-integrity.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=47">
+  <link rel="stylesheet" href="./lecture-note.css?v=48">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
 </head>
 <body data-field="network">
@@ -82,13 +82,16 @@
             <h3>例2：水平・垂直パリティで、1ビットの位置を特定する</h3>
             <p>ビットを行列に並べ、各行と各列へ偶数パリティを付けます。受信後に2行目と3列目だけが不一致なら、その交点のビットが誤ったと推定でき、1ビットの誤りなら反転して訂正できます。</p>
             <div class="table-wrap"><table class="lecture-table parity-table"><thead><tr><th></th><th>1列</th><th>2列</th><th>3列</th><th>行パリティ</th></tr></thead><tbody><tr><th>1行</th><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr class="parity-error-row"><th>2行</th><td>0</td><td>1</td><td class="parity-error-cell">0<br><small>本来は1</small></td><td>0<br><small>不一致</small></td></tr><tr><th>3行</th><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr class="parity-footer"><th>列パリティ</th><td>0</td><td>0</td><td>0<br><small>不一致</small></td><td>0</td></tr></tbody></table></div>
-            <details class="deep-dive"><summary><span class="deep-dive-label">さらに詳しく：</span>誤りを検出した後に再送するか、その場で訂正するか</summary><div class="deep-dive-body"><p>検査情報には、何を見つけたいかに応じて複数の方法があります。</p><div class="table-wrap"><table class="lecture-table"><thead><tr><th>方法</th><th>方法の考え方</th><th>できること・例</th></tr></thead><tbody><tr><td>パリティ</td><td>1の個数が偶数または奇数になるよう、1ビットを付け加える</td><td>少ない付加情報で一部のビット誤りを検出する</td></tr><tr><td>チェックディジット</td><td>番号の各桁へ決められた計算を行い、検査用の桁を付ける</td><td>ISBNやJANコードなどで、入力・読取り間違いを見つけやすくする</td></tr><tr><td>CRC</td><td>ビット列を決められた規則で割り、その余りを検査情報として付ける</td><td>ネットワークのフレームなどで、まとまって起こる誤りも検出しやすい</td></tr><tr><td>ハミング符号など</td><td>複数の検査ビットを配置し、不一致の組合せから誤り位置を求める</td><td>一定範囲の誤りなら、再送せず受信側で訂正できる</td></tr></tbody></table></div><p>双方向通信では、誤りだけを検出し、正しいデータをもう一度送ってもらう方法を選べます。一方、放送や遠距離通信のように再送しにくい場面では、あらかじめ多めの検査情報を付けて受信側で訂正する方法が役立ちます。訂正能力を高めるほど、送るデータ量と計算量も増えます。</p></div></details>
+            <aside class="deep-dive"><div class="deep-dive-header"><span class="deep-dive-label">さらに詳しく</span><p class="deep-dive-title">誤りを検出した後に再送するか、その場で訂正するか</p></div><div class="deep-dive-body"><p>検査情報には、何を見つけたいかに応じて複数の方法があります。</p><div class="table-wrap"><table class="lecture-table"><thead><tr><th>方法</th><th>方法の考え方</th><th>できること・例</th></tr></thead><tbody><tr><td>パリティ</td><td>1の個数が偶数または奇数になるよう、1ビットを付け加える</td><td>少ない付加情報で一部のビット誤りを検出する</td></tr><tr><td>チェックディジット</td><td>番号の各桁へ決められた計算を行い、検査用の桁を付ける</td><td>ISBNやJANコードなどで、入力・読取り間違いを見つけやすくする</td></tr><tr><td>CRC</td><td>ビット列を決められた規則で割り、その余りを検査情報として付ける</td><td>ネットワークのフレームなどで、まとまって起こる誤りも検出しやすい</td></tr><tr><td>ハミング符号など</td><td>複数の検査ビットを配置し、不一致の組合せから誤り位置を求める</td><td>一定範囲の誤りなら、再送せず受信側で訂正できる</td></tr></tbody></table></div><p>双方向通信では、誤りだけを検出し、正しいデータをもう一度送ってもらう方法を選べます。一方、放送や遠距離通信のように再送しにくい場面では、あらかじめ多めの検査情報を付けて受信側で訂正する方法が役立ちます。訂正能力を高めるほど、送るデータ量と計算量も増えます。</p></div></aside>
             <div class="practice"><strong>安全対策の考え方</strong><p>脅威を洗い出し、発生可能性と影響を評価し、回避・低減・移転・受容から対応を選びます。技術対策だけでなく、教育・手順・連絡体制まで含めます。</p></div>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>VPNは何を安全にするか</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">VPNは何を安全にするか</p>
+      </div>
       <div class="deep-dive-body"><p><span class="lecture-emphasis">VPN</span>は、公衆ネットワーク上に暗号化・認証された論理的な通信路を作ります。外出先から組織内ネットワークへ接続する、離れた拠点同士を結ぶ用途があります。</p><p>VPN区間の盗聴や改ざんを防ぎやすくしますが、接続した端末のマルウェア、弱いパスワード、VPNの外側にあるWebサービスの危険まで自動的に解決するものではありません。</p></div>
-    </details>
+    </aside>
   </div>
 <!-- lecture-body:end -->
             </section>
@@ -112,6 +115,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"ネットワーク","item":"https://mei-chan-nel.com/LectureNote/network.html"},{"@type":"ListItem","position":4,"name":"保全技術と安全対策","item":"https://mei-chan-nel.com/LectureNote/network-integrity.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=68"></script>
+  <script type="module" src="./lecture.js?v=69"></script>
 </body>
 </html>

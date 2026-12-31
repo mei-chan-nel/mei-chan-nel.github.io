@@ -23,7 +23,7 @@
   <title>データの収集と整形：統計｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/statistics-data-collection.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=47">
+  <link rel="stylesheet" href="./lecture-note.css?v=48">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
 </head>
 <body data-field="statistics">
@@ -80,26 +80,38 @@
       <p>各列に変数名と単位を定め、各行を一つの観測対象または一時点にそろえます。全角・半角、日付形式、単位、表記ゆれ、重複、欠測、外れ値を確認し、削除・補完・変換した内容を記録します。</p>
       <div class="table-wrap"><table class="lecture-table"><thead><tr><th>形式</th><th>構造</th><th>用途</th></tr></thead><tbody><tr><td>CSV</td><td>行と列を区切り文字で表す</td><td>表形式データの交換</td></tr><tr><td>JSON</td><td>名前と値、配列、入れ子構造</td><td>Web API、設定、階層的データ</td></tr><tr><td>XML</td><td>タグで意味と階層を表す</td><td>文書・システム間交換</td></tr></tbody></table></div>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>標本の偏りと測定の誤差</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">標本の偏りと測定の誤差</p>
+      </div>
       <div class="deep-dive-body"><p>無作為抽出は母集団の各要素が選ばれる仕組みを明確にし、選択の偏りを減らします。それでも標本による偶然のずれは残ります。回答しない人が多い、質問文が誘導的、測定器がずれている場合は、標本数を増やすだけでは直りません。</p><p>調査票、抽出方法、取得日時、単位、欠測の符号、加工手順をメタデータとして残すと、別の人が結果を再現し、違いの原因を追跡できます。</p></div>
-    </details>
+    </aside>
 
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>CSV・JSON・XMLは構造の表し方が違う</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">CSV・JSON・XMLは構造の表し方が違う</p>
+      </div>
       <div class="deep-dive-body"><p>CSVは行と列からなる表形式に向き、単純で多くのソフトで扱えますが、型や入れ子構造を直接は表しにくい形式です。JSONはキーと値、配列、入れ子を表しやすく、Web APIでよく使われます。XMLは開始・終了タグで階層を記述し、属性やスキーマを使えます。</p><p>拡張子だけで判断せず、文字コード、区切り、見出し行、欠測の表記、日付形式、単位を確認します。機械判読しやすい形式でも、意味を説明するメタデータがなければ正しく分析できません。</p></div>
-    </details>
+    </aside>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>欠損値は、なぜ欠けたかを考えて扱う</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">欠損値は、なぜ欠けたかを考えて扱う</p>
+      </div>
       <div class="deep-dive-body"><p>未回答、測定失敗、対象外、記録漏れは、すべて空欄に見えても意味が違います。0で置き換えると「測定した結果0」と区別できなくなります。欠測を示す符号と理由を分けて記録します。</p><p>欠損行の除外、代表値による補完、前後の値を使う補間などがありますが、どれも仮定を伴います。処理方法を記録し、処理前後で件数や分布、結論がどの程度変わるか確認します。</p></div>
-    </details>
+    </aside>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>文章・画像も分析用データになる</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">文章・画像も分析用データになる</p>
+      </div>
       <div class="deep-dive-body"><p>自由記述では、単語の出現回数、共起関係、感情の傾向などを調べるテキストマイニングがあります。画像では、明るさや色、形の特徴、学習済みモデルなどから分類や検出を行います。</p><p>文字分割の規則、同義語、皮肉、撮影条件、ラベルの誤りによって結果が変わります。数値化した後も元の文章・画像へ戻り、抽出した特徴が問いに合っているか確かめます。</p></div>
-    </details>
+    </aside>
   </div>
 <!-- lecture-body:end -->
             </section>
@@ -123,6 +135,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"統計","item":"https://mei-chan-nel.com/LectureNote/statistics.html"},{"@type":"ListItem","position":4,"name":"データの収集と整形","item":"https://mei-chan-nel.com/LectureNote/statistics-data-collection.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=68"></script>
+  <script type="module" src="./lecture.js?v=69"></script>
 </body>
 </html>

@@ -23,7 +23,7 @@
   <title>経路制御とパケット交換：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/network-routing.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=47">
+  <link rel="stylesheet" href="./lecture-note.css?v=48">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
 </head>
 <body data-field="network">
@@ -80,10 +80,13 @@
             <p>通信前に送信者と受信者の間の一本の回線を占有するのではなく、複数の通信が回線を共有し、パケット単位で転送する方式を<span class="lecture-emphasis" data-term-tags="パケット交換方式|パケット">パケット交換</span>といいます。各パケットは同じ経路を通るとは限らず、混雑や障害で別経路になる場合があります。TCPを使う通信では、欠落や順序の入替えを検出し、必要に応じて再送・並べ替えを行います。</p>
             <div class="mini-quiz"><b>確認：</b>ルータが決めるのは「最終サーバへ至る全ルータ列」ではなく、経路表に基づく<span class="lecture-emphasis">次の中継先</span>です。</div>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>経路表と動的経路制御</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">経路表と動的経路制御</p>
+      </div>
       <div class="deep-dive-body"><p>ルータは宛先ネットワークと次に渡す相手を記録した<span class="lecture-emphasis" data-term-tags="ルータ">経路表</span>を参照します。小さなネットワークでは手作業で設定できますが、インターネットではルータ同士が到達可能な経路情報を交換し、変化へ対応します。</p><p>経路は物理的な最短距離だけでなく、回線の速度、混雑、管理方針、障害などによって選ばれます。同じ通信のパケットが常に完全に同じ道を通るとは限りません。</p></div>
-    </details>
+    </aside>
 
 
   </div>
@@ -109,6 +112,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"ネットワーク","item":"https://mei-chan-nel.com/LectureNote/network.html"},{"@type":"ListItem","position":4,"name":"経路制御とパケット交換","item":"https://mei-chan-nel.com/LectureNote/network-routing.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=68"></script>
+  <script type="module" src="./lecture.js?v=69"></script>
 </body>
 </html>

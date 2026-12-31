@@ -1,7 +1,7 @@
 import { readerData } from "./study-data.mjs";
 import "./video-embeds.js?v=2026121102";
 import "./term-guides.js";
-import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026121005";
+import { addTermLinks, createLectureTools } from "../LectureNote/lecture-tools.js?v=2026123101";
 import { extractArticle, preserveDocumentLinks, prewarmReadingDocument, startContentReader } from "./content-reader.js?v=2026123007";
 import { createReadingSelection } from "./reading-selection.js?v=2026123004";
 import { createReaderCourse } from "./reader-course.js?v=2026121002";
@@ -9,7 +9,7 @@ import { mountReaderFrame, warmReaderFrame } from "./reader-lab.js?v=2026123007"
 import { createTermTools } from "./term-reading.js?v=2026122402";
 
 const TERM_STYLE = "./term-page.css?v=2026122402";
-const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=47";
+const LECTURE_STYLE = "../LectureNote/lecture-note.css?v=48";
 const READER_STYLE = "./atlas-reader.css?v=2026123001";
 const TERM_STATE_SCRIPT = "./term-state.js";
 const TERM = "[data-term-article]";

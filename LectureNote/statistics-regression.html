@@ -23,7 +23,7 @@
   <title>回帰と残差：統計｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/statistics-regression.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=47">
+  <link rel="stylesheet" href="./lecture-note.css?v=48">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
 </head>
 <body data-field="statistics">
@@ -81,10 +81,13 @@
     <h3>回帰式の係数を、変数の単位とともに読む</h3>
     <p>単回帰式ŷ＝ax＋bでは、傾きaはxが1単位増えた時に予測値が何単位変わるか、切片bはx＝0の時の予測値です。x＝0が観測範囲から遠い場合、切片へ実質的な意味を与えられないことがあります。</p>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>内挿と外挿、決定係数</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">内挿と外挿、決定係数</p>
+      </div>
       <div class="deep-dive-body"><p>観測したxの範囲内で予測する<span class="lecture-emphasis" data-term-tags="回帰分析">内挿</span>より、範囲外へ延長する<span class="lecture-emphasis" data-term-tags="回帰分析">外挿</span>は危険です。範囲外では関係が変わったり、物理的な上限・下限へ達したりします。</p><p>決定係数R²は、目的変数のばらつきのうちモデルで説明できた割合の一つの指標です。高いR²でも因果関係、予測の公平性、将来データでの性能は保証されません。残差の形と検証用データも確認します。</p></div>
-    </details>
+    </aside>
   </div>
 <!-- lecture-body:end -->
             </section>
@@ -108,6 +111,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"統計","item":"https://mei-chan-nel.com/LectureNote/statistics.html"},{"@type":"ListItem","position":4,"name":"回帰と残差","item":"https://mei-chan-nel.com/LectureNote/statistics-regression.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=68"></script>
+  <script type="module" src="./lecture.js?v=69"></script>
 </body>
 </html>

@@ -23,7 +23,7 @@
   <title>加算回路：デジタル｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/digital-adders.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=47">
+  <link rel="stylesheet" href="./lecture-note.css?v=48">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
 </head>
 <body data-field="digital">
@@ -80,15 +80,21 @@
             <div class="key-point"><strong>1＋1＝10₂を回路で作る</strong><p>1＋1の答えは2進数で10₂です。いまの桁には0を書くのでS＝0、左の桁へ1を繰り上げるのでC＝1になります。この一行が、半加算器を理解する中心です。</p></div>
             <p>AとBが0・0ならCSは00、0・1または1・0なら01、1・1なら10です。半加算器は「論理回路の出力」を別に覚える装置ではなく、<span class="lecture-emphasis">1桁の2進数の足し算をそのまま実現した回路</span>です。</p>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span><span id="keyword-digital-full-adder">全加算器</span>と、多桁の2進数の足し算</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title"><span id="keyword-digital-full-adder">全加算器</span>と、多桁の2進数の足し算</p>
+      </div>
       <div class="deep-dive-body"><p>半加算器が扱うのはAとBという二つの入力だけです。しかし2桁目以降では、右隣の桁から繰り上がってきた1も加える必要があります。A・B・下位桁からの繰り上がりという三つを加え、上位桁への繰り上がりとその桁の和を出す回路が<span class="lecture-emphasis" data-term-tags="論理回路">全加算器</span>です。</p><figure class="raster-figure"><picture><source srcset="../assets/lecture-v2/digital/logic/full-adder.webp" type="image/webp"><img src="../assets/lecture-v2/digital/logic/full-adder.png" alt="二つの半加算器を組み合わせ、A・B・下位桁からの繰り上がりを加える全加算器" width="1700" height="820" loading="lazy" decoding="async"></picture><figcaption>一つ目の半加算器でAとBを加え、二つ目で下位桁から届いた繰り上がりを加える。発生した繰り上がりは一つにまとめて上位桁へ送る。</figcaption></figure><p>多桁の加算では、右端の最下位桁から計算します。最下位桁には右隣からの繰り上がりがないため半加算器を使い、その左の各桁では全加算器を使います。</p><figure class="raster-figure"><picture><source srcset="../assets/lecture-v2/digital/logic/multi-bit-adder.webp" type="image/webp"><img src="../assets/lecture-v2/digital/logic/multi-bit-adder.png" alt="最下位桁の半加算器と上位桁の全加算器をつなぎ、繰り上がりを左の桁へ順に渡す3ビット加算回路" width="1700" height="860" loading="lazy" decoding="async"></picture><figcaption>紙の筆算と同じく、右の桁で生じた繰り上がりを一つ左の桁へ渡す。回路ではこの受け渡しを配線で行う。</figcaption></figure><p>このように考えると、半加算器・全加算器・多桁加算は別々の暗記事項ではありません。「各桁を加え、繰り上がりを左へ渡す」という2進数の筆算を、回路で並行して行う仕組みです。</p></div>
-    </details>
+    </aside>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>桁あふれを回路と数値表現の両方から見る</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">桁あふれを回路と数値表現の両方から見る</p>
+      </div>
       <div class="deep-dive-body"><p>用意したビット数より左へ繰り上がっても、その桁を保存する場所がなければ結果を正しく表せません。これが<span class="lecture-emphasis">桁あふれ</span>です。例えば4ビットの符号なし整数で1111₂（15）に0001₂（1）を加えると、正しい答えは10000₂（16）ですが、下4桁だけを残すと0000₂になります。</p><p>「回路が計算を間違えた」のではなく、答えを保存する桁数が不足しています。扱える範囲を先に確認し、必要ならビット数を増やします。</p></div>
-    </details>
+    </aside>
   </div>
 <!-- lecture-body:end -->
             </section>
@@ -112,6 +118,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"デジタル","item":"https://mei-chan-nel.com/LectureNote/digital.html"},{"@type":"ListItem","position":4,"name":"加算回路","item":"https://mei-chan-nel.com/LectureNote/digital-adders.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=68"></script>
+  <script type="module" src="./lecture.js?v=69"></script>
 </body>
 </html>

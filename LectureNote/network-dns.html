@@ -23,7 +23,7 @@
   <title>DNSとURL：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/network-dns.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=47">
+  <link rel="stylesheet" href="./lecture-note.css?v=48">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
 </head>
 <body data-field="network">
@@ -79,10 +79,13 @@
             <div class="formula">https://www.example.jp/course/index.html</div>
             <div class="table-wrap"><table class="lecture-table"><thead><tr><th>部分</th><th>意味</th></tr></thead><tbody><tr><td>https</td><td>スキーム。通信方法を示す</td></tr><tr><td>www.example.jp</td><td>ホスト名・ドメイン名</td></tr><tr><td>/course/index.html</td><td>サーバ内の資源へのパス</td></tr></tbody></table></div>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>DNSの階層と権威サーバ</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">DNSの階層と権威サーバ</p>
+      </div>
       <div class="deep-dive-body"><p>ルート、トップレベルドメイン、各組織の権威DNSサーバへと管理を分担します。利用者の端末は通常、再帰問い合わせを行うDNSリゾルバへ尋ね、リゾルバが必要な問い合わせを代行して結果を返します。</p><p>DNSは名前とIPアドレスの対応を調べる仕組みであり、通信内容そのものを運ぶ仕組みではありません。名前解決の後に、得られたIPアドレスを使ってWebサーバなどへ接続します。</p></div>
-    </details>
+    </aside>
 
 
   </div>
@@ -108,6 +111,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"ネットワーク","item":"https://mei-chan-nel.com/LectureNote/network.html"},{"@type":"ListItem","position":4,"name":"DNSとURL","item":"https://mei-chan-nel.com/LectureNote/network-dns.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=68"></script>
+  <script type="module" src="./lecture.js?v=69"></script>
 </body>
 </html>

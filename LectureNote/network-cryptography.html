@@ -23,7 +23,7 @@
   <title>暗号と鍵交換：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/network-cryptography.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=47">
+  <link rel="stylesheet" href="./lecture-note.css?v=48">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
 </head>
 <body data-field="network">
@@ -91,15 +91,21 @@
             <figure class="raster-figure"><picture><source srcset="../assets/lecture-v2/network/hybrid-encryption.webp" type="image/webp"><img src="../assets/lecture-v2/network/hybrid-encryption.png?v=3" alt="段階1で共通鍵Kを受信者の公開鍵Pで暗号化して送り、段階2で共有できた共通鍵Kを使って本文を暗号化するハイブリッド暗号の一例" width="1700" height="1040" loading="lazy" decoding="async"></picture><figcaption>文章の四段階を二つのまとまりで示す。段階1では共通鍵Kを公開鍵Pと秘密鍵Sで安全に共有し、段階2では同じ共通鍵Kで本文を効率よく暗号化・復号する。</figcaption></figure>
             <div class="practice"><strong><span data-term-tags="HTTPS">HTTPS</span>との対応</strong><p>現在のTLS、とくにTLS 1.3では、上の基本モデルのようにセッション鍵そのものを公開鍵暗号で直接渡すのではなく、一時的な鍵交換によって両者が同じ秘密を導出する方式が一般的です。証明書とデジタル署名で接続先を確認し、合意した一時鍵から共通鍵を作って通信本文を保護する、という役割分担を押さえます。</p></div>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>デジタル証明書とTLS</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">デジタル証明書とTLS</p>
+      </div>
       <div class="deep-dive-body"><p>公開鍵を受け取っただけでは、それが本当に目的の相手の鍵か分かりません。<span class="lecture-emphasis" data-term-tags="電子証明書">デジタル証明書</span>は、対象の名前、公開鍵、有効期間、発行者などをまとめ、認証局が署名したデータです。</p><ol><li>ブラウザは証明書の署名を、信頼する認証局の公開鍵へつながる経路で検証します。</li><li>アクセス中のホスト名と証明書の対象、有効期間を照合し、必要に応じて失効に関する情報も確認します。</li><li>鍵交換から導出した共通鍵を使い、以後の本文を高速な共通鍵暗号で保護します。</li></ol><p>TLSは機密性・完全性・相手確認を支えますが、接続先のサービス自体が信用できるか、入力した情報が目的外利用されないかまで保証するものではありません。</p></div>
-    </details>
+    </aside>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>公開鍵暗号の具体例：RSA暗号</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">公開鍵暗号の具体例：RSA暗号</p>
+      </div>
       <div class="deep-dive-body"><p><span class="lecture-emphasis" data-term-tags="暗号化">RSA</span>は公開鍵暗号とデジタル署名に利用できるアルゴリズムの一つです。二つの大きな素数から公開鍵と秘密鍵を作り、大きな合成数の素因数分解が現実的に難しいことを安全性の基礎にします。</p><p>計算の仕組みを確かめる小さな例として、公開鍵を(N, E)＝(55, 3)、秘密鍵を(N, D)＝(55, 7)とします。平文を数m＝12とすると、公開鍵による暗号化はc＝12³ mod 55＝23、秘密鍵による復号は23⁷ mod 55＝12です。この小ささには安全性がなく、計算の対応だけを見る教材用の例です。</p><div class="formula">暗号化 c = mᴱ mod N　　復号 m = cᴰ mod N</div><p>実用では巨大な素数、安全な乱数、標準化されたパディングを使います。長い本文をRSAで直接暗号化するのではなく、共通鍵を保護する基本モデルやRSA署名方式などで利用します。RSA署名は、暗号化を単純に逆向きへ実行するだけの処理ではありません。</p></div>
-    </details>
+    </aside>
   </div>
 <!-- lecture-body:end -->
             </section>
@@ -123,6 +129,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"ネットワーク","item":"https://mei-chan-nel.com/LectureNote/network.html"},{"@type":"ListItem","position":4,"name":"暗号と鍵交換","item":"https://mei-chan-nel.com/LectureNote/network-cryptography.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=68"></script>
+  <script type="module" src="./lecture.js?v=69"></script>
 </body>
 </html>

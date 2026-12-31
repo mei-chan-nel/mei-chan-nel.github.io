@@ -23,7 +23,7 @@
   <title>コンピュータの構成：デジタル｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/digital-computer.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=47">
+  <link rel="stylesheet" href="./lecture-note.css?v=48">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
 </head>
 <body data-field="digital">
@@ -83,27 +83,39 @@
     <p>主記憶装置から命令を<span class="lecture-emphasis">命令レジスタ</span>へ取り出し、制御装置が命令を解読し、必要なデータをレジスタへ読み、演算装置が処理して結果を書き戻します。この<span class="lecture-emphasis">命令サイクル</span>がクロックに合わせて繰り返されます。</p>
     <div class="table-wrap"><table class="lecture-table"><thead><tr><th>層</th><th>役割</th><th>特徴</th></tr></thead><tbody><tr><td>レジスタ</td><td>CPUが直ちに使う値</td><td>非常に高速・小容量</td></tr><tr><td>キャッシュメモリ</td><td>よく使う命令・データを保持</td><td>主記憶との速度差を縮める</td></tr><tr><td>主記憶装置</td><td>実行中のプログラムとデータ</td><td>電源断で内容が失われるRAMが中心</td></tr><tr><td>補助記憶装置</td><td>長期保存</td><td>SSD、HDDなど。大容量だが主記憶より遅い</td></tr></tbody></table></div>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>OSとアプリケーションの役割</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">OSとアプリケーションの役割</p>
+      </div>
       <div class="deep-dive-body"><p><span class="lecture-emphasis">OS</span>は、CPU時間、主記憶、ファイル、入出力装置、利用者権限を管理し、アプリケーションへ共通の機能を提供します。アプリケーションが機器ごとの違いをすべて直接扱わずに済むのは、OSやデバイスドライバが仲立ちするためです。</p><p>コンパイラやインタプリタは人が書いたプログラムを実行可能な命令へ橋渡しします。最終的にCPUが実行するのは機械語の命令です。</p></div>
-    </details>
+    </aside>
 
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>性能測定とボトルネック</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">性能測定とボトルネック</p>
+      </div>
       <div class="deep-dive-body"><p><span class="lecture-emphasis">ベンチマーク</span>は、決められた処理を実行して性能を比較する方法です。目的と違う種類のベンチマークだけで機器を選ぶと、実際の利用感と一致しないことがあります。</p><p>CPUが速くても主記憶が不足してストレージへの退避が増える、ネットワークが遅くて待ち時間が長いなど、全体を制限する部分を<span class="lecture-emphasis">ボトルネック</span>といいます。利用場面に近い条件で測定します。</p></div>
-    </details>
+    </aside>
 
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>バスとデバイスドライバ</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">バスとデバイスドライバ</p>
+      </div>
       <div class="deep-dive-body"><p>CPU、主記憶、入出力装置の間では、データを運ぶデータバス、場所を示すアドレスバス、読み書きなどを指示する制御線が働きます。一本の線だけで命令もデータも順番も運ぶわけではありません。</p><p><span class="lecture-emphasis" data-term-tags="OS">デバイスドライバ</span>は、OSからの共通的な要求を機器固有の命令へ変換します。新しい機器を接続した時にドライバやOSの対応状況を確認するのは、同じ種類の装置でも制御方法が異なるためです。</p></div>
-    </details>
+    </aside>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>キャッシュは時間的・空間的局所性を利用する</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">キャッシュは時間的・空間的局所性を利用する</p>
+      </div>
       <div class="deep-dive-body"><p>CPUは主記憶より高速なので、よく使う命令やデータを小さく高速な<span class="lecture-emphasis" data-term-tags="記憶装置">キャッシュメモリ</span>へ置きます。直前に使ったデータを再び使いやすい性質を時間的局所性、近いアドレスのデータを続けて使いやすい性質を空間的局所性といいます。</p><p>配列を順番に処理すると近いデータをまとめて読み込みやすくなります。キャッシュ容量だけでなく、データの並べ方やアクセス順も実行時間へ影響します。</p></div>
-    </details>
+    </aside>
   </div>
 <!-- lecture-body:end -->
             </section>
@@ -127,6 +139,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"デジタル","item":"https://mei-chan-nel.com/LectureNote/digital.html"},{"@type":"ListItem","position":4,"name":"コンピュータの構成","item":"https://mei-chan-nel.com/LectureNote/digital-computer.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=68"></script>
+  <script type="module" src="./lecture.js?v=69"></script>
 </body>
 </html>

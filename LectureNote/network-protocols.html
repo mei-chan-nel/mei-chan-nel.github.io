@@ -23,7 +23,7 @@
   <title>プロトコルと階層：ネットワーク｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/network-protocols.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=47">
+  <link rel="stylesheet" href="./lecture-note.css?v=48">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
 </head>
 <body data-field="network">
@@ -92,22 +92,31 @@
     <div class="table-wrap"><table class="lecture-table"><thead><tr><th>項目</th><th>TCP</th><th>UDP</th></tr></thead><tbody><tr><td>接続</td><td>通信前に接続を確立する</td><td>接続確立を行わず送る</td></tr><tr><td>到達確認</td><td>順序、確認応答、再送、流量を制御する</td><td>基本的にアプリケーション側へ任せる</td></tr><tr><td>特徴</td><td>欠落や順序の乱れを補いやすい</td><td>制御が少なく、遅延を小さくしやすい</td></tr><tr><td>用途例</td><td>Web、メール、ファイル転送</td><td>音声通話、映像配信、DNSなど</td></tr></tbody></table></div>
     <p>階層化すると、上位のアプリケーションは下位の通信媒体の違いを細かく意識せずに済みます。また、一つの層の方式を変更しても、境界の約束が同じなら他の層への影響を小さくできます。</p>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>OSI参照モデルとTCP/IPモデル</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">OSI参照モデルとTCP/IPモデル</p>
+      </div>
       <div class="deep-dive-body"><p>OSI参照モデルは通信機能を7層に整理した考え方です。実際のインターネットでは、アプリケーション、トランスポート、インターネット、ネットワークインタフェースの4層で説明するTCP/IPモデルがよく使われます。</p><p>層の数を暗記するだけでなく、障害を切り分ける時に「無線接続か」「IP設定か」「名前解決か」「Webアプリか」のように確認範囲を分けられることが重要です。</p></div>
-    </details>
+    </aside>
 
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>プロトコルを分けると、一部を交換しても全体を作り直さずに済む</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">プロトコルを分けると、一部を交換しても全体を作り直さずに済む</p>
+      </div>
       <div class="deep-dive-body"><p>通信規約を階層化すると、アプリケーションは有線LANか無線LANかを意識せずにデータを送れます。下位の通信方式が変わっても、層の境界で同じ機能が提供されれば上位の仕組みを再利用できます。</p><p>一方、障害調査では境界を順番に確認します。物理的に接続できているか、IP設定があるか、名前解決できるか、相手のアプリケーションが応答するかを分けると、原因を絞り込めます。</p></div>
-    </details>
+    </aside>
 
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>通信速度の表示値と実効速度を分けて考える</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">通信速度の表示値と実効速度を分けて考える</p>
+      </div>
       <div class="deep-dive-body"><p>回線の表示速度が100 Mbit/sでも、利用者のデータだけが毎秒100 Mbit届くとは限りません。ヘッダ、再送、混雑、無線の電波状態、相手側の処理速度などを含めた実際の転送量を<span class="lecture-emphasis">スループット</span>といいます。</p><p>理想的な転送時間は「データ量÷速度」で見積もれます。800 Mbitのデータを100 Mbit/sで送るなら8秒ですが、実際は各種の付加情報と待ち時間により長くなります。byteとbitを混同せず、1 byte=8 bitへ換算します。</p></div>
-    </details>
+    </aside>
   </div>
 <!-- lecture-body:end -->
             </section>
@@ -131,6 +140,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"ネットワーク","item":"https://mei-chan-nel.com/LectureNote/network.html"},{"@type":"ListItem","position":4,"name":"プロトコルと階層","item":"https://mei-chan-nel.com/LectureNote/network-protocols.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=68"></script>
+  <script type="module" src="./lecture.js?v=69"></script>
 </body>
 </html>

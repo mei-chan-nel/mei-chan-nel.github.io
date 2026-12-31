@@ -1,6 +1,6 @@
 export function addTermLinks(section, registry) {
   const emphasis = ".lecture-emphasis, strong, b";
-  const excluded = "a, button, summary, pre, code, kbd, samp, script, style, [hidden]";
+  const excluded = "a, button, summary, .deep-dive-title, pre, code, kbd, samp, script, style, [hidden]";
   const candidates = `${emphasis}, [data-term-tags]`;
 
   const guides = new Map();
@@ -13,9 +13,9 @@ export function addTermLinks(section, registry) {
 
     const url = registry[tag].url;
     const exactMatch = text === tag;
-    const visible = !term.closest("details:not([open])");
-    // Prefer the guide's own term, then a place visible without opening details.
-    const priority = Number(exactMatch) * 2 + Number(visible);
+    const primary = !term.closest("details:not([open]), .deep-dive");
+    // Prefer the guide's own term, then main prose over collapsed details or deep-dive columns.
+    const priority = Number(exactMatch) * 2 + Number(primary);
     if (!guides.has(url) || priority > guides.get(url).priority) {
       guides.set(url, { term, text, tag, priority });
     }

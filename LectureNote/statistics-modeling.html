@@ -23,7 +23,7 @@
   <title>モデル化とシミュレーション：統計｜講義ノート｜情報Ⅰ Study Atlas</title>
   <link rel="canonical" href="https://mei-chan-nel.com/LectureNote/statistics-modeling.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./lecture-note.css?v=47">
+  <link rel="stylesheet" href="./lecture-note.css?v=48">
   <script src="../assets/site-analytics.js?v=2026101201" defer></script>
 </head>
 <body data-field="statistics">
@@ -79,21 +79,30 @@
       <ol><li>目的と評価指標を決めます。</li><li>変数、初期値、変化の規則、仮定を定めます。</li><li>実データや既知の条件でモデルが妥当か確かめます。</li><li>一つずつ条件を変え、結果の感度やばらつきを調べます。</li><li>現実へ戻して解釈し、モデルに含めなかった要因を示します。</li></ol>
       <div class="practice"><strong>例：待ち行列</strong><p>到着間隔と処理時間を乱数で変え、窓口数ごとの平均待ち時間を比べます。窓口を増やす費用とのトレードオフまで含めて判断します。</p></div>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>モンテカルロ法と乱数</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">モンテカルロ法と乱数</p>
+      </div>
       <div class="deep-dive-body"><p><span class="lecture-emphasis" data-term-tags="シミュレーション">モンテカルロ法</span>は、確率に従う試行を多数回繰り返して、面積、確率、期待値などを近似する方法です。乱数で正方形内へ点を打ち、円内に入った割合から円周率を近似する例があります。</p><p>コンピュータの疑似乱数は決定的な計算で作られます。同じシードなら同じ列を再現でき、検証に便利です。試行回数を増やすと偶然のばらつきは小さくなりますが、モデルの仮定が誤っていれば正しい現実予測にはなりません。</p></div>
-    </details>
+    </aside>
 
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>モデルの妥当性を、別のデータと感度分析で確かめる</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">モデルの妥当性を、別のデータと感度分析で確かめる</p>
+      </div>
       <div class="deep-dive-body"><p>モデルを作ったデータへよく合うだけでは、未知の状況を説明できるとは限りません。一部のデータを検証用として残し、予測と実測のずれを比べます。</p><p>初期値や係数を少し変えて結果がどの程度変わるか調べる<span class="lecture-emphasis">感度分析</span>も重要です。小さな変更で結論が大きく変わるなら、その仮定を正確に決める必要があります。モデルが合わない時は、係数だけでなく、含めなかった要因や関係の形を見直します。</p></div>
-    </details>
+    </aside>
 
-    <details class="deep-dive">
-      <summary><span class="deep-dive-label">さらに詳しく：</span>待ち行列では平均だけでなく、混雑の偏りを見る</summary>
+    <aside class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-label">さらに詳しく</span>
+        <p class="deep-dive-title">待ち行列では平均だけでなく、混雑の偏りを見る</p>
+      </div>
       <div class="deep-dive-body"><p>到着間隔と処理時間が同じ平均でも、ばらつきが大きいと長い待ち時間が発生しやすくなります。平均待ち時間だけでなく、最大値、一定時間以上待つ割合、窓口の稼働率も記録します。</p><p>窓口を増やせば待ち時間は減りますが、費用や人員が増えます。複数条件を同じ乱数系列で比較し、偶然の差を抑えながらトレードオフを調べます。</p></div>
-    </details>
+    </aside>
   </div>
 <!-- lecture-body:end -->
             </section>
@@ -120,6 +129,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"講義ノート","item":"https://mei-chan-nel.com/LectureNote/"},{"@type":"ListItem","position":3,"name":"統計","item":"https://mei-chan-nel.com/LectureNote/statistics.html"},{"@type":"ListItem","position":4,"name":"モデル化とシミュレーション","item":"https://mei-chan-nel.com/LectureNote/statistics-modeling.html"}]}</script>
   <script src="../assets/site-header.js?v=20261101-nav-order"></script>
   <script src="../assets/term-guides.js"></script>
-  <script type="module" src="./lecture.js?v=68"></script>
+  <script type="module" src="./lecture.js?v=69"></script>
 </body>
 </html>
