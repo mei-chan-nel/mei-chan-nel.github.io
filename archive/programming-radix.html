@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script src="../assets/site-analytics.js?v=2026101201" defer></script>
     <title>基数変換プログラム｜解説動画｜情報Ⅰ Study Atlas</title>
-    <meta name="description" content="情報Ⅰ「プログラミング・基数変換プログラム」の一問一答7問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
+    <meta name="description" content="情報Ⅰ「プログラミング・基数変換プログラム」の一問一答7問。答えと解説動画を開くと、答えの確認に続いて動画で周辺知識まで学べます。" />
     <meta name="theme-color" content="#102f35" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
     <meta property="og:title" content="基数変換プログラム｜解説動画｜情報Ⅰ Study Atlas" />
-    <meta property="og:description" content="情報Ⅰ「プログラミング・基数変換プログラム」の一問一答7問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
+    <meta property="og:description" content="情報Ⅰ「プログラミング・基数変換プログラム」の一問一答7問。答えと解説動画を開くと、答えの確認に続いて動画で周辺知識まで学べます。" />
     <meta property="og:url" content="https://mei-chan-nel.com/archive/programming-radix.html" />
     <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
     <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
@@ -66,11 +66,9 @@
 3．decimal + Binary[i] * 2 **(要素数(Binary) - i)
 4．decimal + Binary[i] * 2 **(要素数(Binary) - i - 1)</code></pre>
           <details class="video-answer-panel">
-            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <summary>答えと解説動画を見る<span class="detail-icon" aria-hidden="true"></span></summary>
             <div class="video-answer-content">
               <p class="video-answer-row"><span>答え</span><strong>4．decimal + Binary[i] * 2 **(要素数(Binary) - i - 1)</strong></p>
-              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">2進数の各桁には、右端から1、2、4、8という重みがあります。<br />
-            各ビットと対応する2のべきを掛けて合計します。</span></p>
               <div class="video-answer-videos" hidden>
                 <div class="video-embed-item">
                   <span class="video-embed-label">解説動画</span>
@@ -99,11 +97,9 @@
 3．decimal + Binary[i] * 2
 4．decimal * 2 + Binary[i] * 2</code></pre>
           <details class="video-answer-panel">
-            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <summary>答えと解説動画を見る<span class="detail-icon" aria-hidden="true"></span></summary>
             <div class="video-answer-content">
               <p class="video-answer-row"><span>答え</span><strong>2．decimal * 2 + Binary[i]</strong></p>
-              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">2進数を左から読むときは、これまでの値を2倍してから次のビットを加えます。<br />
-            これは桁の重みを毎回一つ左へ移す計算です。</span></p>
               <div class="video-answer-videos" hidden>
                 <div class="video-embed-item">
                   <span class="video-embed-label">解説動画</span>
@@ -133,11 +129,9 @@
 3．decimal + Binary[i] * 2 ** k
 4．decimal + Binary[i] * 2 ** (i + k)</code></pre>
           <details class="video-answer-panel">
-            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <summary>答えと解説動画を見る<span class="detail-icon" aria-hidden="true"></span></summary>
             <div class="video-answer-content">
               <p class="video-answer-row"><span>答え</span><strong>3．decimal + Binary[i] * 2 ** k</strong></p>
-              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">桁の重みを表す指数kを管理し、各ビットに2のk乗を掛けて足します。<br />
-            kを桁ごとに変えることで、位置に応じた値を加算できます。</span></p>
               <div class="video-answer-videos" hidden>
                 <div class="video-embed-item">
                   <span class="video-embed-label">解説動画</span>
@@ -168,11 +162,9 @@
 3．ア decimal ÷ 2　イ decimal % 2
 4．ア decimal ÷ 2　イ decimal ÷ 2</code></pre>
           <details class="video-answer-panel">
-            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <summary>答えと解説動画を見る<span class="detail-icon" aria-hidden="true"></span></summary>
             <div class="video-answer-content">
               <p class="video-answer-row"><span>答え</span><strong>2．ア decimal % 2　イ decimal ÷ 2</strong></p>
-              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">2で割った余りdecimal % 2をBinaryへ追加し、decimalを商decimal ÷ 2へ更新するため、空欄は選択肢2です。<br />
-            余りは下位桁から順に得られるので、最後に配列を逆順にすると正しい2進表記になります。</span></p>
               <div class="video-answer-videos" hidden>
                 <div class="video-embed-item">
                   <span class="video-embed-label">解説動画</span>
@@ -200,11 +192,9 @@
 3．Henkan[j] &gt; hex
 4．Henkan[j] &lt; hex</code></pre>
           <details class="video-answer-panel">
-            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <summary>答えと解説動画を見る<span class="detail-icon" aria-hidden="true"></span></summary>
             <div class="video-answer-content">
               <p class="video-answer-row"><span>答え</span><strong>2．Henkan[j] != hex</strong></p>
-              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">16進数の変換表を先頭から調べ、入力と一致した位置を探します。<br />
-            Aなら10、Bなら11のように、位置が10進値になります。</span></p>
               <div class="video-answer-videos" hidden>
                 <div class="video-embed-item">
                   <span class="video-embed-label">解説動画</span>
@@ -238,11 +228,9 @@
 3．j * (16 ** (要素数(Hex) - i))
 4．j * (16 ** (要素数(Hex) - i - 1))</code></pre>
           <details class="video-answer-panel">
-            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <summary>答えと解説動画を見る<span class="detail-icon" aria-hidden="true"></span></summary>
             <div class="video-answer-content">
               <p class="video-answer-row"><span>答え</span><strong>4．j * (16 ** (要素数(Hex) - i - 1))</strong></p>
-              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">16進数では各桁に16のべきを掛けます。<br />
-            A〜Fを10〜15へ置き換えてから、桁の位置に応じた重みを足します。</span></p>
               <div class="video-answer-videos" hidden>
                 <div class="video-embed-item">
                   <span class="video-embed-label">解説動画</span>
@@ -274,12 +262,10 @@
 3．Henkan(decimal ÷ 16)
 4．Henkan(decimal % 16)</code></pre>
           <details class="video-answer-panel">
-            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <summary>答えと解説動画を見る<span class="detail-icon" aria-hidden="true"></span></summary>
             <div class="video-answer-content">
               <p class="video-answer-row"><span>答え</span><strong>ア 4．Henkan(decimal % 16)
 イ 2．decimal ÷ 16</strong></p>
-              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">16で割った余りをHenkanの添字にすると0～Fへ変換できるため、アはHenkan(decimal % 16)、イはdecimal ÷ 16です。<br />
-            余りは下位桁から得られるので、Hexを逆順にしてから16進数の変換結果として表示します。</span></p>
               <div class="video-answer-videos" hidden>
                 <div class="video-embed-item">
                   <span class="video-embed-label">解説動画</span>
@@ -294,7 +280,7 @@
         </article></section>
       </div>
     </main>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"基数変換プログラム｜解説動画｜情報Ⅰ Study Atlas","description":"情報Ⅰ「プログラミング・基数変換プログラム」の一問一答7問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。","url":"https://mei-chan-nel.com/archive/programming-radix.html","inLanguage":"ja","about":["情報Ⅰ","大学入学共通テスト","プログラミング","基数変換プログラム"],"numberOfItems":7,"isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"解説動画","item":"https://mei-chan-nel.com/archive/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/archive/#programming"},{"@type":"ListItem","position":4,"name":"基数変換プログラム","item":"https://mei-chan-nel.com/archive/programming-radix.html"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"基数変換プログラム｜解説動画｜情報Ⅰ Study Atlas","description":"情報Ⅰ「プログラミング・基数変換プログラム」の一問一答7問。答えと解説動画を開くと、答えの確認に続いて動画で周辺知識まで学べます。","url":"https://mei-chan-nel.com/archive/programming-radix.html","inLanguage":"ja","about":["情報Ⅰ","大学入学共通テスト","プログラミング","基数変換プログラム"],"numberOfItems":7,"isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"解説動画","item":"https://mei-chan-nel.com/archive/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/archive/#programming"},{"@type":"ListItem","position":4,"name":"基数変換プログラム","item":"https://mei-chan-nel.com/archive/programming-radix.html"}]}</script>
     <footer class="site-footer">
       <div class="footer-grid">
         <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>

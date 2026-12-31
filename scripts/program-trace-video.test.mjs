@@ -87,7 +87,7 @@ for(const entry of VIDEO_PROGRAMS) test(`Q${entry.number} ${entry.title}：適�
  if(entry.number===330){assert.equal(state.variables.現在時刻,parameters.営業終了時刻);assert.ok(state.variables.顧客数>0);assert.ok(state.variables.総待ち時間>=0);assert.ok(Number.isFinite(state.variables.総待ち時間/state.variables.顧客数));}
 });
 
-test('すべての動画ページで各問題の解答解説内に動画を配置し、プログラミング問題に実行リンクを置く',()=>{
+test('すべての動画ページで各問題の解答パネル内に答えと動画を配置し、プログラミング問題に実行リンクを置く',()=>{
  let links=0;
  for(const page of [...curriculum.fields.flatMap(f=>f.genres),...curriculum.courses]){
   const text=readFileSync(new URL(`../archive/${page.id}.html`,import.meta.url),'utf8');
@@ -98,7 +98,9 @@ test('すべての動画ページで各問題の解答解説内に動画を配�
    const number=Number(rawNumber),href=`../program-trace/run.html?from=${page.id}#video-q-${number}`;
    const expectedVideos=questions.get(number).videos.map(v=>v.id);
    const panel=card.match(/<details class="video-answer-panel">([\s\S]*?)<\/details>/)?.[1]??'';
-   assert.match(panel,/class="video-explanation-row"[\s\S]*class="video-answer-videos" hidden/);
+   assert.doesNotMatch(panel,/class="video-explanation-row"/);
+   assert.match(panel,/<summary>答えと解説動画を見る/);
+   assert.match(panel,/class="video-answer-row"[\s\S]*class="video-answer-videos" hidden/);
    const frameIds=[...panel.matchAll(/<div class="video-frame"[^>]*data-video-id="([^"]+)"/g)].map(m=>m[1]);
    assert.deepEqual(frameIds,expectedVideos,`Q${number} answer panel videos`);
    const matches=[...card.matchAll(/<a class="program-trace-link" href="([^"]+)">プログラムを実行する<\/a>/g)];

@@ -295,8 +295,12 @@ def main() -> int:
                 errors.append(f'archive/{page_id}.html Q{number}: answer panel is missing')
             else:
                 panel_html = panel_match.group(1)
-                if not re.search(r'class="video-explanation-row"[\s\S]*class="video-answer-videos" hidden', panel_html):
-                    errors.append(f'archive/{page_id}.html Q{number}: answer panel must place videos after the explanation')
+                if 'class="video-explanation-row"' in panel_html:
+                    errors.append(f'archive/{page_id}.html Q{number}: answer panel must not include text explanation row')
+                if '<summary>答えと解説動画を見る<span class="detail-icon" aria-hidden="true"></span></summary>' not in panel_html:
+                    errors.append(f'archive/{page_id}.html Q{number}: answer panel summary label is incorrect')
+                if not re.search(r'class="video-answer-row"[\s\S]*class="video-answer-videos" hidden', panel_html):
+                    errors.append(f'archive/{page_id}.html Q{number}: answer panel must place videos after the answer row')
                 frame_ids = re.findall(r'<div class="video-frame" id="video-\d+-\d+" data-video-id="([^"]+)"[^>]*\bhidden\b', panel_html)
                 if frame_ids != expected_videos:
                     errors.append(f'archive/{page_id}.html Q{number}: answer panel videos {frame_ids} do not match {expected_videos}')
@@ -359,7 +363,7 @@ def main() -> int:
 
     report_path = ROOT / "docs" / "video-library-build.json"
     report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.is_file() else {}
-    for key, expected in (("question_count", 330), ("field_counts", field_counts), ("genre_counts", genre_counts), ("genre_pages", [f"archive/{genre['id']}.html" for genre in genres]), ("course_pages", ["archive/programming-shortest-course.html"]), ("video_keyword_feature", False), ("explanation_text_published", True), ("trace_program_count", 100), ("trace_link_count", 127), ("flowchart_link_count", 127)):
+    for key, expected in (("question_count", 330), ("field_counts", field_counts), ("genre_counts", genre_counts), ("genre_pages", [f"archive/{genre['id']}.html" for genre in genres]), ("course_pages", ["archive/programming-shortest-course.html"]), ("video_keyword_feature", False), ("explanation_text_published", False), ("trace_program_count", 100), ("trace_link_count", 127), ("flowchart_link_count", 127)):
         if report.get(key) != expected:
             errors.append(f"video-library-build.json: {key} is out of sync")
     if report.get("course_question_numbers") != expected_course:

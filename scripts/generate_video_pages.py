@@ -12,7 +12,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "video-questions.json"
-EXPLANATIONS_PATH = ROOT / "data" / "video-explanations.json"
 CURRICULUM_PATH = ROOT / "data" / "video-curriculum.json"
 OUTPUT_DIR = ROOT / "archive"
 REPORT_PATH = ROOT / "docs" / "video-library-build.json"
@@ -289,7 +288,6 @@ def programming_tools(number: int, section_id: str) -> str:
 
 def question_card(question: dict[str, object], section_id: str, meta: str) -> str:
     number = int(question["number"])
-    explanation = prose_markup(str(question["explanation"]))
     videos_html = answer_videos(number, list(question.get("videos") or []))
     tools_html = programming_tools(number, section_id)
     tools_block = f"\n{tools_html}" if tools_html else ""
@@ -297,10 +295,9 @@ def question_card(question: dict[str, object], section_id: str, meta: str) -> st
           <div class="video-question-meta"><span>{e(meta)}</span></div>
           {question_markup(question, section_id)}
           <details class="video-answer-panel">
-            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <summary>答えと解説動画を見る<span class="detail-icon" aria-hidden="true"></span></summary>
             <div class="video-answer-content">
               <p class="video-answer-row"><span>答え</span><strong>{e(question['answer'])}</strong></p>
-              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">{explanation}</span></p>
               {videos_html}
             </div>
           </details>{tools_block}
@@ -392,7 +389,7 @@ def genre_page(genre: dict[str, object]) -> str:
     questions = list(genre["questions"])
     path = f"archive/{genre['id']}.html"
     title = f"{genre['label']}｜解説動画｜情報Ⅰ Study Atlas"
-    description = f"情報Ⅰ「{genre['field_label']}・{genre['label']}」の一問一答{len(questions)}問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。"
+    description = f"情報Ⅰ「{genre['field_label']}・{genre['label']}」の一問一答{len(questions)}問。答えと解説動画を開くと、答えの確認に続いて動画で周辺知識まで学べます。"
     cards = render_video_cards(
         questions,
         str(genre["id"]),
@@ -462,20 +459,13 @@ def course_page(course: dict[str, object]) -> str:
 {footer()}'''
 
 
-def load_curriculum(data: dict[str, object], explanations: dict[str, str]) -> tuple[list[dict[str, object]], dict[str, object]]:
+def load_curriculum(data: dict[str, object]) -> tuple[list[dict[str, object]], dict[str, object]]:
     source_questions = [question for section in data.get("sections", []) for question in section.get("questions", [])]
     if len(source_questions) != 330 or sorted(int(q["number"]) for q in source_questions) != list(range(1, 331)):
         raise ValueError("video-questions.json must contain exactly Q1-Q330")
     by_number = {int(question["number"]): question for question in source_questions}
     if any(not question.get("videos") for question in source_questions):
         raise ValueError("Every video question must have at least one mapped video")
-    expected_explanation_keys = {str(number) for number in range(1, 331)}
-    if set(explanations) != expected_explanation_keys or any(not str(explanations[key]).strip() for key in expected_explanation_keys):
-        raise ValueError("video-explanations.json must contain one non-empty explanation for Q1-Q330")
-    by_number = {
-        number: {**question, "explanation": explanations[str(number)]}
-        for number, question in by_number.items()
-    }
     curriculum = json.loads(CURRICULUM_PATH.read_text(encoding="utf-8"))
     fields = curriculum.get("fields") or []
     field_ids = [field.get("id") for field in fields]
@@ -509,9 +499,7 @@ def main() -> int:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     if data.get("question_count") != 330:
         raise ValueError("Expected exactly 330 imported video questions")
-    explanation_data = json.loads(EXPLANATIONS_PATH.read_text(encoding="utf-8"))
-    explanations = explanation_data.get("questions") or {}
-    genres, course = load_curriculum(data, explanations)
+    genres, course = load_curriculum(data)
     fields = []
     for field in json.loads(CURRICULUM_PATH.read_text(encoding="utf-8"))["fields"]:
         fields.append({
@@ -549,9 +537,9 @@ def main() -> int:
         "course_pages": [course_path],
         "learning_pages": generated_pages,
         "course_question_numbers": EXPECTED_COURSE,
-        "explanation_source": "data/video-explanations.json",
-        "explanation_count": 330,
-        "explanation_text_published": True,
+        "explanation_source": None,
+        "explanation_count": 0,
+        "explanation_text_published": False,
         "explanation_reference_exceptions": [],
         "video_keyword_feature": False,
         "youtube_direct_links_published": False,

@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-12-30",
+  "generated_on": "2026-12-31",
   "generator": "scripts/generate_video_pages.py",
   "source": "data/video-questions.json",
   "curriculum_source": "data/video-curriculum.json",
@@ -199,9 +199,9 @@
     325,
     330
   ],
-  "explanation_source": "data/video-explanations.json",
-  "explanation_count": 330,
-  "explanation_text_published": true,
+  "explanation_source": null,
+  "explanation_count": 0,
+  "explanation_text_published": false,
   "explanation_reference_exceptions": [],
   "video_keyword_feature": false,
   "youtube_direct_links_published": false,

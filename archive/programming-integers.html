@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script src="../assets/site-analytics.js?v=2026101201" defer></script>
     <title>商と余りを使うプログラム｜解説動画｜情報Ⅰ Study Atlas</title>
-    <meta name="description" content="情報Ⅰ「プログラミング・商と余りを使うプログラム」の一問一答6問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
+    <meta name="description" content="情報Ⅰ「プログラミング・商と余りを使うプログラム」の一問一答6問。答えと解説動画を開くと、答えの確認に続いて動画で周辺知識まで学べます。" />
     <meta name="theme-color" content="#102f35" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content="情報Ⅰ Study Atlas" />
     <meta property="og:title" content="商と余りを使うプログラム｜解説動画｜情報Ⅰ Study Atlas" />
-    <meta property="og:description" content="情報Ⅰ「プログラミング・商と余りを使うプログラム」の一問一答6問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。" />
+    <meta property="og:description" content="情報Ⅰ「プログラミング・商と余りを使うプログラム」の一問一答6問。答えと解説動画を開くと、答えの確認に続いて動画で周辺知識まで学べます。" />
     <meta property="og:url" content="https://mei-chan-nel.com/archive/programming-integers.html" />
     <meta property="og:image" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
     <meta property="og:image:secure_url" content="https://mei-chan-nel.com/assets/og/study-atlas-home-og.png" />
@@ -71,12 +71,10 @@
 3．not((i % 5 == 0) and (i % 7 == 0))
 4．not((i % 5 == 0) or (i % 7 == 0))</code></pre>
           <details class="video-answer-panel">
-            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <summary>答えと解説動画を見る<span class="detail-icon" aria-hidden="true"></span></summary>
             <div class="video-answer-content">
               <p class="video-answer-row"><span>答え</span><strong>ア 2．(i % 2 == 0) or (i % 3 == 0)
 イ 4．not((i % 5 == 0) or (i % 7 == 0))</strong></p>
-              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">二つの条件をORで結ぶと、どちらかを満たす要素が選ばれます。<br />
-            notで全体を否定すると、5の倍数でも7の倍数でもない条件になります。</span></p>
               <div class="video-answer-videos" hidden>
                 <div class="video-embed-item">
                   <span class="video-embed-label">解説動画</span>
@@ -116,12 +114,10 @@
 3．x &gt; y
 4．x &lt; y</code></pre>
           <details class="video-answer-panel">
-            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <summary>答えと解説動画を見る<span class="detail-icon" aria-hidden="true"></span></summary>
             <div class="video-answer-content">
               <p class="video-answer-row"><span>答え</span><strong>ア 3．x != y の間繰り返す：
 イ 3．x &gt; y</strong></p>
-              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">ユークリッドの互除法を引き算で行う方法です。<br />
-            大きい方から小さい方を引き、二つの値が等しくなった値が最大公約数です。</span></p>
               <div class="video-answer-videos" hidden>
                 <div class="video-embed-item">
                   <span class="video-embed-label">解説動画</span>
@@ -161,12 +157,10 @@
 3．r
 4．x % y</code></pre>
           <details class="video-answer-panel">
-            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <summary>答えと解説動画を見る<span class="detail-icon" aria-hidden="true"></span></summary>
             <div class="video-answer-content">
               <p class="video-answer-row"><span>答え</span><strong>ア 2．r != 0
 イ 2．y</strong></p>
-              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">余りrが0でない間、xへ現在のy、yへ現在のrを代入し、その新しいxとyで余りを計算し直します。<br />
-            この操作で扱う数を小さくしていき、rが0になった時点のyが最大公約数です。</span></p>
               <div class="video-answer-videos" hidden>
                 <div class="video-embed-item">
                   <span class="video-embed-label">解説動画</span>
@@ -198,12 +192,10 @@
 5．number = number % 10
 6．number = number ÷ 10</code></pre>
           <details class="video-answer-panel">
-            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <summary>答えと解説動画を見る<span class="detail-icon" aria-hidden="true"></span></summary>
             <div class="video-answer-content">
               <p class="video-answer-row"><span>答え</span><strong>ア 3．ISBNcode[11 - i] = number % 10
 イ 6．number = number ÷ 10</strong></p>
-              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">10で割った余りは、整数の一の位です。<br />
-            右端から取り出した数字を配列の末尾側へ入れ、元の数を10で割って次の桁へ進みます。</span></p>
               <div class="video-answer-videos" hidden>
                 <div class="video-embed-item">
                   <span class="video-embed-label">解説動画</span>
@@ -243,13 +235,10 @@
 3．(total_sum % 10) - 10
 4．(10 - (total_sum % 10)) % 10</code></pre>
           <details class="video-answer-panel">
-            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <summary>答えと解説動画を見る<span class="detail-icon" aria-hidden="true"></span></summary>
             <div class="video-answer-content">
               <p class="video-answer-row"><span>答え</span><strong>ア 3． (2 + (-1) ** i)
 イ 4．(10 - (total_sum % 10)) % 10</strong></p>
-              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">iが偶数なら(−1)のi乗は1、奇数なら−1なので、2＋(−1)のi乗は順に3と1になります。<br />
-            したがってアは選択肢3です。<br />
-            合計を10で割った余りをrとすると、(10−r)%10はr＝0のときも0を返すため、イは選択肢4です。</span></p>
               <div class="video-answer-videos" hidden>
                 <div class="video-embed-item">
                   <span class="video-embed-label">解説動画</span>
@@ -280,12 +269,10 @@
 3．maisu = kingaku ÷ kinsyu[i]
 4．maisu = kingaku % kinsyu[i]</code></pre>
           <details class="video-answer-panel">
-            <summary>答えと解説を見る<span class="detail-icon" aria-hidden="true"></span></summary>
+            <summary>答えと解説動画を見る<span class="detail-icon" aria-hidden="true"></span></summary>
             <div class="video-answer-content">
               <p class="video-answer-row"><span>答え</span><strong>ア 3．maisu = kingaku ÷ kinsyu[i]
 イ 2．kingaku = kingaku % kinsyu[i]</strong></p>
-              <p class="video-explanation-row"><span>解説</span><span class="video-explanation-text">大きい硬貨から順に、金額を硬貨の額で割った商だけ使います。<br />
-            残額は割り算の余りで更新すると、各硬貨の枚数が求まります。</span></p>
               <div class="video-answer-videos" hidden>
                 <div class="video-embed-item">
                   <span class="video-embed-label">解説動画</span>
@@ -300,7 +287,7 @@
         </article></section>
       </div>
     </main>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"商と余りを使うプログラム｜解説動画｜情報Ⅰ Study Atlas","description":"情報Ⅰ「プログラミング・商と余りを使うプログラム」の一問一答6問。答えと解説を開くと、文章の解説に続いて解説動画でも学べます。","url":"https://mei-chan-nel.com/archive/programming-integers.html","inLanguage":"ja","about":["情報Ⅰ","大学入学共通テスト","プログラミング","商と余りを使うプログラム"],"numberOfItems":6,"isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"解説動画","item":"https://mei-chan-nel.com/archive/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/archive/#programming"},{"@type":"ListItem","position":4,"name":"商と余りを使うプログラム","item":"https://mei-chan-nel.com/archive/programming-integers.html"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"商と余りを使うプログラム｜解説動画｜情報Ⅰ Study Atlas","description":"情報Ⅰ「プログラミング・商と余りを使うプログラム」の一問一答6問。答えと解説動画を開くと、答えの確認に続いて動画で周辺知識まで学べます。","url":"https://mei-chan-nel.com/archive/programming-integers.html","inLanguage":"ja","about":["情報Ⅰ","大学入学共通テスト","プログラミング","商と余りを使うプログラム"],"numberOfItems":6,"isPartOf":{"@type":"WebSite","name":"情報Ⅰ Study Atlas","url":"https://mei-chan-nel.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"学習トップ","item":"https://mei-chan-nel.com/"},{"@type":"ListItem","position":2,"name":"解説動画","item":"https://mei-chan-nel.com/archive/"},{"@type":"ListItem","position":3,"name":"プログラミング","item":"https://mei-chan-nel.com/archive/#programming"},{"@type":"ListItem","position":4,"name":"商と余りを使うプログラム","item":"https://mei-chan-nel.com/archive/programming-integers.html"}]}</script>
     <footer class="site-footer">
       <div class="footer-grid">
         <div><p class="footer-brand">情報Ⅰ Study Atlas</p><p class="footer-copy">知識を、ひろげ、つなげる</p></div>
