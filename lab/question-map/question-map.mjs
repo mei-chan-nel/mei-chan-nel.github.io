@@ -458,6 +458,28 @@ function restoreDetailScroll() {
 }
 $("#question-close").addEventListener("click", () => { $("#question-dialog").close(); restoreDetailScroll(); });
 $("#question-dialog").addEventListener("close", () => { if (!$("#question-dialog").open) restoreDetailScroll(); });
+function isOutsideDialog(dialog, event) {
+  const rect = dialog.getBoundingClientRect();
+  return event.clientX < rect.left || event.clientX > rect.right ||
+    event.clientY < rect.top || event.clientY > rect.bottom;
+}
+function enableBackdropClose(dialog) {
+  let pressedOutside = false;
+  dialog.addEventListener("pointerdown", event => {
+    pressedOutside = event.isPrimary && (event.pointerType !== "mouse" || event.button === 0) &&
+      event.target === dialog && isOutsideDialog(dialog, event);
+  });
+  dialog.addEventListener("pointercancel", () => { pressedOutside = false; });
+  dialog.addEventListener("close", () => { pressedOutside = false; });
+  dialog.addEventListener("click", event => {
+    const close = pressedOutside && event.target === dialog && isOutsideDialog(dialog, event);
+    pressedOutside = false;
+    if (close) dialog.close();
+  });
+}
+for (const selector of ["#nearby-dialog", "#question-dialog", "#region-dialog"]) {
+  enableBackdropClose($(selector));
+}
 function positionCard(entry) {
   const p = project(entry.point, state.camera, state.width, state.height);
   const t = reducedMotion.matches ? 1 : .3;
