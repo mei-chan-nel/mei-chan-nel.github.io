@@ -11,6 +11,7 @@
 | 機能 | 既存のlocalStorageキー | 引き継ぐ内容 |
 | --- | --- | --- |
 | 学習アプリ | `info1LearningRecord:v1` | `q` の問題別解答記録・保存問題と `d` の学習日 |
+| 学習アプリ（最終選択） | `info1LearningLastChoice:v1` | 問題ごとに最後に選んだ選択肢IDと最終解答日時（`choices` 区画、最大16区画） |
 | 旧版の学習アプリ | `info1QuizStats:v4` | 累計解答回数・正答回数。元の記録に存在しない正誤列は空、最終正誤は不明、最終日時は0として扱う |
 | 用語一覧・解説 | `studyAtlasTerms:v1` | 用語ごとの `read` と `favorite` |
 | 実戦演習 | `study-atlas:mock-exams:v1:attempt:<受験ID>` | 採点済み答案・受験履歴、同じ演習で最も新しい明示中断。受験ID、演習ID、版、解答、対象大問、所要時間等の既存値を使用 |

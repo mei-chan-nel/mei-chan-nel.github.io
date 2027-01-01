@@ -179,7 +179,7 @@ window.addEventListener("atlas:dirty", (e) => {
   if (!user || user.uid !== localStorage.getItem(OWNER)) return;
   if (!["choice", "initial", "reset"].includes(view.status))
     show({ status: navigator.onLine ? "pending" : "offline" });
-  if (!["learning", "saved", "days"].includes(e.detail)) schedule();
+  if (!["learning", "saved", "days", "choices"].includes(e.detail)) schedule();
 });
 window.addEventListener("atlas:flush", () => schedule());
 window.addEventListener("atlas:scope", (e) => {

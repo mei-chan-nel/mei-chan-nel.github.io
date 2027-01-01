@@ -12,7 +12,7 @@ function bucket(g, k) {
   if (FLAGS.includes(g)) return 0;
   let h = 0;
   for (const c of k) h = (Math.imul(h, 31) + c.codePointAt(0)) >>> 0;
-  return h % (g === "learning" ? 16 : 4);
+  return h % (g === "learning" || g === "choices" ? 16 : 4);
 }
 function encode(g, rows) {
   if (FLAGS.includes(g)) return JSON.stringify(rows.map(([k]) => k));

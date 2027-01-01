@@ -4,6 +4,7 @@ export const GROUPS = [
   "learning",
   "days",
   "saved",
+  "choices",
   "read",
   "favorite",
   "exams",
@@ -42,7 +43,7 @@ export async function digest(s) {
 export function groupsFor(path) {
   if (path.includes("/data-sync/")) return GROUPS;
   if (path.includes("/terms/")) return ["read", "favorite", "learning"];
-  if (/\/(app|question-map)\//.test(path)) return ["learning", "days", "saved"];
+  if (/\/(app|question-map)\//.test(path)) return ["learning", "days", "saved", "choices"];
   if (path.includes("/mock-exams/")) return ["exams", "pauses", "quicktry"];
   if (path.includes("/program-trace/studio/")) return ["programs"];
   for (const [slug, group] of [
@@ -62,6 +63,13 @@ export function history(local, cloud, mode = "merge") {
   }
   if (local[0] !== cloud[0]) return local[0] > cloud[0] ? local : cloud;
   return mode !== "count-cloud" && local[3] > cloud[3] ? local : cloud;
+}
+export function latestChoice(local, cloud, mode = "merge") {
+  if (!cloud || !local) return local || cloud;
+  if (same(local, cloud) || mode === "history-cloud" || mode === "device-first")
+    return cloud;
+  if (mode === "cloud-first") return local;
+  return local[1] > cloud[1] ? local : cloud;
 }
 export function gradedAfter(grade, pause) {
   return (
@@ -102,6 +110,7 @@ export async function mergeGroup(
       continue;
     }
     if (g === "learning" || g === "quicktry") out[k] = history(a, b, mode);
+    else if (g === "choices") out[k] = latestChoice(a, b, mode);
     else if (g === "exams" || g === "pauses") {
       if (g === "exams" && a.revision !== b.revision)
         out[k] = a.revision > b.revision ? a : b;

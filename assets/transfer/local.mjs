@@ -174,28 +174,73 @@ function terms(s) {
     throw Error("用語の保存形式を確認してください。");
   return d || { v: 1, terms: {} };
 }
+function captureChoices(s, quizDoc = null) {
+  const out = dict();
+  let raw = null;
+  try {
+    raw = read(s, QUIZ_LAST_CHOICE);
+  } catch {
+    return out;
+  }
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const [questionId, value] of Object.entries(raw)) {
+    const id = String(questionId || "").trim();
+    if (!id) continue;
+    const fallbackTime = Number(quizDoc?.q?.[id]?.[3]) || 0;
+    let choice = "";
+    let time = fallbackTime;
+    if (Array.isArray(value)) {
+      choice = typeof value[0] === "string" ? value[0].trim() : "";
+      const parsedTime = Number(value[1]);
+      time = Number.isFinite(parsedTime) ? Math.max(0, parsedTime) : fallbackTime;
+    } else if (typeof value === "string") {
+      choice = value.trim();
+    }
+    if (choice) out[id] = [choice, time];
+  }
+  return out;
+}
+function applyChoices(s, incoming) {
+  const next = dict();
+  for (const [questionId, value] of Object.entries(incoming || {})) {
+    const id = String(questionId || "").trim();
+    if (!id) continue;
+    if (Array.isArray(value) && typeof value[0] === "string" && value[0].trim()) {
+      const parsedTime = Number(value[1]);
+      next[id] = [value[0].trim(), Number.isFinite(parsedTime) ? Math.max(0, parsedTime) : 0];
+    } else if (typeof value === "string" && value.trim()) {
+      next[id] = [value.trim(), 0];
+    }
+  }
+  if (Object.keys(next).length === 0) s.removeItem(QUIZ_LAST_CHOICE);
+  else s.setItem(QUIZ_LAST_CHOICE, JSON.stringify(next));
+}
 export function capture(s, groups = GROUPS, ops = []) {
   const out = Object.fromEntries(groups.map((g) => [g, dict()]));
-  if (out.learning || out.days || out.saved) {
-    const q = quiz(s);
-    for (const [k, r] of Object.entries(q.q)) {
-      if (!Array.isArray(r)) throw Error("解答記録を読み取れません。");
-      const attempts = toCount(r[0]);
-      if (out.learning && attempts > 0) {
-        const time = Number(r[3]);
-        out.learning[k] = [
-          attempts,
-          Math.min(attempts, toCount(r[1])),
-          r[2] === 1 || r[2] === 0 ? r[2] : -1,
-          Number.isFinite(time) ? Math.max(0, time) : 0,
-          String(r[4] || "").replace(/[^01]/g, ""),
-        ];
+  let quizDoc = null;
+  if (out.learning || out.days || out.saved || out.choices) {
+    quizDoc = quiz(s);
+    if (out.learning || out.days || out.saved) {
+      for (const [k, r] of Object.entries(quizDoc.q)) {
+        if (!Array.isArray(r)) throw Error("解答記録を読み取れません。");
+        const attempts = toCount(r[0]);
+        if (out.learning && attempts > 0) {
+          const time = Number(r[3]);
+          out.learning[k] = [
+            attempts,
+            Math.min(attempts, toCount(r[1])),
+            r[2] === 1 || r[2] === 0 ? r[2] : -1,
+            Number.isFinite(time) ? Math.max(0, time) : 0,
+            String(r[4] || "").replace(/[^01]/g, ""),
+          ];
+        }
+        if (out.saved && r[5] === 1) out.saved[k] = true;
       }
-      if (out.saved && r[5] === 1) out.saved[k] = true;
+      if (out.days && Array.isArray(quizDoc.d))
+        for (const day of quizDoc.d)
+          if (/^\d{8}$/.test(String(day))) out.days[day] = true;
     }
-    if (out.days && Array.isArray(q.d))
-      for (const day of q.d)
-        if (/^\d{8}$/.test(String(day))) out.days[day] = true;
+    if (out.choices) out.choices = captureChoices(s, quizDoc);
   }
   if (out.read || out.favorite)
     for (const [tag, v] of Object.entries(terms(s).terms))
@@ -268,6 +313,7 @@ export function applyLocal(s, before, after, prepared, locks) {
     );
     s.removeItem(LEGACY);
   }
+  if (changed.includes("choices")) applyChoices(s, after.choices || {});
   if (changed.some((g) => ["read", "favorite"].includes(g))) {
     const doc = terms(s);
     doc.terms = Object.assign(dict(), doc.terms);

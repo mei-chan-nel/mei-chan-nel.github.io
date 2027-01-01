@@ -165,9 +165,11 @@ $("recommended").onchange = $("advanced").onchange = () => {
 };
 $("accept").onclick = run(async () => {
   const choice = {};
-  if ($("advanced").checked)
+  if ($("advanced").checked) {
     for (const s of $("choices").querySelectorAll("select"))
       for (const g of s.dataset.groups.split(",")) choice[g] = s.value;
+    if (choice.learning) choice.choices = choice.learning;
+  }
   await sync({ all: true, force: true, choice, view: preview });
 });
 $("cancel").onclick = () => {

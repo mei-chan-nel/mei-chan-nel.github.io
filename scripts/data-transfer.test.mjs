@@ -504,3 +504,104 @@ test("quicktry history syncs tuples in isolation, resolves conflicts, preserves 
   assert.equal(c.s.getItem("info1LearningLastChoice:v1"), null);
 });
 
+test("choices group syncs last selected choices across devices, migrates legacy strings, and resolves conflicts by timestamp/mode", async () => {
+  const { QUIZ_LAST_CHOICE } = await import("../assets/transfer/local.mjs");
+  const cloud = new Remote();
+
+  // Device A has legacy string value for q1 (timestamp falls back to learning record) and tuple for q2.
+  const a = device(cloud);
+  a.s.setItem(
+    QUIZ,
+    JSON.stringify({
+      v: 1,
+      d: ["20261231"],
+      q: {
+        q1: [1, 0, 0, 1000, "0", 0],
+        q2: [1, 0, 0, 2000, "0", 0],
+      },
+    }),
+  );
+  a.s.setItem(
+    QUIZ_LAST_CHOICE,
+    JSON.stringify({
+      q1: "q1__choice_B",
+      q2: ["q2__choice_C", 2000],
+    }),
+  );
+  const resA = await a.run();
+  assert.equal(resA.status, "synced");
+
+  // Device B starts empty and receives both learning records and choices.
+  const b = device(cloud);
+  const resB = await b.run();
+  assert.equal(resB.status, "synced");
+  assert.deepEqual(JSON.parse(b.s.getItem(QUIZ_LAST_CHOICE)), {
+    q1: ["q1__choice_B", 1000],
+    q2: ["q2__choice_C", 2000],
+  });
+
+  // Device B answers q1 again with a newer timestamp; sync propagates the newer choice back to Device A.
+  b.s.setItem(
+    QUIZ_LAST_CHOICE,
+    JSON.stringify({
+      q1: ["q1__choice_D", 5000],
+      q2: ["q2__choice_C", 2000],
+    }),
+  );
+  b.s.setItem(
+    "atlas-transfer:dirty:test:choices:q1",
+    JSON.stringify({ action: "put", at: 5000 }),
+  );
+  assert.equal((await b.run()).status, "synced");
+
+  assert.equal((await a.run({ force: true })).status, "synced");
+  assert.deepEqual(JSON.parse(a.s.getItem(QUIZ_LAST_CHOICE)), {
+    q1: ["q1__choice_D", 5000],
+    q2: ["q2__choice_C", 2000],
+  });
+
+  // Device C joins with an older conflicting choice for q1 and a brand-new choice for q3.
+  const c = device(cloud);
+  c.s.setItem(
+    QUIZ,
+    JSON.stringify({
+      v: 1,
+      d: ["20261231"],
+      q: {
+        q1: [1, 0, 0, 1500, "0", 0],
+        q3: [1, 0, 0, 3000, "0", 0],
+      },
+    }),
+  );
+  c.s.setItem(
+    QUIZ_LAST_CHOICE,
+    JSON.stringify({
+      q1: ["q1__choice_OLD", 1500],
+      q3: ["q3__choice_A", 3000],
+    }),
+  );
+  const planC = await c.run();
+  assert.equal(planC.status, "choice");
+  await c.run({ choice: {}, view: planC.view });
+  assert.deepEqual(JSON.parse(c.s.getItem(QUIZ_LAST_CHOICE)), {
+    q1: ["q1__choice_D", 5000],
+    q2: ["q2__choice_C", 2000],
+    q3: ["q3__choice_A", 3000],
+  });
+
+  // Verify merge modes for choices align with learning history merge modes.
+  assert.deepEqual(
+    (await mergeGroup("choices", { q1: ["local", 100] }, { q1: ["cloud", 200] }, { initial: true, mode: "cloud-first" })).q1,
+    ["local", 100],
+  );
+  assert.deepEqual(
+    (await mergeGroup("choices", { q1: ["local", 300] }, { q1: ["cloud", 200] }, { initial: true, mode: "device-first" })).q1,
+    ["cloud", 200],
+  );
+  assert.deepEqual(
+    (await mergeGroup("choices", { q1: ["local", 300] }, { q1: ["cloud", 200] }, { initial: true, mode: "history-cloud" })).q1,
+    ["cloud", 200],
+  );
+});
+
+
