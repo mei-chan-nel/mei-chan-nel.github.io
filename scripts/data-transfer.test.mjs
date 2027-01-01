@@ -497,8 +497,10 @@ test("quicktry history syncs tuples in isolation, resolves conflicts, preserves 
   assert.equal(syncedE.items["005-q1-02"].lastCorrect, true);
   assert.equal(syncedE.items["005-q1-02"].wrong, false);
 
+  c.s.setItem("info1LearningLastChoice:v1", JSON.stringify({ q1: "q1__choice_A" }));
   clearDevice(c.s, "test");
   assert.equal(c.s.getItem(QUICK_TRY_HISTORY), null);
   assert.equal(c.s.getItem(`${QUICK_TRY_HISTORY}:backup`), null);
+  assert.equal(c.s.getItem("info1LearningLastChoice:v1"), null);
 });
 

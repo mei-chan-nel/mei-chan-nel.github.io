@@ -6,6 +6,7 @@ import {
   applyExams,
 } from "../../mock-exams/engine/transfer.mjs";
 export const QUIZ = "info1LearningRecord:v1",
+  QUIZ_LAST_CHOICE = "info1LearningLastChoice:v1",
   LEGACY = "info1QuizStats:v4",
   TERMS = "studyAtlasTerms:v1",
   QUICK_TRY_HISTORY = "study-atlas:quick-try:v1:history";
@@ -296,6 +297,7 @@ export function applyLocal(s, before, after, prepared, locks) {
 export function clearDevice(s, uid) {
   const fixed = new Set([
     QUIZ,
+    QUIZ_LAST_CHOICE,
     LEGACY,
     TERMS,
     ...Object.values(libraries).map((x) => x[0]),
